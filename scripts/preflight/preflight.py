@@ -75,19 +75,21 @@ def open_panel():
     try:
         from inky import auto
         epaper = auto()
-        init_mode = "AUTO (EEPROM on I2C0 addr 0x50)"
+        init_mode = "AUTO (EEPROM on I2C-1 addr 0x50; variant 21 expected)"
     except RuntimeError as exc:
-        i2c_up = os.path.exists("/dev/i2c-0")
+        i2c_up = os.path.exists("/dev/i2c-1")
         print(f"AUTO_DETECT_FAILED: {exc}", file=sys.stderr)
         if not i2c_up:
-            print("DIAG: /dev/i2c-0 absent — the EEPROM probe bus is disabled. "
-                  "./install.sh now also enables dtparam=i2c0=on (re-run + reboot).",
+            print("DIAG: /dev/i2c-1 absent — that is the EEPROM probe bus "
+                  "(inky eeprom.py: SMBus(1) @0x50). Check: boot config has "
+                  "'dtoverlay=i2c1', and `sudo modprobe i2c-dev` gives the "
+                  "char node (./install.sh sets both up).",
                   file=sys.stderr)
         else:
-            print("DIAG: i2c0 is up but nothing answers at the EEPROM address (0x50) — "
-                  "this board likely has no Pimoroni ID EEPROM (a visible chip is "
-                  "often a level-shifter/regulator). Manual init is the supported "
-                  "path for this family; (optional) `i2cdetect -y 0` settles it.",
+            print("DIAG: /dev/i2c-1 is up but nothing answers at EEPROM addr 0x50 — "
+                  "this board likely has no Pimoroni ID EEPROM (variant 21 for "
+                  "this panel). Manual init is the supported path; "
+                  "(optional) `i2cdetect -y 1` settles it.",
                   file=sys.stderr)
         from inky.inky_el133uf1 import Inky as InkyEl133Uf1
         epaper = InkyEl133Uf1(resolution=(1600, 1200))
@@ -141,13 +143,14 @@ def check_spidevs():
             stamp("      (if the line survived a mixed manual edit, look for a "
                   "near-miss duplicate like dtoverlay=spi0_cs or an indented copy)")
 
-    if not os.path.exists("/dev/i2c-0"):
-        lines, cfgpath = _boot_config_lines()
-        if (lines or []) and "dtparam=i2c0=on" in lines:
-            stamp("NOTE: dtparam=i2c0=on is configured but /dev/i2c-0 absent — "
-                  "reboot (or check dmesg for i2c errors)")
+    if not os.path.exists("/dev/i2c-1"):
+        lines, _ = _boot_config_lines()
+        if (lines or []) and ("dtoverlay=i2c1" in lines
+                              or "dtparam=i2c_arm=on" in lines):
+            stamp("NOTE: i2c is configured but /dev/i2c-1 absent — "
+                  "`sudo modprobe i2c-dev` (or reboot after ./install.sh)")
         else:
-            stamp("NOTE: dtparam=i2c0=on not configured — EEPROM auto-detect is "
+            stamp("NOTE: i2c overlays not configured — EEPROM auto-detect is "
                   "blind until ./install.sh + reboot; manual init is unaffected")
     return ok
 

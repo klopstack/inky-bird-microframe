@@ -5,9 +5,12 @@
 # selects: /dev/spidev0.0 (cols 0-599) and /dev/spidev0.1 (cols 600-1199).
 # inky-python expects the `spi0-0cs` overlay, which enables CE1 in
 # addition to CE0. We enable plain SPI plus that overlay, idempotently.
-# I2C0 is also enabled: inky's auto() probes the board-ID EEPROM on
-# I2C0 @0x50 (preflight.py falls back to manual init when the board
-# has no such EEPROM).
+# I2C too: inky's auto() probes the board-ID EEPROM on **I2C bus 1**
+# (/dev/i2c-1, SMBus(1)) @0x50 — Pimoroni's canonical config uses
+# `dtoverlay=i2c1`. `dtparam=i2c_arm=on` is the 2711 ARM-i2c controller
+# (the line raspi-config do_i2c writes). /dev/i2c-N char nodes further
+# need the i2c-dev module — load it persistently (see below).
+# preflight.py falls back to manual init when the board has no EEPROM.
 set -euo pipefail
 
 cfg=""
@@ -42,9 +45,15 @@ insert_global() {
 }
 
 insert_global 'dtparam=spi=on'
+insert_global 'dtparam=i2c_arm=on'
+insert_global 'dtoverlay=i2c1'
 insert_global 'dtoverlay=spi0-0cs'
-insert_global 'dtparam=i2c0=on'
 echo "updated: $cfg"
+
+# i2c-dev creates the /dev/i2c-N char nodes; persist it (EEPROM probe
+# needs /dev/i2c-1 to exist)
+echo 'i2c-dev' | sudo tee /etc/modules-load.d/i2c-dev.conf >/dev/null
+echo "persisted: /etc/modules-load.d/i2c-dev.conf (i2c-dev module)"
 echo
 echo "NEXT:"
 echo "  sudo reboot"
