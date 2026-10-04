@@ -3,8 +3,8 @@
 Fill in after the run; this feeds `docs/power-budget.md` (D-020
 verification log) and the port parity baseline.
 
-- Date / operator: ______________________
-- Pi: `birdie.local` — kernel `uname -r`: ________
+- Date / operator: 2026-10-04 / benklop
+- Pi: `birdie.local` — kernel `uname -r`: ________ (fill in)
 - config.txt deltas applied: _________ (backup at `*.preflight-backup`)
 - inky version: `pip show inky` = ________ ; pillow = ________; numpy = ________
 
@@ -23,6 +23,8 @@ verification log) and the port parity baseline.
 - Defects observed (ghosting, uneven margins, dead bands): ______________
 
 ## Timing / power (phase-marked `power` run)
+
+**Status (2026-10-04): no meter available on the bench — this section is DEFERRED to the M1 XIAO-week measurement, where the panel hangs off its own 5 V chain and reads cleanly (D-020 procedure, no Pi-rail bleed). The `test` run's wall-clock refresh time is recorded below when run.**
 
 - Idle current @5 V (PHASE IDLE): _______ mA ⇒ _______ W
 - Refresh peak (PHASE REFRESH START→END): _______ mA

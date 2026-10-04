@@ -24,17 +24,18 @@ fixed pin map, test-pattern program.
 **Pre-flight (doable now, XIAO not required) — bundle: `scripts/preflight/`
 (`install.sh` → venv → `preflight.py detect|test|power`, record in
 `RESULT.md`):**
-- [ ] Copy `scripts/preflight/` to `birdie.local`; `./install.sh`
-      (idempotent SPI + `spi0-0cs` overlay, backed-up config.txt), reboot;
-      make the venv with `inky pillow numpy gpiod`.
-      `preflight.py detect` → auto-detects the PIM774 (1600×1200, EEPROM
-      variant stamped) and /dev/spidev0.0 is present — the grounded
-      driver contract (D-022): one spidev device, software CS on
-      GPIO26/16 verified by the driver's own constructor check.
-- [ ] `preflight.py test` → the 6-colour striped pattern; **capture photo +
-      log — this is the parity baseline** for the port (exit criterion
-      below diffs against it). `preflight.py power` repeats it with PHASE
-      markers to line up meter readings.
+- [x] Copy `scripts/preflight/` to `birdie.local`; `./install.sh`,
+      reboot; venv. `preflight.py detect` → DETECT_OK (2026-10-04):
+      auto-detects via EEPROM **variant 27 "(EL133UF1) AC"** (handled
+      identically to 21 — auto.py L44-45; the "AC" suffix is not
+      documented in our sources), spidev0.0 present, straps claimed by
+      the driver's own constructor check.
+- [x] `preflight.py test` → the 6-colour striped pattern full-refreshed
+      (bands 0-1-2-3-5-6 in logical order; **baseline photo filed 2026-10-04**
+      — parity reference for the port).
+- [ ] `preflight.py power` PHASE-marked run + current readings —
+      **deferred**: no meter on the bench today; lands with the M1
+      XIAO-week 5 V-chain measurement (D-020 procedure).
 - [ ] D-020 measurements: 40-pin continuity map; board idle current;
       if a 2-channel bench supply is available, run the 5 V-only session
       (idle + one full refresh) now and, for the record, a 3 V3-only run

@@ -39,5 +39,12 @@ nothing). Updated at M4 install and whenever the component changes.
 - PIM774 attached to the 40-pin header **for the M1 pre-flight only**
   (XIAO-free slice). Bring-up results land in
   `scripts/preflight/RESULT.md`; currents feed `docs/power-budget.md`.
+- **Bring-up COMPLETE (2026-10-04):** `detect` → DETECT_OK; EEPROM
+  auto-detect works (board identity: **variant 27, "Spectra 6 13.3
+  1600 x 1200 (EL133UF1) AC"** — the "AC" suffix is undocumented in our
+  sources; auto.py L44-45 treats 21/27 identically). `test` → full
+  6-band refresh, baseline photo filed (parity reference for the M1
+  port). Current readings: **deferred** — no meter on the bench; they
+  land with the XIAO-week 5 V-chain measurement (D-020).
 - From the XIAO day onward the panel leaves the Pi and rides its own
   5 V power chain (D-020 closed: 5 V input, onboard buck).

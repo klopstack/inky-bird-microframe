@@ -75,7 +75,7 @@ def open_panel():
     try:
         from inky import auto
         epaper = auto()
-        init_mode = "AUTO (EEPROM on I2C-1 addr 0x50; variant 21 expected)"
+        init_mode = "AUTO (EEPROM on I2C-1 addr 0x50; variants 21/27 per auto.py L44-45 — identical handling)"
     except RuntimeError as exc:
         i2c_up = os.path.exists("/dev/i2c-1")
         print(f"AUTO_DETECT_FAILED: {exc}", file=sys.stderr)
