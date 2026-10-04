@@ -263,6 +263,19 @@ XIAO's regulated 3V3 feeding the display's 3 V3 pin — the XIAO carries
 all regulation and battery circuitry; zero discrete regulators) is
 preferred — see the conditional trains in
 `power-budget.md`; the 5 V boost drops from the BOM in that case.
+Evidence update (owner, 2026-10-04): the 3 V3-alone premise turned out to
+be *inferred*, not measured, and a **buck converter is visible on the
+PIM774's 5 V path** — the board takes 5 V and derives its 3 V3 onboard.
+Intended function, per owner (same day): the buck exists so the panel's
+refresh load draws from 5 V and **cannot overload the host's 3 V3 rail**
+(Pi — by analogy the XIAO) that carries housekeeping signals. With that
+reading, **Train A closes the design and Train B is dropped**: a
+host-style ~500 mA 3.3 V supply was never a credible feed for 13.3"
+refresh peaks, so the owner-amendment's condition is void. M1's bench is
+now *verification, not adjudication* — confirm the mapping, log idle +
+refresh currents; the 3 V3-only run stands for the record. Neither rail is
+ever fed concurrently (cross-feed risk into a buck-sourced 3 V3 pin).
+Procedures per `power-budget.md`.
 
 ### D-021 · Detection component: BirdNET-Go, not AvianVisitors (owner steer, 2026-10-04)
 The detection engine is **BirdNET-Go** — standalone binary, web UI, HTTP API

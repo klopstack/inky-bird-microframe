@@ -8,8 +8,9 @@ Each milestone has a hard exit criterion. No milestone blends "build" and
 - [x] Repo scaffold, reference clones pinned by `scripts/update-reference.sh`
 - [x] Architecture + protocol defined (`architecture.md`), component/owned
       boundary settled (D-014/D-015)
-- [x] PIM774 power inputs: 5 V-primary design with 3 V3 optional jumper;
-      bench adjudication moved into M1 (D-020)
+- [x] PIM774 power inputs: design closed 5 V-primary (D-020 — onboard
+      buck serves the panel load; 3 V3 is host-assist); M1 verifies, it
+      no longer adjudicates
 - [x] Hardware: PIM774, LiPo cells, Pi 4B + USB mic **on hand**; XIAO S3
       in transit (ETA 2026-10-05)
 - [x] Content mode resolved: **IBF plates only** (D-016)
@@ -30,19 +31,20 @@ fixed pin map, test-pattern program.
       inky-python. **Capture photo + serial log — this is the parity
       baseline** for the port (exit criterion below diffs against it).
 - [ ] D-020 measurements: 40-pin continuity map; board idle current;
-      if a 2-channel bench supply is available, run the 5 V-only vs
-      3 V3-only isolation now and record in `power-budget.md`
-      (otherwise defer that pair to the XIAO week — the continuity map
-      and idle draw still need no XIAO).
+      if a 2-channel bench supply is available, run the 5 V-only session
+      (idle + one full refresh) now and, for the record, a 3 V3-only run
+      (5 V pin unconnected — never concurrent) — record in
+      `power-budget.md` (this pair needs no XIAO either way).
 
 Exit criteria:
 - [ ] Concordance table `docs/hardware/el133-concordance.md` (dmellok ↔
       inky-python ↔ fw, every constant/timing) landed; `fw/` carries the
       AGPL text + `NOTICE.md` (D-019 vendor+adapt)
-- [ ] Power chain verified (D-020): 40-pin continuity map; current-limited
-      5 V-only and 3 V3-only bench runs; the board's true input rail
-      identified and wired; idle + refresh currents logged in
-      `power-budget.md` (expect < 0.5 W refresh)
+- [ ] Power chain verified (D-020; design already closed on Train A):
+      40-pin continuity map confirms the buck placement; current-limited
+      5 V-only run — idle + refresh currents logged in
+      `power-budget.md` (expect < 0.5 W refresh); 3 V3-only run recorded
+      for the file
 - [ ] Test pattern renders on PIM774 driven by the XIAO S3; visual parity with
       the same pattern run via `inky` on a Pi + same panel
 - [ ] 0.3 s command pacing present (code-review checklist), active-low busy

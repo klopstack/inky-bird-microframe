@@ -65,14 +65,17 @@ Cylindrical cells beat pouches by mass here: ~45–50 g per 2500 mAh 18650
 
 ## Power trains (resolve from the D-020 bench result)
 
-- **Train A** (board's true input = 5 V): LiPo → 5 V sync boost (3 A) →
-  5 V pin + XIAO 5 VIN; 3 V3 pin unconnected.
-- **Train B** (3 V3-alone — presumed, owner steer 2026-10-04): LiPo →
+- **Train A — ADOPTED (design closed by the D-020 evidence update)**:
+  true input is 5 V; the onboard buck serves the panel load, host 3 V3
+  stays light-duty. LiPo → 5 V sync boost (3 A) → 5 V pin + XIAO 5 VIN;
+  3 V3 pin unconnected.
+- **Train B — DROPPED (2026-10-04; formerly owner-steered, presumed).**
+  Proposed: LiPo →
   **XIAO BAT pin** (onboard charger + power path); **XIAO 3V3 → display
   3 V3 pin**. **Zero discrete regulators** — the XIAO carries all
   regulation and battery circuitry. This is valid because the display
   takes its feed from the XIAO's *regulated* 3.3 V output (not the raw
-  cell). Three disciplines make it safe:
+  cell). Three disciplines made it safe (record — kept as good habits):
   1. **Firmware sequencing rule**: the radio sleeps *before* DTM/refresh
      begins — WiFi and panel refresh never overlap on the shared LDO
      (droop mid-refresh is the classic panel-fault setup).
@@ -96,26 +99,34 @@ Cylindrical cells beat pouches by mass here: ~45–50 g per 2500 mAh 18650
    Impression 4" runs on 3 V3 alone (Pimoroni support, forum thread 20768);
    the 5.7" schematic taps the 5 V pin; Waveshare's sibling 13.3" Spectra
    6 HAT+ lists operating voltage **3.3 V/5 V** with onboard translators.
-   Design: the battery boost feeds the **5 V pin** (and the XIAO rides the
-   same 5 V rail); the **3 V3 pin is left unpopulated by default** behind an
-   optional Schottky-diode + jumper, wired in only if the bench shows the
-   board needs it (the diode guards against fighting a 3 V3 that the board
-   derives from 5 V itself). Neither polarity mistakes is destructive —
-   worst case an unfed rail idles.
+   **Evidence update (owner, 2026-10-04):** the 3 V3-alone story was
+   *inferred*, never measured — and on inspection the board appears to
+   carry a **buck converter on its 5 V path**, i.e. 5 V in, board-derived
+   3 V3 out — per owner, deliberately: the buck exists so the panel's
+   refresh load draws on 5 V and **cannot overload the host's 3 V3 rail**
+   (Pi — by analogy the XIAO) that carries housekeeping signals. With
+   that reading **Train A closes the design and Train B is dropped** (a
+   host-style ~500 mA 3.3 V supply was never a credible feed for 13.3"
+   refresh peaks). The battery boost feeds the **5 V pin** (XIAO rides
+   the same 5 V rail); the 3 V3 pin stays permanently unpopulated — and
+   in testing it is **never fed concurrently with 5 V** (if the pin is a
+   *source* off the onboard buck, driving a second 3.3 V into it invites
+   cross-feeding).
    Bench procedure (M1, before the full chain is trusted):
-   (a) continuity-map the PIM774's 40-pin;
+   (a) continuity-map the PIM774's 40-pin — identify which net the buck
+       sits on; note any 5 V→3 V3 diodes;
    (b) 5 V only, current-limited 2 A: log idle current, run one full
        refresh, log the peak/average (expect ≤ ~100 mA avg, < 0.5 W);
-   (c) 3 V3 only, limited 1.5 A: does it function at all?
+   (c) 3 V3 only (5 V pin unconnected), limited 1.5 A: does it function at
+       all? Separately: measure which way the 3 V3 pin drives unloaded —
+       sink or source? A sourcing pin kills Train B without further risk;
    (d) record the board's true input rail → wire the chain to match;
        log everything here.
 2. **Rails and headroom**: refresh (< 0.5 W total ⇒ ≤ ~150 mA average
    at 3.3 V) plus charge-pump transients. Train A: 2–3 A boost, headroom
-   trivial. Train B: everything rides the XIAO's onboard 3.3 V
-   regulator — governed by the three disciplines in § Power trains
-   (sequencing, bulk cap, protected cells); M1's current log verifies
-   residual droop margin, and the contingency is the dedicated 1 A LDO
-   (BOM, not populated by default).
+   trivial. (The former Train B headroom case — everything on the
+   XIAO's 3.3 V regulator — is moot; the sequencing, cap, and
+   protected-cell disciplines stand as good habits.)
 3. **Deep-sleep leaks**: XIAO USB-C ESD/USB PHY, boost quiescent, unregulated
    LDO on the 5 V rail — prefer switching rails; measure with DMM at battery
    terminals with panel disconnected from 5 V? (panel holds image unpowered;
