@@ -1,0 +1,81 @@
+# Milestones
+
+Each milestone has a hard exit criterion. No milestone blends "build" and
+"characterise" — characterisation gates the next sizing/geometry decision.
+
+## M0 — Decisions & scaffold ✅ (2026-10-04)
+- [x] Decision log written (`DECISIONS.md`)
+- [x] Repo scaffold, reference clones pinned by `scripts/update-reference.sh`
+- [x] Architecture + protocol defined (`architecture.md`), component/owned
+      boundary settled (D-014/D-015)
+- [ ] OPEN: confirm PIM774 power inputs (5 V/3 V3 pinout) with Pimoroni —
+      blocks BOM final sign-off, not M1 start
+- [ ] OPEN: hardware on-hand status (PIM774, XIAO S3, cells) → M1 can start
+- [ ] OPEN: panel content mode (D-016: cards / plates / hybrid) → gates M4
+      content work only
+
+## M1 — Panel bring-up on the bench (the port)
+Faithful translation of `inky_el133uf1.py` into `fw/` (PlatformIO, XIAO S3).
+Deliverables: PIO project, `el133.cpp/.h` with per-function source-reference
+comments, 5 V power chain for PIM774, fixed pin map, test-pattern program.
+Exit criteria:
+- [ ] Test pattern renders on PIM774 driven by the XIAO S3; visual parity with
+      the same pattern run via `inky` on a Pi + same panel
+- [ ] 0.3 s command pacing present (code-review checklist), active-low busy
+      handling present, `POF`-mid-refresh guard present
+- [ ] Measured: true refresh time, peak/sustain current on the 5 V rail,
+      SPI transfer time — numbers recorded in `power-budget.md`
+- [ ] 10 consecutive power-on→render cycles without panel fault
+
+## M2 — Sleep, buttons, settings
+- [ ] Deep sleep ≤ 40 µA board-level (else: top-3 leak culprits chased first)
+- [ ] ULP wake on wall-clock interval (default 60 min, NTP re-anchored);
+      drift < 1 min/day without NTP acceptable
+- [ ] GPIO button wake: prev / next walk the ring with **zero** network;
+      centre long-press → menu (interval, quiet hours, test pattern, reset),
+      NVS-persisted
+- [ ] 50 consecutive scheduled cycles fault-free; watchdog + brown-out guards
+      verified (brown-out must not be allowed to strand a panel mid-refresh —
+      panel is unpowered-safe, verify no corruption on restart)
+
+## M3 — microframe pipeline (Pi ⇄ ESP)
+- [ ] `station/microframe/pack.py` produces frames **byte-identical** to
+      `inky`-on-Pi for golden test images (CI test in a venv)
+- [ ] `/micro/manifest`, `/micro/frame/{seq}`, `/micro/event` live on Pi 4B
+- [ ] ESP: download → SHA-256 verify → ring store → render; failure paths
+      exercised (bad hash, truncated transfer, Pi down)
+- [ ] End-to-end: any chosen PNG on the Pi appears on the panel within one
+      cycle
+
+## M4 — Station live: component + owned controller
+- [ ] AvianVisitors installed **as-is** per its README (BirdNET-Pi + overlay,
+      hostname `birdnet`, regional illustration bundle, optional eBird key);
+      yard birds visibly detected in the stock collage
+- [ ] IBF vendored into `station/controller/` with PROVENANCE pin; patch ①
+      `birdnet-pi` provider lands (unit-tested against a fixture DB dump taken
+      from the real component), patch ② AI backend seam lands
+- [ ] Backend seam: `codex` (bit-for-bit upstream path) + `claude` smoke test
+      end-to-end (profile → candidate → review loop)
+- [ ] Acoustic end-to-end: chirp outside → detection in component → picked up
+      by provider → content selected per D-016 mode → on the panel within 2
+      cycles
+- [ ] Priority display turn verified; telemetry POSTs flowing (parity with
+      upstream display-node health)
+- [ ] Deferred: sub-minute detection latency via AV `mqtt-bridge`
+      subscription (poll interval is the v1 truth)
+
+## M5 — Power audit & battery freeze
+- [ ] Measured cycle/sleep numbers replace estimates; `power-budget.md` final
+- [ ] Bank frozen (cell count, size, holder, disconnect) for the target
+      (≥ 3 months strict-hourly; documented gating scenario ≥ 6 months)
+- [ ] 72 h soak of the assembled frame: predicted vs actual; per-event
+      counters validated
+
+## M6 — Enclosures & installation
+- [ ] Frame back (OpenSCAD, seeded per D-017): panel retention, LiPo bay +
+      disconnect, XIAO + button bar, service hatch; printed, fitted, zero
+      rattle, glass front clear
+- [ ] Pi weatherbox: sealed, mic ported (compatible with the component's mic
+      geometry), antenna-clear, mounted; survives a wet week outdoors;
+      detection sensitivity verified vs open-air baseline
+- [ ] Install docs (assembly, battery swap, re-flash, recovery) complete

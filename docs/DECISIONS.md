@@ -1,0 +1,170 @@
+# Decision Log
+
+Decisions are append-most; superseded decisions stay, marked ~~struck~~ + pointer.
+
+## 2026-10-04 — Project kickoff
+
+### D-001 · Port, don't invent
+The ESP32-S3 firmware is a **faithful line-for-line translation** of Pimoroni's
+canonical Spectra 6 driver `reference/inky/inky/inky_el133uf1.py` (MIT,
+`pimoroni/inky`). We do not redesign the init sequence, timing, busy-handling or
+pixel packing. Each firmware function carries a source-reference comment
+(`# inky_el133uf1.py:Lxxx`) so drift is visible in review. Community ports
+(`el133-pico-driver`, `esp32-el133`) are consulted only as corroboration of
+behaviour, never as the authority.
+Reason: zero tolerance for home-grown panel logic — a mis-stepped EL133UF1
+sequence can fault the panel (see D-005).
+
+### D-002 · Adopt inky-bird-frame (MIT) as the station controller
+We fork/vendor [veteranbv/inky-bird-frame](https://github.com/veteranbv/inky-bird-frame)
+rather than rewriting its controller. Its responsibilities — discovery sources,
+plate generation, independent review, catalog state, checksums, rotation
+selection (shuffle bag), display-telemetry intake — are adopted unchanged where
+practical.
+Reason: battle-tested, private-by-design (no coordinates/machine paths leave
+the host), and it already speaks the BirdNET ecosystem.
+
+### D-003 · Swappable AI backend
+Upstream drives generation/research/review by exec'ing the Codex CLI
+(subscription) via `codex_runner.py` with fixed prompts (`prompts.py`) and JSON
+schemas (`models.py`). We introduce a **backend seam**: config selects
+`codex` (default, untouched path), `claude` (Anthropic — Claude Code CLI
+subprocess mirroring the codex-runner shape, or Messages API with structured
+output; chosen at implementation time), and later `local` (deferred).
+Prompts, schemas, review loops and all post-LLM validation stay shared.
+Reason: user requirement — Anthropic today, local model eventually.
+
+### D-004 · Rotation stays upstream; only the last metre changes
+The upstream display node owns rotation selection (`selection.py`,
+`DisplayState`, shuffle bag) and POSTs health telemetry to the controller.
+Our Pi 4B runs **that same code**; the ESP's microframe bridge replaces only
+the final act: instead of blitting pixels over SPI to a local Inky, the bridge
+packs the selected *display image* into the 960,000-byte panel buffer (using
+the exact `inky` quantisation/packing algorithm) and serves it to the ESP.
+Reason: maximum reuse, zero reimplementation of rotation/trust logic.
+
+### D-005 · Driver quirks to reproduce verbatim
+From `inky_el133uf1.py` (authoritative):
+- `_send_command` asserts DC low and sleeps **0.3 s** before shifting the
+  command byte (`L417-419`). This pacing is mandatory on Spectra 6; ~25 init
+  commands ⇒ ~7.5 s of it alone. Measured refresh times vary (19 s Pimoroni
+  vs 35 s community) largely on whether ports kept this.
+- During refresh the BUSY line is **active-low**: `_refresh_wait()` (L280-304)
+  waits for the line to drop then rise. The docstring warns: sending `POF`
+  mid-refresh latches the panel into a fault state only cleared by full power
+  removal. Our port replicates both phases and the 65 s timeout.
+- Pixel path (`show()`, L332-354): optional flips → `rot90(-1)` → split the
+  1600-column image at column 600 into `buf_a`/`buf_b` → 4-bit pack, high
+  nibble = even pixel.
+- Colour codes: B=0, W=1, Y=2, R=3, (4 unused), blue=5, G=6; sequential
+  quantisation indices remapped `[0,1,2,3,5,6]` (L398).
+- SPI at 10 MHz, 4-wire (mode 0); CS0/CS1 independently addressed per half.
+Reason: these are the documented failure modes of the panel family.
+
+### D-006 · Connectivity: pull, not push
+The ESP is a **client**. Scheduled wake (ULP timer, wall-clock anchored, NTP on
+each wake) → small manifest GET → full 960 KB frame GET **only when the
+content hash changed** → render → deep sleep. Buttons can force an immediate
+cycle from the locally cached ring without any network contact.
+Reason: a push channel (MQTT/WebSocket) would keep the radio alive and defeat
+the power budget. Poll cost (~1–2 mWh) is noise next to a refresh (~8–10 mWh).
+
+### D-007 · Update cadence & refresh gating
+"Hourly" means **hourly check**, not hourly repaint. Repaint happens only when
+the selected image's SHA-256 differs from what's on the panel, plus a
+configurable quiet-hours window (default: none, adjustable in menu). The
+shuffle-bag rotation from upstream determines *which* plate is selected per
+tick; re-selection of an already-displayed plate costs nothing.
+Reason: the single biggest lever on battery life (see `power-budget.md`).
+
+### D-008 · Image preparation is server-side; algorithm is Pimoroni's
+Frames are packed on the Pi: panel-sized plate image → 6-colour quantisation
+with the inky-python algorithm (**saturation-blended palette,
+Floyd–Steinberg dither via Pillow**, P-mode 6-colour images skip dithering) →
+remap → 4-bit pack. Golden tests compare our packer byte-for-byte against
+`inky` in a venv on the same hardware-less input.
+Reason: on-device, the RGB888 intermediate is 5.76 MB of PSRAM and slow to
+move; server-side the algorithm is inspectable and iteratable. The ESP is a
+dumb terminal: store, verify, blit, sleep.
+
+### D-009 · Buttons
+Three tactile switches, bottom edge: **LEFT = previous**, **RIGHT = next**
+(walk the flash image ring; no network needed), **CENTRE held = menu**
+(update interval in minutes, quiet hours, debug test pattern, factory reset).
+Menu state and all settings persist in NVS. Button pins are configured as
+deep-sleep GPIO wake sources.
+(The PIM774 board's own 4 buttons are ignored; they're inaccessible in the
+final enclosure.)
+
+### D-010 · Power system
+- Battery: parallel bank of protected 18650/26650 cells (count fixed in M5;
+  working assumption 3×2500 mAh ≈ 7.5 Ah, ~150 g) with a master disconnect.
+  No charging circuit in v1 (USB-C top-up port on the board is a later option).
+- Rail: LiPo → 5 V/≥3 A boost (refresh peaks on the 5 V rail, see
+  `power-budget.md`) → PIM774 5 V input; 5 V → 3.3 V LDO/buck for the XIAO.
+  **Verify PIM774's power inputs against the Pimoroni schematic before M1**
+  (board is normally fed 5 V from a Pi header; no public schematic found in
+  `pimoroni/inky`, which only ships pHAT hardware files).
+- Multi-month target: strict-hourly repaint ≈ 4 months at 7.5 Ah per Soldered's
+  disclosed budget for the identical panel; refresh gating pushes it farther.
+- The Pi 4B station is mains-powered, always on.
+
+### D-011 · Station hardware — ~~superseded by D-014/D-015~~
+_(Originally: assemble BirdNET-Go + USB mic feeding the upstream
+BirdNET-Go provider. Replaced once the detection station was recognised as
+something that already exists upstream as a complete appliance — we consume
+it as a component instead of assembling parts of it.) Retained from D-011:
+the Pi 4B, outdoor, mains-powered, USB microphone._
+
+### D-012 · Enclosures
+Two parametric (OpenSCAD) parts:
+1. **Frame back**: retains PIM774 against the 12×16 portrait frame backing,
+   LiPo bay + disconnect, XIAO + button-bar carrier, cable channels, service
+   hatch for battery swap.
+2. **Pi weatherbox**: sealed box with mic port/grille, venting strategy
+   (silicone gasket + desiccant or membrane vent — decided against rain
+   exposure during M6), antenna clearance, mounting (pole/eave).
+Reason: user requirement; design inputs come from measured panel/board
+dimensions captured at M1 (mat opening follows upstream `docs/hardware.md`).
+
+### D-013 · Repo & tooling
+Repository: `~/projects/inky-bird-microframe` (dedicated, standalone — the
+calculation-adjacent calcuLinux Yocto tree is not touched). Firmware:
+PlatformIO + Arduino core (ESP-IDF APIs for deep sleep/ULP/LittleFS); station:
+Python 3.12 + `uv`, vendored upstream copy with pinned provenance. Reference
+clones live in untracked `reference/`, refreshed via
+`scripts/update-reference.sh` (pins recorded in `reference/SNAPSHOT.md`
+when present).
+
+### D-014 · Detection station = AvianVisitors, consumed as an unowned component
+The station node is an **AvianVisitors install** (BirdNET-Pi + Ted Warner's
+overlay: detection, retention, live collage, regional illustration bundles,
+admin UI), installed per **its own README**. This repository does not vendor,
+fork, or patch it. Licence note: BirdNET-Pi/AvianVisitors material is
+CC BY-NC-SA 4.0 ⇒ personal, non-commercial use; everything this repo owns
+lives one boundary away (D-015) under its own licence.
+Reason: "treat these as components; the repo owns the controller necessary to
+drive the frame, not the birdnet-pi portion."
+
+### D-015 · Owned controller: vendored IBF + read-only observation
+Owned server-side = pinned vendored **inky-bird-frame** (MIT) + standing
+patches — ① a **`birdnet-pi` provider**: *read-only* observer of the
+component's local detections SQLite database (passive observation; no writes
+to component state, no new protocol; mirrors the offline stance of
+upstream's own `birdnet-analyzer` provider) feeding the existing
+species-resolution and priority-display-turn paths; ② the **AI backend seam**
+(D-003) — plus the **microframe bridge** (D-004) and packer (D-008).
+Boundary rule: everything in this repo must remain meaningful with the
+component entirely unmodified.
+
+### D-016 · Panel content strategy — pending owner (interim rec: hybrid)
+(A) IBF plates only; (B) AV-style illustration cards only (bundled regional
+art + names; instant, no per-species AI); (C) **hybrid: cards as the default
+fast path, plates as the featured/on-demand mode** (new/rare species, curated
+highlights). Interim recommendation is (C); M4 content work awaits the call.
+
+### D-017 · Enclosure seeds from AvianVisitors hardware files
+AV's `frame/hardware/` ships FreeCAD + STEP (`BirdMic`, `BirdPicBacking`) and
+ready prints (`birdMicPrint.3mf`, `MicMount.3mf`). Use them as geometric
+starting points for the weatherbox mic port and frame-back mating faces
+(adapt + credit Ted's repo in the part notes).

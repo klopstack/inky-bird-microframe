@@ -1,0 +1,14 @@
+# working reference clones (regenerate with scripts/update-reference.sh)
+reference/
+
+# firmware build artefacts
+fw/.pio/
+fw/build/
+*.hex
+*.bin
+
+# misc
+.DS_Store
+__pycache__/
+*.pyc
+station/**/.venv/
