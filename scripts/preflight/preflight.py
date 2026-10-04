@@ -103,12 +103,52 @@ def open_panel():
     return epaper, w, h
 
 
+def _boot_config_lines():
+    for p in ("/boot/firmware/config.txt", "/boot/config.txt"):
+        if os.path.exists(p):
+            try:
+                with open(p, encoding="utf-8", errors="replace") as fh:
+                    return [ln.strip() for ln in fh if ln.strip()], p
+            except OSError:
+                return [], p
+    return None, None
+
+
 def check_spidevs():
     ok = True
     for dev in ("/dev/spidev0.0", "/dev/spidev0.1"):
         present = os.path.exists(dev)
         ok &= present
-        stamp(f"SPIDEV {dev} {'PRESENT' if present else 'MISSING — did the spi0-0cs overlay land?'}")
+        stamp(f"SPIDEV {dev} {'PRESENT' if present else 'MISSING'}")
+
+    if not ok:
+        lines, cfgpath = _boot_config_lines()
+        lines = lines or []
+        ovl = [l for l in lines if l.startswith("dtoverlay=spi0-0cs")]
+        if not (lines and "dtparam=spi=on" in lines) or not ovl:
+            stamp(f"HINT: {cfgpath} lacks the expected lines (dtparam=spi=on, "
+                  f"dtoverlay=spi0-0cs) — re-run ./install.sh and reboot")
+        elif len(ovl) > 1:
+            stamp(f"HINT: {cfgpath} contains {len(ovl)} spi0-0cs overlay lines — "
+                  "duplicates/malformed variants confuse the bootloader. Keep ONE "
+                  "clean 'dtoverlay=spi0-0cs', fix by hand, reboot:")
+            for l in ovl:
+                stamp(f"      {l!r}")
+        else:
+            stamp("HINT: overlay line is configured but the device is absent. Inspect:")
+            stamp("      dmesg | grep -iE 'spi|overlay'")
+            stamp("      ls /boot/firmware/overlays | grep ^spi0")
+            stamp("      (if the line survived a mixed manual edit, look for a "
+                  "near-miss duplicate like dtoverlay=spi0_cs or an indented copy)")
+
+    if not os.path.exists("/dev/i2c-0"):
+        lines, cfgpath = _boot_config_lines()
+        if (lines or []) and "dtparam=i2c0=on" in lines:
+            stamp("NOTE: dtparam=i2c0=on is configured but /dev/i2c-0 absent — "
+                  "reboot (or check dmesg for i2c errors)")
+        else:
+            stamp("NOTE: dtparam=i2c0=on not configured — EEPROM auto-detect is "
+                  "blind until ./install.sh + reboot; manual init is unaffected")
     return ok
 
 
