@@ -82,17 +82,17 @@ authority (interval 15–240 min, quiet hours, refresh-now), and a dead/offline
 frame simply stops requesting cycles. The controller's own schedulers
 (observation refresh, generation) run independently, exactly as upstream.
 
-## What the panel shows (pending owner call, D-016)
+## What the panel shows (D-016, resolved)
 
-- **Cards** (AV tradition): the component's bundled regional illustrations
-  (perched + flight, per species) composed into a labelled frame image —
-  instant, stylistically uniform, zero per-species AI.
-- **Plates** (IBF tradition): AI-generated field-journal plates with
-  independent review — richer, slower to first produce, backend-selectable
-  (Codex → Anthropic → local).
-- **Hybrid (interim recommendation)**: cards are the default fast path;
-  plates are the featured mode (new/rare species, or on demand). M4 content
-  work waits on this call.
+**IBF field-journal plates only.** The microframe renders approved catalog
+plates (and its built-in diagnostic test patterns) — nothing else. The
+component's bundled illustrations are out of scope for this project (other
+displays/capacities later); no code in this repo consumes them.
+
+Critical path for a **new** species: detection → generation (chosen AI
+backend) → independent review → approval → catalog → display. Until its plate
+is approved, the species is simply not on the panel yet. Already-approved
+species turn immediately via the priority display turn and shuffle bag.
 
 ## Enclosure seeds (D-017)
 
@@ -139,7 +139,7 @@ Same trust model as upstream; the frame is the only expected client.
 
 | Endpoint            | Method | Body                                                        |
 | ------------------- | ------ | ----------------------------------------------------------- |
-| `/v1/micro/manifest` | GET   | `?node=<id>&last=<sha256>` → runs the node's display cycle, records `display-fetch` → `{"schema":1, "tz":"...", "unchanged":false, "current":{"seq":n,"sha256":"…","bytes":960000,"kind":"card|plate|test","title":"Eastern Bluebird","taxon":12942}}` or `{"schema":1,"unchanged":true}` |
+| `/v1/micro/manifest` | GET   | `?node=<id>&last=<sha256>` → runs the node's display cycle, records `display-fetch` → `{"schema":1, "tz":"...", "unchanged":false, "current":{"seq":n,"sha256":"…","bytes":960000,"kind":"plate|test","title":"Eastern Bluebird","taxon":12942}}` or `{"schema":1,"unchanged":true}` |
 | `/v1/micro/frame/{seq}` | GET | `application/octet-stream`, exactly 960,000 bytes, header `Content-SHA256` |
 | `/v1/micro/event`   | POST   | `{"node","event":"render_ok|render_fail|nav|poll_miss|menu","seq","sha256","ts_ms","batt_mv"}` — `render_ok` records `display-success` (upstream heartbeat semantics); other events extend the notification vocabulary without touching upstream routes |
 

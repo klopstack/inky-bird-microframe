@@ -11,8 +11,7 @@ Each milestone has a hard exit criterion. No milestone blends "build" and
 - [ ] OPEN: confirm PIM774 power inputs (5 V/3 V3 pinout) with Pimoroni —
       blocks BOM final sign-off, not M1 start
 - [ ] OPEN: hardware on-hand status (PIM774, XIAO S3, cells) → M1 can start
-- [ ] OPEN: panel content mode (D-016: cards / plates / hybrid) → gates M4
-      content work only
+- [x] Content mode resolved: **IBF plates only** (D-016)
 
 ## M1 — Panel bring-up on the bench (the port)
 Faithful translation of `inky_el133uf1.py` into `fw/` (PlatformIO, XIAO S3).
@@ -55,17 +54,19 @@ Exit criteria:
 
 ## M4 — Station live: component + owned controller
 - [ ] AvianVisitors installed **as-is** per its README (BirdNET-Pi + overlay,
-      hostname `birdnet`, regional illustration bundle, optional eBird key);
-      yard birds visibly detected in the stock collage
+      hostname `birdnet`, optional eBird key); yard birds visibly detected in
+      the stock collage
 - [ ] IBF vendored into `station/controller/` with PROVENANCE pin; patch ③
       reuse/stub/replace matrix reviewed; patch ① `birdnet-pi` provider lands
       (unit-tested against a fixture DB dump taken from the real component);
       patch ② AI backend seam lands
 - [ ] Backend seam: `codex` (bit-for-bit upstream path) + `claude` smoke test
       end-to-end (profile → candidate → review loop)
-- [ ] Acoustic end-to-end: chirp outside → detection in component → picked up
-      by provider → content selected per D-016 mode → on the panel within 2
-      cycles
+- [ ] Acoustic end-to-end (plates only, D-016): chirp outside → detection in
+      component → picked up by provider → plate selected → on the panel
+      within 2 cycles when an approved plate exists; a novel species queues
+      through generation + review and appears in the first approved catalog
+      cycle thereafter
 - [ ] Staleness parity: unplugging the frame raises the upstream
       display-staleness notification within the configured window
 - [ ] Deferred: sub-minute detection latency via AV `mqtt-bridge`

@@ -157,11 +157,16 @@ species-resolution and priority-display-turn paths; ② the **AI backend seam**
 Boundary rule: everything in this repo must remain meaningful with the
 component entirely unmodified.
 
-### D-016 · Panel content strategy — pending owner (interim rec: hybrid)
-(A) IBF plates only; (B) AV-style illustration cards only (bundled regional
-art + names; instant, no per-species AI); (C) **hybrid: cards as the default
-fast path, plates as the featured/on-demand mode** (new/rare species, curated
-highlights). Interim recommendation is (C); M4 content work awaits the call.
+### D-016 · Panel content: IBF plates only (resolved 2026-10-04)
+The panel shows **approved inky-bird-frame field-journal plates** (plus the
+firmware's built-in diagnostic test patterns). AvianVisitors' bundled
+illustrations are **out of scope** for this project — they will serve a
+different capacity on other displays later, and nothing in this repository
+may couple to that. Consequence accepted: the AI plate pipeline (generation +
+independent review, D-003) is on the critical path for new species — a
+freshly detected species is not on the panel until its plate passes review;
+already-approved plates turn immediately (priority display turn / shuffle
+bag).
 
 ### D-017 · Enclosure seeds from AvianVisitors hardware files
 AV's `frame/hardware/` ships FreeCAD + STEP (`BirdMic`, `BirdPicBacking`) and
