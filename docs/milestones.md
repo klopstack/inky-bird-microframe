@@ -10,7 +10,8 @@ Each milestone has a hard exit criterion. No milestone blends "build" and
       boundary settled (D-014/D-015)
 - [x] PIM774 power inputs: 5 V-primary design with 3 V3 optional jumper;
       bench adjudication moved into M1 (D-020)
-- [ ] OPEN: hardware on-hand status (PIM774, XIAO S3, cells) → M1 can start
+- [x] Hardware: PIM774, LiPo cells, Pi 4B + USB mic **on hand**; XIAO S3
+      in transit (ETA 2026-10-05)
 - [x] Content mode resolved: **IBF plates only** (D-016)
 
 ## M1 — Panel bring-up on the bench (the port)
@@ -18,6 +19,22 @@ Adapt dmellok's Pico C driver to the XIAO S3 per D-019 (base text +
 inky-python arbiter); PlatformIO project. Deliverables: PIO project, ported
 `el133.c`/`epd_io.c` with dual-citation comments, 5 V power chain for PIM774,
 fixed pin map, test-pattern program.
+
+**Pre-flight (doable now, XIAO not required):**
+- [ ] Reference side proved: on a Pi — enable SPI + I²C
+      (`raspi-config nonint do_spi 0`, `do_i2c 0`), add
+      `dtoverlay=spi0-0cs` to `/boot/firmware/config.txt`, reboot;
+      `pip install inky pillow numpy gpiod` in a venv;
+      `from inky.auto import auto` → `auto()` detects the PIM774
+      (1600×1200, multi); draw + `show()` the striped test pattern via
+      inky-python. **Capture photo + serial log — this is the parity
+      baseline** for the port (exit criterion below diffs against it).
+- [ ] D-020 measurements: 40-pin continuity map; board idle current;
+      if a 2-channel bench supply is available, run the 5 V-only vs
+      3 V3-only isolation now and record in `power-budget.md`
+      (otherwise defer that pair to the XIAO week — the continuity map
+      and idle draw still need no XIAO).
+
 Exit criteria:
 - [ ] Concordance table `docs/hardware/el133-concordance.md` (dmellok ↔
       inky-python ↔ fw, every constant/timing) landed; `fw/` carries the
