@@ -1,5 +1,9 @@
 # station/ — the owned controller
 
+Operational state of the *external* side (BirdNET-Go instance, panel
+strap): [`STATION.md`](STATION.md) — component version, endpoints, and
+verification log.
+
 Scope rule (D-021/D-015/D-018): this directory contains only what the
 repository owns. The detection station (**BirdNET-Go**) is an external
 component and appears here only as configuration. The former standalone

@@ -84,9 +84,11 @@ Exit criteria:
 
 ## M4 — Station live: component + owned controller
 - [ ] BirdNET-Go — **already installed** (owner, 2026-10-04); no flow step
-      provisions it (piecewise install, D-021). Pin its version + endpoint
-      in the station notes, verify mic/species/locale filters and
-      yard-bird detections in its web UI
+      provisions it (piecewise install, D-021). Version + endpoint pinned
+      in `station/STATION.md` (v20260823 @ birdie.local:80, provider
+      contract verified against the live API, 2026-10-04); remaining:
+      confirm species/locale filter + confidence threshold in the
+      instance's settings
 - [ ] IBF vendored into `station/controller/` with PROVENANCE pin; patch ③
       reuse/stub/replace matrix reviewed; patch ② AI backend seam lands
       (patch ① withdrawn, D-021 — BirdNET-Go is consumed through IBF's own
