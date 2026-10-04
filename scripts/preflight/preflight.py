@@ -20,6 +20,34 @@ import sys
 import time
 from datetime import datetime
 
+
+def _ensure_pillow_visible() -> None:
+    """Re-exec under the sibling .venv if PIL is missing from *this*
+    interpreter. Makes `python3 preflight.py` work even when launched
+    with the system Python, as long as the venv created by install.sh
+    sits next to this script (or in the CWD)."""
+    try:
+        import PIL  # noqa: F401
+        return
+    except ImportError:
+        pass
+    here = os.path.dirname(os.path.abspath(__file__))
+    self_real = os.path.realpath(sys.executable)
+    for cand in (os.path.join(here, ".venv", "bin", "python"),
+                 os.path.join(os.getcwd(), ".venv", "bin", "python")):
+        if os.path.realpath(cand) != self_real and os.access(cand, os.X_OK):
+            sys.stderr.write(f"note: PIL missing in {sys.executable}; "
+                             f"re-execing via {cand}\n")
+            os.execv(cand, [cand, os.path.abspath(__file__)] + sys.argv[1:])
+    sys.stderr.write(
+        "ERROR: PIL (pillow) is not visible to %s and no local .venv was "
+        "found. Create one here: python3 -m venv .venv && "
+        ".venv/bin/python -m pip install inky pillow gpiod\n" % sys.executable)
+    sys.exit(1)
+
+
+_ensure_pillow_visible()
+
 from PIL import Image, ImageDraw
 
 # Module codes for the Spectra 6 palette (inky-python): 0 black, 1 white,
