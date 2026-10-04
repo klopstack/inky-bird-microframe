@@ -4,7 +4,7 @@ Fill in after the run; this feeds `docs/power-budget.md` (D-020
 verification log) and the port parity baseline.
 
 - Date / operator: ______________________
-- Pi: `birdie.local` · kernel: `uname -r` = ________
+- Pi: `birdie.local` — kernel `uname -r`: ________
 - config.txt deltas applied: _________ (backup at `*.preflight-backup`)
 - inky version: `pip show inky` = ________ ; pillow = ________; numpy = ________
 
