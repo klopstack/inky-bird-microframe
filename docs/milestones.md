@@ -27,8 +27,10 @@ fixed pin map, test-pattern program.
 - [ ] Copy `scripts/preflight/` to `birdie.local`; `./install.sh`
       (idempotent SPI + `spi0-0cs` overlay, backed-up config.txt), reboot;
       make the venv with `inky pillow numpy gpiod`.
-      `preflight.py detect` → auto-detects the PIM774 (1600×1200) and both
-      spidevs are present.
+      `preflight.py detect` → auto-detects the PIM774 (1600×1200, EEPROM
+      variant stamped) and /dev/spidev0.0 is present — the grounded
+      driver contract (D-022): one spidev device, software CS on
+      GPIO26/16 verified by the driver's own constructor check.
 - [ ] `preflight.py test` → the 6-colour striped pattern; **capture photo +
       log — this is the parity baseline** for the port (exit criterion
       below diffs against it). `preflight.py power` repeats it with PHASE

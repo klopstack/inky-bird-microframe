@@ -95,6 +95,12 @@ def open_panel():
         epaper = InkyEl133Uf1(resolution=(1600, 1200))
         init_mode = "MANUAL (InkyEl133Uf1, strap 26/16/22/27/17)"
 
+    ee = getattr(epaper, "eeprom", None)
+    if ee is not None:
+        try:
+            print(f"EEPROM variant {ee.display_variant} ({ee.get_variant()})", flush=True)
+        except Exception:
+            pass
     w, h = epaper.width, epaper.height
     dims = sorted((w, h))
     print(f"INIT {init_mode}", flush=True)
@@ -116,32 +122,29 @@ def _boot_config_lines():
     return None, None
 
 
-def check_spidevs():
-    ok = True
-    for dev in ("/dev/spidev0.0", "/dev/spidev0.1"):
-        present = os.path.exists(dev)
-        ok &= present
-        stamp(f"SPIDEV {dev} {'PRESENT' if present else 'MISSING'}")
+def check_drivers():
+    """Assert the grounded 13.3\" driver contract (all citations:
+    reference/inky/inky/inky_el133uf1.py unless noted):
+    - ONE spidev device: bus 0, channel 0 → /dev/spidev0.0
+      (L172-174, L222-227: _spi_bus.open(0, cs_channel), channel 0)
+    - both chip selects run as SOFTWARE CS via gpiod on GPIO26/16
+      (L200-209: check_pins_available + line_offset_from_id) — so the
+      strap GPIOs are verified by the panel CONSTRUCTOR ITSELF, which
+      open_panel() already ran; no duplicate gpiod probing here.
+    - /dev/spidev0.1 is deliberately NOT part of this contract.
+    - EEPROM probe bus is I2C bus 1 (eeprom.py: SMBus(1) @0x50)."""
+    ok = os.path.exists("/dev/spidev0.0")
+    stamp(f"SPIDEV /dev/spidev0.0 {'PRESENT' if ok else 'MISSING'} "
+          "(sole spidev device the 13.3\" driver opens)")
 
     if not ok:
         lines, cfgpath = _boot_config_lines()
         lines = lines or []
-        ovl = [l for l in lines if l.startswith("dtoverlay=spi0-0cs")]
-        if not (lines and "dtparam=spi=on" in lines) or not ovl:
-            stamp(f"HINT: {cfgpath} lacks the expected lines (dtparam=spi=on, "
-                  f"dtoverlay=spi0-0cs) — re-run ./install.sh and reboot")
-        elif len(ovl) > 1:
-            stamp(f"HINT: {cfgpath} contains {len(ovl)} spi0-0cs overlay lines — "
-                  "duplicates/malformed variants confuse the bootloader. Keep ONE "
-                  "clean 'dtoverlay=spi0-0cs', fix by hand, reboot:")
-            for l in ovl:
-                stamp(f"      {l!r}")
+        if "dtparam=spi=on" not in lines:
+            stamp(f"HINT: {cfgpath} lacks dtparam=spi=on — re-run ./install.sh, reboot")
         else:
-            stamp("HINT: overlay line is configured but the device is absent. Inspect:")
-            stamp("      dmesg | grep -iE 'spi|overlay'")
-            stamp("      ls /boot/firmware/overlays | grep ^spi0")
-            stamp("      (if the line survived a mixed manual edit, look for a "
-                  "near-miss duplicate like dtoverlay=spi0_cs or an indented copy)")
+            stamp("HINT: SPI is configured but the node is absent — "
+                  "`dmesg | grep -i spi` after a full reboot")
 
     if not os.path.exists("/dev/i2c-1"):
         lines, _ = _boot_config_lines()
@@ -182,12 +185,12 @@ def test_pattern(w, h):
 
 
 def render(epaper, img, label, phases=False):
-    """Colour-accurate full refresh: saturate, no dither, then show."""
-    try:
-        epaper.set_image(img, saturation=1.0, dither=Image.Dither.NONE)
-    except TypeError:
-        # older/newer kwarg spellings
-        epaper.set_image(img, 1.0, Image.Dither.NONE)
+    """Full refresh. set_image is called with CANONICAL defaults
+    (saturation=0.5; Floyd–Steinberg dither is applied internally —
+    inky_el133uf1.py L361-399; there is NO dither parameter).
+    Flat stripes quantise deterministically to their nearest palette
+    entry; the numerals keep the bands unambiguous regardless."""
+    epaper.set_image(img)
     if phases:
         stamp("PHASE IDLE — steady reading now (meter settle ~3 s)")
         time.sleep(5)
@@ -206,13 +209,13 @@ def main(argv):
     if cmd == "detect":
         epaper, _, _ = open_panel()
         del epaper
-        ok = check_spidevs()
+        ok = check_drivers()
         stamp("DETECT_OK" if ok else "DETECT_FAIL")
         return 0 if ok else 1
 
     if cmd in ("test", "power", "blank"):
         epaper, w, h = open_panel()
-        check_spidevs()
+        check_drivers()
         if cmd == "blank":
             img = Image.new("RGB", (w, h), RGB[1])
             render(epaper, img, "BLANK")

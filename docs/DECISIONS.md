@@ -309,3 +309,38 @@ appliance because its model and pipeline are more current. Effects:
   — the microframe firmware replaces them.
 Dividend: one bespoke patch eliminated, no SQLite coupling, no fixture-DB
 testing — detection rides upstream's supported path.
+### D-022 · Verification discipline: no assertions without cited backing (owner steer, 2026-10-04)
+Trigger: successive pre-flight assertions invented without source (“dual CS
+⇔ /dev/spidev0.1 must exist”, the `i2c0` dtparam name, `[all]` section
+semantics) each costing live reboot cycles on the station; one of them was
+a phantom that held DETECT at FAIL while the hardware was already correct.
+Owner ruling: **everything gets verified even if it takes longer — done
+once.** Rules for this repository:
+1. Every factual assertion in code (gates, diagnostics, contracts) and in
+   docs carries a citation: pinned reference source (file:line, e.g.
+   `reference/inky/inky/inky_el133uf1.py`), an official vendor document
+   (page/URL), or a measurement on this project's hardware (logged
+   output / photo / RESULT.md line).
+2. Where a source cannot be read or the answer is unknown: **instrument,
+   don't assert** — emit labelled NOTE/HINT probes; never wire an
+   unverified claim into a pass/fail gate.
+3. Gates enforce only the grounded contract. For the 13.3" driver as of
+   2026-10-04 (verified against the pinned clone and/or live):
+   - /dev/spidev0.0 is the *sole* spidev device —
+     `_spi_bus.open(0, cs_channel)`, channel 0 on this wiring
+     (inky_el133uf1.py L172-174, L222-227);
+   - both chip selects run as software CS via gpiod on GPIO26/16
+     (L200-209; the panel constructor enforces strap availability
+     itself, so the pre-flight defers to it rather than re-probing);
+   - the EEPROM probe is `SMBus(1) @0x50` (eeprom.py; variant 21 =
+     “Spectra 6 13.3 1600 x 1200 (EL133UF1)” — responded live on
+     birdie.local 2026-10-04, `INIT AUTO` in the 18:04 run);
+   - `set_image(image, saturation=0.5)` has **no dither parameter**
+     (L361-399; Floyd–Steinberg applied internally, remap
+     [0,1,2,3,5,6]); `show(busy_wait=True)` packs per L332-354.
+4. Visual acceptance is the photographed baseline (the port-parity
+   reference), never a predicted colour.
+Consequences already applied: the spidev0.1 requirement was removed
+from the pre-flight (phantom); the boot config follows Pimoroni's
+canonical spec from their pyproject `[tool.pimoroni]`; `render()` calls
+`set_image(img)` canonically.
