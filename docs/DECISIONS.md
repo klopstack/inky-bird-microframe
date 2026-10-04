@@ -226,9 +226,12 @@ Arbitration rule: **inky-python is the arbiter** for any value in dispute
 (Pimoroni-verified); dmellok's code is the base text. Every ported
 constant carries dual citations (el133.c:L# / inky_el133uf1.py:L#).
 
-OPEN — owner call (licence): the driver is **AGPL-3.0-or-later**.
-(A) vendor + adapt directly → the firmware is an AGPL work (cost here
-nominal: private, not distributed; a public repo publishes source and
-satisfies it) — maximal "use what exists". (B) re-author our
-`el133.c` from the inky-python spec with dmellok's as cross-reference →
-firmware keeps our licence; concordance guarantees equivalence.
+Resolved 2026-10-04 — **option (A): vendor + adapt.** The firmware is an
+**AGPL-3.0-or-later** work: dmellok's `el133.c`/`epd_io.c` (with their
+headers) are vended into `fw/src/`, `fw/NOTICE.md` records upstream URL,
+author, base commit, and our adaptation delta, and the AGPL text ships as
+`fw/LICENSE-AGPL.txt`. Modifications stay within the adaptation surface
+(rule 6) plus the arbitrated alignments (10 MHz SPI, 65 s refresh
+timeout). Other trees keep their own licensing (controller vendor portion
+MIT; our additions per their own headers); the AGPL boundary is the
+firmware.

@@ -38,6 +38,10 @@ deploy glue) · `enclosures/` · `docs/` · `BOM.md`.
 It does **not** own: BirdNET-Pi / AvianVisitors (component), the PIM774
 board, or the Pi 4B itself.
 
+Licensing: `fw/` is **AGPL-3.0-or-later** (vendor+adapt of dmellok's
+el133-pico-driver, D-019, with NOTICE); the vendored controller upstream
+portion is MIT; our additions keep their own headers.
+
 ## Guiding principle: port, don't invent
 
 Every panel-touching behaviour in the firmware is a **line-for-line

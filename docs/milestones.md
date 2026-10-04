@@ -20,8 +20,8 @@ inky-python arbiter); PlatformIO project. Deliverables: PIO project, ported
 fixed pin map, test-pattern program.
 Exit criteria:
 - [ ] Concordance table `docs/hardware/el133-concordance.md` (dmellok ↔
-      inky-python ↔ fw, every constant/timing) landed; D-019 licence call
-      resolved before ported text enters the tree
+      inky-python ↔ fw, every constant/timing) landed; `fw/` carries the
+      AGPL text + `NOTICE.md` (D-019 vendor+adapt)
 - [ ] Test pattern renders on PIM774 driven by the XIAO S3; visual parity with
       the same pattern run via `inky` on a Pi + same panel
 - [ ] 0.3 s command pacing present (code-review checklist), active-low busy

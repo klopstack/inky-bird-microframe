@@ -14,6 +14,10 @@ Driver code stays C so the port remains 1:1 diffable against the base text.
   audited line-by-line against the canonical driver (audit summary in
   `docs/DECISIONS.md`; full concordance table in
   `docs/hardware/el133-concordance.md`, produced at M1 before first flash).
+- **Licence (D-019, resolved: vendor + adapt)**: this firmware is
+  **AGPL-3.0-or-later**. Base files land in `src/` with their original
+  headers intact; `NOTICE.md` (upstream URL/author/base commit/adaptation
+  delta) and `LICENSE-AGPL.txt` ship alongside (M1).
 - **Arbiter**: `reference/inky/inky/inky/inky_el133uf1.py` (MIT) — Pimoroni's
   verified sequence wins any value dispute.
 - Binding rules:
