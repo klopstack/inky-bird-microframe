@@ -21,15 +21,14 @@ Prices/availability unchecked. **⚠ verify** items block M1.
 
 ## Station (outdoor, mains) — Pi 4B + component
 
-The detection station is the **AvianVisitors component** installed per its own
-README; its BOM (from `reference/avianvisitors/README.md`) applies there:
-Pi (existing), **USB lavalier microphone (~$17)**, micro-SD ≥ 32 GB, Pi PSU.
+The detection station is the **BirdNET-Go component** (D-021), installed per
+its own docs on the existing Pi — light footprint (binary + mic + SD card):
 
 | Qty | Part                          | Notes                                        |
 | --- | ----------------------------- | -------------------------------------------- |
-| 1   | Pi 4B (existing)              | hosts the component + owned controller/bridge|
-| 1   | USB lavalier mic (AV BOM part)| component's recommended mic; ported into weatherbox |
-| 1   | Micro-SD ≥ 32 GB              | BirdNET-Pi + detection recordings            |
+| 1   | Pi 4B (existing)              | hosts BirdNET-Go + owned controller          |
+| 1   | USB mic (~$17)                | any decent USB mic; ported into the weatherbox |
+| 1   | Micro-SD ≥ 32 GB              | detection recordings + BirdNET-Go state      |
 | 1   | Pi PSU (quality)              | unattended outdoor operation                 |
 | n   | Enclosure hardware: shells, gaskets, gland, mic port | M6 OpenSCAD; mic mount & backing seeded from AV `frame/hardware` (STEP/3MF, D-017) |
 

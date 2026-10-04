@@ -4,14 +4,14 @@
  ┌─ OUTDOOR, mains power ────────────────────────────────────────────┐
  │  Pi 4B (hostname birdnet)                                         │
  │                                                                   │
- │  [component, as-is] AvianVisitors                                 │
- │   BirdNET-Pi + overlay · USB mic → detections, collage,           │
- │   illustrations, retention                                         │
- │                     │ read-only local SQLite                       │
+ │  [component, as-is] BirdNET-Go                                    │
+ │   binary + web UI · USB mic → detections, audio,                  │
+ │   retention, detection policy                                      │
+ │                     │ read-only HTTP (species summary)             │
  │                     ▼                                              │
  │  [owned] Controller = vendored inky-bird-frame (MIT, pinned)      │
  │   core: discovery · generation · review · catalog · scheduler     │
- │   ① birdnet-pi provider          ② AI backend: codex|claude|local │
+ │   ① upstream’s BN-Go provider      ② AI backend: codex|claude|local │
  │   ③ microframe display node (upstream cycle, folded in):          │
  │      selection + shuffle bag + DisplayState (controller state)    │
  │      pack display.png → 960,000 B (inky algorithm, cached)        │
@@ -44,20 +44,20 @@ node).
 - **Microframe** (owned, `fw/`) — the display side: drives the panel (1:1
   port of the inky-python EL133UF1 driver) and reads what the controller
   provides. No selection logic, no catalog state — a disciplined client.
-- **Component** (unowned) — AvianVisitors, untouched.
+- **Component** (unowned) — BirdNET-Go, untouched.
 
 ## Components vs. owned
 
 | Layer                    | What                                            | Ownership                                          |
 | ------------------------ | ----------------------------------------------- | -------------------------------------------------- |
-| Detection + station UI   | AvianVisitors (BirdNET-Pi + overlay), CC BY-NC-SA | **Component — as-is** per its README; never modified by this repo |
-| Controller + display node| inky-bird-frame (MIT), vendored + pinned        | **Ours** — patches ①②③ justified in `PROVENANCE.md` |
+| Detection + station UI   | BirdNET-Go (binary + web UI)                       | **Component — as-is** per its own docs; never modified by this repo |
+| Controller + display node| inky-bird-frame (MIT), vendored + pinned           | **Ours** — patches ②③ (① withdrawn, D-021) in `PROVENANCE.md`     |
 | Microframe               | XIAO ESP32-S3 firmware (1:1 port of inky-python EL133UF1 driver) | **Ours**            |
 
 The only contact the owned side makes with the component is a **read-only**
-observation of BirdNET-Pi's local detections database (patch ①). No writes,
-no protocol, no component modification — the component must keep running
-stock while this project stands.
+species-summary HTTP request to the BirdNET-Go API — and it is *upstream's*
+request, issued by IBF's own BirdNET-Go provider. No writes, no bespoke
+protocol, no component modification; the component keeps running stock.
 
 ## Folding mechanics (patch ③, reuse / stub / replace)
 
@@ -86,7 +86,7 @@ frame simply stops requesting cycles. The controller's own schedulers
 
 **IBF field-journal plates only.** The microframe renders approved catalog
 plates (and its built-in diagnostic test patterns) — nothing else. The
-component's bundled illustrations are out of scope for this project (other
+(pre-AV) illustration bundles are out of scope for this project (other
 displays/capacities later); no code in this repo consumes them.
 
 Critical path for a **new** species: detection → generation (chosen AI
@@ -94,12 +94,13 @@ backend) → independent review → approval → catalog → display. Until its 
 is approved, the species is simply not on the panel yet. Already-approved
 species turn immediately via the priority display turn and shuffle bag.
 
-## Enclosure seeds (D-017)
+## Enclosure seeds (D-017; reference-only since D-021)
 
-AvianVisitors ships CAD + prints for its mic (`frame/hardware/BirdMic.step`,
-`birdMicPrint.3mf`) and picture backing (`BirdPicBacking.step`,
-`MicMount.3mf`). They are the geometric starting points for the weatherbox
-mic port and the frame-back mating faces (adapt + credit).
+Geometry comes from AvianVisitors' hardware files (`frame/hardware/`:
+`BirdMic.step` + `birdMicPrint.3mf`, `BirdPicBacking.step`, `MicMount.3mf`)
+— CAD-as-reference now that the AV software is retired. Still the starting
+points for the weatherbox mic port and the frame-back mating faces
+(adapt + credit).
 
 ## The microframe's state machine
 

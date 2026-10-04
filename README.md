@@ -12,17 +12,17 @@ A battery-powered, wireless bird frame.
   NVS-persisted).
 - **Detection station (component, used as-is)**: an always-on, mains-powered
   **Pi 4B** (outdoor, weatherproof enclosure) with a USB microphone running
-  **AvianVisitors** (BirdNET-Pi + Ted Warner's overlay) — detection,
-  retention, live collage. Installed per its own README; **not owned by this
-  repository** (D-014).
+  **BirdNET-Go** (standalone binary + web UI) — detection, retention,
+  audio. Installed per its own docs; **not owned by this repository**
+  (D-021).
 - **Controller (owned)**: `station/controller/` — a pinned vendored copy of
   [inky-bird-frame](https://github.com/veteranbv/inky-bird-frame) (MIT) with
-  three standing patches: ① a read-only BirdNET-Pi observer provider, ② a
-  swappable AI backend for plate generation (Codex → Anthropic → local
-  later), and ③ the **display node folded in** — most of upstream's
-  display-node logic runs inside the controller, with the render step replaced
-  by packing the selected image into a 960,000-byte panel buffer and serving
-  it at `/v1/micro/*` (D-018).
+  two standing patches: ② a swappable AI backend for plate generation
+  (Codex → Anthropic → local later) and ③ the **display node folded in** —
+  most of upstream's display-node logic runs inside the controller, with the
+  render step replaced by packing the selected image into a 960,000-byte panel
+  buffer and serving it at `/v1/micro/*` (D-018). Bird detections flow through
+  IBF's **own BirdNET-Go provider** — no bespoke coupling (D-021).
 - **Microframe (owned)**: `fw/` — the display-side firmware. A faithful 1:1
   port of the inky-python EL133UF1 driver; it **drives the display and reads
   what the controller provides** (D-018).
@@ -35,7 +35,7 @@ A battery-powered, wireless bird frame.
 `fw/` (microframe firmware) · `station/` (controller vendor + patches,
 deploy glue) · `enclosures/` · `docs/` · `BOM.md`.
 
-It does **not** own: BirdNET-Pi / AvianVisitors (component), the PIM774
+It does **not** own: BirdNET-Go (detection component), the PIM774
 board, or the Pi 4B itself.
 
 Licensing: `fw/` is **AGPL-3.0-or-later** (vendor+adapt of dmellok's
@@ -48,20 +48,21 @@ Every panel-touching behaviour in the firmware is a **line-for-line
 translation** of Pimoroni's canonical driver
 `reference/inky/inky/inky_el133uf1.py` (MIT), with traceability comments. The
 server side adopts inky-bird-frame's controller and folds in its display node
-almost verbatim; our additions are the observer provider, the AI-backend
-seam, and the folded-in render/pack/serve path. We do not invent new e-paper
-logic or new station logic anywhere. See `docs/DECISIONS.md`.
+almost verbatim; our additions are the AI-backend seam and the folded-in
+render/pack/serve path — detection flows through IBF's own BirdNET-Go
+provider (D-021). We do not invent new e-paper logic or new station logic
+anywhere. See `docs/DECISIONS.md`.
 
 ## Repository layout
 
 | Path         | What it is                                                                      |
 | ------------ | --------------------------------------------------------------------------------- |
 | `fw/`        | Microframe firmware (PlatformIO): drives the panel, reads the controller. Started M1. |
-| `station/`   | Owned server side: `controller/` (vendored IBF + pinned patches ①②③ incl. the folded-in display node + packer) and `deploy/`. BirdNET-Pi/AvianVisitors = external component, absent by design. |
+| `station/`   | Owned server side: `controller/` (vendored IBF + pinned patches ②③ — ① withdrawn, D-021 — incl. the folded-in display node + packer) and `deploy/`. BirdNET-Go = external component, absent by design. |
 | `enclosures/` | Print models (OpenSCAD) for frame back + Pi weatherbox. Started in M6.        |
 | `docs/`      | Decisions, architecture, power budget, milestones.                              |
 | `BOM.md`     | Bill of materials.                                                               |
-| `reference/` | Untracked working clones: `inky`, `inky-bird-frame`, `el133-pico-driver`, `esp32-el133`, `avianvisitors`. Refresh with `scripts/update-reference.sh`. |
+| `reference/` | Untracked working clones: `inky`, `inky-bird-frame`, `el133-pico-driver`, `esp32-el133`, `avianvisitors` (enclosure-CAD reference only, D-021). Refresh with `scripts/update-reference.sh`. |
 
 ## Status
 

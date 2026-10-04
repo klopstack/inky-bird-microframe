@@ -1,10 +1,10 @@
 # station/ — the owned controller
 
-Scope rule (D-014/D-015/D-018): this directory contains only what the
-repository owns. The detection station is an external component and appears
-here only as configuration. The former standalone "microframe bridge" service
-is dissolved (D-018): its substance lives inside the vendored controller as
-patch ③.
+Scope rule (D-021/D-015/D-018): this directory contains only what the
+repository owns. The detection station (**BirdNET-Go**) is an external
+component and appears here only as configuration. The former standalone
+"microframe bridge" service is dissolved (D-018): its substance lives inside
+the vendored controller as patch ③.
 
 ```
 station/
@@ -22,13 +22,14 @@ PROVENANCE bump.
 
 ## Standing patches (each justified in PROVENANCE.md; keep the set minimal)
 
-### 1. `birdnet-pi` provider
-Read-only observer of the component's local detections SQLite database (path
-from `station.toml`; schema pinned at M4 against the installed BirdNET-Pi).
-Emits the same normalised observation records the other providers produce,
-feeding the existing species-resolution and priority-display-turn paths.
-Passive: no writes to component state, no new protocol. Mirrors the offline
-stance of upstream's own `birdnet-analyzer` provider.
+### 1. ~~`birdnet-pi` observer~~ — **withdrawn (D-021)**
+The component switch to BirdNET-Go obviates it: upstream inky-bird-frame
+already ships a first-class **BirdNET-Go provider** (`birdnet_go_url` in
+discovery config) — one bounded, read-only species-summary request per
+observation refresh; the server's detection policy and false-positive state
+stay authoritative; taxonomy resolves through the same exact-match path;
+fresh detections earn their priority display turn. Coupling to the component
+is upstream's own — this repo adds no observer code.
 
 ### 2. AI backend seam
 `backend = "codex" | "claude" | (later) "local"`. Today's Codex-CLI-subprocess
@@ -66,12 +67,15 @@ schedulers (observation refresh, generation) run independently, as upstream.
 
 ## `deploy/`
 - `controller.service` (Restart=always, After=network, sandboxed).
-- `station.toml`: component pointers (BirdNET-Pi DB path, AV hostname),
-  discovery config (`birdnet-pi` + enabled extras), `backend` selection,
-  bind address/port, frame `node_id` allowlist, quiet-hours passthrough.
+- `station.toml`: component pointer (`birdnet_go_url` — host/port of the
+  BirdNET-Go instance), discovery config (`birdnet-go` + enabled extras),
+  `backend` selection, bind address/port, frame `node_id` allowlist,
+  quiet-hours passthrough.
 
 ## Licensing boundary
 Upstream is MIT and stays attributed in `controller/`. The component
-(BirdNET-Pi/AvianVisitors) is CC BY-NC-SA and lives nowhere in this tree.
+(BirdNET-Go) is a separate install and lives nowhere in this tree; the
+retired AvianVisitors tree (CC BY-NC-SA) likewise lives nowhere here — its
+hardware CAD is referenced as geometry only, never copied.
 Our patch files are new files or small clearly-marked hunks — the boundary
 must remain auditable from `PROVENANCE.md` alone.

@@ -145,6 +145,8 @@ CC BY-NC-SA 4.0 ⇒ personal, non-commercial use; everything this repo owns
 lives one boundary away (D-015) under its own licence.
 Reason: "treat these as components; the repo owns the controller necessary to
 drive the frame, not the birdnet-pi portion."
+~~Superseded by D-021 (2026-10-04)~~ — the detection base became BirdNET-Go;
+the BirdNET-Pi/AvianVisitors appliance was never installed.
 
 ### D-015 · Owned controller: vendored IBF + read-only observation
 Owned server-side = pinned vendored **inky-bird-frame** (MIT) + standing
@@ -156,13 +158,17 @@ species-resolution and priority-display-turn paths; ② the **AI backend seam**
 (D-003) — plus the **microframe bridge** (D-004) and packer (D-008).
 Boundary rule: everything in this repo must remain meaningful with the
 component entirely unmodified.
+Addendum (D-021): patch ① **withdrawn** — the upstream BirdNET-Go provider
+supersedes the bespoke observer. (The "microframe bridge" phrasing predates
+D-018's fold-in.) The standing patch set is now **② AI seam + ③ folded
+display node**.
 
 ### D-016 · Panel content: IBF plates only (resolved 2026-10-04)
 The panel shows **approved inky-bird-frame field-journal plates** (plus the
-firmware's built-in diagnostic test patterns). AvianVisitors' bundled
-illustrations are **out of scope** for this project — they will serve a
-different capacity on other displays later, and nothing in this repository
-may couple to that. Consequence accepted: the AI plate pipeline (generation +
+firmware's built-in diagnostic test patterns). Illustration bundles
+(of the kind AvianVisitors shipped) are **out of scope** for this project —
+other displays/capacities later; nothing in this repository couples to them.
+Consequence accepted: the AI plate pipeline (generation +
 independent review, D-003) is on the critical path for new species — a
 freshly detected species is not on the panel until its plate passes review;
 already-approved plates turn immediately (priority display turn / shuffle
@@ -173,6 +179,8 @@ AV's `frame/hardware/` ships FreeCAD + STEP (`BirdMic`, `BirdPicBacking`) and
 ready prints (`birdMicPrint.3mf`, `MicMount.3mf`). Use them as geometric
 starting points for the weatherbox mic port and frame-back mating faces
 (adapt + credit Ted's repo in the part notes).
+Reference-only since D-021: the AV software is no longer installed — its CAD
+exists here purely as enclosure geometry input.
 
 ### D-018 · Display node folded into the controller; "microframe" = display side
 Per upstream's own role split (controller / display node / publisher), we own
@@ -255,3 +263,27 @@ XIAO's regulated 3V3 feeding the display's 3 V3 pin — the XIAO carries
 all regulation and battery circuitry; zero discrete regulators) is
 preferred — see the conditional trains in
 `power-budget.md`; the 5 V boost drops from the BOM in that case.
+
+### D-021 · Detection component: BirdNET-Go, not AvianVisitors (owner steer, 2026-10-04)
+The detection engine is **BirdNET-Go** — standalone binary, web UI, HTTP API
+— installed **as-is** per its own docs, replacing the BirdNET-Pi/AvianVisitors
+appliance because its model and pipeline are more current. Effects:
+- **D-014 superseded.** AvianVisitors (software) is retired outright —
+  collage, atlas overlays, and admin UI included; the frame never needed
+  them (plates-only, D-016). Its **hardware CAD is kept** as the enclosure
+  geometry seed (D-017, now reference-only).
+- **Patch ① (bespoke BirdNET-Pi observer) withdrawn.** Upstream
+  inky-bird-frame already ships a first-class **BirdNET-Go provider**
+  (`birdnet_go_url` in discovery config): one bounded read-only
+  species-summary request per observation refresh, the server's detection
+  policy and false-positive state remain authoritative, fresh detections earn
+  their priority display turn. Component coupling is upstream's own — no
+  bridge code of ours.
+- The standing patch set is now **② AI backend seam + ③ folded microframe
+  display node** (D-015/D-018). The station runs two services: BirdNET-Go
+  (as-is) + the owned controller.
+- **M4 pins** the BirdNET-Go version, mic device, species/locale filters, and
+  API endpoint at install time; the provider is exercised against the live
+  service, not a fixture.
+Dividend: one bespoke patch eliminated, no SQLite coupling, no fixture-DB
+testing — detection rides upstream's supported path.

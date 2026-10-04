@@ -15,8 +15,9 @@ Conventions: metric, PETG frame back / ABS-ES or ASA weatherbox (sun UV),
 0.2 mm layers, 3 walls, snap or M3 fasteners, tolerances for 1.18–2 mm
 connectors. Each part gets a `*_notes.md` with measured source dimensions.
 
-Seeds (D-017): AvianVisitors `frame/hardware/` — `BirdMic.step` +
-`birdMicPrint.3mf`, `BirdPicBacking.step`, `MicMount.3mf` (credit
-Twarner491/AvianVisitors in the part notes).
+Seeds (D-017, reference-only since D-021): AvianVisitors `frame/hardware/` —
+`BirdMic.step` + `birdMicPrint.3mf`, `BirdPicBacking.step`, `MicMount.3mf`
+(CAD geometry only; the AV software is retired. Credit Twarner491/AvianVisitors
+in the part notes).
 
 Placeholder until M6.

@@ -78,24 +78,26 @@ Exit criteria:
       cycle
 
 ## M4 — Station live: component + owned controller
-- [ ] AvianVisitors installed **as-is** per its README (BirdNET-Pi + overlay,
-      hostname `birdnet`, optional eBird key); yard birds visibly detected in
-      the stock collage
+- [ ] BirdNET-Go installed **as-is** per its own docs (version/release noted
+      in the station notes; hostname `birdnet`; USB mic device + species/
+      locale filters set at install); yard birds visibly detected in the web
+      UI
 - [ ] IBF vendored into `station/controller/` with PROVENANCE pin; patch ③
-      reuse/stub/replace matrix reviewed; patch ① `birdnet-pi` provider lands
-      (unit-tested against a fixture DB dump taken from the real component);
-      patch ② AI backend seam lands
+      reuse/stub/replace matrix reviewed; patch ② AI backend seam lands
+      (patch ① withdrawn, D-021 — BirdNET-Go is consumed through IBF's own
+      `birdnet-go` provider, configured via `birdnet_go_url` and exercised
+      against the live service)
 - [ ] Backend seam: `codex` (bit-for-bit upstream path) + `claude` smoke test
       end-to-end (profile → candidate → review loop)
-- [ ] Acoustic end-to-end (plates only, D-016): chirp outside → detection in
-      component → picked up by provider → plate selected → on the panel
-      within 2 cycles when an approved plate exists; a novel species queues
-      through generation + review and appears in the first approved catalog
-      cycle thereafter
+- [ ] Acoustic end-to-end (plates only, D-016): chirp outside → BirdNET-Go
+      detection → IBF pickup → plate selected → on the panel within 2 cycles
+      when an approved plate exists; a novel species queues through
+      generation + review and appears in the first approved catalog cycle
+      thereafter
 - [ ] Staleness parity: unplugging the frame raises the upstream
       display-staleness notification within the configured window
-- [ ] Deferred: sub-minute detection latency via AV `mqtt-bridge`
-      subscription (poll interval is the v1 truth)
+- [ ] Deferred: faster-than-poll display reactions (v1 truth is the frame's
+      poll interval; the upstream detection channel is unaffected)
 
 ## M5 — Power audit & battery freeze
 - [ ] Measured cycle/sleep numbers replace estimates; `power-budget.md` final
