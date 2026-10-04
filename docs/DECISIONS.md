@@ -249,3 +249,9 @@ populated only if M1 bench testing shows the board requires it. Procedure
 and expectations live in `power-budget.md`; M1 freezes the wiring from
 measurement, not inference. Either rail mistake is non-destructive
 (an unfed rail simply idles), so the risk of proceeding to build is nil.
+Owner amendment (2026-10-04): if the bench confirms 3 V3-alone operation,
+**Train B** (3 V3-primary, no boost; battery on the XIAO BAT pin and the
+XIAO's regulated 3V3 feeding the display's 3 V3 pin — the XIAO carries
+all regulation and battery circuitry; zero discrete regulators) is
+preferred — see the conditional trains in
+`power-budget.md`; the 5 V boost drops from the BOM in that case.

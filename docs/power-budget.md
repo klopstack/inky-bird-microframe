@@ -63,6 +63,31 @@ Cylindrical cells beat pouches by mass here: ~45–50 g per 2500 mAh 18650
 (≈45 mAh/g... i.e. 4×2500 mAh ≈ 200 g) vs ~90 g/Ah for a comparable pouch.
 26650 (longer; check frame-back depth at M6) is the alternative.
 
+## Power trains (resolve from the D-020 bench result)
+
+- **Train A** (board's true input = 5 V): LiPo → 5 V sync boost (3 A) →
+  5 V pin + XIAO 5 VIN; 3 V3 pin unconnected.
+- **Train B** (3 V3-alone — presumed, owner steer 2026-10-04): LiPo →
+  **XIAO BAT pin** (onboard charger + power path); **XIAO 3V3 → display
+  3 V3 pin**. **Zero discrete regulators** — the XIAO carries all
+  regulation and battery circuitry. This is valid because the display
+  takes its feed from the XIAO's *regulated* 3.3 V output (not the raw
+  cell). Three disciplines make it safe:
+  1. **Firmware sequencing rule**: the radio sleeps *before* DTM/refresh
+     begins — WiFi and panel refresh never overlap on the shared LDO
+     (droop mid-refresh is the classic panel-fault setup).
+  2. **Bulk cap near the display's 3 V3 pin** (≥ 100 µF) to ride the
+     charge-pump transients the LDO can't.
+  3. **Protected cells** (built-in over-discharge cut-off — a 1A charger
+     does not protect a dead-leave) + polarity discipline on the battery
+     connector. M1's refresh current log verifies residual droop margin;
+     the documented contingency if margin is thin is a dedicated 1 A LDO
+     on the display feed (kept on the BOM, not populated by default).
+
+  Side effects: USB-C top-up charging is nearly free (XIAO's ~1 A
+  charger ⇒ top-up time ∝ bank size — feeds the M5 sizing); master
+  disconnect + fuse still protect the service path.
+
 ## Electrical notes (bench-verify at M1/M2)
 
 1. **PIM774 power input — 5 V-primary design, M1 bench adjudicates (D-020)**.
@@ -84,12 +109,13 @@ Cylindrical cells beat pouches by mass here: ~45–50 g per 2500 mAh 18650
    (c) 3 V3 only, limited 1.5 A: does it function at all?
    (d) record the board's true input rail → wire the chain to match;
        log everything here.
-2. **Rails and headroom**: refresh (< 0.5 W total) + XIAO WiFi bursts
-   (up to ~350 mA on 5 V) ⇒ a 2 A boost is comfortable, size 3 A; bulk cap
-   on the 5 V rail for charge-pump transients. If the 3 V3 jumper is
-   populated it takes a **separate 1 A LDO** — never the XIAO's internal
-   regulator (panel refresh + WiFi burst on one small LDO = droop risk
-   mid-refresh, i.e. panel-fault risk).
+2. **Rails and headroom**: refresh (< 0.5 W total ⇒ ≤ ~150 mA average
+   at 3.3 V) plus charge-pump transients. Train A: 2–3 A boost, headroom
+   trivial. Train B: everything rides the XIAO's onboard 3.3 V
+   regulator — governed by the three disciplines in § Power trains
+   (sequencing, bulk cap, protected cells); M1's current log verifies
+   residual droop margin, and the contingency is the dedicated 1 A LDO
+   (BOM, not populated by default).
 3. **Deep-sleep leaks**: XIAO USB-C ESD/USB PHY, boost quiescent, unregulated
    LDO on the 5 V rail — prefer switching rails; measure with DMM at battery
    terminals with panel disconnected from 5 V? (panel holds image unpowered;

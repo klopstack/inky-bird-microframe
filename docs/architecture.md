@@ -129,6 +129,9 @@ mic port and the frame-back mating faces (adapt + credit).
 - **LOCAL_NAV** needs no network: prev/next walk the ring; only a long-press
   "refresh now" (or the scheduled cycle) touches the network.
 - **Manifest "unchanged"** is a tiny 200 body (`{"unchanged": true}`).
+- **Radio discipline (Train B power)**: modem sleeps before DTM/refresh
+  begins — the refresh runs on SPI + flash alone, never overlapping WiFi
+  on the shared 3.3 V rail (see `power-budget.md § Power trains`).
 - Panel power is never cut by software; the e-paper holds the image at 0 W, so
   "sleep" is purely ESP32-side. (Hardware master disconnect exists for
   battery maintenance.)
