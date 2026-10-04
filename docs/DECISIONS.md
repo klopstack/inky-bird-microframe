@@ -168,3 +168,25 @@ AV's `frame/hardware/` ships FreeCAD + STEP (`BirdMic`, `BirdPicBacking`) and
 ready prints (`birdMicPrint.3mf`, `MicMount.3mf`). Use them as geometric
 starting points for the weatherbox mic port and frame-back mating faces
 (adapt + credit Ted's repo in the part notes).
+
+### D-018 · Display node folded into the controller; "microframe" = display side
+Per upstream's own role split (controller / display node / publisher), we own
+and customize the **display node by folding most of it into the controller**:
+catalog parsing, selection policies, `DisplayState`, the cycle lock, and the
+detection-priority logic are reused as-is; `detect_inky_display()` (EEPROM
+probe for a co-located panel — the controller Pi has none) is stubbed, and the
+`show_on_inky()` render step is replaced with pack (D-008) + registration
+under new `/v1/micro/*` routes on the existing controller server. Display
+cycles are **request-driven**: the microframe's manifest poll runs that node's
+cycle, so the frame's own menu (interval, quiet hours, refresh-now) is the
+sole cadence authority. Accepted deviations from upstream invariants:
+selection state moves into controller state (upstream kept display
+addressing out of controller state; justified by a single always-on controller
+co-located with the single display client — upstream's one-controller/
+one-display topology is unchanged), and `display-fetch`/`display-success`
+heartbeats are recorded in-process from the cycle plus the frame's verified
+`render_ok` (staleness notifications keep working). Outage behaviour is
+preserved: the panel holds the last image and the frame's local ring keeps
+navigation working. Terminology: **microframe** = the owned display-side
+firmware in `fw/` — it drives the display and reads what the controller
+provides. The standalone bridge service from earlier drafts is dissolved.

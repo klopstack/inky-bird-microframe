@@ -38,12 +38,18 @@ Exit criteria:
       verified (brown-out must not be allowed to strand a panel mid-refresh —
       panel is unpowered-safe, verify no corruption on restart)
 
-## M3 — microframe pipeline (Pi ⇄ ESP)
-- [ ] `station/microframe/pack.py` produces frames **byte-identical** to
-      `inky`-on-Pi for golden test images (CI test in a venv)
-- [ ] `/micro/manifest`, `/micro/frame/{seq}`, `/micro/event` live on Pi 4B
-- [ ] ESP: download → SHA-256 verify → ring store → render; failure paths
-      exercised (bad hash, truncated transfer, Pi down)
+## M3 — microframe pipeline (controller ⇄ fw)
+- [ ] `micro_pack.py` (owned code in the vendored controller tree) produces
+      frames **byte-identical** to `inky`-on-Pi for golden test images (CI
+      test in a venv)
+- [ ] Controller serves `/v1/micro/manifest`, `/v1/micro/frame/{seq}`,
+      `/v1/micro/event`; `display-fetch`/`display-success` heartbeats recorded
+      with upstream-parity semantics
+- [ ] Request-driven display cycle: selection + `DisplayState` under the
+      controller `state_dir/micro/`, cycle lock, failed cycles leave the prior
+      selection intact (upstream semantics)
+- [ ] Microframe fw: download → SHA-256 verify → ring store → render; failure
+      paths exercised (bad hash, truncated transfer, Pi down)
 - [ ] End-to-end: any chosen PNG on the Pi appears on the panel within one
       cycle
 
@@ -51,16 +57,17 @@ Exit criteria:
 - [ ] AvianVisitors installed **as-is** per its README (BirdNET-Pi + overlay,
       hostname `birdnet`, regional illustration bundle, optional eBird key);
       yard birds visibly detected in the stock collage
-- [ ] IBF vendored into `station/controller/` with PROVENANCE pin; patch ①
-      `birdnet-pi` provider lands (unit-tested against a fixture DB dump taken
-      from the real component), patch ② AI backend seam lands
+- [ ] IBF vendored into `station/controller/` with PROVENANCE pin; patch ③
+      reuse/stub/replace matrix reviewed; patch ① `birdnet-pi` provider lands
+      (unit-tested against a fixture DB dump taken from the real component);
+      patch ② AI backend seam lands
 - [ ] Backend seam: `codex` (bit-for-bit upstream path) + `claude` smoke test
       end-to-end (profile → candidate → review loop)
 - [ ] Acoustic end-to-end: chirp outside → detection in component → picked up
       by provider → content selected per D-016 mode → on the panel within 2
       cycles
-- [ ] Priority display turn verified; telemetry POSTs flowing (parity with
-      upstream display-node health)
+- [ ] Staleness parity: unplugging the frame raises the upstream
+      display-staleness notification within the configured window
 - [ ] Deferred: sub-minute detection latency via AV `mqtt-bridge`
       subscription (poll interval is the v1 truth)
 

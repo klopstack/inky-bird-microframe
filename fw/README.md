@@ -1,4 +1,8 @@
-# fw/ — XIAO ESP32-S3 firmware
+# fw/ — microframe firmware (XIAO ESP32-S3)
+
+The display side (D-018): **drives the display** (faithful 1:1 port of
+`inky_el133uf1.py`) and **reads what the controller provides**
+(`/v1/micro/*`). No selection logic, no catalog state — a disciplined client.
 
 Started at **M1**. PlatformIO + Arduino core (ESP-IDF primitives via Arduino:
 deep sleep, ULP coproc, LittleFS, esp_http_client, NTP via `time`/lwip).

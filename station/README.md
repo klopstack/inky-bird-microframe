@@ -1,65 +1,77 @@
-# station/ — the owned server-side brain
+# station/ — the owned controller
 
-Scope rule (D-014/D-015): **this directory contains only what the repository
-owns.** The detection station is an external component and deliberately
-appears nowhere here except as configuration.
+Scope rule (D-014/D-015/D-018): this directory contains only what the
+repository owns. The detection station is an external component and appears
+here only as configuration. The former standalone "microframe bridge" service
+is dissolved (D-018): its substance lives inside the vendored controller as
+patch ③.
 
-## Division of labour
+```
+station/
+  controller/        # vendored inky-bird-frame (MIT), commit-pinned
+    PROVENANCE.md    # upstream URL + SHA + date + diffstat + patch justifications
+    <upstream tree/> # unmodified except where a patch says so
+    (patches 1-3 — see below)
+  deploy/
+    controller.service   # systemd unit (NoNewPrivileges, PrivateTmp, as upstream)
+    station.toml         # component pointers + owned-service config
+```
 
-| Piece                        | Owner            | Notes                                                       |
-| ---------------------------- | ---------------- | ----------------------------------------------------------- |
-| BirdNET-Pi + AvianVisitors overlay (detection, retention, collage, illustrations, admin UI) | **Component — as-is** | Installed on the Pi 4B per *its* README (`newinstaller.sh`); this repo never vendors, forks or patches it. CC BY-NC-SA ⇒ personal/non-commercial. |
-| `controller/`                | **this repo**    | Vendored inky-bird-frame (MIT), commit-pinned via `PROVENANCE.md`, standing patches listed below. |
-| `microframe/`                | **this repo**    | Bridge service: runs the upstream display cycle, packs images, serves `/micro/*`. |
-| `deploy/`                    | **this repo**    | systemd units for the owned services + `station.toml` (component pointers, ports, backend choice). |
+Vendor by copy (not submodule): re-sync = re-copy, `diff -ruN` review,
+PROVENANCE bump.
 
-Boundary rule: everything here must remain meaningful and runnable while the
-component is entirely unmodified.
+## Standing patches (each justified in PROVENANCE.md; keep the set minimal)
 
-## `controller/` — vendored inky-bird-frame
+### 1. `birdnet-pi` provider
+Read-only observer of the component's local detections SQLite database (path
+from `station.toml`; schema pinned at M4 against the installed BirdNET-Pi).
+Emits the same normalised observation records the other providers produce,
+feeding the existing species-resolution and priority-display-turn paths.
+Passive: no writes to component state, no new protocol. Mirrors the offline
+stance of upstream's own `birdnet-analyzer` provider.
 
-Vendor by copy (not submodule): `PROVENANCE.md` records upstream URL + commit
-SHA + date + the diffstat of our patches. Re-sync = re-copy, `diff -ruN`
-review, PROVENANCE bump.
+### 2. AI backend seam
+`backend = "codex" | "claude" | (later) "local"`. Today's Codex-CLI-subprocess
+behaviour (sandboxed tmp dirs, prompts from `prompts.py`, JSON-schema outputs,
+file artifacts) becomes the `codex` implementation — semantics unchanged —
+wrapped in a `GenerationBackend` ABC; `ClaudeBackend` matches the same
+interface (Claude Code CLI subprocess or Messages API + structured output,
+decided at M4). Everything downstream of the backend (validation, review
+loop, checksums, catalog writes) is untouched.
 
-Standing patches (each justified in PROVENANCE.md; keep the set minimal):
+### 3. Microframe display node (folded-in display node, D-018)
+Upstream's display node has seven cycle steps; six and a half survive in the
+controller:
 
-1. **`birdnet-pi` provider** — read-only observer of the component's local
-   detections SQLite database (path taken from `station.toml`; schema details
-   pinned at M4 against the installed BirdNET-Pi). Emits the same normalised
-   observation records the other providers produce, feeding the existing
-   species-resolution and priority-display-turn paths. Passive: no writes to
-   component state, no new protocol. Mirrors the offline stance of upstream's
-   own `birdnet-analyzer` provider.
-2. **AI backend seam** — `backend = "codex" | "claude" | (later) "local"`.
-   Today's Codex-CLI-subprocess behaviour (sandboxed tmp dirs, prompts from
-   `prompts.py`, JSON-schema outputs, file artifacts) becomes the `codex`
-   implementation — semantics unchanged — wrapped in a `GenerationBackend`
-   ABC; `ClaudeBackend` matches the same interface (Claude Code CLI subprocess
-   or Messages API + structured output, decided at M4). Everything downstream
-   of the backend (validation, review loop, checksums, catalog writes) is
-   untouched.
+| Upstream piece | Disposition |
+| --- | --- |
+| catalog fetch/parse, selection policies, `_latest_unseen_detection`, `DisplayState` read/validate/write, cycle lock, atomic state writes | reused as-is (imported) |
+| `detect_inky_display()` | stubbed (no panel on the controller Pi; fixed 1600x1200) |
+| `show_on_inky()` render | replaced: pack the species `display.png` with the inky algorithm, store the 960,000-B buffer content-addressed, advertise in the manifest |
+| `_report_display_event` (cross-process POST) | collapsed in-process: same `display-last-fetch.json` / `display-last-success.json` heartbeat records, so notification staleness semantics are unchanged |
 
-## `microframe/` — the bridge (the display node, reborn)
+New owned code for this patch:
+- `micro_node.py` — request-driven cycle runner for the frame node
+  (`DisplayState` under the controller `state_dir/micro/`);
+- `micro_pack.py` — the packer; **golden tests** (`test_golden/`): fixture
+  PNGs + expected 960,000-B binaries produced by real `inky` in a venv;
+  same input must be byte-identical in CI;
+- routes on the existing controller server:
+  `GET /v1/micro/manifest` · `GET /v1/micro/frame/{seq}` ·
+  `POST /v1/micro/event` (spec in `../docs/architecture.md`).
 
-Owns the ESP-facing surface (`/micro/manifest`, `/micro/frame/{seq}`,
-`/micro/event` — see `../docs/architecture.md`):
-
-- Executes the **upstream display cycle** per poll (selection via
-  `selection.py`, shuffle bag, `DisplayState`, telemetry POST to the
-  controller) so rotation behaviour stays byte-for-byte upstream (D-004).
-- Packs the selected display image with the **inky algorithm** (D-008):
-  `set_image` semantics (6-colour P-mode → no dither; other modes → satur-
-  ation-blended palette at 0.5 + Pillow Floyd–Steinberg) → remap
-  `[0,1,2,3,5,6]` → `show()` transform (rot90(-1), split @600, 4-bit pack,
-  hi nibble = even) → exactly 960,000 bytes.
-- **Golden tests** (`test_golden/`): fixture PNGs + expected binaries, where
-  the expected side is produced by real `inky` in a venv on a Pi with a
-  mock/no-op SPI — same input must yield byte-identical frames in CI.
+Cycle trigger: the frame's manifest poll. The frame's menu (interval, quiet
+hours, refresh-now) is the sole cadence authority; the controller's own
+schedulers (observation refresh, generation) run independently, as upstream.
 
 ## `deploy/`
+- `controller.service` (Restart=always, After=network, sandboxed).
+- `station.toml`: component pointers (BirdNET-Pi DB path, AV hostname),
+  discovery config (`birdnet-pi` + enabled extras), `backend` selection,
+  bind address/port, frame `node_id` allowlist, quiet-hours passthrough.
 
-- `controller.service`, `microframe.service` (Restart=always, After=network).
-- `station.toml`: component pointers (BirdNET-Pi DB path, AV collage URL),
-  IBF controller config (discovery: `birdnet-pi` + enabled extras),
-  `backend` selection, bridge bind address/port, frame node allowlist.
+## Licensing boundary
+Upstream is MIT and stays attributed in `controller/`. The component
+(BirdNET-Pi/AvianVisitors) is CC BY-NC-SA and lives nowhere in this tree.
+Our patch files are new files or small clearly-marked hunks — the boundary
+must remain auditable from `PROVENANCE.md` alone.

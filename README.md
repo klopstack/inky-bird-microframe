@@ -10,47 +10,50 @@ A battery-powered, wireless bird frame.
 - **Buttons**: three on the frame's bottom edge — **prev / next** (walk the
   locally cached image ring) and **long-press → menu** (set update interval,
   NVS-persisted).
-- **Detection station (component, used mostly as-is)**: an always-on,
-  mains-powered **Pi 4B** (outdoor, weatherproof enclosure) with a USB
-  microphone running **AvianVisitors** (BirdNET-Pi + Ted Warner's overlay).
-  Detection, retention, and the live collage are that component's job. It is
-  installed per its own README and is **not owned by this repository**
-  (D-014).
-- **Frame-driving controller (owned)**: `station/` — a pinned vendored copy of
-  [inky-bird-frame](https://github.com/veteranbv/inky-bird-frame) (MIT) plus
-  two standing patches (a read-only BirdNET-Pi observer provider, and a
-  swappable AI backend for plate generation: Codex → Anthropic → local
-  later), plus the **microframe bridge** that packs selected images into
-  960,000-byte panel buffers and serves them to the frame over LAN.
-- **Enclosures**: two 3D-printed pieces — the frame back (panel + battery bank
-  + MCU + buttons) and the Pi weatherbox. Geometric seeds come from
+- **Detection station (component, used as-is)**: an always-on, mains-powered
+  **Pi 4B** (outdoor, weatherproof enclosure) with a USB microphone running
+  **AvianVisitors** (BirdNET-Pi + Ted Warner's overlay) — detection,
+  retention, live collage. Installed per its own README; **not owned by this
+  repository** (D-014).
+- **Controller (owned)**: `station/controller/` — a pinned vendored copy of
+  [inky-bird-frame](https://github.com/veteranbv/inky-bird-frame) (MIT) with
+  three standing patches: ① a read-only BirdNET-Pi observer provider, ② a
+  swappable AI backend for plate generation (Codex → Anthropic → local
+  later), and ③ the **display node folded in** — most of upstream's
+  display-node logic runs inside the controller, with the render step replaced
+  by packing the selected image into a 960,000-byte panel buffer and serving
+  it at `/v1/micro/*` (D-018).
+- **Microframe (owned)**: `fw/` — the display-side firmware. A faithful 1:1
+  port of the inky-python EL133UF1 driver; it **drives the display and reads
+  what the controller provides** (D-018).
+- **Enclosures**: two 3D-printed pieces — the frame back (panel + battery
+  bank + MCU + buttons) and the Pi weatherbox. Geometric seeds from
   AvianVisitors' `frame/hardware` CAD (D-017).
 
 ## What this repository owns
 
-`fw/` (the firmware — a faithful port of the inky-python EL133UF1 driver) ·
-`station/` (controller vendor + patches, microframe bridge + packer, deploy
-glue) · `enclosures/` · `docs/` · `BOM.md`.
+`fw/` (microframe firmware) · `station/` (controller vendor + patches,
+deploy glue) · `enclosures/` · `docs/` · `BOM.md`.
 
-It does **not** own: BirdNET-Pi / AvianVisitors (component), the PIM774 board,
-or the Pi 4B itself.
+It does **not** own: BirdNET-Pi / AvianVisitors (component), the PIM774
+board, or the Pi 4B itself.
 
 ## Guiding principle: port, don't invent
 
 Every panel-touching behaviour in the firmware is a **line-for-line
 translation** of Pimoroni's canonical driver
 `reference/inky/inky/inky_el133uf1.py` (MIT), with traceability comments. The
-server side adopts inky-bird-frame's controller and reuses its rotation/
-trust/telemetry code; our additions are the observer provider, the AI-backend
-seam, and the pack-and-serve bridge. We do not invent new e-paper logic or
-new station logic anywhere. See `docs/DECISIONS.md`.
+server side adopts inky-bird-frame's controller and folds in its display node
+almost verbatim; our additions are the observer provider, the AI-backend
+seam, and the folded-in render/pack/serve path. We do not invent new e-paper
+logic or new station logic anywhere. See `docs/DECISIONS.md`.
 
 ## Repository layout
 
 | Path         | What it is                                                                      |
-| ------------ | ------------------------------------------------------------------------------- |
-| `fw/`        | ESP32-S3 firmware (PlatformIO). Started in M1.                                  |
-| `station/`   | Owned server software: `controller/` (vendored IBF + pinned patches), `microframe/` (bridge + inky-algorithm packer + golden tests), `deploy/` (units + wiring config). BirdNET-Pi/AvianVisitors = external component, absent by design. |
+| ------------ | --------------------------------------------------------------------------------- |
+| `fw/`        | Microframe firmware (PlatformIO): drives the panel, reads the controller. Started M1. |
+| `station/`   | Owned server side: `controller/` (vendored IBF + pinned patches ①②③ incl. the folded-in display node + packer) and `deploy/`. BirdNET-Pi/AvianVisitors = external component, absent by design. |
 | `enclosures/` | Print models (OpenSCAD) for frame back + Pi weatherbox. Started in M6.        |
 | `docs/`      | Decisions, architecture, power budget, milestones.                              |
 | `BOM.md`     | Bill of materials.                                                               |
