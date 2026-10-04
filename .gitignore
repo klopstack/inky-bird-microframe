@@ -12,3 +12,7 @@ fw/build/
 __pycache__/
 *.pyc
 station/**/.venv/
+
+# editor debris
+.*.swp
+*.swo
