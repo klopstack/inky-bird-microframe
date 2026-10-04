@@ -36,5 +36,7 @@ verification log) and the port parity baseline.
 - [ ] Panel detects and full-refreshes via stock inky-python
 - [ ] Baseline photo filed (parity reference for the M1 firmware port)
 - [ ] Idle + refresh currents logged in `docs/power-budget.md`
+- [ ] (Later, when done validating) `remove.sh` run; SPI confirmed
+      absent after reboot
 
 Notes: _______________________________________________________________
