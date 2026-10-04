@@ -195,3 +195,40 @@ preserved: the panel holds the last image and the frame's local ring keeps
 navigation working. Terminology: **microframe** = the owned display-side
 firmware in `fw/` — it drives the display and reads what the controller
 provides. The standalone bridge service from earlier drafts is dissolved.
+
+### D-019 · Port base: dmellok/el133-pico-driver (audited 2026-10-04)
+The firmware port is based on **dmellok's Pico C driver**
+(`reference/el133-pico-driver`) instead of an independent Python→C
+translation: it is a proven C encoding of the same Pimoroni sequence,
+exercised through the *identical* PIM774 header (its pin map equals
+inky-python's BCM numbering via a 1:1 Pi-hat passthrough, so the XIAO S3
+adaptation is purely ESP-GPIO reassignment + a transport-layer swap).
+
+Audit against `inky_el133uf1.py` (full table in
+`docs/hardware/el133-concordance.md`, M1):
+- all 21 init commands byte-identical, including per-CS targeting
+  (CS0-only: DCDC, POFS0, CMDA4, PWR, EN_BUF, BTST_P, BOOST_VDDP, BTST_N,
+  BUCK_BOOST_VDDN, TFT_VCOM; BOTH: the remainder; ANTM@CS0 0x74,
+  POFS1@CS1);
+- 300 ms post-D/C command settle (= inky `sleep(0.3)`), reset
+  1×(30 ms low / 30 ms high) + 300 ms settle, BUSY pulled up and
+  active-low during refresh, POF only after BUSY returns high;
+- rotate-90-CW + column-600 split + 4-bit pack (hi nibble = even column),
+  960,000 B contract — cross-checked vs `show()`, M1 visual-parity gated.
+
+Known deviations (arbitrated toward inky-python where applicable):
+SPI 4 MHz (Pico limit) → **use 10 MHz per inky** on XIAO S3; PON settle
+= flat 300 ms vs inky's 200 ms busy-wait (harmless, keep); refresh
+timeout 60 s → **raise to 65 s per inky**; busy-wait has a fixed 2 s
+lead-in instead of inky's two-phase wait (equivalent, keep).
+
+Arbitration rule: **inky-python is the arbiter** for any value in dispute
+(Pimoroni-verified); dmellok's code is the base text. Every ported
+constant carries dual citations (el133.c:L# / inky_el133uf1.py:L#).
+
+OPEN — owner call (licence): the driver is **AGPL-3.0-or-later**.
+(A) vendor + adapt directly → the firmware is an AGPL work (cost here
+nominal: private, not distributed; a public repo publishes source and
+satisfies it) — maximal "use what exists". (B) re-author our
+`el133.c` from the inky-python spec with dmellok's as cross-reference →
+firmware keeps our licence; concordance guarantees equivalence.

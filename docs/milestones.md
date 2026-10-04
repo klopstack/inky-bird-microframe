@@ -14,10 +14,14 @@ Each milestone has a hard exit criterion. No milestone blends "build" and
 - [x] Content mode resolved: **IBF plates only** (D-016)
 
 ## M1 — Panel bring-up on the bench (the port)
-Faithful translation of `inky_el133uf1.py` into `fw/` (PlatformIO, XIAO S3).
-Deliverables: PIO project, `el133.cpp/.h` with per-function source-reference
-comments, 5 V power chain for PIM774, fixed pin map, test-pattern program.
+Adapt dmellok's Pico C driver to the XIAO S3 per D-019 (base text +
+inky-python arbiter); PlatformIO project. Deliverables: PIO project, ported
+`el133.c`/`epd_io.c` with dual-citation comments, 5 V power chain for PIM774,
+fixed pin map, test-pattern program.
 Exit criteria:
+- [ ] Concordance table `docs/hardware/el133-concordance.md` (dmellok ↔
+      inky-python ↔ fw, every constant/timing) landed; D-019 licence call
+      resolved before ported text enters the tree
 - [ ] Test pattern renders on PIM774 driven by the XIAO S3; visual parity with
       the same pattern run via `inky` on a Pi + same panel
 - [ ] 0.3 s command pacing present (code-review checklist), active-low busy
