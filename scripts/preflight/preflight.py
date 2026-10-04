@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""PIM774 (EL133UF1 Spectra 6) pre-flight — M1 XIAO-free slice.
+
+Runs on the reference Pi with the panel strapped to the 40-pin header
+(production strap: RST=27 BUSY=17 DC=22 MOSI=10 SCLK=11 CS0=26 CS1=16).
+Driver under test: inky-python as installed by pip — the port arbiter
+(reference/inky/inky/inky_el133uf1.py in the project repo).
+
+Subcommands:
+  detect   verify panel auto-detection + dual spidev presence
+  test     striped 6-colour test pattern, full refresh timed
+  power    like test, with PHASE markers for correlating meter readings
+  blank    full-white safe rest frame
+
+Phase markers are ALL CAPS on their own line so they stand out in a
+captured log when lining up current readings.
+"""
+import os
+import sys
+import time
+from datetime import datetime
+
+from PIL import Image, ImageDraw
+
+# Module codes for the Spectra 6 palette (inky-python): 0 black, 1 white,
+# 2 yellow, 3 red, 5 blue, 6 green. Canonical saturated RGB per code.
+CODES = [0, 1, 2, 3, 5, 6]
+RGB = {
+    0: (0, 0, 0),
+    1: (255, 255, 255),
+    2: (255, 255, 0),
+    3: (255, 0, 0),
+    5: (0, 0, 255),
+    6: (0, 255, 0),
+}
+
+
+def stamp(msg):
+    print(f"{datetime.now().isoformat(timespec='seconds')}  {msg}", flush=True)
+
+
+def open_panel():
+    from inky import auto
+
+    epaper = auto()
+    w, h = epaper.width, epaper.height
+    dims = sorted((w, h))
+    print(f"MODEL {getattr(epaper, 'panel_type', '?')!r} RES {(w, h)}", flush=True)
+    if dims != [1200, 1600]:
+        print("WARN: expected the 13.3\" 1600x1200 panel — verify you have the PIM774",
+              file=sys.stderr)
+    return epaper, w, h
+
+
+def check_spidevs():
+    ok = True
+    for dev in ("/dev/spidev0.0", "/dev/spidev0.1"):
+        present = os.path.exists(dev)
+        ok &= present
+        stamp(f"SPIDEV {dev} {'PRESENT' if present else 'MISSING — did the spi0-0cs overlay land?'}")
+    return ok
+
+
+def test_pattern(w, h):
+    """Vertical stripes, one per palette colour, with the code numeral."""
+    img = Image.new("RGB", (w, h), RGB[1])
+    draw = ImageDraw.Draw(img)
+    n = len(CODES)
+    bw = w // n
+    font = None
+    for fp in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+               "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf"):
+        if os.path.exists(fp):
+            try:
+                from PIL import ImageFont
+                font = ImageFont.truetype(fp, int(h * 0.22))
+                break
+            except OSError:
+                pass
+    for i, code in enumerate(CODES):
+        x0 = i * bw
+        x1 = w if i == n - 1 else (i + 1) * bw
+        draw.rectangle([x0, 0, x1, h], fill=RGB[code])
+        fg = RGB[1] if code in (0, 3, 5) else RGB[0]  # readable contrast
+        label = str(code)
+        draw.text(((x0 + x1) / 2, h * 0.42), label, fill=fg, font=font, anchor="mm")
+    return img
+
+
+def render(epaper, img, label, phases=False):
+    """Colour-accurate full refresh: saturate, no dither, then show."""
+    try:
+        epaper.set_image(img, saturation=1.0, dither=Image.Dither.NONE)
+    except TypeError:
+        # older/newer kwarg spellings
+        epaper.set_image(img, 1.0, Image.Dither.NONE)
+    if phases:
+        stamp("PHASE IDLE — steady reading now (meter settle ~3 s)")
+        time.sleep(5)
+        stamp("PHASE REFRESH START")
+    t0 = time.monotonic()
+    epaper.show()
+    dt = time.monotonic() - t0
+    if phases:
+        stamp(f"PHASE REFRESH END elapsed={dt:.2f}s")
+    stamp(f"REFRESH [{label}] done in {dt:.2f} s (busy-wait upper bound ~65 s by driver design)")
+    return dt
+
+
+def main(argv):
+    cmd = argv[0] if argv else "help"
+    if cmd == "detect":
+        epaper, _, _ = open_panel()
+        del epaper
+        ok = check_spidevs()
+        stamp("DETECT_OK" if ok else "DETECT_FAIL")
+        return 0 if ok else 1
+
+    if cmd in ("test", "power", "blank"):
+        epaper, w, h = open_panel()
+        check_spidevs()
+        if cmd == "blank":
+            img = Image.new("RGB", (w, h), RGB[1])
+            render(epaper, img, "BLANK")
+        elif cmd == "test":
+            render(epaper, test_pattern(w, h), "TEST STRIPES")
+        else:
+            render(epaper, test_pattern(w, h), "POWER RUN", phases=True)
+        return 0
+
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

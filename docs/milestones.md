@@ -21,15 +21,18 @@ inky-python arbiter); PlatformIO project. Deliverables: PIO project, ported
 `el133.c`/`epd_io.c` with dual-citation comments, 5 V power chain for PIM774,
 fixed pin map, test-pattern program.
 
-**Pre-flight (doable now, XIAO not required):**
-- [ ] Reference side proved: on a Pi — enable SPI + I²C
-      (`raspi-config nonint do_spi 0`, `do_i2c 0`), add
-      `dtoverlay=spi0-0cs` to `/boot/firmware/config.txt`, reboot;
-      `pip install inky pillow numpy gpiod` in a venv;
-      `from inky.auto import auto` → `auto()` detects the PIM774
-      (1600×1200, multi); draw + `show()` the striped test pattern via
-      inky-python. **Capture photo + serial log — this is the parity
-      baseline** for the port (exit criterion below diffs against it).
+**Pre-flight (doable now, XIAO not required) — bundle: `scripts/preflight/`
+(`install.sh` → venv → `preflight.py detect|test|power`, record in
+`RESULT.md`):**
+- [ ] Copy `scripts/preflight/` to `birdie.local`; `./install.sh`
+      (idempotent SPI + `spi0-0cs` overlay, backed-up config.txt), reboot;
+      make the venv with `inky pillow numpy gpiod`.
+      `preflight.py detect` → auto-detects the PIM774 (1600×1200) and both
+      spidevs are present.
+- [ ] `preflight.py test` → the 6-colour striped pattern; **capture photo +
+      log — this is the parity baseline** for the port (exit criterion
+      below diffs against it). `preflight.py power` repeats it with PHASE
+      markers to line up meter readings.
 - [ ] D-020 measurements: 40-pin continuity map; board idle current;
       if a 2-channel bench supply is available, run the 5 V-only session
       (idle + one full refresh) now and, for the record, a 3 V3-only run
