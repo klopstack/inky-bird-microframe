@@ -23,15 +23,27 @@ else
   echo "keeping existing pristine backup: ${cfg}.preflight-backup"
 fi
 
-if ! grep -q '^dtparam=spi=on' "$cfg"; then
-  echo 'dtparam=spi=on' | sudo tee -a "$cfg" >/dev/null
-fi
-if ! grep -Eq '^dtoverlay=spi0-0cs([^a-zA-Z0-9_-].*)?$' "$cfg"; then
-  echo 'dtoverlay=spi0-0cs' | sudo tee -a "$cfg" >/dev/null
-fi
-if ! grep -q '^dtparam=i2c0=on' "$cfg"; then
-  echo 'dtparam=i2c0=on' | sudo tee -a "$cfg" >/dev/null
-fi
+# config.txt supports board-specific [cm4]/[cm5]/[pi5] sections: lines AFTER
+# the first section header apply only to that board. A blind append to EOF
+# therefore silently does nothing on a 4B. Insert into the GLOBAL zone
+# (above the first section header) instead. Tolerates trailing whitespace
+# and finds existing copies anywhere in the file.
+insert_global() {
+  local line="$1"
+  grep -qiE "^${line}[[:space:]]*$" "$cfg" && return 0
+  local first
+  first=$(grep -n '^\[' "$cfg" | head -1 | cut -d: -f1 || true)
+  if [ -n "$first" ]; then
+    sudo sed -i "${first}i ${line}" "$cfg"
+  else
+    echo "$line" | sudo tee -a "$cfg" >/dev/null
+  fi
+  echo "inserted (global zone): $line"
+}
+
+insert_global 'dtparam=spi=on'
+insert_global 'dtoverlay=spi0-0cs'
+insert_global 'dtparam=i2c0=on'
 echo "updated: $cfg"
 echo
 echo "NEXT:"
