@@ -83,9 +83,9 @@ Cylindrical cells beat pouches by mass here: ~45–50 g per 2500 mAh 18650
      charge-pump transients the LDO can't.
   3. **Protected cells** (built-in over-discharge cut-off — a 1A charger
      does not protect a dead-leave) + polarity discipline on the battery
-     connector. M1's refresh current log verifies residual droop margin;
-     the documented contingency if margin is thin is a dedicated 1 A LDO
-     on the display feed (kept on the BOM, not populated by default).
+     connector. M1's refresh current log verifies residual droop margin. (Its former contingency — a dedicated 1 A
+     LDO on the display feed — fell with the train: the BOM line is
+     gone.)
 
   Side effects: USB-C top-up charging is nearly free (XIAO's ~1 A
   charger ⇒ top-up time ∝ bank size — feeds the M5 sizing); master
