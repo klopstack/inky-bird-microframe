@@ -298,5 +298,14 @@ appliance because its model and pipeline are more current. Effects:
 - **M4 pins** the BirdNET-Go version, mic device, species/locale filters, and
   API endpoint at install time; the provider is exercised against the live
   service, not a fixture.
+- **Install is piecewise (owner steer).** BirdNET-Go is **already
+  installed** on the station — nothing in our flow provisions it (and
+  notably nothing in IBF's installers does either: the birdnet references
+  live only in the greenfield two-computer guide `docs/installation.md`,
+  which even flashes a display Pi). The IBF side installs **from our
+  vendored tree using IBF's own unmodified**
+  `deploy/install-controller-systemd.sh` (emits controller service +
+  schedulers); upstream's display-node install steps are skipped per D-018
+  — the microframe firmware replaces them.
 Dividend: one bespoke patch eliminated, no SQLite coupling, no fixture-DB
 testing — detection rides upstream's supported path.

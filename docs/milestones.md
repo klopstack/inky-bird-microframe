@@ -80,15 +80,18 @@ Exit criteria:
       cycle
 
 ## M4 — Station live: component + owned controller
-- [ ] BirdNET-Go installed **as-is** per its own docs (version/release noted
-      in the station notes; hostname `birdnet`; USB mic device + species/
-      locale filters set at install); yard birds visibly detected in the web
-      UI
+- [ ] BirdNET-Go — **already installed** (owner, 2026-10-04); no flow step
+      provisions it (piecewise install, D-021). Pin its version + endpoint
+      in the station notes, verify mic/species/locale filters and
+      yard-bird detections in its web UI
 - [ ] IBF vendored into `station/controller/` with PROVENANCE pin; patch ③
       reuse/stub/replace matrix reviewed; patch ② AI backend seam lands
       (patch ① withdrawn, D-021 — BirdNET-Go is consumed through IBF's own
       `birdnet-go` provider, configured via `birdnet_go_url` and exercised
-      against the live service)
+      against the live service); installed **piecewise**: place
+      `deploy/config.toml`, run upstream's unmodified
+      `install-controller-systemd.sh` against the vendored tree; all
+      display-node install steps skipped (folded in, patch ③)
 - [ ] Backend seam: `codex` (bit-for-bit upstream path) + `claude` smoke test
       end-to-end (profile → candidate → review loop)
 - [ ] Acoustic end-to-end (plates only, D-016): chirp outside → BirdNET-Go
