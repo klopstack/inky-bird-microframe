@@ -9,8 +9,8 @@ Prices/availability unchecked. **⚠ verify** items block M1.
 | 1   | Pimoroni Inky Impression 13.3" PIM774 | the panel board (EL133UF1, Spectra 6)            |
 | 1   | Seeed XIAO ESP32-S3 (8 MB OPI PSRAM) | any PSRAM variant works; 8 MB preferred          |
 | 3–4 | 18650/26650 protected, 2500 mAh+    | bank size frozen at M5; 4×2500 working assumption |
-| 1   | 5 V ≥ 3 A boost converter (sync)    | LiPo → PIM774 5 V rail; ⚠ **verify PIM774 inputs**|
-| 1   | 3.3 V LDO/buck for XIAO             | off the 5 V rail                                  |
+| 1   | 5 V ≥ 3 A boost converter (sync)    | LiPo → 5 V rail: PIM774 5 V pin + XIAO 5 VIN (D-020) |
+| 1   | 1 A 3 V3 LDO + Schottky + jumper    | populates the 3 V3 pin **only if** M1 bench says the board wants it |
 | 1   | Bulk cap on 5 V rail                | ride-through for refresh peaks                     |
 | 3   | 6 mm tactile switches               | prev / next / menu (bottom edge)                  |
 | 1   | Button carrier: perfboard or small PCB | with 10 kΩ pulldowns (or internal pulldowns)   |

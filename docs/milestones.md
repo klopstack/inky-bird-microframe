@@ -8,8 +8,8 @@ Each milestone has a hard exit criterion. No milestone blends "build" and
 - [x] Repo scaffold, reference clones pinned by `scripts/update-reference.sh`
 - [x] Architecture + protocol defined (`architecture.md`), component/owned
       boundary settled (D-014/D-015)
-- [ ] OPEN: confirm PIM774 power inputs (5 V/3 V3 pinout) with Pimoroni —
-      blocks BOM final sign-off, not M1 start
+- [x] PIM774 power inputs: 5 V-primary design with 3 V3 optional jumper;
+      bench adjudication moved into M1 (D-020)
 - [ ] OPEN: hardware on-hand status (PIM774, XIAO S3, cells) → M1 can start
 - [x] Content mode resolved: **IBF plates only** (D-016)
 
@@ -22,6 +22,10 @@ Exit criteria:
 - [ ] Concordance table `docs/hardware/el133-concordance.md` (dmellok ↔
       inky-python ↔ fw, every constant/timing) landed; `fw/` carries the
       AGPL text + `NOTICE.md` (D-019 vendor+adapt)
+- [ ] Power chain verified (D-020): 40-pin continuity map; current-limited
+      5 V-only and 3 V3-only bench runs; the board's true input rail
+      identified and wired; idle + refresh currents logged in
+      `power-budget.md` (expect < 0.5 W refresh)
 - [ ] Test pattern renders on PIM774 driven by the XIAO S3; visual parity with
       the same pattern run via `inky` on a Pi + same panel
 - [ ] 0.3 s command pacing present (code-review checklist), active-low busy

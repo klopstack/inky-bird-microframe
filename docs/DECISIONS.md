@@ -235,3 +235,17 @@ author, base commit, and our adaptation delta, and the AGPL text ships as
 timeout). Other trees keep their own licensing (controller vendor portion
 MIT; our additions per their own headers); the AGPL boundary is the
 firmware.
+
+### D-020 · Power: 5 V-primary supply, M1 bench adjudicates (2026-10-04)
+The PIM774's 40-pin header exposes both 5 V and 3 V3; no public Pimoroni
+schematic settles which the 13.3" board consumes. Evidence ladder:
+Impression 4" runs on 3 V3 alone (Pimoroni support, forum 20768); the 5.7"
+schematic taps the 5 V pin; Waveshare's sibling 13.3" Spectra 6 HAT+ lists
+operating voltage **3.3 V/5 V** with onboard voltage translation, refresh
+power **< 0.5 W** over 19 s, raw-panel standby < 0.01 µA. Decision: the
+battery boost feeds the **5 V pin** (XIAO rides the same rail); the **3 V3
+pin is unpopulated by default** behind a Schottky + optional jumper,
+populated only if M1 bench testing shows the board requires it. Procedure
+and expectations live in `power-budget.md`; M1 freezes the wiring from
+measurement, not inference. Either rail mistake is non-destructive
+(an unfed rail simply idles), so the risk of proceeding to build is nil.
