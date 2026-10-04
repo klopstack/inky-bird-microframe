@@ -68,11 +68,34 @@ def stamp(msg):
 
 
 def open_panel():
-    from inky import auto
+    """Try EEPROM auto-detect; on failure fall back to MANUAL init of the
+    EL133UF1 with the production strap (the driver's own defaults:
+    CS0=26, CS1=16, DC=22, RST=27, BUSY=17, colour multi, 1600x1200).
+    Boards without a Pimoroni ID EEPROM are initialised this way."""
+    try:
+        from inky import auto
+        epaper = auto()
+        init_mode = "AUTO (EEPROM on I2C0 addr 0x50)"
+    except RuntimeError as exc:
+        i2c_up = os.path.exists("/dev/i2c-0")
+        print(f"AUTO_DETECT_FAILED: {exc}", file=sys.stderr)
+        if not i2c_up:
+            print("DIAG: /dev/i2c-0 absent — the EEPROM probe bus is disabled. "
+                  "./install.sh now also enables dtparam=i2c0=on (re-run + reboot).",
+                  file=sys.stderr)
+        else:
+            print("DIAG: i2c0 is up but nothing answers at the EEPROM address (0x50) — "
+                  "this board likely has no Pimoroni ID EEPROM (a visible chip is "
+                  "often a level-shifter/regulator). Manual init is the supported "
+                  "path for this family; (optional) `i2cdetect -y 0` settles it.",
+                  file=sys.stderr)
+        from inky.inky_el133uf1 import Inky as InkyEl133Uf1
+        epaper = InkyEl133Uf1(resolution=(1600, 1200))
+        init_mode = "MANUAL (InkyEl133Uf1, strap 26/16/22/27/17)"
 
-    epaper = auto()
     w, h = epaper.width, epaper.height
     dims = sorted((w, h))
+    print(f"INIT {init_mode}", flush=True)
     print(f"MODEL {getattr(epaper, 'panel_type', '?')!r} RES {(w, h)}", flush=True)
     if dims != [1200, 1600]:
         print("WARN: expected the 13.3\" 1600x1200 panel — verify you have the PIM774",

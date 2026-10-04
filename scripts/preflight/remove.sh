@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
-# Removes the pre-flight SPI footprint from the reference Pi (inverse of
-# install.sh). Persistent footprint after a bring-up session:
-#   - two lines in /boot/firmware/config.txt (or /boot/config.txt on older
-#     trees): `dtparam=spi=on` and `dtoverlay=spi0-0cs`
+# Removes the pre-flight SPI/I2C footprint from the reference Pi (inverse
+# of install.sh). Persistent footprint after a bring-up session:
+#   - three lines in /boot/firmware/config.txt (or /boot/config.txt on
+#     older trees): `dtparam=spi=on`, `dtoverlay=spi0-0cs`,
+#     `dtparam=i2c0=on`
 #   - the backup file `config.txt.preflight-backup` (kept on purpose)
 # The inky packages live ONLY in the local .venv (inside the repo clone);
 # deleting the clone or the .venv removes them. Nothing is installed
 # system-wide.
 #
-# WARNING: deleting these lines disables SPI for everyone. Run only when
-# the panel is off and nothing else on this Pi uses the SPI bus.
+# WARNING: deleting these lines disables SPI (and I2C0) for everyone. Run
+# only when the panel is off and nothing else on this Pi uses the SPI bus
+# or i2c-0 (skip the i2c line by hand if something does).
 set -euo pipefail
 
 cfg=""
@@ -18,14 +20,14 @@ for c in /boot/firmware/config.txt /boot/config.txt; do
 done
 [ -n "$cfg" ] || { echo "ERROR: no /boot/firmware/config.txt or /boot/config.txt" >&2; exit 1; }
 
-pat='^(dtparam=spi=on|dtoverlay=spi0-0cs)$'
+pat='^(dtparam=spi=on|dtoverlay=spi0-0cs|dtparam=i2c0=on)$'
 before=$(grep -cE "$pat" "$cfg" || true)
 if [ "$before" = "0" ]; then
-  echo "nothing to remove — no pre-flight SPI lines found in $cfg"
+  echo "nothing to remove — no pre-flight lines found in $cfg"
   exit 0
 fi
 
-sudo sed -i "/^dtparam=spi=on$/d;/^dtoverlay=spi0-0cs$/d" "$cfg"
+sudo sed -i "/^dtparam=spi=on$/d;/^dtoverlay=spi0-0cs$/d;/^dtparam=i2c0=on$/d" "$cfg"
 after=$(grep -cE "$pat" "$cfg" || true)
 echo "removed $((before - after)) line(s) from $cfg"
 echo "(backup of the pre-bring-up state: ${cfg}.preflight-backup — kept)"
