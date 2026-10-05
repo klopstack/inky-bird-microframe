@@ -18,7 +18,8 @@ verification log) and the port parity baseline.
 ## Visual baseline
 
 - Photo(s) of the striped test pattern (names; all 6 colour bands,
-  numerals legible): ______________________
+  numerals legible): `baseline-stripes-2026-10-04.jpg` (this directory,
+  filed 2026-10-04 — the parity reference for the M1 firmware port)
 - Band ordering sanity: 0 1 2 3 5 6 left→right (logical coords)
 - Defects observed (ghosting, uneven margins, dead bands): ______________
 
@@ -35,8 +36,10 @@ verification log) and the port parity baseline.
 
 ## Verdicts
 
-- [ ] Panel detects and full-refreshes via stock inky-python
-- [ ] Baseline photo filed (parity reference for the M1 firmware port)
+- [x] Panel detects and full-refreshes via stock inky-python (2026-10-04,
+      birdie.local; variant 27 via EEPROM auto-detect)
+- [x] Baseline photo filed (parity reference for the M1 firmware port):
+      `baseline-stripes-2026-10-04.jpg`
 - [ ] Idle + refresh currents logged in `docs/power-budget.md`
 - [ ] (Later, when done validating) `remove.sh` run; SPI confirmed
       absent after reboot

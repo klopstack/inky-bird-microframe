@@ -21,6 +21,10 @@ inky-python arbiter); PlatformIO project. Deliverables: PIO project, ported
 `el133.c`/`epd_io.c` with dual-citation comments, 5 V power chain for PIM774,
 fixed pin map, test-pattern program.
 
+**Firmware is buildable without the XIAO — `pio run -e xiao` succeeds
+(headless, 2026-10-04): 295 KiB image in the 4 MiB slot. First flash +
+render happens on the bench when the XIAO lands.**
+
 **Pre-flight (doable now, XIAO not required) — bundle: `scripts/preflight/`
 (`install.sh` → venv → `preflight.py detect|test|power`, record in
 `RESULT.md`):**
@@ -43,8 +47,10 @@ fixed pin map, test-pattern program.
       `power-budget.md` (this pair needs no XIAO either way).
 
 Exit criteria:
-- [ ] Concordance table `docs/hardware/el133-concordance.md` (dmellok ↔
-      inky-python ↔ fw, every constant/timing) landed; `fw/` carries the
+- [x] Concordance table `docs/hardware/el133-concordance.md` (dmellok ↔
+      inky-python ↔ fw, every constant/timing) landed (2026-10-04); the 21
+      init commands are mechanically verified by
+      `scripts/conformance/check_init_conform.py` (PASS); `fw/` carries the
       AGPL text + `NOTICE.md` (D-019 vendor+adapt)
 - [ ] Power chain verified (D-020; design already closed on Train A):
       40-pin continuity map confirms the buck placement; current-limited
