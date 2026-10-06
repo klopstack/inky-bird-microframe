@@ -548,3 +548,30 @@ golden removed — carve survives in git history only).
   phase-2 transparent-ground regens.
 Goldens: 29/29 (carve test removed; all other anchors stable under the new
 geometry).
+Rider — exact paper (owner, 2026-10-06): the soft handmade-paper mat around
+the studies is KEPT (owner: a border "I rather like"), but its colour must be
+_EXACTLY_ the page's. Shipped `match_paper`: per-channel multiplicative
+white-balance (256-entry LUTs, deterministic) transferring the study's own
+paper onto the plate's page colour, applied in `paste_study` BEFORE
+segmentation — pure paper pixels land exactly, ink stays ink, midtones warm
+into the page palette (classic tone unification). Supersedes the old 7%
+`tint` blend (param retired). Forward-compatible: pre-alpha studies
+(production transparent-ground regens) receive the same RGB recolour with
+their alpha honored as-is. The legacy t12 vignette residue now falls inside
+the page palette (subdued, warm) instead of off-tone. Golden +1 (exact
+ground transfer, ink preservation, determinism) -> 30/30.
+Rider 2 — threshold regime + band to the page edge (owner, 2026-10-06):
+"the cutout started removing portions of the head again" + "still a lot of
+space between the studies and the bottom of the page". Findings: (a) band
+extended to y 0.984 H — studies hug the page bottom, as in the reference.
+(b) Segmentation settled on the GRADED RAMP (12..44): the binary attempts
+bracket both failure modes — lo=22 makes faint contour transparent so the
+enclosure flood LEAKS and eats head/neck interiors (the owner-visible
+erosion); lo=10 paints the study's paper texture (deviations >10) opaque —
+a hard card with its PNG border visible. With the ramp, faint pencil earns
+graded partial alpha: nonzero (which BLOCKS the flood, so interiors
+survive) yet transparent enough to blend — and because the ground estimate
+is true paper and the study is recoloured to the exact page colour, any
+residual veil sits inside the page palette. Golden +1 (faint-contour leak
+regression test, empirically verified to collapse under the old lo=22)
+-> 31/31.

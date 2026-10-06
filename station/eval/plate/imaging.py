@@ -143,24 +143,35 @@ def match_paper(img: Image.Image, src_bg: tuple[int, int, int],
     return Image.merge("RGB", [r, g, b])
 
 
-def segment_silhouette(img: Image.Image, lo: int = 22,
+def segment_silhouette(img: Image.Image, lo: int = 12, hi: int = 44,
                        grow: int = 5, feather: int = 5) -> Image.Image:
     """Cut the SUBJECT of a study from its ground along its ink silhouette
     (owner spec 2026-10-06: studies blend in via their silhouette).
     Ground = the image's own paper (adaptive, vignette-proof via
-    bg_color's bright cluster). Pipeline (all deterministic): binary at
-    `lo` (raised from 12 in wave 5.4 so edge vignette gradients stop
-    reading as subject) -> CLOSE ENCLOSED HOLES (interior near-plumage
-    stays subject) -> grow (catch soft edges) -> feather. Returns the RGBA
-    crop at the silhouette bounding box. Raises if no subject distinguishes
-    itself from the ground."""
+    bg_color's bright cluster; match_paper has already recoloured the
+    study onto the exact page colour, so any residual ground-tone veil
+    lands inside the page palette). Alpha is a LINEAR RAMP on max-channel
+    distance-from-ground between `lo` and `hi`: faint pencil earns graded
+    partial alpha — present enough to matter, transparent enough to
+    blend. Crucially, ANY nonzero alpha BLOCKS the enclosure flood below,
+    so a faint-but-real contour stroke (dist > `lo`) SEALS the silhouette
+    and enclosed interiors survive. Wave 5.4's binary experiments proved
+    both failure modes: lo=22 leaked faint contour and the flood ate
+    head/neck and pale feather rows (owner-reported 2026-10-06); lo=10
+    painted the whole study image opaque (hard card, PNG border visible).
+    The graded ramp is the right regime. -> CLOSE ENCLOSED HOLES -> grow
+    (catch soft edges) -> feather. Returns the RGBA crop at the silhouette
+    bounding box. Raises if no subject distinguishes itself from the
+    ground."""
     rgb = img.convert("RGB")
     paper = bg_color(rgb)
     solid = Image.new("RGB", rgb.size, paper)
     dc = [ImageChops.difference(rgb.split()[i], solid.split()[i])
           for i in range(3)]
     dist = ImageChops.lighter(ImageChops.lighter(dc[0], dc[1]), dc[2])
-    a = dist.point(lambda v: 255 if v > lo else 0)
+    span = max(1, hi - lo)
+    a = dist.point(lambda v: 0 if v <= lo
+                   else (255 if v >= hi else (v - lo) * 255 // span))
     a = _fill_holes(a)
     if grow > 0:
         a = a.filter(ImageFilter.MaxFilter(grow if grow % 2 else grow + 1))

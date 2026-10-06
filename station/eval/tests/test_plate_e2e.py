@@ -123,6 +123,29 @@ def test_segment_closes_interior_ground_tone_holes():
     assert ac[2, 2] < 60                          # corner: true background
 
 
+def test_faint_contour_strips_block_the_enclosure_flood():
+    # Regression (owner 2026-10-06): raising lo to 22 in wave 5.4 made
+    # faint contour transparent, leaking the enclosure flood and flushing
+    # the head interior. Synthetic: a paper-interior "head" ringed by dark
+    # contour with ONE faint pencil strip (max-channel dist ~17: above the
+    # 10 that must protect it, below the 22 that leaked it). With lo=10
+    # the strip seals the ring and the white interior survives; with the
+    # old 22 it is transparent and the flood flushes the interior (empirically
+    # verified during test authoring).
+    from plate.imaging import segment_silhouette
+    paper = (250, 247, 240)
+    s = Image.new("RGB", (340, 320), paper)
+    d = ImageDraw.Draw(s)
+    d.ellipse([70, 40, 270, 240], fill=(25, 25, 25))     # dark outer mass
+    d.ellipse([110, 80, 230, 200], fill=paper)           # white interior
+    d.ellipse([130, 100, 155, 125], fill=(25, 25, 25))   # interior feature
+    d.arc([70, 40, 270, 240], 180, 270, fill=(233, 232, 230), width=84)
+    seg = segment_silhouette(s)
+    a = seg.split()[3].load()
+    assert a[seg.width // 2, seg.height // 2] > 200      # interior sealed
+    assert a[2, 2] < 60                                  # true background
+
+
 def test_match_paper_maps_ground_exactly_to_plate_colour():
     # Owner ruling (2026-10-06): the paper showing around a study must be
     # EXACTLY the page colour.

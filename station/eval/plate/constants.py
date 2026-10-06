@@ -32,11 +32,12 @@ BEHAVIOR_BOX = (0.475 * W, 0.130 * H, 0.815 * W, 0.560 * H)  # top-right flow
 RULE_X0 = 0.830 * W                              # scale strip starts x 0.830
 # Bottom studies (wave-5.4, owner: the upstream REFERENCE PLATE is the
 # scale yardstick — its studies run ~19% of page height to near the bottom
-# edge, uncaptioned, detail-view sized): band y 0.780-0.975, same
-# horizontal placements as wave 5.2 (owner: "placements are right"),
-# NO captions. ~66% combined.
-WING_BOX = (0.026 * W, 0.780 * H, 0.342 * W, 0.975 * H)
-HEAD_BOX = (0.356 * W, 0.780 * H, 0.672 * W, 0.975 * H)
+# edge, uncaptioned, detail-view sized): band y 0.780-0.984 — 5.4c pulled
+# the bottom to the page edge (owner: "still a lot of space between the
+# studies and the bottom of the page"). Same horizontal placements as
+# wave 5.2 (owner: "placements are right"). NO captions. ~66% combined.
+WING_BOX = (0.026 * W, 0.780 * H, 0.342 * W, 0.984 * H)
+HEAD_BOX = (0.356 * W, 0.780 * H, 0.672 * W, 0.984 * H)
 # Palette stamp grid (label-free), below the gauge, 2 cols / 2-3 rows.
 STAMP_ZONE = (0.835 * W, 0.818 * H, 0.985 * W, 0.975 * H)
 STAMP_COLS = 2

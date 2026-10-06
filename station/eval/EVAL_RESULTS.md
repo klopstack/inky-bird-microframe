@@ -332,3 +332,21 @@ palette. Supersedes the old 7% `tint` blend (retired). Pre-alpha studies
 (production transparent-ground regens) get the same recolour with their own
 alpha honored. Legacy t12 vignette residue falls inside the page palette.
 30/30 goldens. Preview: proto-t11-u1-illustration-caveat-a0-flow.png.
+
+## Wave 5.4e — ramp restored, band to the page edge (2026-10-06)
+
+Owner: in the last two iterations the cutout started removing portions of
+the head again, and there was still a lot of space between the studies and
+the bottom of the page. Root-caused both: (1) the binary-threshold
+experiments bracket the failure modes — lo=22 lets the enclosure flood leak
+through faint contour (head-interior erosion, the regression seen); lo=10
+paints the study image's paper texture (deviations >10 from paper) opaque
+(hard card, PNG border visible). Restored the wave-5.3 graded ramp
+(12..44): any nonzero alpha blocks the flood (faint contour seals,
+interiors survive), light linework persists, texture stays near-transparent
+— stacked on the true-paper ground estimate + exact page recolor, so any
+residual veil lands in the page palette. (2) Band bottom extended to
+0.984 H; the studies now sit at the page bottom, reference-style. New
+regression golden (faint-contour leak test; empirically verified it
+collapses under the old lo=22: centre alpha 255 at lo<=10-regime vs 0 at
+22). 31/31 goldens. Preview: proto-t11-u1-illustration-caveat-a0-flow.png.
