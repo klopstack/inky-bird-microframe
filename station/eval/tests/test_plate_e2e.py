@@ -106,6 +106,37 @@ def test_silhouette_study_blend_measured_anchors():
     assert sum(px[450, 360]) > 730
 
 
+def test_segment_closes_interior_ground_tone_holes():
+    # Enclosed paper-tone islands (the head study's white throat/crown are
+    # near-paper) must stay SUBJECT after segmentation — the owner-reported
+    # erosion that let the hero branch show through the head.
+    from plate.imaging import segment_silhouette
+    s = Image.new("RGB", (320, 240), (250, 247, 240))
+    d = ImageDraw.Draw(s)
+    d.ellipse([50, 30, 270, 210], fill=(25, 25, 25))     # dark "head"
+    d.ellipse([130, 90, 210, 170], fill=(250, 247, 240))  # paper-tone island
+    s.save("/tmp/_sil_hole.png")
+    seg = segment_silhouette(Image.open("/tmp/_sil_hole.png"))
+    a = seg.split()[3]
+    ac = a.load()
+    assert ac[a.width // 2, a.height // 2] > 200  # island: closed, subject
+    assert ac[2, 2] < 60                          # corner: true background
+
+
+def test_carve_zone_soft_quiet_pocket():
+    from plate.imaging import carve_zone
+    hero = Image.new("RGB", (400, 300), (250, 247, 240))
+    ImageDraw.Draw(hero).rectangle([80, 40, 320, 285], fill=(90, 70, 50))
+    out = carve_zone(hero, (100, 60, 300, 240), 20, (250, 247, 240))
+    po = out.load()
+    # Anchors measured 2026-10-06 (trunk 210, paper 737, pocket 86%):
+    center = sum(po[200, 150])   # core: washed toward paper, not pure
+    assert 550 < center < 737
+    # soft ramp toward the core (measured 440 / 588 / 640)
+    assert 350 < sum(po[200, 50]) < sum(po[200, 100]) < center
+    assert sum(po[390, 10]) == 737   # far corner: hero completely untouched
+
+
 def test_brush_stamp_deterministic_pixels():
     outs = []
     for _ in range(2):

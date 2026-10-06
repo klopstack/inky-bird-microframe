@@ -281,3 +281,21 @@ Golden suite 28/28 green (unit: scale/grid/river/reword-stubbed/imaging
 anchors measured 2026-10-06; e2e: double-run byte-identity on the new
 grammar). Previews: proto-t11-u1-illustration-{caveat,kalam}-a0-flow.png.
 Pending owner: face + layout veto, then phase-2 conditioning grid.
+
+## Wave 5.3 — owner adjudication + study-zone repairs (2026-10-06)
+
+Owner on the W5.2 previews: caveat face preferred (LOCKED); study placements
+right but "much too small — use the available space"; head-silhouette cutout
+had eroded interior ground-tone regions (white throat/crown) so the hero
+branch showed through; the background behind the studies needs "a soft
+cutout of some kind, more space around the head".
+Implemented: band grown to y 0.830-0.958 (subjects were height-clamped;
+column floor rose to 0.826H, fit_pen absorbs denser profiles); silhouette
+segmentation gained boundary-flood-fill hole closing (interior near-plumage
+keeps its alpha); `carve_zone` soft feathered pocket under each study
+(86% toward paper, margins 26/44) runs after the audit so violations still
+warn. Goldens 30/30 (hole-closure + carve-pocket + re-measured silhouette
+anchors). Preview: proto-t11-u1-illustration-caveat-a0-flow.png.
+Note: hero tail still grazes the gauge strip lower-right (inherited from
+t11); the phase-2 hero prompt keeps bottom-right clear per the no-draw
+contract.

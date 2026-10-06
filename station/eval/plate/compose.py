@@ -9,6 +9,8 @@ Order:
     -> AUDIT hero ink inside the study zones (owner spec: the study
        silhouettes mark where the MAIN IMAGE MUST NOT DRAW; advisory
        warning here, owned by the hero prompt in production)
+    -> SOFT CARVE of the hero beneath each study (feathered paper pocket,
+       heavier on the head — the study's breathing room)
     -> silhouette-cut study pastes (wing / head)
     -> stamp-grid pixels (label-free, beneath the gauge)
     -> Draw: title (centred on the page) -> left column (static | River
@@ -28,12 +30,13 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from .chrome import draw_dual_scale, draw_title, stamp_grid_plan
-from .constants import (BEHAVIOR_BOX, COL_X0, COL_X1, COL_Y0, COL_Y1,
+from .constants import (BEHAVIOR_BOX, CAPTION_Y, CARVE_MARGIN_HEAD,
+                        CARVE_MARGIN_WING, COL_X0, COL_X1, COL_Y0, COL_Y1,
                         CREAM_INK, HEAD_BOX, H, INK_SOFT, STYLES, W,
                         WING_BOX)
 from .fonts import Pen
-from .imaging import (audit_zone_ink, bg_color, flatten_rgba, paint_stamps,
-                      paste_study, wipe)
+from .imaging import (audit_zone_ink, bg_color, carve_zone, flatten_rgba,
+                      paint_stamps, paste_study, wipe)
 from .layout import build_river
 from .text_panels import (FlowWriter, behavior_block, draw_behavior_flow,
                           draw_behavior_static, draw_left_flow,
@@ -56,6 +59,12 @@ def compose(src: Path, profile: dict, species, out: Path, style: str,
     for wn in audit_zone_ink(img, {"wing study": WING_BOX,
                                    "head study": HEAD_BOX}):
         print(f"WARN: {wn}")
+
+    # Soft quiet pockets under the studies (owner 2026-10-06: the background
+    # gets a soft cutout so the studies breathe; heavier margin on the head).
+    # AFTER the audit (violations still surface), BEFORE the pastes.
+    img = carve_zone(img, WING_BOX, CARVE_MARGIN_WING, paper)
+    img = carve_zone(img, HEAD_BOX, CARVE_MARGIN_HEAD, paper)
 
     # --- canvas-mutating pastes (pre-Draw) ----------------------------------
     if wing:
@@ -110,7 +119,7 @@ def compose(src: Path, profile: dict, species, out: Path, style: str,
         zone may sit over hero ink (the audit warns when it does), so the
         lettering flips to cream when the backdrop under it is dark."""
         cx = (box[0] + box[2]) / 2
-        ty = 0.956 * H
+        ty = CAPTION_Y
         tw = d.textlength(text, font=fcap)
         reg = img.crop((int(cx - tw / 2 - 4), int(ty) - 2,
                         int(cx + tw / 2 + 4), int(ty) + 46))

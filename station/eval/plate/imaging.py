@@ -32,7 +32,7 @@ def wipe_rects() -> list[tuple[int, int, int, int]]:
             (int(COL_X0) - 20, int(COL_Y0) - 16,
              int(COL_X1) + 10, int(COL_Y1)),                                     # column
             (int(RULE_X0) - 10, int(0.125 * H), W, H),                           # scale strip
-            (0, int(0.840 * H), W, H)]                                           # bottom row
+            (0, int(0.828 * H), W, H)]                                           # bottom row
 
 
 def wipe(img: Image.Image, paper: tuple[int, int, int],
@@ -71,14 +71,61 @@ def flatten_rgba(img: Image.Image) -> Image.Image:
     return base
 
 
+def _fill_holes(mask: Image.Image) -> Image.Image:
+    """Close BACKGROUND POCKETS ENCLOSED BY SUBJECT INK. Flood-fills the
+    background from the image BORDER; every non-filled zero is interior to
+    the silhouette and becomes subject. Deterministic.
+    Why: distance-from-ground alone punches holes wherever the SUBJECT'S
+    OWN plumage matches the ground tone (the head study's white throat and
+    crown are near-paper; the branch behind showed straight through —
+    owner-reported 2026-10-06). Enclosed regions are by definition subject
+    territory; the pixels keep their original RGB, so closing is seamless."""
+    from collections import deque
+    w, h = mask.size
+    arr = mask.tobytes()
+    vis = bytearray(w * h)
+    dq = deque()
+
+    def seed(i: int) -> None:
+        if arr[i] == 0 and not vis[i]:
+            vis[i] = 1
+            dq.append(i)
+
+    for x in range(w):
+        seed(x)
+        seed((h - 1) * w + x)
+    for y in range(h):
+        o = y * w
+        seed(o)
+        seed(o + w - 1)
+    while dq:
+        i = dq.popleft()
+        y, x = divmod(i, w)  # divmod -> (quotient=row, remainder=col)
+        if x > 0:
+            seed(i - 1)
+        if x < w - 1:
+            seed(i + 1)
+        if y > 0:
+            seed(i - w)
+        if y < h - 1:
+            seed(i + w)
+    if not any(b == 0 and not v for b, v in zip(arr, vis)):
+        return mask
+    out = bytearray(arr)
+    for i in range(w * h):
+        if arr[i] == 0 and not vis[i]:
+            out[i] = 255
+    return Image.frombytes("L", (w, h), bytes(out))
+
+
 def segment_silhouette(img: Image.Image, lo: int = 12, hi: int = 44,
                        grow: int = 5, feather: int = 5) -> Image.Image:
     """Cut the SUBJECT of a study from its ground along its ink silhouette
     (owner spec 2026-10-06: studies blend in via their silhouette).
-    Ground = the image's own border median (adaptive per image); alpha
-    ramps linearly in max-channel distance-from-ground between `lo` and
-    `hi`, then a slight grow (catch soft edges) and feather. Deterministic;
-    returns the RGBA crop at the silhouette bounding box. Raises if no
+    Ground = the image's own border median (adaptive per image). Pipeline
+    (all deterministic): binary at `lo` -> CLOSE ENCLOSED HOLES (interior
+    near-plumage stays subject) -> grow (catch soft edges) -> feather.
+    Returns the RGBA crop at the silhouette bounding box. Raises if no
     subject distinguishes itself from the ground."""
     rgb = img.convert("RGB")
     paper = bg_color(rgb)
@@ -86,9 +133,8 @@ def segment_silhouette(img: Image.Image, lo: int = 12, hi: int = 44,
     dc = [ImageChops.difference(rgb.split()[i], solid.split()[i])
           for i in range(3)]
     dist = ImageChops.lighter(ImageChops.lighter(dc[0], dc[1]), dc[2])
-    span = max(1, hi - lo)
-    a = dist.point(lambda v: 0 if v <= lo
-                   else (255 if v >= hi else (v - lo) * 255 // span))
+    a = dist.point(lambda v: 255 if v > lo else 0)
+    a = _fill_holes(a)
     if grow > 0:
         a = a.filter(ImageFilter.MaxFilter(grow if grow % 2 else grow + 1))
     if feather > 0:
@@ -163,6 +209,29 @@ def brush_stamp(img: Image.Image, cx: int, cy: int, size: int, name: str,
     col = col.rotate(rot, resample=Image.BICUBIC, expand=False)
     mask = mask.rotate(rot, resample=Image.BILINEAR, expand=False)
     img.paste(col, (int(cx) - bw // 2, int(cy) - bw // 2), mask)
+
+
+def carve_zone(img: Image.Image, box, margin: int,
+               paper: tuple[int, int, int], strength: float = 0.86,
+               feather: int = 48) -> Image.Image:
+    """SOFT QUIET POCKET in the hero beneath a study (owner spec 2026-10-06:
+    'the image in the background ... a soft cutout of some kind, more space
+    around the head'). A feathered ellipse over the box inflated by
+    `margin` is composited toward the plate's paper tone at `strength` —
+    enough to clear competing ink (trunks, legs) for the study to breathe,
+    while the falloff + residual tone keep it organic rather than a hard
+    white box. Runs AFTER the audit (so contract violations still surface)
+    and BEFORE the study paste. Deterministic."""
+    x0, y0, x1, y1 = (int(v) for v in box)
+    rx0 = max(0, x0 - margin)
+    ry0 = max(0, y0 - margin)
+    rx1 = min(img.width, x1 + margin)
+    ry1 = min(img.height, y1 + margin)
+    mask = Image.new("L", img.size, 0)
+    ImageDraw.Draw(mask).ellipse([rx0, ry0, rx1, ry1], fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(feather))
+    mask = mask.point(lambda v: int(v * strength))
+    return Image.composite(Image.new("RGB", img.size, paper), img, mask)
 
 
 def audit_zone_ink(img: Image.Image, boxes: dict) -> list[str]:

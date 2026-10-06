@@ -497,3 +497,26 @@ mechanism, all species-neutral (D-024):
 Consequence: the `station/eval/plate/` package shape (constants / fonts /
 layout / imaging / chrome / text_panels / reword / compose) IS the phase-3
 production promotion shape (`plate_compose.py`), not throwaway scaffolding.
+
+### D-026 · Wave 5.3 — owner adjudications + study-zone repairs (2026-10-06)
+- **Caveat (variable-weight hand script) is the face of record** for plate
+  lettering (owner's pick from the caveat/kalam pair shown in the W5.2
+  preview).
+- **Studies must "use the available space"** (owner: "much too small"):
+  bottom band grown to y 0.830-0.958 H — the subjects were height-clamped
+  at the old 260 px band; horizontal placements kept verbatim (owner:
+  "placements are right"). Left-column floor rises with the band (0.826 H);
+  `fit_pen` absorbs the rest for denser profiles (D-024).
+- **Silhouette cutout gains interior HOLE-FILLING** (background flood-filled
+  from the image border; enclosed ground-tone regions stay subject). Fixes
+  the owner-reported erosion where the head study's white throat/crown —
+  legitimately near-paper-tone — was punched out as ground and the hero's
+  branch showed through.
+- **Soft hero-carve beneath the studies** (`carve_zone`: feathered elliptical
+  pocket composited 86% toward plate paper; margins 26 px wing / 44 px head
+  — "more space around the head"): the breathing-room pocket that is the
+  compose-level embodiment of "the silhouette marks where the main image
+  must not draw", until the phase-2 hero prompt owns the exclusion. Runs
+  AFTER the zone audit so contract violations still surface.
+Goldens: 30/30 (new: hole-closure, carve-pocket, re-anchored silhouette
+profiler measured from real pixels).

@@ -26,12 +26,23 @@ PAPER_BASE = (250, 247, 240)  # deterministic ground for RGBA heroes
 # so they blend in; palette stamps are label-free, 2-3 rows UNDER the gauge.
 TITLE_MID = 0.5 * W                              # title centred on the page
 COL_X0, COL_X1 = 0.025 * W, 0.410 * W            # left text column
-COL_Y0, COL_Y1 = 0.140 * H, 0.846 * H
+COL_Y0, COL_Y1 = 0.140 * H, 0.826 * H            # (floor raised for the
+                                                 #  wave-5.3 taller study band)
 BEHAVIOR_BOX = (0.475 * W, 0.130 * H, 0.815 * W, 0.560 * H)  # top-right flow
 RULE_X0 = 0.830 * W                              # scale strip starts x 0.830
-# Bottom studies: ~31% width each, ~66% combined (owner spec).
-WING_BOX = (0.028 * W, 0.842 * H, 0.340 * W, 0.952 * H)
-HEAD_BOX = (0.358 * W, 0.842 * H, 0.670 * W, 0.952 * H)
+# Bottom studies (wave-5.3, owner: "much too small — use the available
+# space"): same horizontal placements, band grown to y 0.830-0.958 (the
+# subjects were height-clamped at the old 260 px band). ~66% combined.
+WING_BOX = (0.026 * W, 0.830 * H, 0.342 * W, 0.958 * H)
+HEAD_BOX = (0.356 * W, 0.830 * H, 0.672 * W, 0.958 * H)
+CAPTION_Y = 0.962 * H                            # study captions
+# Soft hero carve under the studies (owner: "a soft cutout of some kind ...
+# more space around the head"): quiet paper pocket, feathered, so the
+# study breathes; compose-level embodiment of the no-draw contract.
+CARVE_MARGIN_WING = 26
+CARVE_MARGIN_HEAD = 44
+CARVE_STRENGTH = 0.86
+CARVE_FEATHER = 48
 # Palette stamp grid (label-free), below the gauge, 2 cols / 2-3 rows.
 STAMP_ZONE = (0.835 * W, 0.818 * H, 0.985 * W, 0.975 * H)
 STAMP_COLS = 2
