@@ -1,0 +1,6 @@
+BACKEND: local-stack plate
+SUMMARY: model=sensenova-infographic size=1200x1600 steps=50 prompt_chars=6570 correction=no
+
+STATUS: 500
+RESPONSE:
+{"src": "llama-swap", "error": {"message": "unspecific error: group: model unloaded", "type": "server_error", "param": null, "code": "internal_error"}}

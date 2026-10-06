@@ -76,13 +76,41 @@ true`.** Result (240 s):
 
 Artifact: `artifacts/t7-u1-plate-corrected.png`.
 
-## Wave 3 — (pending) fair infographic comparison + autonomous loop
+## Wave 3 — infographic@50 + autonomous correction loop (2026-10-06)
 
-`run_loop_demo.py`: t8 = infographic at 50 steps (t6 ran on the fast-8 path
-only); then the AUTONOMOUS loop on t7: `review_plate(t7)` → its own
-`correction_findings` → `generate_plate`(edit) = t9 → `review_plate(t9)`.
-Records the score delta between correction attempts. Results to be appended
-here with `artifacts/loop-demo.json`.
+Autonomous loop (all via the vendored `LocalStackBackend`, no hand-written
+instructions — the edit prompt IS the reviewer's own `correction_findings`):
+
+| Attempt | Path | S | A | T | C | Cor. | Elapsed (img jobs) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| t4 | fast-8 generation | 2 | 3 | 1 | 3 | 10 | 415 s |
+| t7 | edit #1 (hand-written instr.) | 4 | 4 | 1 | 4 | 7 | 240 s |
+| t9 | edit #2 (reviewer's findings) | 4 | 4 | 1 | 3 | 9 | 101 s (warm) |
+
+Reviews: 97 s / 53 s (chat cards). Scoreboards in
+`artifacts/review-t{4,7,9}-parsed.json`, `artifacts/loop-demo.json`.
+
+Reading:
+- **Biology converges.** Anatomy/species climbed 2→3→4 on the reviewer's own
+  findings (face wash, head-inset red band, bill proportion acted on);
+  t9 even gained the "Picidae" family label unprompted.
+- **Ink does not.** `text_accuracy` is 1 on every attempt; fine-grain text
+  reshuffles rather than converges (t9: habitat perfect, Hairy-woodpecker
+  bullet perfect, one bullet rotted to "Theminty biöd…", ruler tick values
+  regressed to "125 cm (≈6 cm)"). Correction lists grew 7→9 — whack-a-mole.
+- The deterministic gate (all scores ≥4, including text) is therefore
+  impassable by pure iteration → owner decision pending: hybrid
+  deterministic text compositing (recommended) vs staying generative.
+
+Operational note: an image request racing a llama-swap model swap returns
+`HTTP 500 {"src":"llama-swap","error":{"message":"unspecific error: group:
+model unloaded"}}` (hit live during t8 prep) — joins the 404 redeploy
+windows (OF-L3) as a transient the backend must retry.
+
+t8 (infographic at 50 steps — fair-recipe check after t6 ran fast-8):
+*pending*; `run_loop_demo.py` bug note: first run crashed on a
+double-`chat_model` kwarg before firing, t8 solo re-run with swap-conflict
+retry is in flight.
 
 ## Provisional engine recommendation (superseded by owner adjudication)
 

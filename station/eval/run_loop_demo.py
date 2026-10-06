@@ -91,7 +91,7 @@ def main() -> None:
     # (a) infographic at 50 steps — the fair comparison.
     try:
         t0 = time.time()
-        make(chat_model="Qwen3.8", image_model="sensenova-infographic",
+        make(image_model="sensenova-infographic",
              image_steps=50).generate_plate(
                 species(), profile(), references(), [],
                 ART / "t8-infographic-plate-50.png",

@@ -1,0 +1,35 @@
+{
+ "passed": false,
+ "location_free": true,
+ "species_accuracy": 4,
+ "anatomy_accuracy": 4,
+ "text_accuracy": 1,
+ "composition_quality": 3,
+ "findings": [
+  "Primary specimen correctly identified as a male Downy Woodpecker: jet-black cap and nape band, crimson-red nape patch, clean white face and underparts, short stubby black bill proportionally shorter than the head, boldly scalloped black-and-white barred mantle/back, and long squared tail — all consistent with the reference field photos (Images 2–3) and allowed sources.",
+  "Single complete primary specimen with one head, one eye, one intact bill, a near-side barred wing plus a naturally occluded far-side wing, gripping feet/claws on the perch, and one tail; the detached horizontal wing-study and the front-facing open-gape head-study at lower left are legitimate supplementary anatomy panels, not duplicate birds.",
+  "No maps, coordinates, ZIP codes, place names, or local-observation details are present; the plate is location-free."
+ ],
+ "correction_findings": [
+  "Measurement 'Length' line reads '5 5-6 lin (≈14-15 cm)': the leading stray '5' and the unit string 'lin' are material errors. Replace with '5.5-6 in (≈14-15 cm)'.",
+  "The 'Wingspan.' line is fully garbled ('7 5-4<^>f6ss .-+ 9-22 cm)'). Replace the corrupted span with '7.5-8.5 in (≈19-22 cm)' so the value and units match the published range.",
+  "HABITAT paragraph contains corrupted tokens after 'excavate': 'insect.>prey also rum falio;- rages in yeeiluces and under foord together yea-rourid.' Replace this whole fragment with 'insect prey; also forages in crevices and under bark. Pairs form and feed together year-round.'",
+  "FIELD MARKS bullet 1 misspells 'woodpecker' as 'wodopecer'; replace with 'woodpecker'.",
+  "FIELD MARKS bullet 2 tail is illegible: 'tienosher tha.neth nth dairy the head'. Replace with 'shorter than the head' (full bullet: 'Short, stubby black bill noticeably shorter than the head').",
+  "FIELD MARKS bullet 3 is nonsensical gibberish ('Theminty biod. plary·and woutbed barred back and under barke') and does not correspond to any valid field mark; remove this bullet entirely (do not leave a placeholder).",
+  "FIELD MARKS bullet 5 merges/corrupts two marks: 'Clean bear a × nanlpton-in reuphon the a nape thate (crown óf the arar = female rares lacks this mark.' Split into the two intended statements: 'Clean pure-white underparts with no streaking.' and 'Male bears a small crimson-red patch on the nape; female lacks this mark.'",
+  "FIELD MARKS bullet 6 misspells 'conspicuous' as 'conspiious'; replace with 'conspicuous'.",
+  "Right-hand BODY LENGTH ruler is internally inconsistent and contradicts its own header (header states 5.5-6 in / ≈14-15 cm): the top tick reads '14-5 cm (5-6 in)', an interior tick reads '125 cm (≈6 cm)' (impossible for a 14-15 cm bird), another reads '10 cm (~5 cm)', and the base reads '0'. Reset the vertical scale so values increase monotonically from '0' at the bottom to '~15 cm (5.5-6 in)' at the top, make the terminal labels agree with the header, and delete the spurious '125 cm (≈6 cm)' and '10 cm (~5 cm)' markers (leave interior subdivisions unlabeled)."
+ ],
+ "verification_sources": [
+  {
+   "title": "Downy Woodpecker – At a Glance & Field Marks (Adult)",
+   "url": "https://www.allaboutbirds.org/guide/Downy_Woodpecker/adult/"
+  },
+  {
+   "title": "Downy Woodpecker Species Account (identification, size, range)",
+   "url": "https://www.audubon.org/birds/identify/downy-woodpecker"
+  }
+ ],
+ "profile_conflicts": []
+}
