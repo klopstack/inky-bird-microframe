@@ -1,0 +1,244 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  core-quality:
+    name: Core quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Install actionlint
+        env:
+          ACTIONLINT_VERSION: "1.7.12"
+          ACTIONLINT_SHA256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+        run: |
+          set -euo pipefail
+          archive="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSLO "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${archive}"
+          printf '%s  %s\n' "$ACTIONLINT_SHA256" "$archive" | sha256sum -c -
+          tar -xzf "$archive" actionlint
+
+      - name: Install ShellCheck
+        env:
+          SHELLCHECK_VERSION: "0.11.0"
+          SHELLCHECK_SHA256: "b7af85e41cc99489dcc21d66c6d5f3685138f06d34651e6d34b42ec6d54fe6f6"
+        run: |
+          set -euo pipefail
+          archive="shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.gz"
+          curl -fsSLO "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/${archive}"
+          printf '%s  %s\n' "$SHELLCHECK_SHA256" "$archive" | sha256sum -c -
+          tar -xzf "$archive"
+          echo "${PWD}/shellcheck-v${SHELLCHECK_VERSION}" >> "$GITHUB_PATH"
+
+      - name: Validate workflows and deployment scripts
+        run: |
+          set -euo pipefail
+          ./actionlint -color
+          shellcheck deploy/*.sh
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.11"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+        with:
+          enable-cache: "false"
+
+      - name: Install dependencies
+        run: uv sync --extra dev --locked
+
+      - name: Validate public catalog
+        run: uv run inky-bird-frame catalog validate --catalog catalog
+
+      - name: Enforce add-only catalog contributions
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          base_directory="$(mktemp -d)"
+          trap 'rm -rf "$base_directory"' EXIT
+          git archive "$BASE_SHA" catalog | tar -x -C "$base_directory"
+          uv run inky-bird-frame catalog validate \
+            --catalog catalog \
+            --base-catalog "$base_directory/catalog"
+
+      - name: Enforce workflow action pinning
+        run: uv run python .github/scripts/check_workflow_pinning.py .github/workflows
+
+      - name: Ruff format check
+        run: uv run ruff format --check .
+
+      - name: Ruff lint
+        run: uv run ruff check .
+
+      - name: MyPy
+        run: uv run mypy
+
+      - name: Pytest
+        run: uv run pytest
+
+      - name: Validate Compose configuration
+        run: |
+          set -euo pipefail
+          env_file="$(mktemp)"
+          compose_json="$(mktemp)"
+          build_json="$(mktemp)"
+          trap 'rm -f "$env_file" "$compose_json" "$build_json"' EXIT
+          printf '%s\n' 'SECRET_BOUNDARY_SENTINEL=present' > "$env_file"
+          INKY_BIRD_ENV="$env_file" docker compose config --format json > "$compose_json"
+          INKY_BIRD_ENV="$env_file" docker compose \
+            -f compose.yaml -f compose.build.yaml config \
+            --no-path-resolution --format json > "$build_json"
+          jq -e '
+            .services.scheduler.environment.SECRET_BOUNDARY_SENTINEL == "present"
+            and (.services.controller.environment.SECRET_BOUNDARY_SENTINEL == null)
+            and (.services.bootstrap.environment.SECRET_BOUNDARY_SENTINEL == null)
+            and (.services["config-sync"].environment.SECRET_BOUNDARY_SENTINEL == "present")
+            and ([.services[] | .image] | all(. == "ghcr.io/veteranbv/inky-bird-frame:latest"))
+            and ([.services[] | .build] | all(. == null))
+            and (.services.scheduler.security_opt | index("seccomp=unconfined") != null)
+            and (.services.scheduler.security_opt | index("apparmor=unconfined") != null)
+            and (.services.scheduler.security_opt | index("no-new-privileges:true") != null)
+            and (.services.scheduler.cap_drop == ["ALL"])
+            and (.services.scheduler.cap_add == null)
+            and (.services["config-sync"].cap_drop == ["ALL"])
+            and (.services["config-sync"].cap_add == ["CHOWN", "DAC_OVERRIDE"])
+            and (.services["config-sync"].user == "0:0")
+            and (.services["config-sync"].security_opt
+              | index("no-new-privileges:true") != null)
+            and (.services["config-sync"].network_mode == "none")
+            and (.services["config-sync"].read_only == true)
+            and (([.services["config-sync"].volumes[]
+              | select(.target == "/run/inky/config.toml")]) as $mounts
+              | ($mounts | length) == 1
+                and $mounts[0].bind.selinux == "Z")
+            and (.services.controller.security_opt | index("seccomp=unconfined") == null)
+            and (.services.controller.security_opt | index("apparmor=unconfined") == null)
+            and (.services.bootstrap.security_opt | index("seccomp=unconfined") == null)
+            and (.services.bootstrap.security_opt | index("apparmor=unconfined") == null)
+          ' "$compose_json"
+          jq -e '
+            [.services[]]
+            | all(.build.context == "." and .build.target == "runtime" and .pull_policy == "build")
+          ' "$build_json"
+
+      - name: Build controller container
+        run: |
+          sudo install -m 0644 deploy/apparmor/inky-bird-frame-codex /etc/apparmor.d/inky-bird-frame-codex
+          sudo apparmor_parser -r /etc/apparmor.d/inky-bird-frame-codex
+          if [[ -r /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]]; then
+            test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = "1"
+          fi
+          docker build --tag inky-bird-frame:ci .
+
+      - name: Smoke-test controller container
+        run: |
+          set -euo pipefail
+          compose_project="inky-bird-frame-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          config_source="$(mktemp)"
+          cleanup() {
+            INKY_BIRD_IMAGE=inky-bird-frame:ci INKY_BIRD_CONFIG="$config_source" \
+              docker compose -p "$compose_project" down --volumes --remove-orphans || true
+            rm -f "$config_source"
+          }
+          trap cleanup EXIT
+          cp config.example.toml "$config_source"
+          chmod 600 "$config_source"
+          test "$(stat -c %u "$config_source")" != "10001"
+          docker run --rm inky-bird-frame:ci --help
+          docker run --rm inky-bird-frame:ci --version
+          docker run --rm --entrypoint codex inky-bird-frame:ci --version
+          run_sandbox() {
+            docker run --rm --read-only --cap-drop ALL \
+              --security-opt no-new-privileges:true \
+              --security-opt seccomp=unconfined \
+              --security-opt apparmor=unconfined \
+              --pids-limit 256 \
+              --tmpfs /tmp:size=256m,mode=1777 \
+              --tmpfs /data:uid=10001,gid=10001 \
+              --tmpfs /home/inky/.codex:uid=10001,gid=10001 \
+              --entrypoint codex inky-bird-frame:ci sandbox -- "$@"
+          }
+          run_sandbox /bin/true
+          if run_sandbox python -c \
+            "import socket; socket.create_connection(('1.1.1.1', 443), timeout=1)"; then
+            echo "Codex sandbox unexpectedly allowed network access" >&2
+            exit 1
+          fi
+          docker run --rm --entrypoint gh inky-bird-frame:ci --version
+          docker run --rm --entrypoint test inky-bird-frame:ci \
+            -s /usr/share/licenses/inky-bird-frame/third-party/codex/LICENSE
+          docker run --rm --entrypoint test inky-bird-frame:ci \
+            -s /usr/share/licenses/inky-bird-frame/third-party/codex/NOTICE
+          docker run --rm --entrypoint test inky-bird-frame:ci \
+            -s /usr/share/licenses/inky-bird-frame/third-party/github-cli/LICENSE
+          docker run --rm --entrypoint test inky-bird-frame:ci \
+            -s /usr/share/licenses/inky-bird-frame/THIRD_PARTY_NOTICES.md
+          docker run --rm inky-bird-frame:ci catalog validate --catalog /app/catalog
+          INKY_BIRD_IMAGE=inky-bird-frame:ci INKY_BIRD_CONFIG="$config_source" \
+            docker compose -p "$compose_project" run --rm --no-deps config-sync
+          INKY_BIRD_IMAGE=inky-bird-frame:ci INKY_BIRD_CONFIG="$config_source" \
+            docker compose -p "$compose_project" run --rm --no-deps \
+            --entrypoint python scheduler -c \
+            "from pathlib import Path; import stat; from inky_bird_frame.config import load_config; path = Path('/data/config.toml'); metadata = path.stat(); assert metadata.st_uid == 10001; assert metadata.st_gid == 10001; assert stat.S_IMODE(metadata.st_mode) == 0o600; config = load_config(path); assert config.controller.workspace_dir == Path('/data/workspace'); assert config.controller.workspace_dir.is_dir()"
+
+  python-compatibility:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version:
+          - "3.12"
+          - "3.13"
+          - "3.14"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+        with:
+          enable-cache: "false"
+
+      - name: Install dependencies
+        run: uv sync --extra dev --locked
+
+      - name: Run tests
+        run: uv run pytest
+
+  quality:
+    name: quality
+    if: always()
+    needs:
+      - core-quality
+      - python-compatibility
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every quality job
+        env:
+          CORE_RESULT: ${{ needs.core-quality.result }}
+          COMPATIBILITY_RESULT: ${{ needs.python-compatibility.result }}
+        run: |
+          test "$CORE_RESULT" = "success"
+          test "$COMPATIBILITY_RESULT" = "success"

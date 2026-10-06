@@ -1,0 +1,186 @@
+[discovery]
+# Select one or more providers explicitly. iNaturalist needs no credentials, eBird provides
+# nearby public sightings, eBird Archive imports your private personal history, BirdWeather
+# and self-hosted BirdNET-Go provide acoustic station detections, BirdNET Analyzer imports
+# private CSV history, and authorized Bird Buddy accounts provide read-only feeder postcards.
+# See docs/discovery.md.
+sources = ["inaturalist"]
+# Choose exactly one location form for iNaturalist or eBird. The legacy five-digit US
+# zip_code remains the no-key path. For any country, use latitude/longitude directly,
+# or use postal_code + country_code with a private Geoapify key. See docs/discovery.md.
+zip_code = "12345"
+# latitude = 0.0
+# longitude = 0.0
+# postal_code = "YOUR_POSTAL_CODE"
+# country_code = "XX"
+# geoapify_api_key = "YOUR_PRIVATE_GEOAPIFY_API_KEY"
+# geoapify_api_key_env = "GEOAPIFY_API_KEY"
+# Eight kilometers is approximately five miles: local enough to feel relevant while
+# usually covering enough observations for variety. Increase it in sparsely observed areas.
+radius_km = 8
+# This caps the observation result set, not generation work per cycle. Fifty avoids
+# truncating typical local results while keeping the active catalog intentionally bounded.
+species_limit = 50
+# Thirty days balances seasonal relevance with coverage. Shorter windows can be sparse;
+# last-year and all-time are better suited to one-time catalog seeding.
+window = "last-30-days"
+# Any selection containing eBird supports the first three windows, with a maximum 50 km
+# radius. Keep a real key only in this private mode-0600 file, or name an injected variable.
+# ebird_api_key = "YOUR_PERSONAL_EBIRD_API_KEY"
+# ebird_api_key_env = "EBIRD_API_KEY"
+# Any selection containing BirdWeather accepts at most 100 species. This token authenticates one station and
+# belongs only in this private file or an injected environment variable.
+# birdweather_token = "YOUR_BIRDWEATHER_STATION_TOKEN"
+# birdweather_token_env = "BIRDWEATHER_TOKEN"
+# Bird Buddy credentials never belong in this file. Obtain permission from Bird Buddy, add
+# "birdbuddy" to sources, then run `inky-bird-frame birdbuddy login --config config.toml`.
+# Manually added app sightings are account-level and may not belong to the selected feeder's
+# location, so they are excluded unless the operator explicitly accepts that provenance.
+birdbuddy_include_manual_sightings = false
+# A self-hosted BirdNET-Go server needs only its local base URL. Inky reads the documented
+# species-summary endpoint and never downloads audio or changes detector configuration.
+# birdnet_go_url = "http://birdnet-go.local:8080"
+
+[controller]
+# Keep Codex's writable workspace separate from configuration, catalog, and state.
+workspace_dir = "workspace"
+catalog_dir = "catalog"
+state_dir = "var/controller"
+# Use an absolute path when a service manager does not inherit your shell PATH.
+codex_path = "codex"
+# Optional: pin profile research, image generation, and review to a tested Codex
+# model instead of inheriting the machine-wide Codex default.
+# codex_model = "gpt-5.6-sol"
+bind_host = "0.0.0.0"
+port = 8793
+# Cross-origin browser access is disabled by default. List the exact HTTP or HTTPS origins
+# of trusted browser applications that need the active catalog and its portrait/display PNGs.
+# Use ASCII hostnames or canonical IP addresses. Internationalized names, punycode,
+# wildcards, credentials, paths, queries, and fragments are rejected.
+# cors_allowed_origins = ["https://frame.example.test"]
+# Cross-origin framing of the featured plate is a separate permission. Content Security
+# Policy does not reliably match IP address sources, so these origins must use DNS hostnames.
+# Underscores and trailing dots are also rejected.
+# embed_allowed_origins = ["https://home.example.test"]
+references_per_species = 4
+generations_per_cycle = 1
+# Failed visual reviews are regenerated with their findings as corrective input.
+max_generation_attempts = 3
+# A deferred species does not consume the success quota. This separate cap limits
+# how many species a cycle may inspect while looking for work that can proceed.
+max_species_attempts_per_cycle = 5
+retry_initial_minutes = 30
+retry_max_minutes = 1440
+# Licensed photos can appear later, so an insufficient set is deferred, not failed forever.
+insufficient_references_retry_minutes = 10080
+
+[research]
+# Successful profiles are cached by taxon, so retries of the artwork do not research the
+# species again. Five searches/day matches the default four generation cycles/day with room
+# for one recovery. Raise it deliberately when generation_minutes is reduced or after seeding.
+enabled = true
+max_searches_per_day = 5
+# Two allows one normal profile attempt and one bounded conflict refresh for the same species.
+max_searches_per_species = 2
+allowed_domains = [
+    "allaboutbirds.org",
+    "audubon.org",
+    "birdsoftheworld.org",
+    "ebird.org",
+    "iucnredlist.org",
+    "nationalzoo.si.edu",
+    "animaldiversity.org",
+    "wikipedia.org",
+]
+
+[display_node]
+controller_url = "http://controller.example:8793"
+state_dir = "var/display-node"
+# shuffle_bag is recommended: it visits every active bird once before refill and admits new
+# birds immediately. sequential is stable order; shuffle refills before admitting additions;
+# weighted favors frequently observed birds.
+rotation_mode = "shuffle_bag"
+# When a detection provider is configured, show the newest detection once before resuming
+# rotation. Disable this to make every display update follow rotation_mode exclusively.
+prioritize_latest_detection = true
+
+[public_catalog]
+# The trusted controller opens and owner-merges catalog-only PRs in this repository.
+# Publishing is independent of generation and never delays the display.
+enabled = false
+# Clone this project repository into a writable controller-only checkout.
+# checkout_dir = "var/source-repository"
+# repository = "owner/inky-bird-frame"
+gh_path = "gh"
+remote = "origin"
+base_branch = "main"
+# Git commit identity only; authentication belongs in the checkout's Git configuration.
+commit_name = "Inky Bird Frame Catalog"
+commit_email = "inky-bird-frame@users.noreply.github.com"
+
+[schedule]
+refresh_minutes = 15
+# Generation can consume substantial Codex usage. Start conservatively.
+generation_minutes = 360
+rotation_minutes = 30
+rotation_jitter_seconds = 0
+display_startup_delay_seconds = 120
+catalog_publish_minutes = 5
+
+[notifications]
+# Apprise runs inside this application. No Apprise server or account is required.
+enabled = false
+degradation_failure_threshold = 3
+degradation_window_minutes = 30
+cooldown_minutes = 360
+delivery_retry_minutes = 5
+max_delivery_attempts = 20
+
+# Keep real service URLs only in your private config.toml. Choose url or url_env, not both.
+# Events: discovery, generation_approved, terminal_error, degraded, recovered,
+# publication_error, publication_recovered, display_stale, display_recovered.
+
+# [[notifications.destinations]]
+# name = "pushover"
+# url = "pover://USER_KEY@APP_TOKEN"
+# events = ["discovery", "generation_approved", "terminal_error", "degraded", "recovered"]
+
+# [[notifications.destinations]]
+# name = "discord"
+# url = "discord://WEBHOOK_ID/WEBHOOK_TOKEN"
+# events = ["generation_approved", "terminal_error"]
+
+# [[notifications.destinations]]
+# name = "ntfy-cloud"
+# url = "ntfy://PRIVATE_TOPIC"
+# events = ["terminal_error", "degraded", "recovered"]
+
+# [[notifications.destinations]]
+# name = "ntfy-self-hosted"
+# url = "ntfys://ntfy.example.com/PRIVATE_TOPIC"
+# events = ["terminal_error", "degraded", "recovered"]
+
+# [[notifications.destinations]]
+# name = "gotify"
+# url = "gotifys://gotify.example.com/APP_TOKEN"
+# events = ["terminal_error", "degraded", "recovered"]
+
+# [[notifications.destinations]]
+# name = "slack"
+# url = "slack://TOKEN_A/TOKEN_B/TOKEN_C"
+# events = ["generation_approved", "terminal_error"]
+
+# [[notifications.destinations]]
+# name = "email"
+# url = "mailtos://USER:PASSWORD@mail.example.com/recipient@example.com"
+# events = ["terminal_error", "degraded", "recovered"]
+
+# [[notifications.destinations]]
+# name = "home-assistant"
+# url = "hassios://homeassistant.example.com/LONG_LIVED_ACCESS_TOKEN"
+# events = ["discovery", "generation_approved", "terminal_error"]
+
+# [[notifications.destinations]]
+# name = "webhook"
+# url = "jsons://webhook.example.com/inky-bird-frame"
+# events = ["terminal_error"]

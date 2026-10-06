@@ -1,0 +1,100 @@
+# station/deploy/config.toml — controller configuration for birdie.local
+#
+# Derived from the upstream config.example.toml (station/controller/config.example.toml
+# @ 15eefcc2). Values chosen for this station; every non-default carries a note.
+# Secrets never live here (repo policy) — sibling controller.env, mode 0600.
+#
+# The upstream systemd installer reads this file from
+#   ~/.config/inky-bird-frame/config.toml
+# (INKY_BIRD_CONFIG_PATH overrides) — see INSTALL.md.
+
+[discovery]
+# D-021: the acoustic station (BirdNET-Go) is authoritative for detections.
+# Its species-summary endpoint was verified live against the upstream parser
+# 2026-10-04 (station/STATION.md). No credential required for this source.
+sources = ["birdnet-go"]
+birdnet_go_url = "http://birdie.local"
+# Co-located: BirdNET-Go and the controller run on the same Pi 4B, so the
+# local name suffices (trustworthiness: plain HTTP on the trusted LAN, per
+# the upstream network requirements — never internet-exposed).
+#
+# Optional extras (off by deliberate choice; each has its own requirements —
+# see upstream config.example.toml [discovery]):
+#   sources += "inaturalist"  -> also sets a location (zip_code or lat/lon)
+
+radius_km = 8
+species_limit = 50
+window = "last-30-days"
+
+[controller]
+workspace_dir = "workspace"
+catalog_dir = "catalog"
+state_dir = "var/controller"
+# Upstream Codex-CLI plumbing, kept only because the vendored tree at 15eefcc2
+# requires the keys to parse. Patch ② (D-023) swaps these for
+# backend = "local" + a [local_stack] section talking to llama-swap on
+# monster; nothing is generated against the Codex path until then.
+codex_path = "codex"
+bind_host = "0.0.0.0"
+port = 8793
+references_per_species = 4
+generations_per_cycle = 1
+max_generation_attempts = 3
+max_species_attempts_per_cycle = 5
+retry_initial_minutes = 30
+retry_max_minutes = 1440
+insufficient_references_retry_minutes = 10080
+
+[research]
+enabled = true
+max_searches_per_day = 5
+max_searches_per_species = 2
+# Kept verbatim from the upstream example — the same allowlist the eval runs
+# used (station/eval/run_profile_local.py asserts against it).
+allowed_domains = [
+    "allaboutbirds.org",
+    "audubon.org",
+    "birdsoftheworld.org",
+    "ebird.org",
+    "iucnredlist.org",
+    "nationalzoo.si.edu",
+    "animaldiversity.org",
+    "wikipedia.org",
+]
+
+[display_node]
+# Folded-in display node (patch ③, D-018): same-machine, so loopback.
+controller_url = "http://127.0.0.1:8793"
+state_dir = "var/display-node"
+rotation_mode = "shuffle_bag"
+prioritize_latest_detection = true
+
+[public_catalog]
+# Off: publishing means owning PR merges into the upstream repository.
+enabled = false
+gh_path = "gh"
+remote = "origin"
+base_branch = "main"
+commit_name = "Inky Bird Frame Catalog"
+commit_email = "inky-bird-frame@users.noreply.github.com"
+
+[schedule]
+refresh_minutes = 15
+# Conservative upstream default; hourly. Tighten deliberately once the local
+# backend (D-023) proves the generation cycle end-to-end.
+generation_minutes = 360
+rotation_minutes = 30
+rotation_jitter_seconds = 0
+display_startup_delay_seconds = 120
+catalog_publish_minutes = 5
+
+[notifications]
+# Wired later via controller.env (Apprise URL). Events: discovery,
+# generation_approved, terminal_error, degraded, recovered,
+# publication_error, publication_recovered, display_stale, display_recovered.
+enabled = false
+degradation_failure_threshold = 3
+degradation_window_minutes = 30
+cooldown_minutes = 360
+delivery_retry_minutes = 5
+max_delivery_attempts = 20
