@@ -123,20 +123,6 @@ def test_segment_closes_interior_ground_tone_holes():
     assert ac[2, 2] < 60                          # corner: true background
 
 
-def test_carve_zone_soft_quiet_pocket():
-    from plate.imaging import carve_zone
-    hero = Image.new("RGB", (400, 300), (250, 247, 240))
-    ImageDraw.Draw(hero).rectangle([80, 40, 320, 285], fill=(90, 70, 50))
-    out = carve_zone(hero, (100, 60, 300, 240), 20, (250, 247, 240))
-    po = out.load()
-    # Anchors measured 2026-10-06 (trunk 210, paper 737, pocket 86%):
-    center = sum(po[200, 150])   # core: washed toward paper, not pure
-    assert 550 < center < 737
-    # soft ramp toward the core (measured 440 / 588 / 640)
-    assert 350 < sum(po[200, 50]) < sum(po[200, 100]) < center
-    assert sum(po[390, 10]) == 737   # far corner: hero completely untouched
-
-
 def test_brush_stamp_deterministic_pixels():
     outs = []
     for _ in range(2):

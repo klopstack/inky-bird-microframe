@@ -14,14 +14,22 @@ from .constants import H, PAPER_BASE, W, WING_BOX  # noqa: F401  (re-export conv
 
 
 def bg_color(img: Image.Image) -> tuple[int, int, int]:
-    """Median of the border ring: the model's paper tone, adaptively."""
+    """Dominant GROUND tone of the border ring, taken from its BRIGHT
+    CLUSTER (the true paper). A plain border median is dragged down by
+    edge vignette/shadow, which makes segmentation read the whole darkening
+    gradient as subject — a card-like halo behind the study (repair,
+    wave 5.4). Falls back to the plain median when no bright cluster exists
+    (e.g. a dark subject runs to the border)."""
     ring, px = [], img.load()
     for x in range(0, img.width, 8):
         ring.append(px[x, 2]); ring.append(px[x, img.height - 2])
     for y in range(0, img.height, 8):
         ring.append(px[2, y]); ring.append(px[img.width - 2, y])
-    ring.sort(key=lambda c: sum(c))
-    med = ring[len(ring) // 2]
+    top = max(map(sum, ring))
+    cluster = [c for c in ring if top - sum(c) <= 24]
+    pool = cluster if len(cluster) >= max(4, len(ring) // 10) else ring
+    pool.sort(key=lambda c: sum(c))
+    med = pool[len(pool) // 2]
     return (med[0], med[1], med[2])
 
 
@@ -32,7 +40,7 @@ def wipe_rects() -> list[tuple[int, int, int, int]]:
             (int(COL_X0) - 20, int(COL_Y0) - 16,
              int(COL_X1) + 10, int(COL_Y1)),                                     # column
             (int(RULE_X0) - 10, int(0.125 * H), W, H),                           # scale strip
-            (0, int(0.828 * H), W, H)]                                           # bottom row
+            (0, int(0.778 * H), W, H)]                                           # bottom row
 
 
 def wipe(img: Image.Image, paper: tuple[int, int, int],
@@ -118,15 +126,17 @@ def _fill_holes(mask: Image.Image) -> Image.Image:
     return Image.frombytes("L", (w, h), bytes(out))
 
 
-def segment_silhouette(img: Image.Image, lo: int = 12, hi: int = 44,
+def segment_silhouette(img: Image.Image, lo: int = 22,
                        grow: int = 5, feather: int = 5) -> Image.Image:
     """Cut the SUBJECT of a study from its ground along its ink silhouette
     (owner spec 2026-10-06: studies blend in via their silhouette).
-    Ground = the image's own border median (adaptive per image). Pipeline
-    (all deterministic): binary at `lo` -> CLOSE ENCLOSED HOLES (interior
-    near-plumage stays subject) -> grow (catch soft edges) -> feather.
-    Returns the RGBA crop at the silhouette bounding box. Raises if no
-    subject distinguishes itself from the ground."""
+    Ground = the image's own paper (adaptive, vignette-proof via
+    bg_color's bright cluster). Pipeline (all deterministic): binary at
+    `lo` (raised from 12 in wave 5.4 so edge vignette gradients stop
+    reading as subject) -> CLOSE ENCLOSED HOLES (interior near-plumage
+    stays subject) -> grow (catch soft edges) -> feather. Returns the RGBA
+    crop at the silhouette bounding box. Raises if no subject distinguishes
+    itself from the ground."""
     rgb = img.convert("RGB")
     paper = bg_color(rgb)
     solid = Image.new("RGB", rgb.size, paper)
@@ -209,29 +219,6 @@ def brush_stamp(img: Image.Image, cx: int, cy: int, size: int, name: str,
     col = col.rotate(rot, resample=Image.BICUBIC, expand=False)
     mask = mask.rotate(rot, resample=Image.BILINEAR, expand=False)
     img.paste(col, (int(cx) - bw // 2, int(cy) - bw // 2), mask)
-
-
-def carve_zone(img: Image.Image, box, margin: int,
-               paper: tuple[int, int, int], strength: float = 0.86,
-               feather: int = 48) -> Image.Image:
-    """SOFT QUIET POCKET in the hero beneath a study (owner spec 2026-10-06:
-    'the image in the background ... a soft cutout of some kind, more space
-    around the head'). A feathered ellipse over the box inflated by
-    `margin` is composited toward the plate's paper tone at `strength` —
-    enough to clear competing ink (trunks, legs) for the study to breathe,
-    while the falloff + residual tone keep it organic rather than a hard
-    white box. Runs AFTER the audit (so contract violations still surface)
-    and BEFORE the study paste. Deterministic."""
-    x0, y0, x1, y1 = (int(v) for v in box)
-    rx0 = max(0, x0 - margin)
-    ry0 = max(0, y0 - margin)
-    rx1 = min(img.width, x1 + margin)
-    ry1 = min(img.height, y1 + margin)
-    mask = Image.new("L", img.size, 0)
-    ImageDraw.Draw(mask).ellipse([rx0, ry0, rx1, ry1], fill=255)
-    mask = mask.filter(ImageFilter.GaussianBlur(feather))
-    mask = mask.point(lambda v: int(v * strength))
-    return Image.composite(Image.new("RGB", img.size, paper), img, mask)
 
 
 def audit_zone_ink(img: Image.Image, boxes: dict) -> list[str]:

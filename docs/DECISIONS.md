@@ -518,5 +518,33 @@ production promotion shape (`plate_compose.py`), not throwaway scaffolding.
   compose-level embodiment of "the silhouette marks where the main image
   must not draw", until the phase-2 hero prompt owns the exclusion. Runs
   AFTER the zone audit so contract violations still surface.
-Goldens: 30/30 (new: hole-closure, carve-pocket, re-anchored silhouette
-profiler measured from real pixels).
+Goldens: 30/30 at landing (wave 5.4 supersedes: carve rescinded, carve-pocket
+golden removed — carve survives in git history only).
+
+### D-027 · Wave 5.4 — reference-scale studies + collage ruling (2026-10-06)
+- **The upstream REFERENCE PLATE is the scale yardstick** (owner supplied it:
+  "compare with this for relative scale"). Its studies run ~19% of page
+  height, down to near the bottom edge, uncaptioned. Shipped: band
+  y 0.780-0.975 H (wing study now ~500x460 px — matches the reference's
+  ~30%W x 19%H), same horizontal placements as waves 5.2/5.3 (owner:
+  "placements are right"), captions REMOVED (reference parity), left-column
+  floor raised to 0.770 H with `fit_pen` absorbing the density delta (D-024).
+- **Collage ruling (owner)**: the hero's tail grazing the gauge strip is
+  "aesthetically pleasing"; hero ink grazing the study zones is alive, not
+  a defect. Consequences: no forced-exclusion clause anywhere; the zone
+  audit was demoted from WARN to an INFORMATIONAL note ("collage intent");
+  the phase-2 hero prompt steers composition but carries no zone-clearing
+  obligation.
+- **`carve_zone` rescinded** (owner: "reads as too artificial on a page that
+  otherwise looks almost handmade"). Function, constants, compose wiring and
+  golden all removed.
+- **Segmentation robustness** (own QA catch: card-like halo around the wing
+  paste): `bg_color` now takes the border ring's BRIGHT CLUSTER (the true
+  paper) instead of a bare median — edge vignette stops dragging the ground
+  estimate; silhouette threshold lo 12->22 (safe because hole-fill, not the
+  distance ramp, now protects interior light plumage; the `hi` ramp param is
+  retired). Known residual on LEGACY t12 assets only: a faint leftover halo
+  on the wing study (the asset's own vignette) — killed at the source by the
+  phase-2 transparent-ground regens.
+Goldens: 29/29 (carve test removed; all other anchors stable under the new
+geometry).

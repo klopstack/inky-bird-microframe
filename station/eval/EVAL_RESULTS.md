@@ -299,3 +299,23 @@ anchors). Preview: proto-t11-u1-illustration-caveat-a0-flow.png.
 Note: hero tail still grazes the gauge strip lower-right (inherited from
 t11); the phase-2 hero prompt keeps bottom-right clear per the no-draw
 contract.
+
+## Wave 5.4 — reference-scale studies + collage ruling (2026-10-06)
+
+Owner on the W5.3 previews: tail grazing the gauge strip is "aesthetically
+pleasing" (keep; no forced exclusion); the carve zone "reads as too
+artificial on a page that otherwise looks almost handmade" (remove); study
+captions go, and the studies must grow further — supplied the upstream
+REFERENCE PLATE as the relative-scale yardstick (its studies run ~19% of
+page height to near the bottom edge, uncaptioned, detail-view sized).
+Shipped: band y 0.780-0.975 H with identical horizontal placements; no
+captions; column floor 0.770 H (fit_pen absorbs denser profiles);
+carve_zone + constants + compose wiring + golden excised; zone audit
+demoted to an informational "collage intent" note. Own-QA catch: card-like
+halo around the wing paste traced to edge vignette dragging the border
+median — fixed via bg_color bright-cluster (true-paper) estimation and
+lo 12->22 (the hi ramp retires; hole-fill owns interior protection).
+Result: wing study ~500x460 (reference scale), head study full detail.
+Residual: faint wing halo from the legacy t12 asset's own vignette —
+eliminated by the phase-2 transparent-ground regens. 29/29 goldens.
+Preview: proto-t11-u1-illustration-caveat-a0-flow.png.

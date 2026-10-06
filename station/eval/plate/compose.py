@@ -6,16 +6,16 @@ stamps) happens BEFORE the single Draw instance is created.
 Order:
     load/resize -> flatten (RGBA hero onto PAPER_BASE) -> paper sample
     -> retrofit veil (alpha=0 skips)
-    -> AUDIT hero ink inside the study zones (owner spec: the study
-       silhouettes mark where the MAIN IMAGE MUST NOT DRAW; advisory
-       warning here, owned by the hero prompt in production)
-    -> SOFT CARVE of the hero beneath each study (feathered paper pocket,
-       heavier on the head — the study's breathing room)
-    -> silhouette-cut study pastes (wing / head)
+    -> AUDIT hero ink inside the study zones (INFORMATIONAL only, wave
+       5.4: the owner finds hero ink grazing the studies/gauge aesthetically
+       ALIVE — the plate is a collage, not a sterile layout; no carve, no
+       forced exclusion)
+    -> silhouette-cut study pastes (wing / head, uncaptioned per the
+       reference plate)
     -> stamp-grid pixels (label-free, beneath the gauge)
     -> Draw: title (centred on the page) -> left column (static | River
              flow around the hero) -> Behavior (top-right, flows around
-             the hero) -> study captions -> zero-based dual scale
+             the hero) -> zero-based dual scale
     -> save; if any section was LLM-reworded to fit, the audit file
        <plate>.reword.json is written beside it (D-022)
 
@@ -30,13 +30,11 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from .chrome import draw_dual_scale, draw_title, stamp_grid_plan
-from .constants import (BEHAVIOR_BOX, CAPTION_Y, CARVE_MARGIN_HEAD,
-                        CARVE_MARGIN_WING, COL_X0, COL_X1, COL_Y0, COL_Y1,
-                        CREAM_INK, HEAD_BOX, H, INK_SOFT, STYLES, W,
-                        WING_BOX)
+from .constants import (BEHAVIOR_BOX, COL_X0, COL_X1, COL_Y0, COL_Y1,
+                        HEAD_BOX, H, STYLES, W, WING_BOX)
 from .fonts import Pen
-from .imaging import (audit_zone_ink, bg_color, carve_zone, flatten_rgba,
-                      paint_stamps, paste_study, wipe)
+from .imaging import (audit_zone_ink, bg_color, flatten_rgba, paint_stamps,
+                      paste_study, wipe)
 from .layout import build_river
 from .text_panels import (FlowWriter, behavior_block, draw_behavior_flow,
                           draw_behavior_static, draw_left_flow,
@@ -45,9 +43,7 @@ from .text_panels import (FlowWriter, behavior_block, draw_behavior_flow,
 
 def compose(src: Path, profile: dict, species, out: Path, style: str,
             alpha: float = 0.82, feather: int = 12, flow: bool = False,
-            wing: Path | None = None, head: Path | None = None,
-            caption_wing: str = "wing study",
-            caption_head: str = "head study") -> None:
+            wing: Path | None = None, head: Path | None = None) -> None:
     img = Image.open(src)
     if img.size != (W, H):
         img = img.resize((W, H), Image.LANCZOS)
@@ -58,13 +54,8 @@ def compose(src: Path, profile: dict, species, out: Path, style: str,
 
     for wn in audit_zone_ink(img, {"wing study": WING_BOX,
                                    "head study": HEAD_BOX}):
-        print(f"WARN: {wn}")
-
-    # Soft quiet pockets under the studies (owner 2026-10-06: the background
-    # gets a soft cutout so the studies breathe; heavier margin on the head).
-    # AFTER the audit (violations still surface), BEFORE the pastes.
-    img = carve_zone(img, WING_BOX, CARVE_MARGIN_WING, paper)
-    img = carve_zone(img, HEAD_BOX, CARVE_MARGIN_HEAD, paper)
+        print(f"note: {wn} (collage intent — hero ink may graze study "
+              f"zones; owner ruling wave 5.4)")
 
     # --- canvas-mutating pastes (pre-Draw) ----------------------------------
     if wing:
@@ -114,24 +105,6 @@ def compose(src: Path, profile: dict, species, out: Path, style: str,
         if b_blk is not None:
             draw_behavior_static(d, pb, b_prep[0], BEHAVIOR_BOX)
 
-    def caption(text: str, box) -> None:
-        """Hand-lettered study caption, ink-adapted: a study's silhouette
-        zone may sit over hero ink (the audit warns when it does), so the
-        lettering flips to cream when the backdrop under it is dark."""
-        cx = (box[0] + box[2]) / 2
-        ty = CAPTION_Y
-        tw = d.textlength(text, font=fcap)
-        reg = img.crop((int(cx - tw / 2 - 4), int(ty) - 2,
-                        int(cx + tw / 2 + 4), int(ty) + 46))
-        lum = sorted(reg.convert("L").resize((8, 2)).getdata())[8]
-        d.text((cx - tw / 2, ty), text, font=fcap,
-               fill=CREAM_INK if lum < 175 else INK_SOFT)
-
-    fcap = p.f("it", "cap")
-    if wing:
-        caption(caption_wing, WING_BOX)
-    if head:
-        caption(caption_head, HEAD_BOX)
     draw_dual_scale(d, p, profile)
 
     out.parent.mkdir(parents=True, exist_ok=True)
