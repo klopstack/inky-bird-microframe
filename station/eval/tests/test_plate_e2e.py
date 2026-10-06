@@ -123,6 +123,22 @@ def test_segment_closes_interior_ground_tone_holes():
     assert ac[2, 2] < 60                          # corner: true background
 
 
+def test_match_paper_maps_ground_exactly_to_plate_colour():
+    # Owner ruling (2026-10-06): the paper showing around a study must be
+    # EXACTLY the page colour.
+    from plate.imaging import match_paper
+    study_paper, plate_paper = (250, 247, 240), (247, 243, 231)
+    s = Image.new("RGB", (200, 120), study_paper)
+    ImageDraw.Draw(s).rectangle([30, 20, 170, 100], fill=(20, 25, 30))
+    out = match_paper(s, study_paper, plate_paper)
+    po = out.load()
+    for ch, tgt in enumerate(plate_paper):       # ground transfers exactly
+        assert abs(po[10, 10][ch] - tgt) <= 1
+    assert sum(po[100, 60]) < 120                 # ink stays ink
+    assert list(match_paper(s, study_paper,
+                            plate_paper).getdata()) == list(out.getdata())
+
+
 def test_brush_stamp_deterministic_pixels():
     outs = []
     for _ in range(2):

@@ -319,3 +319,16 @@ Result: wing study ~500x460 (reference scale), head study full detail.
 Residual: faint wing halo from the legacy t12 asset's own vignette —
 eliminated by the phase-2 transparent-ground regens. 29/29 goldens.
 Preview: proto-t11-u1-illustration-caveat-a0-flow.png.
+
+## Wave 5.4c — study paper exactly page-coloured (2026-10-06)
+
+Owner: the handmade-paper-like border around the studies is kept, but the
+background must be _exactly_ the colour of the page. Shipped `match_paper`
+(per-channel multiplicative white-balance, 256-entry LUTs, deterministic)
+wired into `paste_study` before segmentation: the study's own paper (its
+bright-cluster bg) transfers onto the plate paper — pure paper pixels land
+exactly (golden verifies +/-1), ink invariant, midtones unify into the page
+palette. Supersedes the old 7% `tint` blend (retired). Pre-alpha studies
+(production transparent-ground regens) get the same recolour with their own
+alpha honored. Legacy t12 vignette residue falls inside the page palette.
+30/30 goldens. Preview: proto-t11-u1-illustration-caveat-a0-flow.png.

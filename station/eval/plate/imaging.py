@@ -126,6 +126,23 @@ def _fill_holes(mask: Image.Image) -> Image.Image:
     return Image.frombytes("L", (w, h), bytes(out))
 
 
+def match_paper(img: Image.Image, src_bg: tuple[int, int, int],
+                dst_bg: tuple[int, int, int]) -> Image.Image:
+    """WHITE-BALANCE the image's ground (src_bg) onto the plate's exact
+    page colour (dst_bg): per-channel multiplicative transfer via 256-entry
+    LUTs. Ground pixels land EXACTLY on the plate paper, ink stays ink,
+    midtones warm into the page palette (classic tone unification).
+    Deterministic. (Owner 2026-10-06: the paper showing around a study
+    must be exactly the page colour.)"""
+    tabs = []
+    for dst, src in zip(dst_bg, src_bg):
+        c = (dst / src) if src > 1 else 1.0
+        tabs.append([min(255, int(round(v * c))) for v in range(256)])
+    r, g, b = (band.point(tab) for band, tab in zip(img.convert("RGB").split(),
+                                                    tabs))
+    return Image.merge("RGB", [r, g, b])
+
+
 def segment_silhouette(img: Image.Image, lo: int = 22,
                        grow: int = 5, feather: int = 5) -> Image.Image:
     """Cut the SUBJECT of a study from its ground along its ink silhouette
@@ -161,27 +178,30 @@ def segment_silhouette(img: Image.Image, lo: int = 22,
         "RGBA", [b.crop(cb) for b in rgb.split()] + [a.crop(cb)])
 
 
-def paste_study(img: Image.Image, box, path, paper: tuple[int, int, int],
-                tint: float = 0.07) -> None:
-    """Contain-fit a SILHOUETTE-CUT 'study' centered in its zone box. The
-    study is segmented from its own ground by its ink silhouette;
+def paste_study(img: Image.Image, box, path, paper: tuple[int, int, int]) -> None:
+    """Contain-fit a SILHOUETTE-CUT 'study' centered in its zone box.
+    First the study's own paper is white-balanced onto the plate's exact
+    page colour (match_paper), so any paper visible through the feathered
+    silhouette fringe or enclosed light pockets is the page itself. Then
+    it is cut by its ink silhouette from its (matched) ground;
     forward-compatible: a pre-existing non-opaque alpha (e.g. a production
-    transparent-ground regen) is honored as-is. A mild tint toward the
-    plate ground fuses the seam. Deterministic."""
+    transparent-ground regen) is honored as-is, with the same recolour.
+    Deterministic."""
     x0, y0, x1, y1 = (int(round(v)) for v in box)
     st = Image.open(path)
+    ext_alpha = None
     if st.mode == "RGBA":
         amean = sum(st.split()[3].getdata()) / (st.width * st.height)
-        seg = st if amean < 250 else segment_silhouette(st)
-    else:
-        seg = segment_silhouette(st)
+        if amean < 250:
+            ext_alpha = st.split()[3]
+    st_rgb = st.convert("RGB")
+    st_rgb = match_paper(st_rgb, bg_color(st_rgb), paper)
+    seg = (Image.merge("RGBA", [*st_rgb.split(), ext_alpha])
+           if ext_alpha is not None else segment_silhouette(st_rgb))
     bw, bh = x1 - x0, y1 - y0
     s = min(bw / seg.width, bh / seg.height)
     nw, nh = max(1, int(seg.width * s)), max(1, int(seg.height * s))
     seg = seg.resize((nw, nh), Image.LANCZOS)
-    rgb = Image.blend(seg.convert("RGB"),
-                      Image.new("RGB", seg.size, paper), tint)
-    seg = Image.merge("RGBA", [*rgb.split(), seg.split()[3]])
     img.paste(seg, (x0 + (bw - nw) // 2, y0 + (bh - nh) // 2),
               seg.split()[3])
 
