@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import re
 import tomllib
 from collections.abc import Iterable
 from dataclasses import dataclass, field
@@ -101,6 +102,90 @@ class DiscoveryConfig:
     birdnet_go_url: str | None = None
 
 
+# ---- BEGIN PATCH ② (D-023): AI backend seam ----
+@dataclass(frozen=True)
+class LocalStackConfig:
+    """OpenAI-compatible local LLM stack endpoint (llama-swap on monster)."""
+
+    base_url: str
+    token: str
+    token_env: str | None
+    chat_model: str
+    image_model: str
+    effort: str = "low"
+    image_size: str = "1200x1600"
+    image_steps: int = 8
+    edit_capable: bool = False
+    timeout_seconds: int = 1800
+
+
+def _local_stack_section(
+    data: object, backend: str, *, load_secrets: bool
+) -> LocalStackConfig | None:
+    if backend != "local":
+        if _optional_section(data, "local_stack"):
+            raise ConfigurationError(
+                "[local_stack] is only valid when [controller].backend = 'local'"
+            )
+        return None
+    section = _section(data, "local_stack")
+    token, token_env = _private_value(
+        section,
+        "token",
+        required=True,
+        provider_name="local LLM stack",
+        load_secret=load_secrets,
+    )
+    base_url = _string(section, "base_url")
+    try:
+        parsed_base_url = urlsplit(base_url)
+    except ValueError as exc:
+        raise ConfigurationError("local_stack.base_url is not a valid HTTP or HTTPS URL") from exc
+    if (
+        parsed_base_url.scheme not in {"http", "https"}
+        or not parsed_base_url.netloc
+        or parsed_base_url.username is not None
+        or parsed_base_url.password is not None
+    ):
+        raise ConfigurationError(
+            "local_stack.base_url must be an HTTP or HTTPS base URL without credentials"
+        )
+    effort = _optional_string(section, "effort", default="low")
+    if effort not in {"off", "low", "medium", "high"}:
+        raise ConfigurationError("local_stack.effort must be off, low, medium, or high")
+    image_size = _optional_string(section, "image_size", default="1200x1600")
+    if not re.fullmatch(r"\d{2,5}x\d{2,5}", image_size):
+        raise ConfigurationError("local_stack.image_size must look like WIDTHxHEIGHT")
+    image_steps = _optional_integer(section, "image_steps", default=8)
+    if image_steps <= 0:
+        raise ConfigurationError("local_stack.image_steps must be greater than zero")
+    timeout_seconds = _optional_integer(section, "timeout_seconds", default=1800)
+    if timeout_seconds <= 0:
+        raise ConfigurationError("local_stack.timeout_seconds must be greater than zero")
+    return LocalStackConfig(
+        base_url=base_url,
+        token=token,
+        token_env=token_env,
+        chat_model=_string(section, "chat_model"),
+        image_model=_string(section, "image_model"),
+        effort=effort,
+        image_size=image_size,
+        image_steps=image_steps,
+        edit_capable=_optional_boolean(section, "edit_capable", default=False),
+        timeout_seconds=timeout_seconds,
+    )
+
+
+def _backend_and_local_stack(
+    controller: dict[str, object], data: object, *, load_secrets: bool
+) -> tuple[str, LocalStackConfig | None]:
+    backend = _optional_string(controller, "backend", default="codex")
+    if backend not in {"codex", "local"}:
+        raise ConfigurationError("controller.backend must be 'codex' or 'local'")
+    return backend, _local_stack_section(data, backend, load_secrets=load_secrets)
+# ---- END PATCH ② (D-023) ----
+
+
 @dataclass(frozen=True)
 class ControllerConfig:
     workspace_dir: Path
@@ -119,6 +204,9 @@ class ControllerConfig:
     insufficient_references_retry_minutes: int = 10080
     cors_allowed_origins: tuple[str, ...] = ()
     embed_allowed_origins: tuple[str, ...] = ()
+    # PATCH ② (D-023): backend selection (see LocalStackConfig above)
+    backend: str = "codex"
+    local_stack: LocalStackConfig | None = None
 
 
 @dataclass(frozen=True)
@@ -704,6 +792,11 @@ def load_config(path: Path, *, load_secrets: bool = True) -> AppConfig:
             "retry_max_minutes must be greater than or equal to retry_initial_minutes"
         )
 
+    # PATCH ② (D-023): backend selection + optional [local_stack] table
+    backend, local_stack = _backend_and_local_stack(
+        controller, raw, load_secrets=load_secrets
+    )
+
     return AppConfig(
         discovery=DiscoveryConfig(
             sources=discovery_sources,
@@ -751,6 +844,9 @@ def load_config(path: Path, *, load_secrets: bool = True) -> AppConfig:
             ),
             cors_allowed_origins=_http_origins(controller, "cors_allowed_origins"),
             embed_allowed_origins=_csp_frame_origins(controller, "embed_allowed_origins"),
+            # PATCH ② (D-023)
+            backend=backend,
+            local_stack=local_stack,
         ),
         display_node=DisplayNodeConfig(
             controller_url=controller_url,

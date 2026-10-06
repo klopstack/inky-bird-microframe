@@ -13,11 +13,24 @@ Vendored by copy (not submodule), per `station/README.md`.
 
 ```
 intentional exclusion: catalog/ (879 files, 1.1 GB upstream demo plates)
-all other files:        byte-identical (verified 2026-10-06 with
-                        `diff -rq --exclude=.git --exclude=catalog`
-                        between reference/inky-bird-frame and this tree)
-patches applied:        none yet (standing patches ②–③ pending, see below)
+patches applied:       patch ② (AI backend seam, D-023) — see below
+everything else:       byte-identical (verified with `diff -rq`
+                       --exclude=.git --exclude=catalog --exclude=PROVENANCE.md)
 ```
+
+Known-red upstream tests in the slim vendored tree (verified 2026-10-06:
+all four PASS in the full reference tree, fail only for the absence of the
+excluded demo catalog — a consequence of the exclusion, not of any patch):
+
+- `tests/test_catalog.py::test_approved_seed_has_valid_checksums`
+- `tests/test_cli.py::test_status_validates_without_rewriting_catalog_data`
+- `tests/test_documentation.py::test_internal_documentation_links_and_anchors_resolve`
+  (two README links into `catalog/species/…/portrait.png`)
+- `tests/test_publisher.py::test_repository_seed_catalog_is_publishable`
+
+Everything else in the upstream suite is green, including the 21 new seam
+tests (`tests/test_backends.py`) and all pre-existing `test_controller.py` /
+`test_codex_runner.py` / `test_config.py` tests unmodified.
 
 Why `catalog/` is excluded: upstream ships a demo catalog of pre-made
 plates as repository content. Nothing in `src/`, `tests/`, or
@@ -39,18 +52,25 @@ chosen upstream SHA, `diff -ruN` review, bump the table above.
    `/api/v2/analytics/species/summary` response shape was verified against
    `birds.fetch_birdnet_go_species` on 2026-10-04, log in
    `station/STATION.md`). No observer code is added here.
-2. **AI backend seam (planned, D-023)** — wraps the existing
+2. **AI backend seam (IMPLEMENTED 2026-10-06, D-023)** — wraps the existing
    `CodexRunner` behaviour (sandboxed tmp dirs, `prompts.py` prompts,
-   schema-constrained outputs, file artifacts) in a `GenerationBackend`
-   interface at its sole construction site (`controller.py` L1842-1850);
-   adds a `local` backend speaking to the owner's local LLM stack
-   (llama-swap, OpenAI-compatible, `http://192.168.3.96:8080/v1` — see
-   `docs/DECISIONS.md` D-023 for measured capability mapping and open
-   facts OF-L1…OF-L4). Validation, review loop, checksums, and catalog
-   writes remain untouched; upstream `codex_runner.py` validators are the
-   unchanged gate for both implementations. Engine adjudication
-   (sensenova-u1 vs sensenova-infographic vs comfyui-flux) is pending the
-   `station/eval/` plate matrix + owner visual review.
+   schema-constrained outputs, file artifacts) behind the `GenerationRunner`
+   interface; the Codex path stays the literal upstream construction so the
+   tests' `controller.CodexRunner` injection point is untouched. Hunks:
+   - new: `src/inky_bird_frame/backends.py` (interface, `CodexBackend`
+     delegation, `LocalStackBackend` over the owner's local LLM stack,
+     factory; imports the upstream parsers `_parse_review` /
+     `parse_species_profile` so both backends share the gate);
+   - new: `tests/test_backends.py` (21 tests, mocked transport);
+   - `config.py`: `LocalStackConfig` + `backend` / `local_stack` on
+     `ControllerConfig` + `[local_stack]` parsing (marked hunks);
+   - `controller.py`: construction dispatch + two generator-description
+     read sites (marked hunks, `getattr`-guarded so upstream-style test
+     fakes keep working).
+   Engine adjudication (sensenova-u1 vs sensenova-infographic vs
+   comfyui-flux) is pending the `station/eval/` plate matrix + owner
+   visual review; `[local_stack].edit_capable` stays false until the
+   stack's image-edit route is verified live.
 3. **Microframe display node (planned, D-018)** — fold the display node
    into the controller per `station/README.md` disposition table; new
    owned modules `micro_node.py` / `micro_pack.py` with golden-pack tests;
@@ -58,5 +78,5 @@ chosen upstream SHA, `diff -ruN` review, bump the table above.
    replaced by the 960,000-B content-addressed packer, event reporting
    collapsed in-process with identical heartbeat records.
 
-Until patches ②/③ land, this tree is upstream @ `15eefcc2` minus the
-demo catalog, and nothing here has been edited.
+Current state: upstream @ `15eefcc2` minus the demo catalog, plus the marked
+patch ② hunks above. Patch ③ is pending.

@@ -68,6 +68,7 @@ from .catalog import (
     write_candidate_manifest,
     write_collection,
 )
+from .backends import GenerationRunner, make_generation_runner  # PATCH ② (D-023)
 from .codex_runner import CodexRunner, parse_species_profile
 from .config import AppConfig, DiscoveryProvider, discovery_source_label
 from .ebird_archive import read_ebird_archive_history
@@ -1681,7 +1682,7 @@ def load_or_create_profile(
     species: BirdSpecies,
     references: list[ReferencePhoto],
     reference_paths: list[Path],
-    runner: CodexRunner,
+    runner: GenerationRunner,  # PATCH ② (D-023)
     output_path: Path,
     log_path: Path,
 ) -> tuple[SpeciesProfileData, Path]:
@@ -1735,7 +1736,7 @@ def _refresh_profile_after_conflict(
     species: BirdSpecies,
     references: list[ReferencePhoto],
     reference_paths: list[Path],
-    runner: CodexRunner,
+    runner: GenerationRunner,  # PATCH ② (D-023)
     prior_profile: SpeciesProfileData,
     profile_conflicts: tuple[ProfileConflict, ...],
     output_path: Path,
@@ -1839,15 +1840,22 @@ def generate_candidate(
     references = load_or_fetch_references(config, species)
     reference_root = state_dir / "references" / str(species.taxon_id)
     reference_paths = [reference_root / reference.filename for reference in references]
-    runner = (
-        CodexRunner(config.controller.codex_path, workspace)
-        if config.controller.codex_model is None
-        else CodexRunner(
-            config.controller.codex_path,
-            workspace,
-            model=config.controller.codex_model,
+    # PATCH ② (D-023): backend seam. The Codex path stays the literal upstream
+    # expression so the tests' injection point (controller.CodexRunner) keeps
+    # working untouched; any other configured backend dispatches through the
+    # backends factory, which mirrors this construction for 'codex' as well.
+    if config.controller.backend == "codex":
+        runner = (
+            CodexRunner(config.controller.codex_path, workspace)
+            if config.controller.codex_model is None
+            else CodexRunner(
+                config.controller.codex_path,
+                workspace,
+                model=config.controller.codex_model,
+            )
         )
-    )
+    else:
+        runner = make_generation_runner(config, workspace)
     work_parent = state_dir / "work"
     work_parent.mkdir(parents=True, exist_ok=True)
     # The image tool copies its bitmap from inside Codex, so that one output
@@ -1892,8 +1900,14 @@ def generate_candidate(
                 "attempt": attempt,
                 "started_at": utc_now(),
                 "prompt_version": PROMPT_VERSION,
-                "generator": "Codex subscription / built-in gpt-image-2",
-                "requested_model": config.controller.codex_model,
+                "generator": getattr(
+                    runner,
+                    "generator_description",
+                    "Codex subscription / built-in gpt-image-2",
+                ),  # PATCH ② (D-023)
+                "requested_model": getattr(
+                    runner, "requested_model", config.controller.codex_model
+                ),
                 "has_correction_source": correction_source is not None,
                 "carried_invariant_count": len(carried_invariants),
             }
@@ -2019,7 +2033,11 @@ def generate_candidate(
                     profile,
                     references,
                     review,
-                    generator="Codex subscription / built-in gpt-image-2",
+                    generator=getattr(  # PATCH ② (D-023)
+                        runner,
+                        "generator_description",
+                        "Codex subscription / built-in gpt-image-2",
+                    ),
                     prompt_version=PROMPT_VERSION,
                     attempt=attempt,
                     max_attempts=config.controller.max_generation_attempts,

@@ -30,10 +30,12 @@ window = "last-30-days"
 workspace_dir = "workspace"
 catalog_dir = "catalog"
 state_dir = "var/controller"
-# Upstream Codex-CLI plumbing, kept only because the vendored tree at 15eefcc2
-# requires the keys to parse. Patch ② (D-023) swaps these for
-# backend = "local" + a [local_stack] section talking to llama-swap on
-# monster; nothing is generated against the Codex path until then.
+# Patch ② seam (D-023): generation backend selection. "local" speaks to the
+# owner's LLM stack on monster (llama-swap, OpenAI-compatible, LAN).
+backend = "local"
+# Upstream schema still requires the key to parse; unused (and never
+# executed) while backend = "local". Existence is only enforced by the
+# codex branch at generation time.
 codex_path = "codex"
 bind_host = "0.0.0.0"
 port = 8793
@@ -44,6 +46,28 @@ max_species_attempts_per_cycle = 5
 retry_initial_minutes = 30
 retry_max_minutes = 1440
 insufficient_references_retry_minutes = 10080
+
+[local_stack]
+# Measured 2026-10-06 (docs/DECISIONS.md D-023): Qwen3.8 carries profile
+# (reasoning_effort-limited + response_format json_schema) and vision review;
+# the image model carries plates. PROVISIONAL ENGINE PENDING the plate-matrix
+# adjudication (station/eval/) — flip image_model per the owner's review of
+# t4 (u1) / t6 (infographic) / t5 (flux) candidates.
+# 192.168.3.96 = monster (measured reachable from the home LAN, 2026-10-06;
+# the stack's README names the host, the IP is the measured route).
+base_url = "http://192.168.3.96:8080"
+# Secret hygiene: token via env var, never here (repo policy).
+token_env = "LOCAL_STACK_TOKEN"
+chat_model = "Qwen3.8"
+image_model = "sensenova-u1"
+effort = "low"
+image_size = "1200x1600"
+image_steps = 8
+# OFF until the stack's /v1/images/edits route is verified live through
+# llama-swap (D-023 open fact); correction attempts are refused, not
+# silently regressed, while this is false.
+edit_capable = false
+timeout_seconds = 1800
 
 [research]
 enabled = true

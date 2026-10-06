@@ -344,3 +344,71 @@ Consequences already applied: the spidev0.1 requirement was removed
 from the pre-flight (phantom); the boot config follows Pimoroni's
 canonical spec from their pyproject `[tool.pimoroni]`; `render()` calls
 `set_image(img)` canonically.
+
+### D-023 · AI backend: owner’s local LLM stack on monster (route + capability mapping) (2026-10-06)
+
+Owner ruling (2026-10-06): the station AI backend adapts to the owner’s **local LLM
+stack** — llama-swap on `monster` (192.168.3.96), OpenAI-compatible at
+`http://192.168.3.96:8080/v1`, LAN-reachable from birdie.local (no WAN exposure).
+Cloud image-API routes are closed (cloud imagegen route vetoed same day; Claude
+cannot natively raster-generate as of 2026-03).
+
+Measured facts (live probes, 2026-10-06, logged in `station/eval/`):
+
+1. **Auth**: any non-empty Bearer token is accepted (placeholder keys suffice);
+   secret hygiene still keeps a per-service token in the sibling env file, never
+   config.toml (repo policy). Catalog + per-model modality/status: `GET /v1/models`.
+2. **Profile pass** (JSON research → `parse_species_profile`): `Qwen3.8` with
+   `reasoning_effort: "low"` (accepted natively; 1,719 reasoning tokens on the
+   profile task) and **guided decoding** via `response_format` json_schema carrying
+   the upstream `PROFILE_SCHEMA` (accepted server-side). The upstream shape contract
+   is enforced on the codex path by `--output-schema` (codex_runner.py L241, L213);
+   guided decoding replicates that mechanical enforcement — the validator is
+   unchanged. Result: Downy Woodpecker profile **passed** the real
+   `parse_species_profile` (32.5 s; 2 independent allowlisted sources:
+   allaboutbirds.org + audubon.org; 6 field marks; 4 palette entries) —
+   `station/eval/artifacts/profile-low.json`. Thinking-off degraded this task
+   (agentic preamble, no JSON) — thinking must stay on, effort-capped.
+3. **Review pass** (vision): `Qwen3.8` accepts `image_url` content blocks and
+   judges a controlled 32×32-quadrant stimulus correctly in both thinking modes
+   (0.4 s thinking-off / 1.1 s on, both correct). The catalog’s declared metadata
+   says `text->text`; the declaration is wrong — behaviour wins.
+4. **Plate pass** (raster): three engines compete for one image VRAM slot:
+   `comfyui-flux` (FLUX.1-dev fp8, txt2img only; measured OK — 1024², 28 steps,
+   141.2 s incl. swap-in), `sensenova-u1` (**verified on hardware per owner**),
+   and `sensenova-infographic` (V3 finetune; weights provisioned by owner
+   2026-10-06 after our probes surfaced the missing-weight error). Engine
+   adjudication is deferred to the plate-matrix run + owner visual review —
+   not decided ahead of evidence.
+
+Open facts (labelled, not gated — D-022 rule 2):
+
+- **OF-L1 · No live browsing in the profile pass.** Qwen3.8 on this stack has no
+  tool access and searxng is an Open-WebUI-internal sidecar; research is
+  parametric recall of stable allowlisted URLs. Structural gates (≥2 sources,
+  ≥2 independent allowlisted domains) stay deterministic; semantic fidelity of
+  recalled facts rests on common-species coverage, the vision review pass, and
+  owner spot-audits of cached profiles. Follow-up candidate: Qwen3.8 ships a
+  tool parser (`qwen3_xml`) — wiring searxng as a search tool would restore live
+  sourcing (stack-side change, owner’s call).
+- **OF-L2 · Declarative metadata lags live state.** Repo docs claim the image
+  models were removed while the live catalog carries three of them; the catalog
+  declares Qwen3.8 text-only while it is vision-capable. Consequence: the backend
+  trusts live probes (`/v1/models`, capability tests), never static declarations.
+- **OF-L3 · Transient 404 windows during llama-swap redeploys.** Hit twice in
+  this session (owner confirmed live updates mid-evaluation). The backend retries
+  image jobs; deployments avoid the nightly generation cycle.
+- **OF-L4 · Reviewer/profile same-model correlation.** One parametric model on
+  both sides risks shared blind spots; mitigations: reference photos + iNaturalist
+  taxon context in both prompts, and owner audit. Flagged, monitored, not gated.
+
+Config surface (implemented with the seam, 2026-10-06): `[controller]
+backend = "local"` + `[local_stack] base_url / token_env / chat_model /
+image_model / effort / image_size / image_steps / edit_capable /
+timeout_seconds`; prompt texts and `PROMPT_VERSION` discipline and all
+upstream validators unchanged. The seam landed in the vendored tree as
+patch ② (`station/controller/src/inky_bird_frame/backends.py` + marked
+hunks in `config.py` / `controller.py`; 21 mocked-transport tests in
+`tests/test_backends.py`; both backends funnel through the same upstream
+parsers). `edit_capable` stays false until the stack's `/v1/images/edits`
+route is verified live; engine selection is the plate-matrix verdict.

@@ -38,14 +38,19 @@ stay authoritative; taxonomy resolves through the same exact-match path;
 fresh detections earn their priority display turn. Coupling to the component
 is upstream's own — this repo adds no observer code.
 
-### 2. AI backend seam
-`backend = "codex" | "claude" | (later) "local"`. Today's Codex-CLI-subprocess
-behaviour (sandboxed tmp dirs, prompts from `prompts.py`, JSON-schema outputs,
-file artifacts) becomes the `codex` implementation — semantics unchanged —
-wrapped in a `GenerationBackend` ABC; `ClaudeBackend` matches the same
-interface (Claude Code CLI subprocess or Messages API + structured output,
-decided at M4). Everything downstream of the backend (validation, review
-loop, checksums, catalog writes) is untouched.
+### 2. AI backend seam — **implemented (D-023, 2026-10-06)**
+`backend = "codex" | "local"` ("claude" reserved by the same switch,
+rejected at config parse). The Codex-CLI-subprocess behaviour (sandboxed tmp
+dirs, prompts from `prompts.py`, JSON-schema outputs, file artifacts) is the
+`codex` implementation — its construction site stays the literal upstream
+expression — wrapped in the `GenerationRunner` interface
+(`controller/src/inky_bird_frame/backends.py`); `LocalStackBackend` adds the
+local implementation (OpenAI-compatible chat with `response_format`
+json_schema carrying the upstream schemas, plus the stack's image
+generation/edit routes). Everything downstream of the backend (validation,
+review loop, checksums, catalog writes) is untouched; both backends funnel
+through the same upstream parsers. Engine choice + open facts:
+`docs/DECISIONS.md` D-023 and `station/eval/`.
 
 ### 3. Microframe display node (folded-in display node, D-018)
 Upstream's display node has seven cycle steps; six and a half survive in the
