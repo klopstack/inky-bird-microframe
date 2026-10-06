@@ -1,0 +1,29 @@
+{
+  "anatomy_accuracy": 4,
+  "composition_quality": 5,
+  "correction_findings": [],
+  "findings": [
+    "Identity confirmed as Downy Woodpecker (Dryobates pubescens) by comparison with the three field\u2011reference photos (cc0/iNat obs.): smallest NA woodpecker, compact build, short black bill well under head length, bold black\u2011and\u2011white scalloped/barred mantle, pure white unstreaked underparts, and a small crimson nape patch indicating a male \u2014 all visible in the plate.",
+    "Primary specimen is a single complete individual on a perch: one head with one eye and one black bill, one folded near wing plus a naturally occluded far wing, one visible gripping foot with the contralateral leg convincingly hidden behind the perch/body, and a barred tail showing pale outer rectrices. No duplicated, detached, or malformed structures.",
+    "Bill proportion matches the key field mark: distinctly shorter than the skull, consistent with the Downy\u2013vs\u2013Hairy separation stated in the panel.",
+    "All visible text lines were read in full and agree with the verified profile: title/taxon/family, Length 5.5\u20136 in (\u224814\u201315 cm), Wingspan 7.5\u20138.5 in (\u224819\u201322 cm), Weight 0.7\u20131.2 oz (\u224820\u201334 g), habitat sentence, six field\u2011mark bullets, and the four\u2011swatch palette (jet black / pure white / crimson red / slate grey). No misspellings, duplications, substitutions, or nonsense words detected.",
+    "Scale bar is internally consistent and correctly framed: labelled 'SCHEMATIC \u2013 NOT TO SCALE', endpoints 14 cm (bottom) \u2192 15 cm (top) increasing upward, matching the \u224814\u201315 cm body\u2011length value; interior ticks are unlabelled visual subdivisions only; no place names, coordinates, maps, or local\u2011observation data anywhere on the plate.",
+    "Minor stylisation noted (broadened whitish lateral head band / mask around the eye) does not alter species identification nor contradict any verified field mark, so it is recorded as a positive\u2011grade observation rather than a defect."
+  ],
+  "location_free": true,
+  "passed": true,
+  "profile_conflicts": [],
+  "resolved_corrections": [],
+  "species_accuracy": 5,
+  "text_accuracy": 5,
+  "verification_sources": [
+    {
+      "title": "Downy Woodpecker \u2013 At a Glance & Field Marks",
+      "url": "https://www.allaboutbirds.org/guide/Downy_Woodpecker/adult/"
+    },
+    {
+      "title": "Downy Woodpecker Species Account / Identify",
+      "url": "https://www.audubon.org/birds/identify/downy-woodpecker"
+    }
+  ]
+}

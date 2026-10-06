@@ -1,0 +1,30 @@
+{
+  "anatomy_accuracy": 5,
+  "composition_quality": 3,
+  "correction_findings": [
+    "Rework the right-edge 'BODY LENGTH' centimetre ruler so that (a) the tick values increase from BOTTOM to TOP and (b) the labelled endpoints equal the published body-length range stated in the header and left panel, 5.5\u20136 in (\u224814\u201315 cm). Concretely replace the descending 15\u219216\u219217\u219218 sequence with an ascending scale spanning 14 (bottom) to 15 (cm, top), keeping intermediate ticks as unlabelled subdivisions, so the schematic bracket is internally consistent with the '\u224814\u201315 cm' caption. Retain the 'SCHEMATIC \u2013 NOT TO SCALE' disclaimer."
+  ],
+  "findings": [
+    "Single complete primary specimen: one head, one short stubby black bill (proportionally shorter than the head, consistent with the key Downy vs. Hairy distinction), one dark round eye, a folded near-side barred wing with the far wing plausibly occluded, one gripping foot with the contra-lateral foot hidden behind the post, and a long barred tail. All conform to the male Downy Woodpecker in the CC0/cc-by-nc reference frames.",
+    "Field marks render correctly: jet-black and pure-white scalloped/barred upperparts, clean unstreaked white underparts, white facial pattern with a black malar stripe through the throat, and the diagnostic small crimson-red nape patch of an adult male.",
+    "Left-hand data panel, title block ('Downy Woodpecker', 'Dryobates pubescens', 'Picidae'), habitat paragraph, field-mark bullets, and the four-swatch palette (jet black, pure white, crimson red, slate grey) all transcribe the verified profile verbatim and contain no place names, coordinates, or observation-local details.",
+    "Material error in the vertical 'BODY LENGTH' ruler on the right: the centimetre tick labels run 15 (top), 16, 17, 18 (bottom), i.e. the values INCREASE from top to bottom, violating the required bottom-to-top ordering, AND the labelled span (15\u201318 cm) contradicts the header/panel value of 5.5\u20136 in (\u224814\u201315 cm). The bracket therefore neither matches the published range nor increases upward.",
+    "No seasonal-plumage correction is warranted: the male nape patch and barred pattern are stable annual marks confirmed by two independent allowed sources, so no qualifier or colour-pattern rewrite is requested."
+  ],
+  "location_free": true,
+  "passed": false,
+  "profile_conflicts": [],
+  "resolved_corrections": [],
+  "species_accuracy": 5,
+  "text_accuracy": 4,
+  "verification_sources": [
+    {
+      "title": "Downy Woodpecker \u2013 At a Glance & Field Marks",
+      "url": "https://www.allaboutbirds.org/guide/Downy_Woodpecker/adult/"
+    },
+    {
+      "title": "Downy Woodpecker Species Account",
+      "url": "https://www.audubon.org/birds/identify/downy-woodpecker"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+ "passed": true,
+ "location_free": true,
+ "species_accuracy": 5,
+ "anatomy_accuracy": 4,
+ "text_accuracy": 5,
+ "composition_quality": 5,
+ "findings": [
+  "Identity confirmed as Downy Woodpecker (Dryobates pubescens) by comparison with the three field‑reference photos (cc0/iNat obs.): smallest NA woodpecker, compact build, short black bill well under head length, bold black‑and‑white scalloped/barred mantle, pure white unstreaked underparts, and a small crimson nape patch indicating a male — all visible in the plate.",
+  "Primary specimen is a single complete individual on a perch: one head with one eye and one black bill, one folded near wing plus a naturally occluded far wing, one visible gripping foot with the contralateral leg convincingly hidden behind the perch/body, and a barred tail showing pale outer rectrices. No duplicated, detached, or malformed structures.",
+  "Bill proportion matches the key field mark: distinctly shorter than the skull, consistent with the Downy–vs–Hairy separation stated in the panel.",
+  "All visible text lines were read in full and agree with the verified profile: title/taxon/family, Length 5.5–6 in (≈14–15 cm), Wingspan 7.5–8.5 in (≈19–22 cm), Weight 0.7–1.2 oz (≈20–34 g), habitat sentence, six field‑mark bullets, and the four‑swatch palette (jet black / pure white / crimson red / slate grey). No misspellings, duplications, substitutions, or nonsense words detected.",
+  "Scale bar is internally consistent and correctly framed: labelled 'SCHEMATIC – NOT TO SCALE', endpoints 14 cm (bottom) → 15 cm (top) increasing upward, matching the ≈14–15 cm body‑length value; interior ticks are unlabelled visual subdivisions only; no place names, coordinates, maps, or local‑observation data anywhere on the plate.",
+  "Minor stylisation noted (broadened whitish lateral head band / mask around the eye) does not alter species identification nor contradict any verified field mark, so it is recorded as a positive‑grade observation rather than a defect."
+ ],
+ "correction_findings": []
+}

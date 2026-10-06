@@ -16,3 +16,8 @@ station/**/.venv/
 # editor debris
 .*.swp
 *.swo
+
+# local secrets / transient auth (API keys, Anubis cookies) — never commit
+station/eval/secrets.env
+station/eval/.ml_cookies.jar.json
+station/eval/ml_last_shot.png

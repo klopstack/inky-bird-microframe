@@ -1,0 +1,18 @@
+{
+ "passed": true,
+ "location_free": true,
+ "species_accuracy": 5,
+ "anatomy_accuracy": 5,
+ "text_accuracy": 5,
+ "composition_quality": 4,
+ "findings": [
+  "Species identity verified: compact black-and-white woodpecker with bold scalloped white-barred upperparts, clean unstreaked white underparts, short stubby black bill, thin black malar/eyeline, white cheek bounded by a black auricular crescent, and a small crimson-red nape patch indicating a male Downy Woodpecker; consistent with reference field photos (Images 2-3) and Cornell/Audubon accounts.",
+  "Proportions and bill length read as appropriately short and stubby for Dryobates pubescens rather than the longer-billed Hairy Woodpecker, matching the 'shorter than the head' field mark.",
+  "Primary specimen is complete: one head, one beak, one visible folded wing with the far wing naturally occluded by the body, one visible grasping foot with the far foot occluded behind the vertical perch (convincing perched-on-stump pose), and one barred tail with pale outer rectrices; no detached or duplicated structures.",
+  "Measurements (Length 5.5-6 in ≈14-15 cm; Wingspan 7.5-8.5 in ≈19-22 cm; Weight 0.7-1.2 oz ≈20-34 g) match a single compatible published set found on both allaboutbirds.org and audubon.org; metric conversions are internally consistent.",
+  "Right-hand 'BODY LENGTH' ruler is correctly oriented (bottom 14 cm → top 15 cm, increasing upward), its endpoints and 'cm' unit agree with the stated 14-15 cm range, interior ticks are unlabelled subdivisions, and it is explicitly captioned 'SCHEMATIC – NOT TO SCALE', so it is not misrepresented as the printed bird's true size.",
+  "All visible text lines (title, binomial, family, habitat paragraph, six field-mark bullets, palette labels) were read in full and correspond to the proposed profile with no duplicated, omitted, substituted, or nonsensical tokens.",
+  "No place name, coordinates, map, ZIP code, or local-observation detail appears anywhere on the plate."
+ ],
+ "correction_findings": []
+}

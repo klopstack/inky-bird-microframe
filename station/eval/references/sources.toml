@@ -1,0 +1,42 @@
+# Curated-registry sources for reference harvest (HARVEST_NOTE stage 4b).
+# One entry per elite ID/aging gallery. Owner-curated; harvester-explored.
+[[source]]
+id = "mbo"
+name = "McGill Bird Observatory photo library (aging/sexing galleries)"
+base_url_pattern = "https://www.migrationresearch.org/mbo/id/{code}.html"
+region = "north-america-eastern"
+license_class = "all-rights-reserved-internal-ref"
+credit = "© The Migration Research Foundation Inc.; photographer per image caption"
+notes = "Old site; expect 404s on deep files. {code} = lowercase species code (e.g. dowo)."
+
+[[source]]
+id = "aab"
+name = "Cornell All About Birds photo galleries"
+base_url_pattern = "https://www.allaboutbirds.org/guide/{slug}/photo-gallery"
+region = "north-america"
+coverage = "very broad (near-complete NA avifauna); flight + pose variety"
+license_class = "all-rights-reserved-internal-ref"
+credit = "© Cornell Lab of Ornithology; photographers per caption"
+access_notes = "Needs full browser header set (Sec-Fetch-*, Accept, Accept-Language) or 403; images additionally need the session cookie jar (-b/-c). Fallback: web.archive.org; last resort owner-browser. Photo URLs: /guide/assets/photo/{id}-{480|720|1280}px.jpg; captions in <p id=\"description-{id}\">. Oldest-era ids may miss size variants — try 720px. {slug} = common name, capitals + underscores."
+
+[[source]]
+id = "ebird-api"
+name = "eBird API 2.0 (Cornell Lab) — DATA channel, not a photo channel"
+base_url = "https://api.ebird.org/v2"
+auth = "header 'x-ebirdapitoken' (key in station/eval/secrets.env: EBIRD_API_TOKEN; git-ignored, chmod 600)"
+services = "data/obs (checklists; recents/notable/latest of a species), product, ref/geo, ref/hotspot, ref/taxonomy, ref/region"
+provides = "deterministic species resolution (sciName -> comName/SPECIES_CODE/family/subspecies rows; 17,891 taxa measured 2026-10-06); regional recency/distribution; hotspot geo"
+missing = "no media/photo service in 2.0 — photos remain the iNat / Commons / registry chain"
+cross_link = "SPECIES_CODE (e.g. dowwoo) matches MBO url {code}"
+notes = "Default taxonomy response is CSV (add ?fmt=json for JSON). Keys are per-platform: this one does NOT work on macaulaylibrary.org."
+
+[[source]]
+id = "ml-catalog"
+name = "Macaulay Library catalog (media.ebird.org) — global photo/audio/video archive"
+base_url_pattern = "https://media.ebird.org/catalog?view=list&all=true&taxonCode={code}&mediaType=photo"
+region = "global"
+license_class = "contributor-variable; record per-item (CC licenses typical)"
+credit = "Macaulay Library, Cornell Lab of Ornithology; recordists/photographers per record"
+cross_link = "taxonCode = eBird SPECIES_CODE (same as MBO {code} and eBird taxonomy channel)"
+params = "regionCode, beginMonth/endMonth, tag, quality (A-E), background (0-4), recordist; pagination offset/page/start (weecology/MacaulayLibraryLookup convention)"
+status = "PARKED 2026-10-06 — host is behind Anubis: PoW is solved (anubis_client.py implements the full protocol, verified against site JS) but pass-challenge returns 403 to non-browser TLS/HTTP2 fingerprints (urllib AND curl). Needs real-browser automation (e.g. playwright) or owner-browser fetch to activate. Highest-value dormant source: global coverage, contributor credits, photo+audio+video."

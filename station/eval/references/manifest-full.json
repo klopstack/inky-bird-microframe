@@ -1,0 +1,315 @@
+[
+ {
+  "observation": 406251674,
+  "photo_id": 746358657,
+  "license": "cc-by-nc",
+  "geo": "Val Marie  SK  Canada",
+  "original": {
+   "width": 1536,
+   "height": 2048
+  },
+  "file": "references/full/406251674-746358657.jpg",
+  "size": 744151,
+  "sha256": "20b5e9c13c81b20377ab9eabb96bb17e6f29332c0db697e50dd555a24bf51424"
+ },
+ {
+  "observation": 406251674,
+  "photo_id": 746358684,
+  "license": "cc-by-nc",
+  "geo": "Val Marie  SK  Canada",
+  "original": {
+   "width": 1536,
+   "height": 2048
+  },
+  "file": "references/full/406251674-746358684.jpg",
+  "size": 763775,
+  "sha256": "5e327794242443e943a6e941a5d7a8e9a8733045fc6186a83f8ce90157a18db1"
+ },
+ {
+  "observation": 406251674,
+  "photo_id": 746358713,
+  "license": "cc-by-nc",
+  "geo": "Val Marie  SK  Canada",
+  "original": {
+   "width": 1536,
+   "height": 2048
+  },
+  "file": "references/full/406251674-746358713.jpg",
+  "size": 776352,
+  "sha256": "cb420c8b42be2c8a2d26ccb685dc5b3530f03d1dc6df5960fc05db8b78de703c"
+ },
+ {
+  "observation": 406251674,
+  "photo_id": 746358755,
+  "license": "cc-by-nc",
+  "geo": "Val Marie  SK  Canada",
+  "original": {
+   "width": 1536,
+   "height": 2048
+  },
+  "file": "references/full/406251674-746358755.jpg",
+  "size": 776774,
+  "sha256": "34d33a1ca2dba17143378aaf5672a8905261a3bf7a1b82945bc8e5008b785e67"
+ },
+ {
+  "observation": 406251674,
+  "photo_id": 746358782,
+  "license": "cc-by-nc",
+  "geo": "Val Marie  SK  Canada",
+  "original": {
+   "width": 1536,
+   "height": 2048
+  },
+  "file": "references/full/406251674-746358782.jpg",
+  "size": 792708,
+  "sha256": "d5e3b56dc9e6ffcd8ad779a76d28746496e5f4ba54b199700e120259d5729dbd"
+ },
+ {
+  "observation": 406251674,
+  "photo_id": 746358809,
+  "license": "cc-by-nc",
+  "geo": "Val Marie  SK  Canada",
+  "original": {
+   "width": 1536,
+   "height": 2048
+  },
+  "file": "references/full/406251674-746358809.jpg",
+  "size": 791844,
+  "sha256": "c7930496b3ff32757b24592795ca240a086ea01f0001848a39c46b0bb943f233"
+ },
+ {
+  "observation": 406251674,
+  "photo_id": 746358828,
+  "license": "cc-by-nc",
+  "geo": "Val Marie  SK  Canada",
+  "original": {
+   "width": 1536,
+   "height": 2048
+  },
+  "file": "references/full/406251674-746358828.jpg",
+  "size": 788946,
+  "sha256": "dec838a535469f224b3f7185f4c731c6d495cec5446cf91d46780a674d57103c"
+ },
+ {
+  "observation": 406251674,
+  "photo_id": 746358861,
+  "license": "cc-by-nc",
+  "geo": "Val Marie  SK  Canada",
+  "original": {
+   "width": 1536,
+   "height": 2048
+  },
+  "file": "references/full/406251674-746358861.jpg",
+  "size": 775956,
+  "sha256": "6ed675af2c820ad296d2de067774b6f065798f079f65ce02dec4b46567df455f"
+ },
+ {
+  "observation": 406243925,
+  "photo_id": 746338004,
+  "license": "cc0",
+  "geo": "Governor Nelson State Park  5140 Co Hwy M  Waunakee  WI 5359",
+  "original": {
+   "width": 2038,
+   "height": 2038
+  },
+  "file": "references/full/406243925-746338004.jpg",
+  "size": 137562,
+  "role": "wing+context",
+  "sha256": "b89acca45d89101dd983675a16bb9023d36beb4018429644bc11a2fb007f2e9e"
+ },
+ {
+  "observation": 406243037,
+  "photo_id": 746340591,
+  "license": "cc-by-nc",
+  "geo": "Hamilton  ON  CA",
+  "original": {
+   "width": 1536,
+   "height": 2048
+  },
+  "file": "references/full/406243037-746340591.jpg",
+  "size": 1039554,
+  "sha256": "2d6ae074d3d4143ac20469c7ce19788aca957aeca5653b051b601bc700672397"
+ },
+ {
+  "source": "commons",
+  "file": "references/full/wiki-downey-male-a.jpg",
+  "title": "File:Downey Woodpecker (male) a.jpg",
+  "lic": "CC BY-SA 2.0",
+  "width": 2519,
+  "height": 2519,
+  "role": "wing",
+  "sha_note": "commonswiki",
+  "sha256": "ae6d2ae9218ca39397372ba0f6d9249709e7779a5dced96c8231a32fc9bc5398"
+ },
+ {
+  "source": "commons",
+  "file": "references/full/wiki-pd-male-front.jpg",
+  "title": "File:Downy Woodpecker-Male.jpg",
+  "lic": "Public domain",
+  "width": 674,
+  "height": 900,
+  "role": "head",
+  "sha_note": "commonswiki",
+  "sha256": "9d89b20916342e73548351e3172114ef5623e35c553adc548b922ef559658197"
+ },
+ {
+  "source": "commons",
+  "file": "references/full/wiki-downy01.jpg",
+  "title": "File:Downy Woodpecker01.jpg",
+  "lic": "CC BY-SA 3.0",
+  "width": 1752,
+  "height": 1752,
+  "role": "hero",
+  "sha_note": "commonswiki",
+  "sha256": "a10efdcc59083c442df7f4134d6042307941a026d6691e1ce741361ab2651bf9"
+ },
+ {
+  "source": "commons",
+  "file": "references/full/wiki-burtonsville-head.jpg",
+  "title": "File:Downy woodpecker burtonsville 12.14.24 DSC 7789-topaz-rawdenoise.jpg",
+  "lic": "CC BY 2.0",
+  "width": 2227,
+  "height": 2227,
+  "role": "head",
+  "sha_note": "commonswiki",
+  "sha256": "c92cf01f590bb6e1417b19f0631b28a539ec52b88d465958b47e55156b14b32e"
+ },
+ {
+  "source": "commons",
+  "file": "references/full/wiki-burtonsville-profile.jpg",
+  "title": "File:Downy woodpecker burtonsville 12.14.24 DSC 7906-topaz-rawdenoise.jpg",
+  "lic": "CC BY 2.0",
+  "width": 2742,
+  "height": 2742,
+  "role": "hero",
+  "sha_note": "commonswiki",
+  "sha256": "8e85d1c6691783bc50cc2e1b28ff2f3b5065b33558a0d02f159629155107a567"
+ },
+ {
+  "source": "inat_screen",
+  "file": "references/full/746454389.jpg",
+  "photo_id": 746454389,
+  "lic": "cc-by-nc",
+  "place": "Northside, Jacksonville, FL, USA",
+  "width": 1024,
+  "height": 768,
+  "role": "hero",
+  "sha256": "d35ee8937ed106716e9fa0ee82c5ca40dc62a72706f8a3e01d2befbbfba9afd4"
+ },
+ {
+  "source": "inat_screen",
+  "file": "references/full/746469002.jpg",
+  "photo_id": 746469002,
+  "lic": "cc0",
+  "place": "MFVWFB, Jacksonville, FL 32207, USA",
+  "width": 1024,
+  "height": 768,
+  "role": "head",
+  "sha256": "4eb9e6580d9ddba073ad98b1fe25e8009c15e17f21e5a1921e8882de23d89def"
+ },
+ {
+  "source": "inat_screen",
+  "file": "references/full/746269030.jpg",
+  "photo_id": 746269030,
+  "lic": "cc-by-nc",
+  "place": "Linfield, PA 19468, USA",
+  "width": 1024,
+  "height": 684,
+  "role": "wing",
+  "sha256": "79b9c867043ca99681c12fb084070a38c47db8900695aaf6fec7bf6716215864"
+ },
+ {
+  "source": "mbo",
+  "file": "references/full/mbo-atym-side.jpg",
+  "url": "https://www.migrationresearch.org/mbo/id/dowo/id%20dowo%20aty%20m%20440%20body%20apr06.jpg",
+  "credit": "Migration Research Foundation / MBO photo library",
+  "lic": "all-rights-reserved-internal-ref",
+  "role": "hero",
+  "width": 500,
+  "height": 404,
+  "sha256": "29f4896ac95230c27f3dff0dce160aa41f3d10057fa87e13c245d5cb9ccaf7c9"
+ },
+ {
+  "source": "mbo",
+  "file": "references/full/mbo-atyf-side.jpg",
+  "url": "https://www.migrationresearch.org/mbo/id/dowo/id%20dowo%20aty%20f%20642%20side%20MAH%208may07.jpg",
+  "credit": "Migration Research Foundation / MBO photo library",
+  "lic": "all-rights-reserved-internal-ref",
+  "role": "hero",
+  "width": 500,
+  "height": 387,
+  "sha256": "cf65208d8444503dcee0e404528f72c11e938a19d1d37b53c0aeacc37d67a82b"
+ },
+ {
+  "source": "mbo",
+  "file": "references/full/mbo-asym-side.jpg",
+  "url": "https://www.migrationresearch.org/mbo/id/dowo/id%20dowo%20asy%20m%20body%20148%20aug05.jpg",
+  "credit": "Migration Research Foundation / MBO photo library",
+  "lic": "all-rights-reserved-internal-ref",
+  "role": "hero",
+  "width": 500,
+  "height": 372,
+  "sha256": "de707b6f63cd58e535bda5d9fdc37db995f69a3ca862ece021238298976a4bc2"
+ },
+ {
+  "source": "mbo",
+  "file": "references/full/mbo-atym-wing.jpg",
+  "url": "https://www.migrationresearch.org/mbo/id/dowo/id%20dowo%20aty%20m%20440%20wing%20apr06.jpg",
+  "credit": "Migration Research Foundation / MBO photo library",
+  "lic": "all-rights-reserved-internal-ref",
+  "role": "wing",
+  "width": 500,
+  "height": 386,
+  "sha256": "e72e5c82cbbe8555b5cca9583fd76280552240e9d614e6e27a93ad11f16525e8"
+ },
+ {
+  "source": "mbo",
+  "file": "references/full/mbo-atym-tail.jpg",
+  "url": "https://www.migrationresearch.org/mbo/id/dowo/id%20dowo%20aty%20m%20440%20tail%20apr06.jpg",
+  "credit": "Migration Research Foundation / MBO photo library",
+  "lic": "all-rights-reserved-internal-ref",
+  "role": "wing",
+  "width": 500,
+  "height": 327,
+  "sha256": "38198086edfcc3b693eb430cdcf2ac5049b4bef1d01fdd4532bc179d491aea68"
+ },
+ {
+  "source": "aab",
+  "file": "references/full/aab-hero-stump.jpg",
+  "url": "https://www.allaboutbirds.org/guide/assets/photo/60397941-1280px.jpg",
+  "gallery_alt": "Downy Woodpecker Male (Eastern)",
+  "caption": "Small with a short bill. White below, upperparts mostly black with a white back and bold white spots in the wings. Head ",
+  "credit": "Cornell Lab of Ornithology (All About Birds photo gallery)",
+  "lic": "all-rights-reserved-internal-ref",
+  "role": "hero",
+  "width": 1280,
+  "height": 959,
+  "sha256": "bbd5f8fc8d8ccf400eee6820d122d67f02b353930d80e8d0298ddcf28fc96666"
+ },
+ {
+  "source": "aab",
+  "file": "references/full/aab-flight.jpg",
+  "url": "https://www.allaboutbirds.org/guide/assets/photo/60397971-1280px.jpg",
+  "gallery_alt": "Downy Woodpecker Female (Pacific)",
+  "caption": "White outer tail feathers with some black spots.",
+  "credit": "Cornell Lab of Ornithology (All About Birds photo gallery)",
+  "lic": "all-rights-reserved-internal-ref",
+  "role": "wing",
+  "width": 1280,
+  "height": 960,
+  "sha256": "5f098e1dd6facd40b21c8dc18e9d7d7d0286b551eabb24c3dbcce70351e3f5d8"
+ },
+ {
+  "source": "aab",
+  "file": "references/full/aab-perch.jpg",
+  "url": "https://www.allaboutbirds.org/guide/assets/photo/297695051-1280px.jpg",
+  "gallery_alt": "Downy Woodpecker Male (Eastern)",
+  "caption": "Will sometimes perch on branches like a songbird, and occurs in a wide variety of wooded habitats.",
+  "credit": "Cornell Lab of Ornithology (All About Birds photo gallery)",
+  "lic": "all-rights-reserved-internal-ref",
+  "role": "hero",
+  "width": 1280,
+  "height": 960,
+  "sha256": "e7918e1833b9aee8ce388dbfa9722963836c26922349ce56c478409d0264a621"
+ }
+]

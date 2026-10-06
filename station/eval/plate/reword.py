@@ -1,0 +1,242 @@
+"""LLM "reword to fit" — the owner-directed overflow escape (2026-10-06).
+
+When a validated-profile section cannot fit its allotted lines even after
+font auto-fit, the section is handed to the chat model (same sanctioned
+recipe as profile generation: Qwen3.8 on the local stack,
+reasoning_effort "low", response_format json_schema) and asked to REWORD
+it shorter. Owner spec: "asking a language model to reword the section to
+fit. no ellipsis."  Guarantees:
+
+  * never mechanically trimmed; no ellipsis — drafts containing "..." or
+    "…" are rejected;
+  * every number / unit / figure token of the original must appear
+    VERBATIM in the rewrite;
+  * the rewrite must actually fit the line budget in the final font;
+  * length bounded to [0.4, 1.0] × the original character count
+    (no collapse, no expansion);
+  * at most 2 model calls; the retry prompt carries the failed checks;
+  * any persistent failure RAISES RewordError — a plate never ships with
+    guessed or truncated text (same doctrine as chrome.scale_bounds:
+    silence is a data error).
+
+Reproducibility (golden double-run identity): an accepted rewrite is
+cached at artifacts/reword-cache/<sha256>.json, keyed by
+model|label|text|style|face|pt|width|lines; a validating cache hit skips
+the model entirely, so renders stay byte-identical (and work offline).
+Every model round-trip is journaled under artifacts/reword-log/
+(D-022 audit trail: raw draft tail, verdict, errors per attempt).
+
+Operator escape hatches (env):
+  PLATE_REWORD_OFFLINE=1   refuse model calls; fit_text raises instead
+                           (renders fail loudly rather than guess)
+  IBF_EVAL_BASE_URL / IBF_EVAL_CHAT_MODEL / IBF_EVAL_TOKEN
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import time
+import urllib.request
+from pathlib import Path
+
+ART = Path(__file__).resolve().parents[1] / "artifacts"
+CACHE_DIR = ART / "reword-cache"
+LOG_DIR = ART / "reword-log"
+
+BASE_URL = os.environ.get("IBF_EVAL_BASE_URL", "http://192.168.3.96:8080/v1")
+MODEL = os.environ.get("IBF_EVAL_CHAT_MODEL", "Qwen3.8")
+AUTH = "Bearer " + os.environ.get("IBF_EVAL_TOKEN", "sk-noop")
+TIMEOUT_S = 600
+MAX_ATTEMPTS = 2
+
+SCHEMA = {
+    "name": "section_reword",
+    "schema": {
+        "type": "object",
+        "properties": {"text": {"type": "string"}},
+        "required": ["text"],
+        "additionalProperties": False,
+    },
+}
+
+# Numbers with optional unit glued on: "5.5", "6 in", "34 g", "15 cm", "10%"
+_NUM_RE = re.compile(r"\d+(?:[.,]\d+)*(?:\s?(?:in|inches?|cm|mm|oz|g|lb|kg|%))?\b")
+
+
+class RewordError(RuntimeError):
+    """A section cannot be safely reworded to fit (fail loud, no plate)."""
+
+
+def fits(text: str, d, ft, max_w: float, max_lines: int) -> bool:
+    """True iff text wraps to at most max_lines at max_w px, using the
+    PANEL'S OWN wrapper so budget math agrees with rendering exactly."""
+    from .fonts import wrap
+    return len(wrap(d, text, ft, max_w)) <= max_lines
+
+
+def _tokens(text: str) -> frozenset:
+    return frozenset(_NUM_RE.findall(text))
+
+
+def _target_chars(d, ft, max_w: float, max_lines: int) -> int:
+    sample = "abcdefghij kl mn opqrst uvwx yz "
+    cw = d.textlength(sample, font=ft) / max(1, len(sample))
+    per_line = max(10, int(max_w / cw) - 3)  # ~3-char safety margin
+    return max(per_line, 20) * max(1, max_lines)
+
+
+def _validate(text: str | None, orig: str, d, ft, max_w: float,
+              max_lines: int) -> list[str]:
+    if not isinstance(text, str) or not text.strip():
+        return ["empty or non-string output"]
+    errs: list[str] = []
+    if "\u2026" in text or "..." in text:
+        errs.append("contains an ellipsis (forbidden)")
+    missing = _tokens(orig) - _tokens(text)
+    if missing:
+        errs.append(f"drops numeric/unit tokens: {sorted(missing)}")
+    if not fits(text, d, ft, max_w, max_lines):
+        errs.append("still over the line budget")
+    ratio = len(text) / max(1, len(orig))
+    if ratio > 1.0:
+        errs.append("longer than the original")
+    elif ratio < 0.4:
+        errs.append("collapsed below 40% of the original length")
+    return errs
+
+
+def _prompt(label: str, orig: str, max_lines: int, target: int,
+            prev_errs: list[str] | None) -> str:
+    p = (
+        "You are condensing one section of a bird field guide so it fits a "
+        "small e-ink plate. Section label: "
+        f"'{label}'. Original text:\n<<<\n{orig}\n>>>\n"
+        f"It must fit in at most {max_lines} rendered line(s) in a narrow "
+        f"hand-lettered font - aim for at most {target} characters.\n"
+        "Rewrite the section SHORTER, obeying ALL rules:\n"
+        "1. Keep EVERY number, measurement, unit and figure token EXACTLY "
+        "as in the original (do not round, convert, or drop any).\n"
+        "2. Preserve the full meaning in concise field-guide register; "
+        "invent nothing new.\n"
+        "3. Complete words only; NO ellipses of any kind (never '...', "
+        "never '\u2026', no dash standing in for omitted text).\n"
+        "4. Answer in English.\n"
+    )
+    if prev_errs:
+        p += ("\nYour previous draft was REJECTED because: "
+              + "; ".join(prev_errs)
+              + ". Address each point specifically and try again.\n")
+    return p
+
+
+def _extract(candidate: object) -> str:
+    """Tolerant extractor mirroring run_profile_local.extract_json."""
+    if isinstance(candidate, dict):
+        obj: object = candidate
+    else:
+        t = str(candidate).strip()
+        t = re.sub(r"^```(?:json)?\s*", "", t)
+        t = re.sub(r"\s*```$", "", t)
+        start = t.find("{")
+        if start < 0:
+            raise ValueError("no JSON object in model output")
+        obj, _end = json.JSONDecoder().raw_decode(t[start:])
+    if not isinstance(obj, dict) or not isinstance(obj.get("text"), str):
+        raise ValueError("missing 'text' string in model output")
+    return obj["text"].strip()
+
+
+def _llm(prompt: str) -> str:
+    """Chat-completion call (payload shaping mirrors run_profile_local:
+    Qwen3.8, reasoning_effort 'low', json_schema). Returns raw content.
+    Indirected so tests can substitute a stub."""
+    payload = {
+        "model": MODEL,
+        "messages": [{"role": "user", "content": prompt}],
+        "max_tokens": 1000,
+        "reasoning_effort": "low",
+        "response_format": {"type": "json_schema", "json_schema": SCHEMA},
+    }
+    req = urllib.request.Request(
+        f"{BASE_URL}/chat/completions",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json", "Authorization": AUTH},
+    )
+    resp = json.load(urllib.request.urlopen(req, timeout=TIMEOUT_S))
+    return (resp["choices"][0]["message"].get("content") or "").strip()
+
+
+def _key(label: str, text: str, style: str, face_pt: int,
+         max_w: float, max_lines: int) -> str:
+    raw = "|".join([MODEL, label, text, style, str(face_pt),
+                    str(int(max_w)), str(max_lines)])
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def _cache_read(key: str) -> str | None:
+    p = CACHE_DIR / f"{key}.json"
+    if p.exists():
+        try:
+            return json.loads(p.read_text())["text"]
+        except (json.JSONDecodeError, KeyError, OSError):
+            return None
+    return None
+
+
+def _cache_write(key: str, text: str, meta: dict) -> None:
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    (CACHE_DIR / f"{key}.json").write_text(
+        json.dumps({"text": text, "model": MODEL, **meta}, indent=1))
+
+
+def _log_entry(key: str, entry: dict) -> None:
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    p = LOG_DIR / f"{key}.json"
+    log = json.loads(p.read_text()) if p.exists() else {"key": key, "attempts": []}
+    log["attempts"].append(entry)
+    p.write_text(json.dumps(log, indent=1, ensure_ascii=False))
+
+
+def fit_text(text: str, *, label: str, d, ft, max_w: float, max_lines: int,
+             style: str = "?", face_pt: int = 0) -> tuple[str, str]:
+    """Return (text, status) that provably fits max_lines at max_w px / ft.
+    Status: 'as-written' | 'cache:<key12>' | 'model:<attempts>'.
+    Raises RewordError when no safe rewrite is obtainable."""
+    if fits(text, d, ft, max_w, max_lines):
+        return text, "as-written"
+    key = _key(label, text, style, face_pt, max_w, max_lines)
+    cached = _cache_read(key)
+    if cached is not None and not _validate(cached, text, d, ft, max_w, max_lines):
+        return cached, f"cache:{key[:12]}"
+    if os.environ.get("PLATE_REWORD_OFFLINE") == "1":
+        raise RewordError(
+            f"section {label!r} over budget and rewording is disabled "
+            "(PLATE_REWORD_OFFLINE=1)")
+    target = _target_chars(d, ft, max_w, max_lines)
+    errs: list[str] = []
+    t0 = time.monotonic()
+    for att in range(1, MAX_ATTEMPTS + 1):
+        cand, raw = None, ""
+        try:
+            raw = _llm(_prompt(label, text, max_lines, target, errs or None))
+            cand = _extract(raw)
+        except Exception as e:  # network down / malformed reply
+            err_list = [f"call failed: {type(e).__name__}: {e}"]
+        else:
+            err_list = _validate(cand, text, d, ft, max_w, max_lines)
+        _log_entry(key, {"attempt": att, "ok": not err_list,
+                         "errors": err_list, "draft": cand,
+                         "raw_tail": (raw or "")[-500:]})
+        if not err_list:
+            _cache_write(key, cand, {"label": label,
+                                     "source_sha": hashlib.sha256(
+                                         text.encode("utf-8")).hexdigest()[:12]})
+            print(f"[reword] {label!r}: model rewrite accepted "
+                  f"({att} attempt(s), {time.monotonic() - t0:.1f}s, "
+                  f"cache {key[:12]})")
+            return cand, f"model:{att}"
+        errs = err_list
+    raise RewordError(f"cannot safely reword section {label!r} within "
+                      f"{max_lines} line(s): {errs}")

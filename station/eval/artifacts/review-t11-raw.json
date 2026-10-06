@@ -1,0 +1,29 @@
+{
+  "anatomy_accuracy": 3,
+  "composition_quality": 4,
+  "correction_findings": [
+    "Reframe or shift the primary bird rightward (or enlarge the picture window) so the full head and the entire short black bill are visible inside the illustration area instead of being cut off by the left text\u2011column seam; redraw the bill as a complete short straight cone shorter than the head.",
+    "Reduce the facial black markings to thin linear moustachial/submoustachial stripes over a predominantly white face (small black chin spot retained), removing the broad solid black cheek blotch that does not match Downy Woodpecker field marks or the reference photos."
+  ],
+  "findings": [
+    "The primary specimen's head is clipped by the left panel edge: the front of the white face and the tip of the short black bill run into (and past) the seam with the habitat\u2011text column, so the beak is not rendered as a complete, closed structure and the anterior head is truncated. Reposition the bird to the right or widen the illustration window so the entire skull, eye, and full short bill sit comfortably inside the image area with margin, then redraw the bill as a single short, straight, stubby black cone whose base\u2011to\u2011tip length is clearly less than the head depth, matching the side\u2011profile references.",
+    "The facial plumage is over\u2011inked relative to the species field marks and the attached references: the illustration paints a broad solid black patch across the cheek and an excessive heavy black band beneath the eye, whereas a Downy Woodpecker's face is predominantly pure white with only a thin black moustachial stripe running forward from the lores and a narrow black line from the bill base to the ear coverts (plus a small black chin spot). Lighten the cheek to clean white, reduce the cheek/throat blackening to fine linear stripes, and keep the white superciliary/auricular field dominant so the head reads as a Downy rather than a more heavily patterned woodpecker.",
+    "All other elements check out: title, trinomial and family (Picidae) are spelled correctly; the male nape crimson patch, scalloped black\u2011and\u2011white back, clean unstreaked white underparts, slate\u2011grey feet, single folded near\u2011wing with occluded far\u2011side counterpart, complete pair of legs and a long barred tail are present and consistent with the references; the length/wingspan/weight figures, habitat paragraph, field\u2011mark bullet list and palette labels contain no misspellings or substituted words; and the right\u2011hand 'BODY LENGTH' ruler correctly runs 14\u219215 cm bottom\u2011to\u2011top with the cm unit, interior subdivision ticks, the matching 5.5\u20136 in label, and an explicit 'SCHEMATIC \u2013 NOT TO SCALE' caveat, with no contradicting marker and no location/map/coordinate text anywhere on the plate."
+  ],
+  "location_free": true,
+  "passed": false,
+  "profile_conflicts": [],
+  "resolved_corrections": [],
+  "species_accuracy": 4,
+  "text_accuracy": 5,
+  "verification_sources": [
+    {
+      "title": "Downy Woodpecker \u2013 At a Glance & Field Marks",
+      "url": "https://www.allaboutbirds.org/guide/Downy_Woodpecker/adult/"
+    },
+    {
+      "title": "Downy Woodpecker Species Account",
+      "url": "https://www.audubon.org/birds/identify/downy-woodpecker"
+    }
+  ]
+}

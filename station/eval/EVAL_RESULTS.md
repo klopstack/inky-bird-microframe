@@ -78,6 +78,21 @@ Artifact: `artifacts/t7-u1-plate-corrected.png`.
 
 ## Wave 3 — infographic@50 + autonomous correction loop (2026-10-06)
 
+Owner rulings / observations (2026-10-06):
+- Green-light for the **hybrid deterministic text-compositing** attempt
+  ("could work well … depends on how the text is flowed around the
+  drawing") → the adopted design sidesteps flow: fixed plate partition
+  (text column | specimen zone | ruler strip | palette dock), model
+  confined to the specimen zone, decorative insets dropped from the
+  contract (see wave 4).
+- Persistent defect the machine review missed: t4/t7/t9 all render a
+  mirror-symmetrical "head study" inset with **beaks on both sides of the
+  head** (owner-spotted 2026-10-06). The reviewer flagged the inset's red
+  crown band and ochre ear patch in t4 but never the bilateral beak — a
+  concrete OF-L4 correlated-blindspot datum (human QC also under-called
+  it as "odd head study"). Dropped by the no-insets contract, not chased
+  by iteration.
+
 Autonomous loop (all via the vendored `LocalStackBackend`, no hand-written
 instructions — the edit prompt IS the reviewer's own `correction_findings`):
 
@@ -108,14 +123,161 @@ model unloaded"}}` (hit live during t8 prep) — joins the 404 redeploy
 windows (OF-L3) as a transient the backend must retry.
 
 t8 (infographic at 50 steps — fair-recipe check after t6 ran fast-8):
-*pending*; `run_loop_demo.py` bug note: first run crashed on a
-double-`chat_model` kwarg before firing, t8 solo re-run with swap-conflict
-retry is in flight.
+OK on first attempt, 848 s (includes swap-in), 1760×2368. Review gate
+(via the vendored backend): **S2 A3 T1 C3, passed=False, 9 correction
+findings.** Reading: the 50-step recipe unlocks the finetune's text
+capacity dramatically vs t6 — title block, measurement lines, palette box
+and most captions are real legible English — but rot still survives in
+pockets (weight "0.7–1.2 z", Behavior tail degrades to pseudo-Latin,
+bogus iNat obs IDs), and the gate floors `text_accuracy` at 1 exactly as
+on every other plate: *any* corruption anywhere in the ink fails it.
+Anatomy slipped (buff underparts, crimson rump patch — red must be nape
+only) and the reviewer caught both, independently of author QC. Net: the
+richest DESIGN in the matrix, but neither accuracy nor text cleared the
+bar at any recipe tried. Scoreboards: `artifacts/review-t8-parsed.json`.
+
+## Wave 4 — hybrid deterministic compositing (2026-10-06, in progress)
+
+Owner ruled 2026-10-06: attempt the deterministic text-compositing route
+(green lit, "depends on how the text is flowed around the drawing") and
+flagged the persistent mirror-beak head inset on t4/t7/t9 (survived two
+edit passes, author QC, and the model review — OF-L4 datum).
+
+Adopted design (sidesteps text-flow-around-art entirely): the plate is a
+FIXED PARTITION — title band / left text column / centre-right specimen
+zone / right ruler strip / palette dock. The model owns the specimen zone
+only (prompt: no lettering, no insets, no frame, left third + right edge
+kept blank paper, nothing into the bottom fifth). All text panels are set
+by a deterministic compositor from the VALIDATED profile, so text accuracy
+stops being stochastic. Lettering is HAND-LETTERED per owner's reference
+plates ("neatly handwritten"): OFL faces in `fonts/` (Caveat default,
+Kalam, Liberation Serif fallback; FONT_LICENSE_NOTE.md). Decorative insets
+dropped from the contract (source of the mirror-beak defect class).
+
+Prototypes (retrofit: compositor wipes text zones on existing plates):
+`composite_prototype.py` → `proto-t{4,9}-…-caveat.png`. Verdict: the text
+zone reproduces the field-notebook look with machine-exact profile data;
+known retrofit artefacts (clipped beak tips on t4/t9, stray model-ink
+fragments at erase boundaries, "14" tick shadowed by the inches line)
+vanish in production flow where the model draws no text at all.
+
+`run_illo_demo.py` is the production run: illustration-only generation
+(zone prompt) → compositor → the untouched `_parse_review` gate.
+Diagnostics note: the first t10 fire 404'd four times on `POST /v1/images`
+— author path typo, the route is `/v1/images/generations` (backends.py
+L517); NOT a stack event (the genuine redeploy 404 windows and the
+swap-race 500 remain the OF-L3 classes).
+
+Results (all through the real gate):
+
+| Plate | Pipeline state | S | A | T | C | passed | Cor. |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| t10 | prompt v1, compositor v1 (bad ruler) | 5 | 5 | 4 | 3 | false | 1 (ruler direction + endpoints — my compositor) |
+| t10b | prompt v1 illo, compositor v2 (ruler from profile, upward, 14–15; tonal-envelope wipe) | 5 | 4 | 5 | 4 | **TRUE** | 0 |
+| t11 | prompt v2 illo (45 %-line bill constraint, profile forbidden), compositor v2 | 4 | 3 | 5 | 4 | false | 2 (bird shift right — bill clipped harder; facial blot → thin stripes) |
+
+Reading:
+- **FIRST GATE-PASSING PLATE IN PROJECT HISTORY** (t10b): the
+  deterministic composite makes `text_accuracy` = 5 by construction
+  (T5 on both composites), the ruler/palette/caption can never rot, and
+  the gate now judges what it was always supposed to judge — the drawing.
+- Residual variance is purely model-side and bounded: specimen framing
+  (beak clipping when the bird crowds the zone — reviewer names the fix
+  precisely) and occasional facial-pattern smearing. Correction loop on a
+  composite plate = regenerate/edit the ILLUSTRATION until the gate
+  passes; the deterministic panels cannot regress. Steady-state cost
+  expected 1–3 generations per plate (vs. unbounded text roulette).
+- Prompt v2 lesson: the quantitative "bill tip right of the 45 %-width
+  line" constraint BACKFIRED — t11 clipped the bill harder than t10
+  (head driven against the boundary, enlarged subject). v3 phrasing
+  should be qualitative ("ample blank paper left of the full head").
+- Compositor v2 fixes, both validated by the gate: ruler span parsed from
+  the profile length string (`parse_cm_range`), values increasing bottom→
+  top, endpoints labelled (t10's single correction was this); wipe now
+  modulates the flat paper fill with the image's tonal envelope (large
+  Gaussian blur ×, corner-referenced) so the model's vignette survives
+  and the rectangular panel seam largely disappears (author QC; t10b).
+- Author-QC defect the review passed (OF-L4 datum №2): t10/t10b bill tip
+  is clipped by the column wipe (straight vertical cut at the zone
+  boundary) — scored A4/A5 anyway. Production fix = zone-obedient
+  generation (prompt v3) or a compositor guard that refuses to wipe
+  pixels carrying high-contrast stroke content.
+- Anomaly (timing, unexplained): t11's generation round-trip was 11 s vs
+  t10's 196 s warm; SHA-256 differs (genuinely new pixels) and the review
+  graded it as a fresh plate. Image-slot elapsed time is not a reliable
+  workload indicator on this stack; do not alarm on short durations.
+Artifacts: `t10{,b}-…`, `t11-…`, `review-t{10,10b,11}-parsed.json`,
+`prompt-plate-illo-attempt{1,11}.txt`.
+
+#### Wave 4.2 — transparent grounds + silhouette flow (owner-directed, 2026-10-06)
+
+Owner steer: no vellum panels at all ("background completely transparent")
+AND text that *flows around* the artwork (e.g. the bill). Implemented in
+`composite_prototype.py`: `--alpha 0` (no veil) and `--flow` — a
+scanline free-interval layout (`River`): thresholded+dilated dark-ink
+map (2x downscaled) defines occupied cells; each paragraph line wraps to
+the widest clear run on its band, so text rivers around intrusions;
+per-line ink inverts to cream where the backdrop under the line is dark
+(implemented, never triggered — the dodge was total); dock chips flow
+into the first clear windows (survive the stump).
+
+| Plate | Ground | Layout | S | A | T | C | passed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| t10c-a65 | vellum α=.65 | static | 5 | 5 | 5 | 4 | true |
+| t10e-naive | **transparent** | static | — | — | — | — | (bill fit the gap; no proof of collision) |
+| t11e-naive | transparent | static | — | — | — | — | COLLISION: bill spears the Habitat line 1 |
+| t11e-flow | **transparent** | **silhouette flow** | **5** | 4 | **5** | **5** | **TRUE** |
+
+Reading: full transparency is viable because FLOW absorbs the intrusions
+the panels used to hide — t11's bill (driven into the column by prompt
+v2) is dodged line-by-line and the result reads as hand-laid field
+notes. Best card of the session (C5); the gate verified every text line
+and the ruler outright. Residual: the staircase under the bill packs a
+half-lead loose (polish: stagger lines on a half-lead grid near
+obstacles); A4 deduction is drawing-side (broadened whitish eye mask —
+feed to an illustration edit). Consequence for the brainstorm menu:
+direction 1 (deterministic flow) is the production core; direction 2
+(collisions → edit-the-intrusion) drops to OPTIONAL refinement;
+direction 3 (glyph-level micro-highlights) stays armed as the fallback
+never triggered; direction 4 (masked conditioning) parked until the
+adapter grows ControlNet/init contracts.
+
+Known prototype bugs already fixed: dock swatch colour lookup lost its
+word-fallback (crimson rendered grey); flow bullets lost the hanging
+indent. Production-module backlog: two-tier label/value lettering,
+tighter near-obstacle packing, per-panel auto-α guard if future
+specimens bleed dark ink that flow cannot dodge.
 
 ## Provisional engine recommendation (superseded by owner adjudication)
 
-`sensenova-u1` leads on species accuracy, composition fidelity, and layout
-maintenance across generate + edit; the infographic finetune shows stronger
-design fluency at 50 steps (t8 pending). FLUX is unfit for the plate
-contract (aspect squashing, layout ignorance, species chimeras). All three
-remain available as `[local_stack].image_model` choices.
+Under the PRE-compositing (pure-generative) design, `sensenova-u1` led on
+species accuracy, composition fidelity, and generate+edit layout
+maintenance; the infographic finetune showed stronger design fluency and,
+at 50 steps (t8), the most legible text of any run — but its anatomy
+drift (tan underparts, red rump) and residual text rot keep it gate-red.
+FLUX is unfit for the plate contract (aspect squashing, layout ignorance,
+species chimeras).
+
+Under the wave-4 hybrid design the criterion shifts to what the model
+renders INSIDE THE SPECIMEN ZONE (drawing quality) plus zone-obedience to
+the illustration prompt — an axis the matrix hasn't measured yet; t10
+starts it on u1. All three remain selectable via `[local_stack].image_model`.
+
+## Wave 5.2 — plate grammar iteration (compositor, 2026-10-06)
+
+Not a model-matrix run: owner grammar revision of the hybrid compositor
+(D-025). Changes vs t11e-flow (baseline, PASS S5A4T5C5): page-centred
+title; Behavior relocated upper-right, River-flowed around the hero;
+wing/head studies grown to ~66% combined width and SILHOUETTE-CUT from
+their own grounds (blend-in, compositing-only); palette stamps
+label-free in a 2x2-2x3 grid under the gauge; inter-section spacing >=
+1.5 line-heights; hero-ink audit of study zones (fires on the t11 hero:
+31.8% dark in the head-study zone — expected, hero predates the zone;
+phase-2 hero prompt will carry the exclusion).
+New module `plate/reword.py`: LLM "reword to fit" (owner: model rewords,
+no ellipsis) — Qwen3.8 + validated + cached; LATENT for the Downy
+fixture (every section fits as-written; e2e renders hermetic).
+Golden suite 28/28 green (unit: scale/grid/river/reword-stubbed/imaging
+anchors measured 2026-10-06; e2e: double-run byte-identity on the new
+grammar). Previews: proto-t11-u1-illustration-{caveat,kalam}-a0-flow.png.
+Pending owner: face + layout veto, then phase-2 conditioning grid.

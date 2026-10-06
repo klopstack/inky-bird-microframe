@@ -1,0 +1,10 @@
+{
+ "passed": true,
+ "location_free": true,
+ "species_accuracy": 5,
+ "anatomy_accuracy": 4,
+ "text_accuracy": 5,
+ "composition_quality": 4,
+ "findings": [],
+ "correction_findings": []
+}

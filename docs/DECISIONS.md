@@ -413,8 +413,14 @@ Open facts (labelled, not gated — D-022 rule 2):
   but fine-grain small text (bullet lists, ruler ticks) converges only
   probabilistically — hence `[local_stack].edit_capable = true` is set, and
   fine-text legibility remains an open QUALITY question, not a capability
-  one. Candidate mitigation if iterations stall: deterministic text-panel
-  overlay (Pillow) before the review gate.
+  one. **Owner green-lit the deterministic text-compositing route on
+  2026-10-06** (see station/eval/EVAL_RESULTS.md wave 3/4): the plate
+  becomes a fixed partition (text column | specimen zone | ruler | palette
+  dock); the image model is confined to the specimen zone; all text panels
+  are set by a deterministic compositor from the *validated* profile;
+  decorative insets are dropped from the contract (they are where the
+  model manufactured the persistent mirror-beak head defect the machine
+  review missed — an OF-L4 data point).
 
 Config surface (implemented with the seam, 2026-10-06): `[controller]
 backend = "local"` + `[local_stack] base_url / token_env / chat_model /
@@ -426,3 +432,68 @@ hunks in `config.py` / `controller.py`; 21 mocked-transport tests in
 `tests/test_backends.py`; both backends funnel through the same upstream
 parsers). `edit_capable` stays false until the stack's `/v1/images/edits`
 route is verified live; engine selection is the plate-matrix verdict.
+
+### D-024 · Species generality is a hard constraint (owner steer, 2026-10-06)
+Every stage of the plate pipeline must be **parameterized by species via the
+validated profile**, so the identical code path plates *any* species the
+station detects. Downy woodpecker is the first validation instance, not a
+design center. Concrete consequences:
+- **Prompts are templates** `plate_prompt(profile, conditioning)`: no
+  species-specific literals in code or prompt files. Anatomy clauses (bill
+  proportion, back stripe, coverts pattern, red-placement) come from profile
+  fields (`field_marks` / diagnostic clauses), which the reviewed-profile
+  stage must therefore populate richly enough to drive generation, not just
+  review.
+- **Reference harvest is a procedure, not a curation event.** Given a taxon
+  id: iNat research-grade pagination → dimension filter → medium-screen →
+  *vision-scored element suitability* (existing Qwen3.8 vision channel, JSON
+  schema: full-body / head-bill / wing-pattern / posture, clarity, license)
+  → select per element → fetch large/original → manifest with license +
+  role. Commons fallback with the same scorer. **Degraded mode:** if
+  suitability never clears threshold, proceed unconditioned (parametric
+  clauses only) and say so in the ledger — the plate must still ship.
+- **Compositor consumes profile geometry** (length mm → dual-scale bounds,
+  plumage colour regions → palette stamps, measurements table, behavior text);
+  zero species constants (Downy's 6″‖15 cm etc. are *data*, asserted in the
+  golden fixture, not baked in).
+- **Gate is already species-neutral** (four scores + location_free +
+  profile-grounded corrections) — no change; reviewers receive whatever
+  references the harvest produced for the species in question.
+Reason: the station meets dozens of species per season; a Downy-fitted
+pipeline would be a prototype, not a product.
+
+### D-025 · Plate grammar wave 5.2 + LLM "reword to fit" (owner rulings, 2026-10-06)
+Owner layout revisions (supersede the wave-5.1 zone plan) and the text-fit
+mechanism, all species-neutral (D-024):
+- **Title / scientific / family centred on the page** (not the specimen zone).
+- **Behavior relocates to the upper right** — left of the scale strip,
+  below the title, flowed around the illustration (River engine, bounded
+  to its zone; cream ink over dark plumage as before).
+- **Wing/head studies are ~31% of page width each (~66% combined)** and are
+  CUT FROM THE ILLUSTRATION'S OWN GROUND BY INK-SILHOUETTE SEGMENTATION
+  (adaptive border-median ground, linear alpha ramp, grow+feather) so they
+  blend into the plate. Compositing only — never re-interpreted by the model.
+  **Their silhouettes additionally define where the MAIN IMAGE MUST NOT
+  DRAW**: the compositor audits hero ink inside the study zones and warns
+  (prototype advisory); the exclusion contract moves into the hero prompt at
+  phase 2 so an infringing hero is caught at generation time.
+- **Palette stamps drop their labels** and lay out as a **2-column, 2-3 row
+  grid BELOW the gauge** (third row only when >4 colours; >6 is a data
+  error — fail loud, cf. scale_bounds).
+- **Inter-section breathing room is at least 1.5 line heights.**
+- **A section that will not fit is REWORDED BY A LANGUAGE MODEL — no
+  mechanical trimming, no ellipsis** (owner wording). Mechanics: Qwen3.8 via
+  the ratified recipe (reasoning_effort low + json_schema); deterministic
+  validation gates (must fit the budget; ellipsis forbidden; every
+  number/unit token of the original preserved verbatim; length bounded to
+  0.4-1.0× original; one informed retry; then RewordError — no plate ships
+  with guessed or truncated text). Accepted rewords are cached keyed by
+  (model|section|text|style|face|pt|width|lines) so renders stay
+  byte-identical on repeat; all model I/O is journaled to
+  `artifacts/reword-log/` and changes annotated in the plate's
+  `*.reword.json` (D-022 audit trail). Downy's text fits as-written today,
+  so the mechanism is latent — dense profiles of OTHER species are its
+  stress case (D-024).
+Consequence: the `station/eval/plate/` package shape (constants / fonts /
+layout / imaging / chrome / text_panels / reword / compose) IS the phase-3
+production promotion shape (`plate_compose.py`), not throwaway scaffolding.

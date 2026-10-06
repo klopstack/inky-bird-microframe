@@ -1,0 +1,30 @@
+{
+ "passed": false,
+ "location_free": true,
+ "species_accuracy": 2,
+ "anatomy_accuracy": 3,
+ "text_accuracy": 1,
+ "composition_quality": 3,
+ "findings": [
+  "Primary specimen underparts are rendered in a warm buff/tan wash across the breast, belly, and flanks. A Downy Woodpecker (male, given the nape patch) must have clean pure‑white underparts with no streaking or wash (confirmed on allaboutbirds.org and audubon.org species pages and the three iNaturalist reference photos). Replace the buff wash with pure white.",
+  "A large crimson patch is painted on the rump/lower back just above the tail. Dryobates pubescens bears red ONLY as a small nape spot on males; it has no red rump, patagium, or undertail covert. Delete the red rump patch (keep only the small red nape spot already shown on the head study).",
+  "Body‑length ruler (right margin): the top annotation reads '5–6 in (≈14–15 cm) (≈14‑5 m)'. The metres parenthetical '(≈14‑5 m)' is dimensionally impossible and numerically inverted. Remove the metres unit so the ruler reads only '5–6 in (≈14–15 cm)', matching the inboard 'Length' line and the NOT‑TO‑SCALE disclaimer.",
+  "Inboard 'Wingspan' line reads '7.5–8 in (≈9–22 cm)'. The centimetre value (≈9 cm ≈ 3.5 in) contradicts the inch value, and the inch upper bound disagrees with the proposed 7.5–8.5 in. Correct to 'Wingspan: 7.5–8.5 in (≈19–22 cm)'.",
+  "'Weight: 0.7–1.2 z' uses a bogus unit 'z'. Correct to 'Weight: 0.7–1.2 oz (≈20–34 g)'.",
+  "Field‑marks block (lower centre) is largely unintelligible pseudo‑Latin, e.g. 'Havertredhary Wal exceyton than than red‑had—key laigtlsoxwer rounder the than Hairy Woodpceker'. Rewrite these bullets as plain English matching the verified marks: 'Short stubby black bill, noticeably shorter than the head—key distinction from the larger‑billed Hairy Woodpecker' and 'Boldly scalloped black‑and‑white barred upperparts; white bars shorter and rounder than on Hairy Woodpecker'.",
+  "'Pluarge palete:' line reads 'Jet balk. Pure white, Crimson red (males), Slate grey (tarsal kiin md eej)'. Correct to 'Plumage palette: Jet black, pure white, crimson red (males), slate grey (tarsal skin and feet)'.",
+  "Inset‑photo caption plates contain corrupted observation IDs ('iNatur alist obervation 40@251574', '40@243557', '40@24337'). Set them to the verifiable IDs 406251674, 406243925, 406243037.",
+  "The rotated axis lettering beside the ruler ('BID OV … ‑SSK DDTI', 'BOBV …') is gibberish; relabel the schematic axis plainly as 'body length (cm)' or remove it, retaining only the NOT‑TO‑SCALE note."
+ ],
+ "correction_findings": [
+  "Repaint the primary bird's underparts (breast, belly, flanks) pure white; remove the buff/tan wash.",
+  "Delete the crimson rump/back patch; retain red solely as the small male nape spot.",
+  "Right‑margin ruler top label: delete the invalid '(≈14‑5 m)' metre unit, leaving '5–6 in (≈14‑15 cm)'.",
+  "Change inboard 'Wingspan: 7.5–8 in (≈9–22 cm)' to 'Wingspan: 7.5–8.5 in (≈19–22 cm)'.",
+  "Change 'Weight: 0.7–1.2 z' to 'Weight: 0.7–1.2 oz (≈20–34 g)'.",
+  "Rewrite the garbled Field‑marks bullets (notably the '…Hairy Woodpceker' line and the 'Cletan/qure/supplley' lines) into correct English statements of the verified downy‑vs‑hairy distinctions.",
+  "Fix 'Pluarge palete: Jet balk … tarsal kiin md eej' to 'Plumage palette: Jet black, pure white, crimson red (males), slate grey (tarsal skin and feet)'.",
+  "Correct the corrupted iNaturalist observation IDs in the three inset captions to 406251674, 406243925, 406243037.",
+  "Replace the illegible rotated ruler‑axis lettering with a plain 'body length (cm)' label or omit it."
+ ]
+}
