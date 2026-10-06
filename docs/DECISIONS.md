@@ -575,3 +575,37 @@ is true paper and the study is recoloured to the exact page colour, any
 residual veil sits inside the page palette. Golden +1 (faint-contour leak
 regression test, empirically verified to collapse under the old lo=22)
 -> 31/31.
+
+### D-028 · Compositor freeze + flat-ground generation contract (2026-10-06)
+- **COMPOSITOR FROZEN** (owner: "we might be hyperfocusing on fixing this
+  with images generated with suboptimal parameters, so we should stop
+  doing that"). Waves 5.2-5.4f define the production shape: zones (band
+  y 0.780-0.984 H, uncaptioned), Caveat face, silhouette cut (graded ramp
+  12..44 + boundary hole-fill + true-paper estimation), exact page
+  recolour (match_paper), shrink-wrap (tight_crop escalating-detach
+  rule), label-free stamp grid, zero-based dual scale, reword-to-fit
+  protocol — 33/33 goldens. No further asset-compensation iterations in
+  the compositor; the defensive machinery stays dormant-capable for
+  legacy/marginal assets (D-024), that is its whole remaining job.
+- **FLAT-GROUND GENERATION CONTRACT** (owner: "tell the generator not to
+  texture the background at all (or make it alpha=0)"): ALL plate art
+  (hero + studies) generates on a PERFECTLY FLAT, UNIFORM, UNTEXTURED
+  ground — solid colour #FAF7F0 (PAPER_BASE = 250,247,240). No paper
+  grain, mottle, vignette, shadow, edge darkening or gradient; the
+  colour must be identical at the outermost pixels; the subject does not
+  touch the canvas edges. True transparency (alpha=0 ground) is preferred
+  where the pipeline supports it; flat solid is the portable fallback.
+  With flat ground, segmentation and autocrop become analytically
+  trivial — every wave-5.4 defence (cluster ground, threshold
+  escalation, recolour) degrades to an inactive safety net.
+- **Gate precondition `ground_flat`** (deterministic, species-neutral,
+  PIL-cheap): border-ring luminance sigma and corner-patch vs
+  central-ground delta below calibrated limits (initial: sigma <= 4,
+  delta <= 6; calibrate on the first contract-clean asset). Fail -> one
+  auto-retry with the strengthened reminder, then the degraded-tier
+  handling used by the reference-harvest procedure. The contract is thus
+  ENFORCED by the gate, not merely wished by the prompt. Hue correctness
+  is match_paper's job (tolerant); flatness is the gate's job (strict).
+- Legacy t12 residue (soft page-palette lift around the wing study) is
+  deliberately NOT chased: phase-2 regens under this contract supersede
+  it.

@@ -189,6 +189,40 @@ def segment_silhouette(img: Image.Image, lo: int = 12, hi: int = 44,
         "RGBA", [b.crop(cb) for b in rgb.split()] + [a.crop(cb)])
 
 
+def tight_crop(img: Image.Image, thresh: int = 96, max_thresh: int = 224,
+               detach: int = 8, pad: int = 8) -> Image.Image:
+    """SHRINK-WRAP an RGBA to its content (owner 2026-10-06: "shrink-wrap
+    / auto-crop those images before we apply them"). Re-crops to the
+    bounding box of definite alpha, plus `pad`, so low-alpha haze, paper-
+    texture speckle and EMPTY MARGIN stop inflating the contain-fit — the
+    subject applies as large as the zone allows, centred on real ink.
+    Model-generated studies carry frame vignette whose shadow can reach
+    high alpha at the image BORDER (measured: up to ~200 on the t12
+    assets), so a single threshold would let the frame win the box. The
+    threshold therefore ESCALATES (thresh, +32, ... max_thresh) until the
+    bounding box DETACHES from every image border by `detach`; if it never
+    does (a subject legitimately running to the edge), the box at
+    max_thresh is used — conservative, never frame-inclusive. Alpha is
+    untouched: only the crop window changes. Deterministic; returns the
+    image unchanged when no definite content exists."""
+    a = img.split()[3]
+    W, H = img.size
+    box = None
+    for T in range(thresh, max_thresh + 1, 32):
+        m = a.point(lambda v, T=T: 255 if v >= T else 0)
+        box = m.getbbox()
+        if not box:
+            return img
+        x0, y0, x1, y1 = box
+        if (x0 >= detach and y0 >= detach and
+                x1 <= W - detach and y1 <= H - detach):
+            break
+    x0, y0, x1, y1 = box
+    cb = (max(0, x0 - pad), max(0, y0 - pad),
+          min(W, x1 + pad), min(H, y1 + pad))
+    return img.crop(cb)
+
+
 def paste_study(img: Image.Image, box, path, paper: tuple[int, int, int]) -> None:
     """Contain-fit a SILHOUETTE-CUT 'study' centered in its zone box.
     First the study's own paper is white-balanced onto the plate's exact
@@ -197,7 +231,9 @@ def paste_study(img: Image.Image, box, path, paper: tuple[int, int, int]) -> Non
     it is cut by its ink silhouette from its (matched) ground;
     forward-compatible: a pre-existing non-opaque alpha (e.g. a production
     transparent-ground regen) is honored as-is, with the same recolour.
-    Deterministic."""
+    Finally SHRINK-WRAP (tight_crop): the content bounding box — not image
+    margins or alpha haze — governs the contain-fit, so the subject fills
+    the zone. Deterministic."""
     x0, y0, x1, y1 = (int(round(v)) for v in box)
     st = Image.open(path)
     ext_alpha = None
@@ -209,6 +245,7 @@ def paste_study(img: Image.Image, box, path, paper: tuple[int, int, int]) -> Non
     st_rgb = match_paper(st_rgb, bg_color(st_rgb), paper)
     seg = (Image.merge("RGBA", [*st_rgb.split(), ext_alpha])
            if ext_alpha is not None else segment_silhouette(st_rgb))
+    seg = tight_crop(seg)
     bw, bh = x1 - x0, y1 - y0
     s = min(bw / seg.width, bh / seg.height)
     nw, nh = max(1, int(seg.width * s)), max(1, int(seg.height * s))

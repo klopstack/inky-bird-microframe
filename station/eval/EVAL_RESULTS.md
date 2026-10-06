@@ -350,3 +350,23 @@ residual veil lands in the page palette. (2) Band bottom extended to
 regression golden (faint-contour leak test; empirically verified it
 collapses under the old lo=22: centre alpha 255 at lo<=10-regime vs 0 at
 22). 31/31 goldens. Preview: proto-t11-u1-illustration-caveat-a0-flow.png.
+
+## Wave 5.4f — shrink-wrap + compositor freeze (2026-10-06)
+
+Owner: shrink-wrap / auto-crop the study images before applying them; and
+step back: "we might be hyperfocusing on fixing this with images generated
+with suboptimal parameters, so we should stop doing that."
+Shipped tight_crop (escalating-detach rule: alpha threshold 96 -> 224 in
+steps of 32 until the bounding box detaches from every image border by
+>= 8 px; pad 8; alpha untouched; conservative max-threshold box for
+legitimate full-bleed subjects; no-op when no definite content). Measured
+effect on t12: wing 2368x1760 frame -> 2251x1712 content (paste 556x422,
++14% linear vs the frame-fit); head 2048^2 -> 2021x1821 (paste 518x466,
+fills the box height, +32% linear). Goldens +2 (shrink-wrap padding;
+border-artifact escape) -> 33/33.
+Per the owner's redirection the COMPOSITOR IS FROZEN here (D-028): the
+remaining quality debt (paper texture, vignette, dagger bill, teardrop
+spotting) is generation-side debt, discharged by phase-2 regens under the
+D-028 flat-ground generation contract (#FAF7F0, untextured, no edge
+effects; alpha=0 preferred where supported) + a deterministic
+`ground_flat` gate precondition.

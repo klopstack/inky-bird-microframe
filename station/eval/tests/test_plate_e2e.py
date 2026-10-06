@@ -123,6 +123,40 @@ def test_segment_closes_interior_ground_tone_holes():
     assert ac[2, 2] < 60                          # corner: true background
 
 
+def test_tight_crop_shrinks_wrap_of_content_with_pad():
+    # Owner 2026-10-06: shrink-wrap / auto-crop the studies before they are
+    # applied — alpha haze and empty margin must not inflate the crop.
+    from PIL import ImageChops
+    from plate.imaging import tight_crop
+    img = Image.new("RGBA", (400, 300), (0, 0, 0, 0))
+    ImageDraw.Draw(img).rectangle([150, 100, 250, 200], fill=(20, 20, 20, 255))
+    haze = Image.new("L", (400, 300), 30)                    # sub-threshold
+    img = Image.merge("RGBA",
+                      [*img.split()[:3], ImageChops.lighter(img.split()[3], haze)])
+    out = tight_crop(img)
+    # rectangle() is inclusive -> 101x101 content -> 101 + 2*8 pad
+    assert out.size == (117, 117)
+    po = out.load()
+    assert po[out.width // 2, out.height // 2][3] == 255      # content centre
+    assert po[out.width // 2, out.height // 2][:3] == (20, 20, 20)
+    blank = Image.new("RGBA", (50, 40), (0, 0, 0, 0))
+    assert tight_crop(blank) is blank                         # no content: noop
+
+
+def test_tight_crop_escapes_border_artifacts_by_threshold_escalation():
+    # Frame-vignette shadow (strong alpha touching the image border) must
+    # not win the crop: the threshold escalates until the box detaches.
+    from plate.imaging import tight_crop
+    img = Image.new("RGBA", (400, 300), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle([150, 90, 250, 190], fill=(20, 20, 20, 255))    # subject
+    d.rectangle([0, 260, 399, 299], fill=(90, 90, 90, 190))     # border shadow
+    out = tight_crop(img)
+    # shadow excluded: crop is the subject (+8 pad), not the full frame
+    assert out.size == (117, 117)                               # 101 + 16
+    assert out.split()[3].getbbox()[3] <= 117                   # no border ink
+
+
 def test_faint_contour_strips_block_the_enclosure_flood():
     # Regression (owner 2026-10-06): raising lo to 22 in wave 5.4 made
     # faint contour transparent, leaking the enclosure flood and flushing
