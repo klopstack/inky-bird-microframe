@@ -1,0 +1,11 @@
+I will start by verifying the physical measurements and specific field marks for *Dryobates pubescens* (Downy Woodpecker) using the allowed domains. I need distinct sets of measurements (length, weight, wing chord) that are consistent within their respective sources.
+
+**Step 1: Check AllAboutBirds for standard measurements.**
+AllAboutBirds often provides standard AOU or SACC-based measurements.
+
+**Step 2: Check National Zoo or other allowed sources for additional confirmation.**
+National Zoo profiles usually have good "Species Profile" data including mass and length.
+
+Let's browse `allaboutbirds.org` for the Downy Woodpecker page.
+
+source: allaboutbirds.org

@@ -1,0 +1,8 @@
+{
+ "model": "Qwen3.8",
+ "thinking": "low",
+ "elapsed_s": 32.5,
+ "reasoning_tokens": 1719,
+ "finish_reason": "stop",
+ "prompt_version": "field-journal-v6"
+}

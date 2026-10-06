@@ -1,0 +1,32 @@
+[
+ {
+  "job": "t4-u1-plate-fast8.png",
+  "ok": true,
+  "elapsed_s": 415.4,
+  "bytes": 6435664,
+  "dims": [
+   1760,
+   2368
+  ]
+ },
+ {
+  "job": "t6-infographic-plate-fast8.png",
+  "ok": true,
+  "elapsed_s": 803.7,
+  "bytes": 6763397,
+  "dims": [
+   1760,
+   2368
+  ]
+ },
+ {
+  "job": "t5-flux-plate-s28.png",
+  "ok": true,
+  "elapsed_s": 174.1,
+  "bytes": 1070807,
+  "dims": [
+   1024,
+   1024
+  ]
+ }
+]

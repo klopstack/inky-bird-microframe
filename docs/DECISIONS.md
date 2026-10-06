@@ -400,7 +400,21 @@ Open facts (labelled, not gated — D-022 rule 2):
   image jobs; deployments avoid the nightly generation cycle.
 - **OF-L4 · Reviewer/profile same-model correlation.** One parametric model on
   both sides risks shared blind spots; mitigations: reference photos + iNaturalist
-  taxon context in both prompts, and owner audit. Flagged, monitored, not gated.
+  taxon context in both prompts, and owner audit. Early evidence is favourable:
+  the vision review of the first three plates (2026-10-06, station/eval
+  review-t{4,5,6}) caught every defect visible to the naked eye — garbled prose,
+  wrong red on the face/venter, wrong wing pattern in the inset, a chimera
+  species, unit typos ("≈10–34 cm") and spelling slips — and its
+  `correction_findings` are directly consumable by the image-edit channel.
+- **Resolved 2026-10-06: image-edit route.** `POST /v1/images/edits` is
+  proxied through llama-swap to the U1 adapter (live job t7: 240 s incl.
+  swap-in, 50 steps). The edit pass repairs large text blocks and targeted
+  local defects while preserving layout/specimen (non-regression holds),
+  but fine-grain small text (bullet lists, ruler ticks) converges only
+  probabilistically — hence `[local_stack].edit_capable = true` is set, and
+  fine-text legibility remains an open QUALITY question, not a capability
+  one. Candidate mitigation if iterations stall: deterministic text-panel
+  overlay (Pillow) before the review gate.
 
 Config surface (implemented with the seam, 2026-10-06): `[controller]
 backend = "local"` + `[local_stack] base_url / token_env / chat_model /

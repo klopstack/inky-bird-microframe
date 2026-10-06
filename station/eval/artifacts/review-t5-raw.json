@@ -1,0 +1,35 @@
+{
+  "anatomy_accuracy": 3,
+  "composition_quality": 3,
+  "correction_findings": [
+    "Replace the elaborate spiking crimson crown with the correct plumage: a clean white front crown and black rear crown, with only a small solid red nape patch on the male (or no red on a female). Remove the entire flowing crest.",
+    "Shorten and thicken the bill into a short, stubby, chisel\u2011shaped bill whose base\u2011to\u2011tip length is less than or about equal to head depth, matching the Downy vs. Hairy diagnostic.",
+    "Delete the orange\u2011yellow patch around/behind the eye and repaint the iris as a plain dark (blackish\u2011brown) eye; keep the forehead and cheeks uniformly white.",
+    "Lighten the facial pattern to clean white cheeks bearing at most a single thin black malar stripe, removing the broad wavy black cheek/throat banding.",
+    "Either remove the marginal numeric rules or relabel them as a clearly schematic scale: numbers increasing strictly bottom\u2011to\u2011top on both sides, with a stated unit (cm or in) and endpoints matching the 14\u201315 cm body length, and visually separated from the bird so they cannot be read as the printed specimen's actual size."
+  ],
+  "findings": [
+    "The head shows a large, spiking, flowing crimson crest sweeping over the crown. No Downy Woodpecker bears such a crest; the only red on the species is a small solid crimson patch on the nape of adult males. This single feature alone indicates a misidentification (resembles a tufted/red-capped woodpecker habit rather than Dryobates pubescens).",
+    "The bill is rendered long, slender, and finely pointed, exceeding head depth. The defining field mark separating Downy from the similar Hairy Woodpecker is a short, stubby, chisel\u2011like bill that is visibly shorter than the head; this plate exaggerates it to the point of contradicting the diagnostic character.",
+    "An orange\u2011yellow blotch sits behind/around the eye and the iris is drawn bright orange. Adult Downy has a plain dark (blackish\u2011brown) eye and an unadorned white forehead and face; no orange pigmentation occurs anywhere on the head.",
+    "The face carries heavy, wavy black malar and cheek banding forming a 'necklace.' A real Downy has clean, essentially unmarked white cheeks with at most a thin black malar stripe; the dense black facial pattern here is foreign to the species.",
+    "The bold scalloped black\u2011and\u2011white back barring, pure\u2011white unstreaked underparts, jet\u2011black tail, and slate\u2011grey feet are broadly consistent with the species and represent the few correctly rendered elements.",
+    "Decorative vertical rules run along both left and right margins with numeric graduations, but the markings are partly illegible/reversed between sides, carry no clear unit, and do not correspond to the published 14\u201315 cm (\u22485.5\u20136 in) total length when applied to the printed figure; as placed they read as a misleading scale attached to the specimen."
+  ],
+  "location_free": true,
+  "passed": false,
+  "profile_conflicts": [],
+  "resolved_corrections": [],
+  "species_accuracy": 1,
+  "text_accuracy": 2,
+  "verification_sources": [
+    {
+      "title": "Downy Woodpecker \u2013 At a Glance & Field Marks",
+      "url": "https://www.allaboutbirds.org/guide/Downy_Woodpecker/adult/"
+    },
+    {
+      "title": "Downy Woodpecker Species Account",
+      "url": "https://www.audubon.org/birds/identify/downy-woodpecker"
+    }
+  ]
+}

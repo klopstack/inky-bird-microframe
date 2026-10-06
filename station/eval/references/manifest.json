@@ -1,0 +1,35 @@
+[
+ {
+  "observation": 406251674,
+  "observer": "?",
+  "license": "cc-by-nc",
+  "geo": "Val Marie, SK, Canada",
+  "file": "references/dowwoo-ref1.jpg",
+  "sha256": "dca1308fccecce5980ade4097847abd0b248a4b8ba43a18b2dbe3414e9080f51",
+  "size": 8605,
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/746358657/square.jpg",
+  "photo_id": 746358657
+ },
+ {
+  "observation": 406243925,
+  "observer": "?",
+  "license": "cc0",
+  "geo": "Governor Nelson State Park, 5140 Co Hwy M, Waunakee, WI 5359",
+  "file": "references/dowwoo-ref2.jpg",
+  "sha256": "1282e1119f047932c9027db4577b723c74e9e6e1ae3e7a331a4f0d7464869985",
+  "size": 2694,
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/746338004/square.jpg",
+  "photo_id": 746338004
+ },
+ {
+  "observation": 406243037,
+  "observer": "?",
+  "license": "cc-by-nc",
+  "geo": "Hamilton, ON, CA",
+  "file": "references/dowwoo-ref3.jpg",
+  "sha256": "e53c5545b13506e263d417c8e1cc19bd9059da0e5a30adaf2663f6791d95c82c",
+  "size": 12078,
+  "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/746340591/square.jpg",
+  "photo_id": 746340591
+ }
+]

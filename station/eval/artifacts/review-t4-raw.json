@@ -1,0 +1,43 @@
+{
+  "anatomy_accuracy": 3,
+  "composition_quality": 3,
+  "correction_findings": [
+    "Replace the single-line 'Habitat: 3.5\u20133-0 >20\u20133' with the verified habitat sentence (forested hardwood/mixed/coniferous across the U.S. and southern Canada; absent from true desert and boreal tundra).",
+    "Rewrite the entire HABITAT paragraph in clean English using the verified text; delete all corrupted token strings listed above.",
+    "In FIELD MARKS change 'shorter than ond she-a' to 'shorter than the head'.",
+    "In FIELD MARKS change the corrupted third bullet to 'Boldly scalloped black-and-white barred upperparts; white bars appear shorter and rounder than on Hairy Woodpecker.'",
+    "In FIELD MARKS change 'cemobre=af napes crown' to 'Male bears a small crimson-red patch on the nape (rear of crown); female lacks this mark.'",
+    "Rebuild the right-hand ruler as one internally consistent schematic scale: labelled endpoints matching 5.5\u20136 in (\u224814\u201315 cm), values strictly increasing bottom\u2192top, single consistent inch unit, and the '5.5\u20136 in' label moved to the terminal end; retain the 'SCHEMATIC \u2013 NOT TO SCALE' caveat.",
+    "On the primary specimen, remove the tan/ochre-yellow face/lore wash so the face, supercilium, cheek and throat are clean white.",
+    "Shorten the primary specimen's bill so it is visibly shorter than the head (the key Downy vs. Hairy distinction) and slightly stouter.",
+    "On the bottom-left head study, reduce the red to a small nape-only patch (delete the red crown/forehead band) and delete the rufous/orange ear-cheek patch.",
+    "Redraw the mid-left wing study with irregular short, rounded white spots/scallops on black instead of solid wide white crossbands."
+  ],
+  "findings": [
+    "Strong, correctly rendered core features: black crown, black-and-white barred/scalloped upperparts, clean white underparts, small crimson nape patch on the male primary, white outer rectrices, slate-grey tarsal/foot skin, and a perching posture on a dead-stump that matches Drum/excavator behavior.",
+    "Multiple independent verified traits agree with the references: smallest NA woodpecker build, short stubby bill intent, pure-white unstreaked underparts, white outer tail feathers, and forest habitat (allaboutbirds.org and audubon.org).",
+    "PRIMARY SPECIMEN FACE COLOR ERROR: a tan/ochre-yellow wash fills the lores/supraloral/forehead region in front of the eye; a Downy Woodpecker has a clean WHITE face and cheek with no yellow. Remove the yellow wash.",
+    "BILL PROPORTION ERROR: the primary bird's bill is drawn too long, straight, and slender (approaching Hairy/generalized woodpecker length); the defining Downy mark is a bill conspicuously SHORTER than the head. Shorten and thicken slightly.",
+    "SUPPLEMENTARY HEAD STUDY (bottom-left) PLUMAGE ERROR: it shows a broad crimson CROWN band and a rufous/orange ear-cheek patch. Male Downy carries ONLY a small crimson nape patch (no red on the crown/forehead) and NO rufous ear patch. Reduce red to a small nape-only patch and delete the orange ear stain.",
+    "SUPPLEMENTARY WING STUDY (mid-left) PATTERN ERROR: clean, wide, evenly spaced horizontal white bands over-render the pattern; real Downy wing coverts are irregular short, rounded white scallops/spots on black. Re-draw as rounded spots, not solid stripes.",
+    "MEASUREMENT RULER INCONSISTENT (right column): header reads 'BODY LENGTH: 5.5\u20136\u201316\u20135)' and the vertical tick labels run 1.4(nn) \u2192 2.0\" \u2192 [5.5\u20136 in] \u2192 2.0\" \u2192 2.5' \u2192 2.0\" \u2192 3.5(hn) from bottom to top. Values are neither monotonically increasing nor unit-consistent (mixed \" , ', 'hn', 'nn'), and the '5.5\u20136 in' marker floats mid-scale instead of capping the endpoint. Make a single schematic inch scale whose labelled endpoints equal the published 5.5\u20136 in (\u224814\u201315 cm) with monotonically increasing values bottom\u2192top.",
+    "TEXT CORRUPTION (left column) MATERIAL ERRORS: (a) line 'Habitat: 3.5\u20133-0 >20\u20133' is gibberish; (b) the HABITAT paragraph contains corrupted tokens such as 'neecastent eastent', 'soudesh. oup-toric ceaneion', 'ountriorn the United States', 'absent pxcioauncavitous', 'unn-teant prey', 'topher. year-form.y'; (c) FIELD MARKS bullets are corrupted: 'shorter than ond she-a' (should be 'shorter than the head'), 'black-and-whitt barrerd ((ppecreahts emaer, shorter halin rounder)', and 'cemobre=af napes crown'. All must be replaced with the verified copy.",
+    "No place name, ZIP code, coordinate string, map, or local-observation detail appears anywhere on the plate (location-free confirmed)."
+  ],
+  "location_free": true,
+  "passed": false,
+  "profile_conflicts": [],
+  "resolved_corrections": [],
+  "species_accuracy": 2,
+  "text_accuracy": 1,
+  "verification_sources": [
+    {
+      "title": "Downy Woodpecker \u2013 At a Glance & Field Marks",
+      "url": "https://www.allaboutbirds.org/guide/Downy_Woodpecker/adult/"
+    },
+    {
+      "title": "Downy Woodpecker Species Account",
+      "url": "https://www.audubon.org/birds/identify/downy-woodpecker"
+    }
+  ]
+}

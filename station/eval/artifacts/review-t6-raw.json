@@ -1,0 +1,42 @@
+{
+  "anatomy_accuracy": 3,
+  "composition_quality": 2,
+  "correction_findings": [
+    "Replace the nonsensical title band with a readable plate title (e.g., 'SCHEMATIC FIELD PLATE \u2014 Downy Woodpecker, Dryobates pubescens, Picidae').",
+    "Delete the duplicated gibberish 'Behavior:' block beneath the legitimate behavior paragraph.",
+    "Correct 'Weight: 0.7\u20131.2 oz (\u224810\u201334 cm)' to 'Weight: 0.7\u20131.2 oz (\u224820\u201334 g)' and remove the duplicate weight line.",
+    "Erase the crimson patch on the forehead/front-of-crown in the main specimen and in the lower head studies, leaving red only on the nape (male nape-only pattern).",
+    "Fix 'United Staes'/'Canaaa' to 'United States'/'Canada'.",
+    "Unify the right ruler's conflicting '5.5 in (5.6 in \u224814.5 cm)' marker to a single 5.5\u20136 in (\u224814\u201315 cm) value and repair the non-monotonic left margin scale.",
+    "Relabel palette discs correctly: black = 'Jet black', red = 'Crimson red', white = 'Pure white', grey = 'Slate grey'.",
+    "Restore the corrupted field-mark inset text to clean, accurate phrasing."
+  ],
+  "findings": [
+    "Header band reads 'Scylie fyle: a counttimcels-forraiond praticfor 33-inchie trid e-pouraiff ylate / Readsing pratuma-aciueneag sentjngy for tgir theypalutpolate.' \u2014 entirely nonsensical; replace with a coherent plate caption such as 'SCHEMATIC FIELD PLATE \u2014 Downy Woodpecker (Dryobates pubescens), Family Picidae'.",
+    "A second 'Behavior:' paragraph below the real one is pure gibberish ('Climbs vertically on tranks and branckes drunplerg gaerate...'); delete the duplicated block entirely.",
+    "First weight line 'Weight: 0.7\u20131.2 oz (\u224810\u201334 cm)' uses length units for mass; the parenthetical must read '(\u224820\u201334 g)'. Delete the redundant duplicated weight line.",
+    "Habitat text contains 'United Staes' and 'southern Canaaa'; correct to 'United States' and 'Canada'.",
+    "Main specimen head shows a crimson patch on BOTH the forehead/front-of-crown and the nape. Male Dryobates pubescens carries red ONLY on the nape (rear of crown); erase the frontal red mark (also present in the lower head studies).",
+    "Right-hand body-length ruler shows a mid-marker reading '5.5 in (5.6 in \u224814.5 cm)' \u2014 internally inconsistent; unify to a single value matching the stated 5.5\u20136 in (\u224814\u201315 cm) endpoint.",
+    "Left vertical ruler displays non-monotonic, meaningless tick values (30, 5, 100, 0, 14\u2032, 100, 3, 8, 100, 15, 110\u2026); either remove the decorative margin ruler or relabel as a clean schematic scale increasing uniformly.",
+    "'BODY LENGTH \u2026 SCHED irmt \u2014 6 Scale SCHEMATIC \u2014 NOT TO SCALE' is garbled; rewrite as 'SCHEMATIC \u2014 NOT TO SCALE'.",
+    "Palette swatches are mislabeled: 'Jet white' (over the black disc) should read 'Jet black'; 'Crimson Piatettte' \u2192 'Crimson red'; 'Pure-bulle (44 white)' \u2192 'Pure white'; 'Slate grey (bars/ij oj)' \u2192 'Slate grey'.",
+    "Field-marks inset boxes 1 and 2 contain corrupted words ('thee heaad', 'haddesioncrood amd', 'American-woodpacker', 'compacbuild dink chen leandt treas'); restore the verbatim field-mark wording from the species account."
+  ],
+  "location_free": true,
+  "passed": false,
+  "profile_conflicts": [],
+  "resolved_corrections": [],
+  "species_accuracy": 2,
+  "text_accuracy": 1,
+  "verification_sources": [
+    {
+      "title": "All About Birds \u2013 Downy Woodpecker adult field marks & overview",
+      "url": "https://www.allaboutbirds.org/guide/Downy_Woodpecker/adult/"
+    },
+    {
+      "title": "Audubon \u2013 Downy Woodpecker species account",
+      "url": "https://www.audubon.org/birds/identify/downy-woodpecker"
+    }
+  ]
+}

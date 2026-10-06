@@ -1,0 +1,23 @@
+[
+ {
+  "job": "t3-u1-lighthouse-fast8.png",
+  "ok": false,
+  "elapsed_s": 0.0,
+  "http": 404,
+  "error": "404 page not found\n"
+ },
+ {
+  "job": "t4-u1-plate-fast8.png",
+  "ok": false,
+  "elapsed_s": 0.0,
+  "http": 404,
+  "error": "404 page not found\n"
+ },
+ {
+  "job": "t5-flux-plate-s28.png",
+  "ok": false,
+  "elapsed_s": 0.0,
+  "http": 404,
+  "error": "404 page not found\n"
+ }
+]

@@ -63,10 +63,10 @@ image_model = "sensenova-u1"
 effort = "low"
 image_size = "1200x1600"
 image_steps = 8
-# OFF until the stack's /v1/images/edits route is verified live through
-# llama-swap (D-023 open fact); correction attempts are refused, not
-# silently regressed, while this is false.
-edit_capable = false
+# VERIFIED 2026-10-06: /v1/images/edits is proxied through llama-swap
+# (live edit job t7: 240 s, layout-preserving, prose repaired) — the
+# correction loop works end-to-end on this stack.
+edit_capable = true
 timeout_seconds = 1800
 
 [research]

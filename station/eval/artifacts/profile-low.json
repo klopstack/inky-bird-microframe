@@ -1,0 +1,37 @@
+{
+  "taxon_id": 792988,
+  "common_name": "Downy Woodpecker",
+  "scientific_name": "Dryobates pubescens",
+  "family": "Picidae",
+  "measurements": {
+    "length": "5.5–6 in (≈14–15 cm)",
+    "wingspan": "7.5–8.5 in (≈19–22 cm)",
+    "weight": "0.7–1.2 oz (≈20–34 g)"
+  },
+  "field_marks": [
+    "Smallest North American woodpecker; overall compact build",
+    "Short, stubby black bill noticeably shorter than the head—key distinction from the larger-billed Hairy Woodpecker",
+    "Boldly scalloped black-and-white barred upperparts; white bars appear shorter and rounder than on Hairy Woodpecker",
+    "Clean pure-white underparts with no streaking",
+    "Male bears a small crimson-red patch on the nape (rear of crown); female lacks this mark",
+    "White outer rectrices conspicuous in flight"
+  ],
+  "habitat": "Forested areas (hardwood, mixed, and coniferous) throughout most of the eastern, central, and western regions of the United States and southern Canada; absent from true desert and boreal tundra.",
+  "behavior": "Climbs vertically on trunks and branches to drum and excavate insect prey; also forages in crevices and under bark. Pairs form and feed together year-round. Nests in self-excavated cavities in dead or living trees.",
+  "palette": [
+    "Jet black",
+    "Pure white",
+    "Crimson red (males)",
+    "Slate grey (tarsal skin and feet)"
+  ],
+  "sources": [
+    {
+      "title": "Downy Woodpecker – At a Glance & Field Marks",
+      "url": "https://www.allaboutbirds.org/guide/Downy_Woodpecker/adult/"
+    },
+    {
+      "title": "Downy Woodpecker Species Account",
+      "url": "https://www.audubon.org/birds/identify/downy-woodpecker"
+    }
+  ]
+}

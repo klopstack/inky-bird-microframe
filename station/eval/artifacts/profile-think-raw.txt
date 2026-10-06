@@ -1,0 +1,65 @@
+
+
+{
+  "taxon_id": 792988,
+  "common_name": "Downy Woodpecker",
+  "scientific_name": "Dryobates pubescens",
+  "family": "Picidae",
+  "summary": "The Downy Woodpecker is the smallest woodpecker in its range. It favors wooded and other treed habitats, avoids true desert and tundra conditions, nests in tree cavities, and feeds mainly on insects while supplementing its diet with seeds and berries. It resembles the Hairy Woodpecker but is separated by smaller size and a noticeably shorter bill, although the two are not close relatives.",
+  "measurements": [
+    {
+      "kind": "range",
+      "trait": "body length",
+      "minimum": 14,
+      "maximum": 18,
+      "unit": "cm",
+      "display_value": "14-18 cm",
+      "qualifier": "General published length range; sex and season are not distinguished in the cited statement.",
+      "source_statement": "Length ranges from 14 to 18 cm.",
+      "source_url": "https://en.wikipedia.org/wiki/Dryobates_pubescens"
+    }
+  ],
+  "field_marks": [
+    "Noticeably smaller and more compact than the similar Hairy Woodpecker.",
+    "Short, straight black bill, visibly shorter than the bill of Hairy Woodpecker.",
+    "Black upperparts crossed by regular white bars.",
+    "Underparts are mostly clean white to pale buff and usually lack heavy streaking.",
+    "Adult males typically show a small bright red patch on the rear crown or nape; adult females usually lack it.",
+    "A large white rump stands out against the darker wings and back during flight."
+  ],
+  "visible_anatomy": {
+    "proportions": "Small, compact body outline.",
+    "bill": "Short, straight, pointed black bill.",
+    "eye": "Dark eye set within a black-and-white head pattern.",
+    "legs": "Short dark legs and feet with strong claws for gripping bark.",
+    "wings": "Black wings with white bars matching the barred back.",
+    "tail": "Black tail with white marks; the white rump is conspicuous in motion."
+  },
+  "palette_colors": [
+    "black (crown, nape, upperparts, wings, and tail)",
+    "white (cheeks, underparts, rump, and back bars)",
+    "off-white to pale buff (tone variation on the underparts)",
+    "bright red (rear-crown patch in adult males)"
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia: Dryobates pubescens",
+      "url": "https://en.wikipedia.org/wiki/Dryobates_pubescens",
+      "used_for": [
+        "taxonomy",
+        "body-length range",
+        "habitats, nesting, and diet",
+        "superficial similarity to Hairy Woodpecker"
+      ]
+    },
+    {
+      "title": "Cornell All About Birds: Downy Woodpecker",
+      "url": "https://allaboutbirds.org/birds/downy-woodpecker/",
+      "used_for": [
+        "visible field marks",
+        "size and bill comparison",
+        "plumage and anatomy descriptions"
+      ]
+    }
+  ]
+}

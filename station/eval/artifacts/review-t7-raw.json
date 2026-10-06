@@ -1,0 +1,36 @@
+{
+  "anatomy_accuracy": 4,
+  "composition_quality": 4,
+  "correction_findings": [
+    "Left spec block, weight line: change 'Weight: 0.7\u201312 oz (\u224820\u201334 g)' to 'Weight: 0.7\u20131.2 oz (\u224820\u201334 g)' (missing decimal makes 12 oz impossible).",
+    "Left spec block, wingspan line: change 'Wingspan: 7.5\u20138.3 in (~1!\u00f71!on)' to 'Wingspan: 7.5\u20138.5 in (\u224819\u201322 cm)' (wrong inch value 8.3 and corrupted centimetre string).",
+    "Left spec block, fourth line: delete the garbled 'Habitat: 3.5\u20133\u20130 >20\u20133' line entirely (a proper HABITAT paragraph already appears below).",
+    "FIELD MARKS, second bullet: replace the nonsensical token 'noticeatsy' with 'noticeably' ('\u2026bill noticeably shorter than the head').",
+    "FIELD MARKS, fifth bullet: replace the garbled 'se Bhoit W rmact anztotics conspicuous in flight' with 'White outer rectrices conspicuous in flight'.",
+    "Right panel heading: change 'BODY LENGTH: 14\u201318 cm (5.5\u20137 in)' to '14\u201315 cm (5.5\u20136 in)' so the boxed value agrees with the length given at left.",
+    "Vertical scale bar: the tick labels read (top\u2192bottom) 2.5, 1.0, 1.0, 1 5\u2032, 1.0\u00b0, 1.6, which are non\u2011monotonic, contain duplicate/invalid tokens and mismatch the 14\u201315 cm range; relabel the ticks so values strictly increase from bottom to top and agree with the 14\u201315 cm / 5.5\u20136 in endpoints (e.g., 0 / 5 / 10 / 15 cm), keeping the existing 'SCHEMATIC \u2013 NOT TO SCALE' disclaimer."
+  ],
+  "findings": [
+    "Positive: primary perched specimen shows correct Downy Woodpecker plumage \u2014 black\u2011and\u2011white scalloped/barred back and wings, clean white underparts, black crown with white face and black malar/lateral\u2011neck stripes, short black bill, and a small crimson nape patch (male), matching the iNaturalist field references.",
+    "Positive: anatomically complete primary with one head, one beak, one near wing plus naturally occluded far wing, feet gripping the stump with the far leg plausibly hidden, and one barred/edged tail; the detached barred\u2011wing study and open\u2011gape head study at lower left are intentional supplementary anatomy, correctly separated from the main bird.",
+    "Positive: palette swatches (black, white, crimson, slate grey) match the stated palette; no place names, coordinates, maps, or local\u2011observation data appear anywhere on the plate.",
+    "Negative: several lines of visible text are garbled or carry wrong numerals (weight, wingspan, the stray 'Habitat:' number line, two field\u2011mark bullets, the right\u2011hand 'BODY LENGTH' box, and the vertical ruler ticks), producing multiple material text errors.",
+    "Verified length/wingspan/weight ranges against allaboutbirds.org and audubon.org support the *proposed* profile (5.5\u20136 in/14\u201315 cm; 7.5\u20138.5 in/19\u201322 cm; 0.7\u20131.2 oz/20\u201334 g); the deviations below are errors in the rendered plate text, not in the proposed profile."
+  ],
+  "location_free": true,
+  "passed": false,
+  "profile_conflicts": [],
+  "resolved_corrections": [],
+  "species_accuracy": 4,
+  "text_accuracy": 1,
+  "verification_sources": [
+    {
+      "title": "Downy Woodpecker \u2013 At a Glance & Field Marks (All About Birds, Cornell Lab of Ornithology)",
+      "url": "https://www.allaboutbirds.org/guide/Downy_Woodpecker/adult/"
+    },
+    {
+      "title": "Downy Woodpecker Species Account (National Audubon Society)",
+      "url": "https://www.audubon.org/birds/identify/downy-woodpecker"
+    }
+  ]
+}
