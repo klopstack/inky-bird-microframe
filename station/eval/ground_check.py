@@ -18,6 +18,11 @@ Metrics (grayscale):
 Initial limits (calibrate on the first contract-clean asset):
   sigma <= 4.0 AND corner_delta <= 6.0 AND outlier_frac <= 0.05
 
+SCOPE (D-028 rider 3, 2026-10-06): STUDIES only. The hero is EXEMPT —
+its textured watercolor-paper ground with subtle vignette is the plate's
+page substrate (owner-restored); hero ground metrics are logged
+descriptively, ungated.
+
 Usage: python3 ground_check.py IMG [IMG ...]   (prints one JSON per image)
 """
 from __future__ import annotations

@@ -7,21 +7,32 @@ monster):
   wing  t13-wing-{a,b}.png   A: prompt-only            B: aab-flight + mbo
   head  t13-head-{a,b}.png   A: prompt-only            B: bill-length refs
 
+Contracts (D-028, rider 3 2026-10-06): STUDIES generate on the flat
+solid #FAF7F0 ground (gate-policed via ground_check). The HERO is
+exempt — it generates on the watercolor-PAPER ground (soft warm cream
+fiber mottle + subtle edge vignette): the hero's ground IS the plate's
+page substrate (the compositor derives the page tone from it), so its
+texture is the handmade page; studies must stay flat to cut seamlessly
+into it. Hero ground metrics are logged descriptively, ungated.
+
 Channel discipline (wave-4 lesson): A variants go through /images/
 generations (8-step fast path); B variants go through /images/edits with
 the reference photographs as `images` (50-step edit recipe) — the
 verified reference-conditioning route.
 
-Every attempt is journaled (D-022): prompt files + a JSONL log carrying
-the ground_flat verdict (D-028 gate precondition). Policy: fail ->
+Every attempt is journaled (D-022): prompt files (contract-tagged) + a
+JSONL log carrying the ground metrics and contract tag. Policy: fail ->
 ONE retry with the strengthened reminder -> still fail = DEGRADED
 (asset kept, flagged).
+
+Usage: python3 run_phase2_gen.py [hero|wing|head ...]  (default: all)
 """
 from __future__ import annotations
 
 import base64
 import io
 import json
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -50,6 +61,22 @@ STRENGTH = (
     "background - zero texture, zero vignette, zero edge effects, uniform "
     "right to the border. "
 )
+HERO_PAPER_CONTRACT = (
+    "BACKGROUND CONTRACT (hero): the background is a softly textured "
+    "WATERCOLOR PAPER ground - warm cream with gentle fibre mottling and a "
+    "SUBTLE darkening vignette toward the outer edges, like an aged "
+    "field-notebook page. The texture must be quiet and tonal: no stains, "
+    "no dirt, no spots, no borders or frames, no harsh gradient steps. The "
+    "drawing does not touch the canvas edges. "
+)
+HERO_PAPER_STRENGTH = (
+    "STRICT REQUIREMENT: the previous attempt missed the soft watercolor-"
+    "paper ground. Redraw on subtly textured warm cream watercolor paper "
+    "with a gentle vignette toward the edges - quiet fibre mottle, no "
+    "stains, no frames, and no flat sterile field either. "
+)
+CONTRACTS = {"flat": (CONTRACT, STRENGTH),
+             "paper": (HERO_PAPER_CONTRACT, HERO_PAPER_STRENGTH)}
 
 HERO_BODY = (
     "Detailed field-guide specimen illustration of a Downy Woodpecker "
@@ -110,16 +137,17 @@ COND_FOCUS = {
 }
 
 JOBS = [
-    # (out, size, kind, prompt_body, refs, cond_focus_key)
-    ("t13-hero-a.png", "1760x2368", "gen", HERO_BODY, [], "hero"),
+    # (out, size, kind, prompt_body, refs, cond_focus_key, contract)
+    ("t13-hero-a.png", "1760x2368", "gen", HERO_BODY, [], "hero", "paper"),
     ("t13-hero-b.png", "1760x2368", "edit", HERO_BODY,
-     ["wiki-downey-male-a.jpg", "aab-hero-stump.jpg"], "hero"),
-    ("t13-wing-a.png", "1200x900", "gen", WING_BODY, [], "wing"),
+     ["wiki-downey-male-a.jpg", "aab-hero-stump.jpg"], "hero", "paper"),
+    ("t13-wing-a.png", "1200x900", "gen", WING_BODY, [], "wing", "flat"),
     ("t13-wing-b.png", "1200x900", "edit", WING_BODY,
-     ["aab-flight.jpg", "mbo-atym-wing.jpg"], "wing"),
-    ("t13-head-a.png", "1200x1200", "gen", HEAD_BODY, [], "head"),
+     ["aab-flight.jpg", "mbo-atym-wing.jpg"], "wing", "flat"),
+    ("t13-head-a.png", "1200x1200", "gen", HEAD_BODY, [], "head", "flat"),
     ("t13-head-b.png", "1200x1200", "edit", HEAD_BODY,
-     ["wiki-pd-male-front.jpg", "wiki-burtonsville-head.jpg"], "head"),
+     ["wiki-pd-male-front.jpg", "wiki-burtonsville-head.jpg"], "head",
+     "flat"),
 ]
 
 
@@ -162,9 +190,10 @@ def _call(kind: str, prompt: str, size: str, refs: list[str],
 
 
 def run_job(out_name: str, size: str, kind: str, body: str,
-            refs: list[str], focus: str) -> None:
+            refs: list[str], focus: str, contract: str) -> None:
     stem = out_name[:-4]
-    print(f"== {out_name} [{kind}] {size}", flush=True)
+    contract_text, strength = CONTRACTS[contract]
+    print(f"== {out_name} [{kind}/{contract}] {size}", flush=True)
     out = ART / out_name
     verdict = "NO_IMAGE"
     for attempt in (1, 2):
@@ -175,8 +204,10 @@ def run_job(out_name: str, size: str, kind: str, body: str,
                     f"{COND_FOCUS[focus]}. Produce a NEW painted study in "
                     "the style and background specified below; do not copy "
                     "the photograph's background, lighting or viewpoint. ")
-        prompt = cond + body + (STRENGTH if attempt == 2 else "") + CONTRACT
-        (ART / f"prompt-{stem}-attempt{attempt}.txt").write_text(prompt + "\n")
+        prompt = (cond + body
+                  + (strength if attempt == 2 else "") + contract_text)
+        (ART / f"prompt-{stem}-{contract}-attempt{attempt}.txt").write_text(
+            prompt + "\n")
         t0 = time.time()
         img = _call(kind, prompt, size, refs,
                     timeout=2400 if kind == "edit" else 1800)
@@ -185,10 +216,24 @@ def run_job(out_name: str, size: str, kind: str, body: str,
             continue
         out.write_bytes(img)
         gf = ground_flat(out)
+        if contract == "paper":
+            # D-028 rider 3: the hero's paper ground is the page substrate
+            # itself — metrics are descriptive, ungated, no retry policy.
+            verdict = "INFO"
+            rec = {"job": out_name, "kind": kind, "attempt": attempt,
+                   "refs": refs, "elapsed_s": round(dur, 1),
+                   "bytes": len(img), "contract": "paper",
+                   "verdict": "INFO (ungated — hero paper contract)", **gf}
+            (ART / "gen-t13.log").open("a").write(json.dumps(rec) + "\n")
+            print(f"  attempt {attempt}: {verdict} {dur:.0f}s "
+                  f"(sigma={gf['sigma']} dC={gf['corner_delta']} "
+                  f"out={gf['outlier_frac']})", flush=True)
+            break
         verdict = "PASS" if gf["passed"] else "DEGRADED"
         rec = {"job": out_name, "kind": kind, "attempt": attempt,
                "refs": refs, "elapsed_s": round(dur, 1),
-               "bytes": len(img), "verdict": verdict, **gf}
+               "bytes": len(img), "contract": "flat", "verdict": verdict,
+               **gf}
         (ART / "gen-t13.log").open("a").write(json.dumps(rec) + "\n")
         print(f"  attempt {attempt}: {verdict} {dur:.0f}s "
               f"(sigma={gf['sigma']} dC={gf['corner_delta']} "
@@ -199,7 +244,11 @@ def run_job(out_name: str, size: str, kind: str, body: str,
 
 
 if __name__ == "__main__":
+    subjects = [a.lower() for a in sys.argv[1:]] or None
     t_all = time.time()
     for spec in JOBS:
+        stem = spec[0]
+        if subjects and not any(s in stem for s in subjects):
+            continue
         run_job(*spec)
     print(f"grid done in {(time.time() - t_all) / 60:.1f} min", flush=True)

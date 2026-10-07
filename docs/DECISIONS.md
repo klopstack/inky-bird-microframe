@@ -609,3 +609,18 @@ regression test, empirically verified to collapse under the old lo=22)
 - Legacy t12 residue (soft page-palette lift around the wing study) is
   deliberately NOT chased: phase-2 regens under this contract supersede
   it.
+- Rider 3 — HERO PAPER EXEMPTION (owner, 2026-10-06, mid-phase-2): "restore
+  the watercolor-paper-like background and subtle vignette to that [hero]
+  generator specifically". The flat-ground contract therefore BINDS THE
+  STUDIES (wing/head) ONLY. The hero generates on a softly textured
+  watercolor-paper ground: warm cream with gentle fibre mottling and a
+  SUBTLE darkening vignette toward the outer edges (quiet, tonal; no
+  stains/dirt/frames). Rationale: the hero's ground IS the plate's page
+  substrate — the compositor derives the page tone from it (bg_color),
+  and match_paper transfers study grounds onto it — so the hero's texture
+  is the handmade page itself, while flat study grounds cut seamlessly
+  into it. Consequences: `ground_flat` scopes to studies (heroes get
+  descriptive, ungated metrics in gen logs, contract-tagged); the grid
+  runner is contract-aware (`paper` vs `flat` per job) with a per-subject
+  filter; hero jobs re-run under the paper contract (the mid-grid flat
+  versions are preserved in git history).
