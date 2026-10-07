@@ -173,7 +173,10 @@ def journal(name: str, text: str) -> None:
 # (artifacts/channel-probe.json, field edit_format) — the launch guard
 # in main() refuses to fire while it is empty.
 PILOT_MODEL = "qwen-image"
-PILOT_EDIT_DIALECT = ""  # e.g. "multipart:image" — set after probe
+# Pinned from channel-probe round 2 (2026-10-07): JSON gen, multipart
+# edits with the standard repeated "image" field, raw-bytes responses,
+# multi-image conditioning verified (2-image test, 21s warm).
+PILOT_EDIT_DIALECT = "multipart:image"
 
 def call_stage(kind: str, prompt: str, size: str,
                refs: list[str] | None = None) -> bytes | None:
@@ -384,16 +387,21 @@ def main() -> None:
     base = S.copy()
     fig = cutout_figure(hr, lo=lo_floor, hi=max(44, lo_floor + 32))
     base.paste(fig, (0, 0), fig.split()[3])
+    # ORDER MATTERS (run-1 slips): (a) un-draw runs BEFORE the studies
+    # so S-restore cannot punch holes in pasted study ink; (b) the
+    # hero-only intrusion audit runs before the studies too, or it
+    # measures study presence inside its own zones.
+    repaired = undraw_dashes(base, S, gb)
+    hero_only = audit_zone_ink(
+        base, {f"hero-only zone{i} (+{GHOST_INFLATE}px ghost)": g
+               for i, g in enumerate(gb)})
     paste_study(base, WING_BOX, ART / "pilot-wing.png", bg_color(base))
     if h_png is None:
         # Banking pass: no head yet (waiting on the owner photo). Emit
         # an explicitly-labeled PARTIAL — hero + wing on true S, head
         # zone vacant — and stop. The canonical artifact only ever
         # exists with all three figures.
-        repaired = undraw_dashes(base, S, gb)
-        audits = audit_zone_ink(
-            base, {f"study zone {i} (+{GHOST_INFLATE}px ghost)": g
-                   for i, g in enumerate(gb)})
+        audits = hero_only
         base.save(ART / "pilot-plate-artwork-headpending.png")
         prev = base.convert("RGB")
         tw = 1000
@@ -410,10 +418,7 @@ def main() -> None:
         raise SystemExit(3)
     paste_study(base, HEAD_BOX, ART / "pilot-head-female.png",
                 bg_color(base))
-    repaired = undraw_dashes(base, S, gb)
-    audits = audit_zone_ink(
-        base, {f"study zone {i} (+{GHOST_INFLATE}px ghost)": g
-               for i, g in enumerate(gb)})
+    audits = hero_only
     base.save(ART / "pilot-plate-artwork.png")
     prev = base.convert("RGB")
     tw = 1000

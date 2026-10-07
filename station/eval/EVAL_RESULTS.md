@@ -708,3 +708,57 @@ contention; the old u1 path is retired for the duration. Findings:
   is decoupled from component paper by construction), losing the
   reference-conditioned head — escalation path = native ComfyUI
   workflow (object_info-driven) if the owner concurs.
+
+### Pilot run 1 — canonical composite (2026-10-07, head/hero qwen-image, wing u1)
+
+Timings on the hot model: head 59.7s, hero 127.0s, assembly seconds
+(total 3.2 min) — versus u1's 8-15 min 50-step passes.
+
+MACHINE (analyze_pilot_run1.py, deterministic + one Qwen3.8 probe):
+- hero-only ghost intrusion: <3% both zones (THRESHOLD BLIND SPOT —
+  big zones + thin features: the branch visibly traverses zone 1 and
+  the tail grazes its top while scoring sub-threshold. Metric
+  refinement owed: sub-zone grid sampling.)
+- dash-survival in the 28px ghost-rim band: 15,582 / 224,235 px
+  (6.95%) deviant from master S — qwen-image REPRODUCED the dashed
+  guidelines (u1 shredded them); the 3px-dilated un-draw
+  under-shot (5,876 px repaired). Two independent machines flag it
+  (band metric + artifact_probe "dashed rectangular grid", conf 0.92).
+- hero-pass drift vs S: changed_frac 0.9964, mean_over_changed
+  18.78, p95 108 — GLOBAL RE-RENDER regime (u1 leaf-edit was
+  localized whisper). Consequence is benign BY DESIGN: the cutout
+  discards the model's paper; substrate ownership is exactly why the
+  re-render is invisible on the plate.
+- head treatment: ground_flat FAIL sigma 20.06 (flat contract not
+  honoured — textured cream; benign post-cutout, gate adjusted for
+  qwen-fed studies), border PASS; wing (u1) ground sigma 2.5 PASS.
+- artifact_probe on the finished artwork: NO spurious text
+  (conf 0.97), one flagged artifact = the dash grid.
+
+EYE (adjudicated 2026-10-07):
+- Substrate ownership READS as one continuous page; seams not
+  salient at plate scale. Architectural question trending YES.
+- Hero: excellent downy (covert spotting, scallops, stout short
+  bill, upright on the branch); scale is smaller than wave-5 hero-b,
+  generous negative space (helps the future text river).
+- DEFECT (hero): crimson patch landed ANTERIOR (forecrown) — wrong
+  for male (nape). Wave-5 hero-b disease, third appearance.
+- DEFECT (hero): branch descends THROUGH the head ghost zone to the
+  bottom edge; tail grazes the head zone top — keep-out obedience is
+  weaker on this backend despite the explicit clause.
+- HEAD treatment: bill pulled decisively toward correct by reference
+  conditioning (A/B thesis confirmed qualitatively; still a touch
+  narrow/spindly); scene CONTAMINATION — trunk + talons copied from
+  the body reference (composition breach); register is scratchy
+  pencil, not wash.
+- THREE REGISTER problem: graphic-ink wing / soft-realistic hero /
+  scratchy-pencil head — cohesion question goes to the owner.
+
+FIX PLAN (queued): (1) local re-assembly, ZERO model spend —
+selective dash-tone un-draw (band, low-sat, 150<=lum<=210, S-is-
+paper) + deterministic hero keep-out FADE (alpha tapered to 0 at the
+ghost rims, studies cover the inner boxes); (2) correction wave (model
+spend) — hero: nape-position clause + branch terminal; head: trunk
+purge clause, bill stoutness, wash register; (3) gap suite: replay
+the two standardized drift stimuli on qwen-image beside the u1
+envelopes; (4) full gate.

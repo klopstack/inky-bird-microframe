@@ -3,3 +3,7 @@
 {"stage": "head-female", "kind": "gen(att2 reinforced)", "size": "1200x1200", "elapsed_s": 19.2, "bytes": 5728458, "prompt": "prompt-pilot-head-female-att2.txt"}
 {"stage": "head-female", "kind": "WAITING-FOR-REF", "ref": "/home/benklop/projects/inky-bird-microframe/station/eval/references/full/web-female-head-dev.jpg", "note": "wing+hero bank first; relaunch completes head+assembly"}
 {"stage": "wing", "kind": "edit(substrate+2refs)", "size": "1200x900", "elapsed_s": 694.1, "bytes": 1537425, "prompt": "prompt-pilot-wing.txt"}
+{"stage": "head-female", "kind": "edit(att3 ref-conditioned)", "size": "1200x1200", "ref": "web-female-head-dev.jpg+web-female-body-dev.jpg", "elapsed_s": 59.7, "bytes": 2580600, "prompt": "prompt-pilot-head-female-att3-refcond.txt"}
+{"stage": "wing", "kind": "RESUMED (artifact exists)"}
+{"stage": "hero", "kind": "edit(substrate+ghost+2refs)", "size": "1760x2368", "elapsed_s": 127.0, "bytes": 4604958, "prompt": "prompt-pilot-hero.txt"}
+{"stage": "assembly", "kind": "deterministic", "undrawn_dash_pixels": 5876, "audits": ["hero ink in study zone 0 (+100px ghost) zone: 17.5% of pixels dark (<150 lum)", "hero ink in study zone 1 (+100px ghost) zone: 7.5% of pixels dark (<150 lum)"], "elapsed_total_min": 3.2}
