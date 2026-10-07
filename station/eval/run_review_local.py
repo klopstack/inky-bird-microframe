@@ -64,7 +64,8 @@ def main() -> None:
         "correction_findings": list(review.correction_findings),
         "resolved_corrections": list(review.resolved_corrections),
         "verification_sources": [
-            {"title": s.title, "url": s.url}
+            ({"title": s["title"], "url": s["url"]} if isinstance(s, dict)
+             else {"title": s.title, "url": s.url})
             for s in review.verification_sources
         ],
         "profile_conflicts": [

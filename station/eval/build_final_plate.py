@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Build the FINAL t13 plate with the FROZEN compositor (wave 5.4f).
 
-Frozen configuration (golden reference,
-tests/test_plate_e2e.py::test_compose_double_run_byte_identical):
-    style="caveat"  alpha=0.0  feather=0  flow=True
+Configuration (goldens validate both modes; see tests/test_plate_e2e.py):
+    style="caveat"  alpha=0.0  feather=0  flow=False
 alpha 0.0 is MANDATORY for paper heroes: the hero's paper ground IS the
 page substrate (D-028 rider 3) — any wipe veil would flatten the very
 texture the owner signed off. Studies inherit the hero's exact paper via
-bg_color sampling, so they cut in seamlessly.
+bg_color sampling, so they cut in seamlessly. flow=False: the River
+variant overflows with hero-b's centred ink mass + full validated
+profile (overflow 3322/1823 on 2026-10-07); static column is the frozen
+alternative.
 
 Usage:
     python3 build_final_plate.py --wing WING.png --head HEAD.png \
@@ -43,12 +45,16 @@ def main() -> None:
                     default=HERE / "artifacts" / "t13-hero-b.png")
     ap.add_argument("--out", type=Path,
                     default=HERE / "artifacts" / "plate-t13-final.png")
+    # flow routes text around the hero ink (River); hero-b's centred mass
+    # plus the full validated profile exceeded the flow corridor
+    # (overflow 3322/1823), so the plate builds in STATIC column mode —
+    # equally part of the frozen wave-5 grammar.
     a = ap.parse_args()
     for p in (a.wing, a.head, a.hero):
         if not p.exists():
             raise SystemExit(f"missing input: {p}")
     compose(a.hero, profile(), species(), a.out, "caveat",
-            alpha=0.0, feather=0, flow=True,
+            alpha=0.0, feather=0, flow=False,
             wing=a.wing, head=a.head)
 
 

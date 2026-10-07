@@ -1,0 +1,29 @@
+{
+ "passed": true,
+ "location_free": true,
+ "species_accuracy": 5,
+ "anatomy_accuracy": 5,
+ "text_accuracy": 4,
+ "composition_quality": 4,
+ "findings": [
+  "Primary specimen is a single, anatomically complete male Downy Woodpecker: one head, one short stubby black bill shorter than the head, one visible eye, an anatomically complete folded near-wing with the far-side wing naturally occluded by the body, a complete pair of legs with scaled grey toes/claws gripping the stump, and one tail. Pose and attachments are convincing.",
+  "Plumage matches the species against the reference photos and independent sources: jet-black-and-pure-white boldly scalloped/bars on the upperparts and wing, clean unstreaked white underparts, white forehead/crown-front with black lateral crown stripes, black malar stripe, and a small crimson-red nape patch confirming adult male. Proportions and bill length are consistent with Dryobates pubescens rather than the larger-billed Hairy Woodpecker.",
+  "Detached supplementary studies are valid: the lower-left wing study shows the short rounded white-barred covert/spatula pattern, and the lower-center head study correctly shows the male red nape; neither is fused to the primary specimen and both are internally well-formed.",
+  "All visible numeric labels agree with the proposed profile and with published values: Length 5.5–6 in (≈14–15 cm), Wingspan 7.5–8.5 in (≈19–22 cm), Weight 0.7–1.2 oz (≈20–34 g); unit conversions are internally consistent.",
+  "The 'BODY LENGTH' ruler is clearly schematic (placed beside, not scaled to, the printed bird): both the inch (0→6) and centimetre (0→15) scales increase monotonically bottom-to-top, top endpoints (6 in / 15 cm) match the stated maximum, and there is no contradictory marker.",
+  "No place name, ZIP code, coordinate, map, or local-observation detail appears anywhere on the plate."
+ ],
+ "correction_findings": [],
+ "resolved_corrections": [],
+ "verification_sources": [
+  {
+   "title": "Downy Woodpecker – At a Glance & Field Marks (adult)",
+   "url": "https://www.allaboutbirds.org/guide/Downy_Woodpecker/adult/"
+  },
+  {
+   "title": "Downy Woodpecker Species Account",
+   "url": "https://www.audubon.org/birds/identify/downy-woodpecker"
+  }
+ ],
+ "profile_conflicts": []
+}

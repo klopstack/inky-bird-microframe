@@ -516,3 +516,45 @@ its crisp/graphic style and aged-yellow ground are noted as the losing
 axis. Outstanding: wing slot (wing-a2 corrected vs wing-b backup) and
 head slot (head-b2 reconditioned vs head-b backup), closing when the
 relaunched fix wave passes run_final_qc.
+
+### Finale: sweep, winners, plate, REAL gate (2026-10-07)
+
+run_final_qc sweep (0.7 min): ALL finalists green. wing-a is the lone
+flag (INSET: + hairline frame — the known, superseded defect; the
+detector re-caught it exactly, confirming repeatability). Upgrade pairs
+verified by eye (selection aid only — gates did the defect work):
+wing-a2 preserves wing-a's superior fan spread with the correction
+visibly clean; head-b2 shows the clean closed, crisply POINTED bill
+(head-b's blunted nub is plainly different at the same scale).
+
+Winners: hero t13-hero-b (owner verdict) + wing t13-wing-a2 +
+head t13-head-b2.
+
+Plate build: build_final_plate.py on the frozen wave-5.4f compositor.
+flow=True OVERFLOWED (3322/1823): hero-b's centred ink mass + full
+validated profile exceeded the River corridor. Rebuilt flow=False
+(static column) — a frozen-grammar mode, no compensatory change.
+Collage audits fired as designed (hero ink grazing head-study zone
+26.9% — wave-5.4 owner ruling). Output: artifacts/plate-t13-final.png
+(1760x2368).
+
+REAL review_plate gate (vendored seam, Qwen3.8): PASSED, first try.
+  species 5/5 | anatomy 5/5 | text 4/5 | composition 4/5
+  location_free true | correction_findings [] | profile_conflicts []
+Reviewer verified: bill "short stubby ... shorter than the head" (the
+b2 fix confirmed by the gate itself); Hairy-vs-Downy separation
+explicitly checked; both detached studies valid; numeric labels agreed
+against profile AND published values; no place/coordinate leakage.
+Citations journaled (allaboutbirds, audubon) — D-022 discipline held.
+
+Loose threads journaled: (a) Behavior block's first line crosses the
+branch/hero-head ink — reviewer scored composition 4/5 without flagging
+it; if the owner objects, the fix is a wave-5.5 GRAMMAR ruling
+(BEHAVIOR_BOX geometry), not asset compensation. (b) run_review_local
+wrapper bug: the seam returns verification_sources as dicts, the
+wrapper assumed objects — patched; parsed file rebuilt from the raw
+(the LLM review itself had completed before the crash, raw on disk).
+
+PHASE 2 OBJECTIVES MET: contract-clean regens, element corrections,
+assembly, real gate — green. Awaiting the owner's final plate verdict;
+then phase-3 promotion into the vendored tree.
