@@ -504,3 +504,15 @@ Staged while it runs: run_final_qc.py — the one-command finalist sweep
 (ground_flat + border_ink + artifact_probe over all seven candidates,
 missing-file tolerant, exit-code meaningful). The post-landing pass is
 mechanical from here; no eye-balled QC in the critical path.
+
+### Hero verdict (owner, 2026-10-07)
+
+HERO SLOT CLOSED: t13-hero-b (paper, reference-conditioned) selected.
+Owner, verbatim: "B is the obvious pick. it looks far more like a
+downey than A does." The reference-conditioned edit preserved the
+endorsed anatomy AND gained the paper contract (sigma 14.36, subtle
+mottle, closest-to-page ground). hero-a retained on disk as record;
+its crisp/graphic style and aged-yellow ground are noted as the losing
+axis. Outstanding: wing slot (wing-a2 corrected vs wing-b backup) and
+head slot (head-b2 reconditioned vs head-b backup), closing when the
+relaunched fix wave passes run_final_qc.
