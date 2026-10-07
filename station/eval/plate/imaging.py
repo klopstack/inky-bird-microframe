@@ -235,6 +235,18 @@ def paste_study(img: Image.Image, box, path, paper: tuple[int, int, int]) -> Non
     margins or alpha haze — governs the contain-fit, so the subject fills
     the zone. Deterministic."""
     x0, y0, x1, y1 = (int(round(v)) for v in box)
+    # LOCAL substrate target (wave 5.5, owner 2026-10-07: "the studies
+    # have an odd color cast"): the plate substrate is the hero PAPER and
+    # it is NON-uniform (soft vignette). White-balancing to the GLOBAL
+    # ring-cluster colour left each study's ground lighter/cooler than the
+    # page directly beneath it. Sample the bright paper cluster WITHIN the
+    # destination box instead, so the study's ground equals the exact
+    # local substrate it lands on. (Bright-cluster logic already tolerates
+    # hero ink intruding into the box; `paper` remains the fallback.)
+    try:
+        dst_bg = bg_color(img.crop((x0, y0, x1, y1)))
+    except Exception:  # noqa: BLE001 — degenerate box: global fallback
+        dst_bg = paper
     st = Image.open(path)
     ext_alpha = None
     if st.mode == "RGBA":
@@ -242,7 +254,7 @@ def paste_study(img: Image.Image, box, path, paper: tuple[int, int, int]) -> Non
         if amean < 250:
             ext_alpha = st.split()[3]
     st_rgb = st.convert("RGB")
-    st_rgb = match_paper(st_rgb, bg_color(st_rgb), paper)
+    st_rgb = match_paper(st_rgb, bg_color(st_rgb), dst_bg)
     seg = (Image.merge("RGBA", [*st_rgb.split(), ext_alpha])
            if ext_alpha is not None else segment_silhouette(st_rgb))
     seg = tight_crop(seg)

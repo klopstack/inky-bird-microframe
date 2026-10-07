@@ -60,7 +60,9 @@ def draw_title(d: ImageDraw.ImageDraw, p: Pen, common: str,
 def draw_dual_scale(d: ImageDraw.ImageDraw, p: Pen, profile: dict) -> None:
     """ZERO-BASED dual gauge, bottom->top, unit letters atop: inches on the
     left rail (integer marks + half-minors), cm on the right rail (5-cm
-    marks + 2.5 minors). Bounds parsed from the profile, never hardcoded.
+    marks + 1-cm minors). Bounds parsed from the profile, never hardcoded.
+    (cm 1-cm graduation: owner 2026-10-07 — terminals correct, but the cm
+    rail lacked per-centimetre ticks.)
     The former 'SCHEMATIC GAUGE' caption is retired: the stamp grid now
     owns the space beneath the gauge (owner spec 2026-10-06)."""
     in_hi, cm_hi = scale_bounds(profile["measurements"]["length"])
@@ -98,11 +100,11 @@ def draw_dual_scale(d: ImageDraw.ImageDraw, p: Pen, profile: dict) -> None:
         lab = str(v)
         d.text((SCALE_X_IN - 56 - d.textlength(lab, font=ftick), yv - 22),
                lab, font=ftick, fill=INK)
-    # cm: 5-cm majors labelled, 2.5 minors
-    for i in range(2 * (cm_hi // 5)):
-        if i % 2 == 0:
+    # cm: 5-cm majors labelled, 1-cm minors (wave 5.5, owner 2026-10-07)
+    for v in range(1, cm_hi + 1):
+        if v % 5 == 0:
             continue
-        yv = pos(i * 2.5, cm_hi)
+        yv = pos(float(v), cm_hi)
         d.line([(SCALE_X_CM, yv), (SCALE_X_CM - 26, yv)], fill=INK, width=2)
     for v in range(0, cm_hi + 1, 5):
         yv = pos(v, cm_hi)

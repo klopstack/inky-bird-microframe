@@ -1,0 +1,152 @@
+{
+ "part1_preservation": {
+  "leaf_bbox": [
+   427,
+   368,
+   803,
+   827
+  ],
+  "untouched_full": {
+   "n_changed": 1045987,
+   "mean_abs_luma": 3.532,
+   "p50": 1,
+   "p95": 4,
+   "p99": 4,
+   "max": 16
+  },
+  "untouched_centre80": {
+   "n_changed": 575407,
+   "mean_abs_luma": 3.517,
+   "p50": 0,
+   "p95": 0,
+   "p99": 0,
+   "max": 15
+  },
+  "elapsed_s": 79.7
+ },
+ "part2_ghost_keepout": {
+  "beetle_bbox": [
+   86,
+   203,
+   1316,
+   1373
+  ],
+  "ghosts": {
+   "ghostA": {
+    "inner": {
+     "n_changed": 89554,
+     "mean_abs_luma": 11.175,
+     "p50": 0,
+     "p95": 0,
+     "p99": 0,
+     "max": 22
+    },
+    "boundary_ring": {
+     "n_changed": 29809,
+     "mean_abs_luma": 16.344,
+     "p50": 0,
+     "p95": 0,
+     "p99": 0,
+     "max": 129
+    }
+   },
+   "ghostB": {
+    "inner": {
+     "n_changed": 133929,
+     "mean_abs_luma": 12.281,
+     "p50": 0,
+     "p95": 0,
+     "p99": 0,
+     "max": 22
+    },
+    "boundary_ring": {
+     "n_changed": 35907,
+     "mean_abs_luma": 19.742,
+     "p50": 0,
+     "p95": 0,
+     "p99": 0,
+     "max": 132
+    }
+   }
+  },
+  "elapsed_s": 88.2
+ },
+ "total_min": 4.9,
+ "corrected": {
+  "note": "CORRECTED stats (population percentiles + changed_frac + signed drift); supersedes first-run percentiles which were measured against the changed-pixel count",
+  "part1_preservation": {
+   "leaf_bbox": [
+    427,
+    368,
+    803,
+    827
+   ],
+   "untouched_full": {
+    "n_changed": 1045987,
+    "changed_frac": 0.7264,
+    "mean_over_changed": 3.532,
+    "pop_p50": 2,
+    "pop_p95": 7,
+    "pop_p99": 9,
+    "max": 16
+   },
+   "untouched_centre80": {
+    "n_changed": 575407,
+    "changed_frac": 0.3996,
+    "mean_over_changed": 3.517,
+    "pop_p50": 0,
+    "pop_p95": 6,
+    "pop_p99": 8,
+    "max": 15
+   },
+   "signed_luma_drift_untouched": 1.939
+  },
+  "part2_ghost_keepout": {
+   "global_signed_luma_drift": 6.271,
+   "ghosts": {
+    "ghostA": {
+     "inner": {
+      "n_changed": 89554,
+      "changed_frac": 0.0457,
+      "mean_over_changed": 11.175,
+      "pop_p50": 0,
+      "pop_p95": 0,
+      "pop_p99": 14,
+      "max": 22
+     },
+     "boundary_ring": {
+      "n_changed": 29789,
+      "changed_frac": 0.0152,
+      "mean_over_changed": 11.741,
+      "pop_p50": 0,
+      "pop_p95": 0,
+      "pop_p99": 8,
+      "max": 126
+     },
+     "signed_inner_drift": 10.376
+    },
+    "ghostB": {
+     "inner": {
+      "n_changed": 133929,
+      "changed_frac": 0.0683,
+      "mean_over_changed": 12.281,
+      "pop_p50": 0,
+      "pop_p95": 11,
+      "pop_p99": 15,
+      "max": 22
+     },
+     "boundary_ring": {
+      "n_changed": 35905,
+      "changed_frac": 0.0183,
+      "mean_over_changed": 15.34,
+      "pop_p50": 0,
+      "pop_p95": 0,
+      "pop_p99": 11,
+      "max": 132
+     },
+     "signed_inner_drift": 11.546
+    }
+   }
+  }
+ }
+}

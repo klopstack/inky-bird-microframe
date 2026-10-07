@@ -558,3 +558,57 @@ wrapper assumed objects — patched; parsed file rebuilt from the raw
 PHASE 2 OBJECTIVES MET: contract-clean regens, element corrections,
 assembly, real gate — green. Awaiting the owner's final plate verdict;
 then phase-3 promotion into the vendored tree.
+
+## Wave-6 research: substrate-preservation experiment (2026-10-07)
+
+Protocol (exp_substrate.py; transport recipe mirrored from
+run_phase2_gen._call; raw crops/results + exp-S.png archived; triptychs
+at /tmp/opencode/exp1-comparison.jpg, exp2-comparison.jpg for the
+owner's visual call):
+  gen master substrate S (1760x2368, 8-step, enhance off).
+  Part 1: edit centre 1200 crop — "paint one small oak leaf, change
+  nothing else". Part 2: edit 1400 crop with two dashed RESERVED zones
+  — "small beetle upper area, keep dashed zones blank, leave dashes".
+
+Numbers (CORRECTED block in artifacts/exp_substrate.json supersedes
+first-run percentiles: targets were measured against the changed-pixel
+count, not the population — sensor fixed, same images, zero model cost):
+  Part 1: changed_frac 0.73 (full) / 0.40 (centre80);
+          mean_over_changed 3.5 luma; pop p95 7; max 16;
+          signed drift +1.9. VERDICT: WHISPER. Character identical
+          (mottle pattern congruent panel-to-panel); shimmer is below
+          the paper's own grain. Owner's "invisible change" hypothesis
+          CONFIRMED for this pass.
+  Part 2: global signed drift +6.3 luma (visible warm/brightness shift
+          at 1x; mottle reshuffled). Ghost interiors: 99% of pixels
+          <=14 luma (sparse local reflow, NO paint intrusion — spatial
+          keep-out VALIDATED at content level). Boundary rings: sparse
+          maxima ~130 = the dash lines themselves, REDRAWN by the model
+          (it reinterprets given geometry).
+
+Statistical function revision journaled (population percentiles,
+changed_frac, signed drift added) — the diff_stats primitive is now the
+pipeline's substrate-drift SENSOR (telemetry + retry-policy input).
+
+Consequences (owner ratification pending on the pilot):
+  1. Preservation is PER-PASS STOCHASTIC (whisper vs shout across two
+     near-identical disciplines). It cannot be a structural reliance.
+  2. => The escalation ladder degenerates: RUNG 2 (silhouette cutout
+     pasted onto TRUE S) becomes THE architecture; rung 1 is retired as
+     an optimization (its only benefit — model-paper micro-ageing around
+     the subject — is below perception per Part 1); the measured delta
+     demotes from branch point to JOURNAL TELEMETRY feeding the
+     one-strengthened-retry policy. Simpler than the drafted ladder.
+  3. Ghost reservations steer content (validated) but the model redraws
+     provided geometry => production prompt inverts to "guidelines do
+     not appear in the final painting" AND assembly performs a
+     deterministic UN-DRAW: master-S pixels are copied back over the
+     known dash corridor (we drew it; we own the geometry; zero model
+     cooperation). Residual risk confined to the +100px margin band,
+     which the later study pastes mostly cover.
+  4. Dimorphism per owner design is unaffected (female head study and
+     male hero are separate crops of S; no mutual exposure).
+Next (proposed): full-species PILOT — real downy S, female head + wing
+studies on S crops, ghost-marked hero crop, deterministic un-draw,
+cutout assembly onto S — artwork-only composite presented for owner
+adjudication BEFORE the mask/text investment.
