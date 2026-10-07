@@ -123,6 +123,24 @@ def test_segment_closes_interior_ground_tone_holes():
     assert ac[2, 2] < 60                          # corner: true background
 
 
+def test_ground_flat_gate_discriminates_contract_assets():
+    # D-028: the gate polices FLATNESS — a clean flat ground passes, a
+    # textured/vignetted ground (the t12-era failure mode) must not.
+    from PIL import ImageChops, ImageFilter
+    from ground_check import ground_flat
+    c = Image.new("L", (400, 300), 245)
+    ImageDraw.Draw(c).ellipse([150, 90, 250, 210], fill=30)
+    c.save("/tmp/_gc_flat_test.png")
+    v = Image.new("L", (400, 300), 0)
+    ImageDraw.Draw(v).rectangle([26, 20, 374, 280], fill=255)
+    v = v.filter(ImageFilter.GaussianBlur(40))
+    ImageChops.multiply(c, v).save("/tmp/_gc_vig_test.png")
+    assert ground_flat("/tmp/_gc_flat_test.png")["passed"] is True
+    r = ground_flat("/tmp/_gc_vig_test.png")
+    assert r["passed"] is False
+    assert r["sigma"] > 10 and r["outlier_frac"] > 0.2
+
+
 def test_tight_crop_shrinks_wrap_of_content_with_pad():
     # Owner 2026-10-06: shrink-wrap / auto-crop the studies before they are
     # applied — alpha haze and empty margin must not inflate the crop.
