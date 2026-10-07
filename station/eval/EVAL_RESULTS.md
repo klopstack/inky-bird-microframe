@@ -680,3 +680,31 @@ now dual-reference: close-up carries the face pattern and bill
 geometry, body shot carries proportions. Banked wing+hero run
 continues; relaunch fires the treatment head + canonical assembly
 once it lands.
+
+### Backend swap: sensenova-u1 -> qwen-image (2026-10-07)
+
+Owner swapped the generation backend to Qwen Image under major memory
+contention; the old u1 path is retired for the duration. Findings:
+- /v1/images/* routes unchanged; the handle is "qwen-image" (appeared
+  in the roster only AFTER the swap — the first probe round bounced
+  partly because the model wasn't registered yet; a 512px gen also
+  answered under the legacy comfyui-flux handle that round, noted,
+  not relied on).
+- Response dialect differs: u1 returns OpenAI JSON b64; the comfyui-
+  backed backend returns raw image bytes — call() now decodes both.
+- EDIT dialect unknown: first round saw the proxy demand multipart
+  for JSON payloads, then a 404 on the multipart attempt (captured in
+  channel-probe.json round 1). Round-2 probe (in flight) tests
+  qwen-image first across four formulations: json-b64 list,
+  multipart field "image", "image[]", and the two-image conditioning
+  shape the ref stages need.
+- call() now dispatches model + edit_dialect (legacy u1 default
+  byte-identical); u1-only params (steps/enhance) withheld for
+  non-u1 models to avoid strict-schema rejects. Pilot addresses
+  qwen-image under a LAUNCH GUARD: PILOT_EDIT_DIALECT must be pinned
+  from the probe before it can fire.
+- Contingency (recorded, not planned): if no edit endpoint serves,
+  the cutout-assembly architecture survives as gen-only (final paper
+  is decoupled from component paper by construction), losing the
+  reference-conditioned head — escalation path = native ComfyUI
+  workflow (object_info-driven) if the owner concurs.

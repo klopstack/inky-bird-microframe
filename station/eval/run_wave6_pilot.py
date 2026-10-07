@@ -167,14 +167,24 @@ def journal(name: str, text: str) -> None:
     (ART / f"prompt-pilot-{name}.txt").write_text(text + "\n")
 
 
+# Backend for this pilot round: the owner swapped generation to
+# Qwen-Image under memory contention (2026-10-07); sensenova-u1 was
+# starved out. The edit dialect is PINNED FROM THE CHANNEL PROBE
+# (artifacts/channel-probe.json, field edit_format) — the launch guard
+# in main() refuses to fire while it is empty.
+PILOT_MODEL = "qwen-image"
+PILOT_EDIT_DIALECT = ""  # e.g. "multipart:image" — set after probe
+
 def call_stage(kind: str, prompt: str, size: str,
                refs: list[str] | None = None) -> bytes | None:
     """Production policy: two STAGE attempts, each with its 3x transport
     retries (mirrors run_phase2_gen.run_job) — outlives single-event
     transport storms that exhaust one call() (observed on the wing pass,
-    2026-10-07)."""
+    2026-10-07). All stages address PILOT_MODEL with the pinned
+    dialect."""
     for attempt in (1, 2):
-        img = call(kind, prompt, size, refs)
+        img = call(kind, prompt, size, refs, model=PILOT_MODEL,
+                   edit_dialect=PILOT_EDIT_DIALECT or None)
         if img is not None:
             return img
     return None
@@ -267,6 +277,10 @@ def undraw_dashes(base: Image.Image, S: Image.Image,
 
 
 def main() -> None:
+    if PILOT_MODEL != "sensenova-u1" and not PILOT_EDIT_DIALECT:
+        raise SystemExit(
+            "channel not pinned: set PILOT_EDIT_DIALECT from "
+            "artifacts/channel-probe.json (edit_format) before relaunch")
     t0 = time.time()
     S = Image.open(S_PATH).convert("RGB")
     assert S.size == (W, H), S.size

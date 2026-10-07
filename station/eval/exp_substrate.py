@@ -63,26 +63,98 @@ GHOST_PROMPT = (
     "ABSOLUTELY NO text, letters, digits or labels.")
 
 
+def _decode_resp(data: bytes) -> bytes | None:
+    """Normalise backend responses to raw image bytes. u1 speaks OpenAI
+    JSON ({data:[{b64_json}]}); the comfyui-backed qwen-image returns
+    raw bytes (2026-10-07 probe). Both decode here."""
+    if data[:4] == b"PNG\r" or data[:3] == b"\xff\xd8\xff" or data[:2] == b"GIF":
+        return data
+    try:
+        item = json.loads(data)["data"][0]
+    except Exception:  # noqa: BLE001
+        return None
+    if "b64_json" in item:
+        return base64.b64decode(item["b64_json"])
+    u = (item.get("url") or "").strip()
+    if u.startswith("data:"):
+        return base64.b64decode(u.split(",", 1)[1])
+    if u:
+        try:
+            return urllib.request.urlopen(u, timeout=120).read()
+        except Exception:  # noqa: BLE001
+            return None
+    return None
+
+
+def _multipart_body(fields: dict, files: list[tuple[str, bytes]],
+                    image_field: str) -> tuple[bytes, str]:
+    import uuid
+    boundary = "opc" + uuid.uuid4().hex
+    body = b""
+    for k, v in fields.items():
+        body += (f"--{boundary}\r\n"
+                 f'Content-Disposition: form-data; name="{k}"\r\n\r\n'
+                 f"{v}\r\n").encode()
+    for fname, data in files:
+        body += (f"--{boundary}\r\n"
+                 f'Content-Disposition: form-data; name="{image_field}"; '
+                 f'filename="{fname}"\r\nContent-Type: image/jpeg\r\n\r\n'
+                 ).encode() + data + b"\r\n"
+    body += f"--{boundary}--\r\n".encode()
+    return body, boundary
+
+
 def call(url_kind: str, prompt: str, size: str,
          refs_b64: list[str] | None = None,
-         timeout: int = 2400) -> bytes | None:
+         timeout: int = 2400, model: str = MODEL,
+         edit_dialect: str | None = None,
+         image_field: str = "image") -> bytes | None:
+    """Unified image-call across backends. Legacy default (u1, JSON
+    dialect) is byte-identical to the pre-dispatch behaviour. The
+    qwen-image backend declares its dialect AFTER the 2026-10-07
+    channel probe (comfyui-backed; unknown params like steps/enhance
+    are withheld unless the u1 legacy model is addressed)."""
+    legacy_u1 = model == MODEL
     if url_kind == "gen":
-        url, payload = BASE_URL + "/images/generations", {
-            "model": MODEL, "prompt": prompt, "n": 1, "size": size,
-            "steps": 8, "enhance": False}
+        url = BASE_URL + "/images/generations"
+        payload = {"model": model, "prompt": prompt, "n": 1, "size": size}
+        if legacy_u1:
+            payload.update(steps=8, enhance=False)
+        body = json.dumps(payload).encode()
+        ctype = "application/json"
     else:
-        url, payload = BASE_URL + "/images/edits", {
-            "model": MODEL, "images": refs_b64 or [],
-            "prompt": prompt, "n": 1, "size": size, "steps": 50}
+        url = BASE_URL + "/images/edits"
+        dialect = edit_dialect or "json-b64"
+        if dialect == "json-b64":
+            payload = {"model": model, "images": refs_b64 or [],
+                       "prompt": prompt, "n": 1, "size": size}
+            if legacy_u1:
+                payload["steps"] = 50
+            body = json.dumps(payload).encode()
+            ctype = "application/json"
+        else:  # multipart:<field>
+            files = [("ref%d.jpg" % i, base64.b64decode(r))
+                     for i, r in enumerate(refs_b64 or [])]
+            fields = {"model": model, "prompt": prompt, "n": "1",
+                      "size": size}
+            if legacy_u1:
+                fields["steps"] = "50"
+            body, boundary = _multipart_body(fields, files, image_field)
+            ctype = f"multipart/form-data; boundary={boundary}"
     for attempt in range(3):
         t0 = time.time()
         try:
             req = urllib.request.Request(
-                url, data=json.dumps(payload).encode(),
-                headers={"Content-Type": "application/json",
+                url, data=body,
+                headers={"Content-Type": ctype,
                          "Authorization": "Bearer sk-noop"})
             resp = urllib.request.urlopen(req, timeout=timeout)
-            return base64.b64decode(json.load(resp)["data"][0]["b64_json"])
+            img = _decode_resp(resp.read())
+            if img is not None:
+                return img
+            print(f"  transport {attempt + 1}/3: undecodable response "
+                  f"({time.time() - t0:.0f}s)", flush=True)
+            time.sleep(30)
         except Exception as e:  # noqa: BLE001
             body = ""
             if hasattr(e, "read"):

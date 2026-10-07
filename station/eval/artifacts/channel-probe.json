@@ -1,0 +1,23 @@
+{
+ "candidates_tried": {
+  "gen:qwen-image": {
+   "status": 200,
+   "ok": true
+  },
+  "edit-json-b64-list:qwen-image": {
+   "status": 400,
+   "ok": false,
+   "detail": "{\"src\":\"llama-swap\",\"error\":{\"message\":\"no model id could be identified: this endpoint expects multipart/form-data but Content-Type is application/json\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"bad_request\"}}"
+  },
+  "edit-multipart:image:qwen-image": {
+   "status": 200,
+   "ok": true
+  }
+ },
+ "winner": "qwen-image",
+ "edit_format": "multipart:image",
+ "samples": {
+  "gen": "/home/benklop/projects/inky-bird-microframe/station/eval/artifacts/chanprobe-gen-sample.png",
+  "edit": "chanprobe-edit-sample.png"
+ }
+}
