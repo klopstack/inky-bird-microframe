@@ -486,3 +486,21 @@ Slip journaled (D-022 honesty): the chained background command used
 the fix-wave stage — caught at notification (absent output), re-launched
 standalone. Lesson: no `exec` inside chains; verify stage outputs at
 completion, not trust.
+
+### Server maintenance outage + fix-wave relaunch (2026-10-07)
+
+Owner rebooted/maintained the inference server overnight; the previous
+fix-wave process died mid-run (shell tracking lost: Shell.NotFoundError).
+Forensics from disk: the wave reached head-b2 attempt 2 (two prompt
+stubs, 22:10/22:18) and never produced a PNG — the runner writes bytes
+only on a successful decode, so NOTHING partial exists to invalidate:
+t13-head-b2.png absent, t13-wing-a2.png absent, wing-a2 never dispatched
+(no prompt stub). No zombie runners (pgrep clean). Endpoint re-probed OK
+(service freshly registered); full fix wave relaunched as a single
+process. Cold start: both models unloaded post-reboot, so head-b2 pays
+the u1 load on top of its edit budget.
+
+Staged while it runs: run_final_qc.py — the one-command finalist sweep
+(ground_flat + border_ink + artifact_probe over all seven candidates,
+missing-file tolerant, exit-code meaningful). The post-landing pass is
+mechanical from here; no eye-balled QC in the critical path.
