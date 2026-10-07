@@ -459,3 +459,30 @@ correction_findings / resolved_corrections) -> correction loop (findings
 -> templated re-edit -> re-QC to green or retry cap). The hand-written fix
 wave is a MANUAL instantiation of that loop; phase 3 promotes the
 templated form. Human seats retained: aesthetic rulings, final verdict.
+
+### Paper heroes landed (2026-10-06, evening)
+
+hero-b paper re-run: attempt 1 lost to three consecutive transport deaths
+during the u1 load (176/183/178s), attempt 2 cleared in 403s — the retry
+policy absorbed the swap turbulence exactly as designed. Result on paper:
+sigma 14.36 (soft, even texture) vs hero-a paper sigma 26.45 (dense fiber
+grain). Border metrics (descriptive, unscored per rider-3): hero-a
+dark 0.63 / edge 0.79 (heavier ageing, distinctly yellower than the
+#FAF7F0 page substrate — a composited tonal step); hero-b dark 0.07 /
+edge 0.60 / deficit 3.4 (gentler mottle, closest-to-page tone of any
+candidate yet).
+
+Visual read (preliminary, owner adjudicates): hero-b keeps the
+reference-conditioned anatomy the owner endorsed ("finally starts to look
+like a downy") PLUS watercolor wash character, warm sooty tones (the
+test1 fidelity axis), and the subtle paper the rider-3 contract asked
+for. hero-a is crisper/graphicier (jetter blacks) and its ground is
+noticeably aged-yellow vs the page. Note: crown-red sits posterior in
+hero-a (male-position), anterior in hero-b (female-position) — both
+acceptable for a species-general plate. LEAN: hero-b.
+
+Slip journaled (D-022 honesty): the chained background command used
+`exec` on the first stage, which replaced the shell and silently dropped
+the fix-wave stage — caught at notification (absent output), re-launched
+standalone. Lesson: no `exec` inside chains; verify stage outputs at
+completion, not trust.
