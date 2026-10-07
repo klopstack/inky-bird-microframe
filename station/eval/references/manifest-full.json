@@ -311,5 +311,33 @@
   "width": 1280,
   "height": 960,
   "sha256": "e7918e1833b9aee8ce388dbfa9722963836c26922349ce56c478409d0264a621"
+ },
+ {
+  "source": "web-owner-supplied",
+  "file": "references/full/web-female-head-dev.jpg",
+  "url": null,
+  "gallery_alt": "Close-Up Shot of Female Downy Woodpecker",
+  "caption": "Owner-supplied web close-up, FEMALE head in near profile. PRIMARY anatomy conditioner for the female head study (wave-6 pilot, 2026-10-07). No red anywhere; bill short and stout.",
+  "credit": "unknown web author",
+  "lic": "DEV-CLASS-nonredistributable-replace-before-integration",
+  "role": "head",
+  "sex": "female",
+  "width": 800,
+  "height": 640,
+  "sha256": "7f15aa7c54cee9caceda2fd22f4d2bbaa53c6968e2410eb9f4554ecded19f5b9"
+ },
+ {
+  "source": "web-owner-supplied",
+  "file": "references/full/web-female-body-dev.jpg",
+  "url": null,
+  "gallery_alt": "Female Downy Woodpecker on trunk, whole bird near profile",
+  "caption": "Owner-supplied web photograph, watermarked \"Jason Lapre\". Whole bird on a trunk: secondary conditioner for head proportions, posture and the white-spotted covert pattern (clear downy features). Nape shows no red patch, consistent with female.",
+  "credit": "Jason Lapre (watermarked)",
+  "lic": "DEV-CLASS-nonredistributable-replace-before-integration",
+  "role": "head+context",
+  "sex": "female",
+  "width": 2041,
+  "height": 2858,
+  "sha256": "8c34b561c52353c0df7f376a8c92a42b29bdbcd813755d6457a1c4fcd68ac23e"
  }
 ]

@@ -664,3 +664,19 @@ is where the eye currently sits.
   (holds u1 resident); the canonical composite only ever exists with
   all three figures — the headless state emits a labeled PARTIAL and
   exits 3.
+
+### Female reference intake (2026-10-07)
+
+Owner supplied two web photos from ~/Downloads (both confirmed on
+disk, bytes verified against the originals):
+web-female-head-dev.jpg (800x640, sha 7f15aa7c…) = PRIMARY head
+conditioner; web-female-body-dev.jpg (2041x2858, "Jason Lapre"
+watermark, sha 8c34b561…) = secondary (proportions/posture/covert
+pattern). Both read female (no red nape); the body shot independently
+confirms downy features (short stout bill, white-spotted coverts).
+Manifest entries + harvest note carry DEV-CLASS /
+non-redistributable / replace-before-integration. Head treatment is
+now dual-reference: close-up carries the face pattern and bill
+geometry, body shot carries proportions. Banked wing+hero run
+continues; relaunch fires the treatment head + canonical assembly
+once it lands.

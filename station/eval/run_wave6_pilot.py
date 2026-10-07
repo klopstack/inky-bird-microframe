@@ -132,12 +132,15 @@ HEAD_FEMALE_REINFORCE = (
 # not redistributable; owner replaces it with a provenanced asset before
 # anything touches the integration suite.
 FEMALE_REF_NAME = "web-female-head-dev.jpg"  # under references/full/
+FEMALE_REF2_NAME = "web-female-body-dev.jpg"  # whole-bird companion shot
 HEAD_TREAT_COND = (
-    "An accompanying PHOTOGRAPH shows a real female Downy Woodpecker head "
-    "in near profile. Match its anatomy faithfully - ESPECIALLY the short "
-    "stout bill (roughly the eye's diameter) and the exact face pattern. "
-    "Produce a NEW painted study in the plate's hand-lettered style; do "
-    "NOT copy the photograph's background, colours or viewpoint. "
+    "TWO accompanying PHOTOGRAPHS show a real FEMALE Downy Woodpecker: "
+    "the FIRST is a head close-up in near profile - the PRIMARY "
+    "reference; match its face pattern and ESPECIALLY the short stout "
+    "bill (roughly the eye's diameter). The SECOND shows the whole bird "
+    "on a trunk - secondary, for head proportions and posture. Produce a "
+    "NEW painted study in the plate's hand-lettered style; do NOT copy "
+    "either photograph's background, colours or viewpoint. "
 )
 
 GHOST_CLAUSE = (
@@ -297,12 +300,14 @@ def main() -> None:
     else:
         t1 = time.time()
         h_png = call_stage("edit", p_head, "1200x1200",
-                           [_ref_b64(FEMALE_REF_NAME)])
+                           [_ref_b64(FEMALE_REF_NAME),
+                            _ref_b64(FEMALE_REF2_NAME)])
         if h_png is None:
             raise SystemExit("head ref-conditioned edit failed")
         h_path.write_bytes(h_png)
         log_entry(stage="head-female", kind="edit(att3 ref-conditioned)",
-                  size="1200x1200", ref=FEMALE_REF_NAME,
+                  size="1200x1200",
+                  ref=FEMALE_REF_NAME + "+" + FEMALE_REF2_NAME,
                   elapsed_s=round(time.time() - t1, 1), bytes=len(h_png),
                   prompt="prompt-pilot-head-female-att3-refcond.txt")
 

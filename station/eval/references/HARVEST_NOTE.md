@@ -86,3 +86,20 @@ Comparability note: the 75 px `dowwoo-ref*.jpg` review set and
 `manifest.json` are **untouched** — earlier scorecards (t4–t11) remain valid.
 `references/full/` + `manifest-full.json` serve the *conditioning grid* only,
 until the review-side upgrade is separately ledgered.
+
+## 2026-10-07 — dev-class female intake (wave-6 pilot)
+
+Owner supplied two web photos (development-only scope; plate is not
+for distribution — upstream already ships a downy plate):
+
+- web-female-head-dev.jpg — 800x640, female head close-up near profile.
+- web-female-body-dev.jpg — 2041x2858, whole bird on trunk, "Jason Lapre" watermark.
+
+Class: DEV-CLASS, NON-REDISTRIBUTABLE, no license record. HARD
+condition tracked: replace with provenanced assets before anything
+touches the integration suite. Both read female (no red nape); the
+body shot independently confirms downy features (short stout bill,
+white-spotted greater coverts). Role split: head-closeup = PRIMARY
+anatomy conditioner (face pattern, bill length), body = secondary
+(proportions, posture). Original URL not captured — an example-gather
+task (promotion prerequisite) would close that gap going forward.
