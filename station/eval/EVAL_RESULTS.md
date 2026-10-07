@@ -636,3 +636,31 @@ prompt; wing/hero unaffected). Hierarchy note journaled: deterministic
 preconditions are the FLOOR (this asset passed them), the reviewer
 gate is the CEILING (it would catch the bill), and the anatomy middle
 is where the eye currently sits.
+
+### u1 reload, treatment arming, banked run (2026-10-07)
+
+- att2 (reinforced gen control) LANDED, machine green (ground sigma 1.258,
+  borders clean, no text, no red — sex holds), EYE red: the LONG
+  sparrow-like bill RECURRED (2/2 gen attempts now miss the
+  species-defining anti-mark) plus a minor ochre forehead smudge;
+  register improved (fine linework + light wash). VERDICT RECORDED:
+  prompt space cannot carry the Downy bill — the photograph is the
+  primary carrier of that geometry. att1/att2 quarantined together
+  (both *-attN-rejected-longbill.png); the A/B stands clean for the
+  treatment.
+- Death-row root cause identified: sensenova-u1 was UNLOADED during the
+  wing pass (Qwen3.8 + Qwen3-14B-INT4 resident) — the six ReadErrors
+  were load-contention, the head gen slipped a brief resident window.
+  Dot probe forced the reload: PROBE_OK, u1 confirmed serving.
+- Owner rulings: the plate is DEVELOPMENT-ONLY (upstream already
+  ships a downy plate); the owner-supplied web photo is DEV-CLASS /
+  non-redistributable, to be replaced with a provenanced asset before
+  the integration suite; photo CONFIRMED Downy (not Hairy). Example
+  gathering graduates to a PROMOTION PREREQUISITE; the pilot defines
+  its minimum bar.
+- Treatment arm wired: head = edit channel, female photo as anatomy
+  conditioner, flat contract kept, bill imperative retained as
+  secondary cue. Runner banks wing+hero while the photo is pending
+  (holds u1 resident); the canonical composite only ever exists with
+  all three figures — the headless state emits a labeled PARTIAL and
+  exits 3.

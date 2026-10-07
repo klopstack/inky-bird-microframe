@@ -5,8 +5,12 @@ owns the plate.
 Pipeline:
   S  master substrate = artifacts/exp-S.png (REUSED from the substrate
      experiment — verified blank, verified editable; journaled).
-  B  female head study — GEN (no male refs in the mix; the sex is carried
-     by the template alone), proven flat contract for a clean cutout.
+  B  female head study — EDIT, reference-conditioned on the
+     owner-supplied female photograph (DEVELOPMENT CLASS — no license
+     record; replaced with a provenanced asset before integration
+     tests), proven flat contract for a clean cutout. The gen-only
+     control arm FAILED the species-defining bill twice (att1, att2)
+     — prompt space cannot carry bill length; the photo carries it.
   C  wing study — EDIT: [S-crop, aab-flight, mbo-atym-wing] — exercises
      the paint-on-substrate capability with the owner-approved pattern
      lineage.
@@ -118,6 +122,22 @@ HEAD_FEMALE_REINFORCE = (
     "the LENGTH OF THE EYE'S DIAMETER; a long, pointed, sparrow-like bill "
     "is WRONG. (2) render in SOFT DELICATE WATERCOLOUR WASHS with fine "
     "pencil linework - NOT woodcut, NOT engraving, NOT dense hatching. "
+)
+
+# Treatment arm (owner ruling 2026-10-07): reference-conditioned female
+# head. The gen-only control landed a long bill TWICE (att1 unreinforced,
+# att2 reinforced) — prompt-space alone cannot carry the species' defining
+# bill length; the photograph carries the geometry. Scope per owner:
+# DEVELOPMENT CLASS — the web-pasted photo ships no license record and is
+# not redistributable; owner replaces it with a provenanced asset before
+# anything touches the integration suite.
+FEMALE_REF_NAME = "web-female-head-dev.jpg"  # under references/full/
+HEAD_TREAT_COND = (
+    "An accompanying PHOTOGRAPH shows a real female Downy Woodpecker head "
+    "in near profile. Match its anatomy faithfully - ESPECIALLY the short "
+    "stout bill (roughly the eye's diameter) and the exact face pattern. "
+    "Produce a NEW painted study in the plate's hand-lettered style; do "
+    "NOT copy the photograph's background, colours or viewpoint. "
 )
 
 GHOST_CLAUSE = (
@@ -253,27 +273,38 @@ def main() -> None:
 
     # Resume-friendly: a stage with an existing artifact is not re-paid
     # (the image slot is expensive and generations are non-deterministic).
-    # B: female head (gen, flat — proven cutout feedstock) --------------
+    # B: female head — TREATMENT ARM (edit, flat — proven cutout
+    # feedstock), reference-conditioned on the owner-supplied female
+    # photograph (dev-only class, see FEMALE_REF_NAME).
     h_path = ART / "pilot-head-female.png"
-    p_head = (HEAD_FEMALE_BODY + HEAD_FEMALE_REINFORCE + FLAT_CONTRACT
-              if not h_path.exists() else HEAD_FEMALE_BODY + FLAT_CONTRACT)
-    journal("head-female-att2" if not h_path.exists() else "head-female",
-            p_head)
+    refp = HERE / "references" / "full" / FEMALE_REF_NAME
+    p_head = HEAD_TREAT_COND + HEAD_FEMALE_BODY + HEAD_FEMALE_REINFORCE \
+        + FLAT_CONTRACT
+    journal("head-female-att3-refcond", p_head)
     if h_path.exists():
         h_png = h_path.read_bytes()
         log_entry(stage="head-female", kind="RESUMED (artifact exists)")
+    elif not refp.exists():
+        # Banking window: wing + hero do not depend on the head, and
+        # holding u1 resident through the owner-photo wait beats paying
+        # a fresh load later. If the head is still missing at assembly,
+        # the run stops there (exit 3) — no headless composites.
+        h_png = None
+        log_entry(stage="head-female", kind="WAITING-FOR-REF",
+                  ref=str(refp),
+                  note="wing+hero bank first; relaunch completes head+"
+                       "assembly")
     else:
         t1 = time.time()
-        # att1 (unreinforced) landed a long bill + engraving register;
-        # this run goes straight to the strengthened prompt.
-        h_png = call_stage("gen", p_head, "1200x1200")
+        h_png = call_stage("edit", p_head, "1200x1200",
+                           [_ref_b64(FEMALE_REF_NAME)])
         if h_png is None:
-            raise SystemExit("head gen failed")
+            raise SystemExit("head ref-conditioned edit failed")
         h_path.write_bytes(h_png)
-        log_entry(stage="head-female", kind="gen(att2 reinforced)",
-                  size="1200x1200",
+        log_entry(stage="head-female", kind="edit(att3 ref-conditioned)",
+                  size="1200x1200", ref=FEMALE_REF_NAME,
                   elapsed_s=round(time.time() - t1, 1), bytes=len(h_png),
-                  prompt="prompt-pilot-head-female-att2.txt")
+                  prompt="prompt-pilot-head-female-att3-refcond.txt")
 
     # C: wing (edit on S crop + pattern refs) ----------------------------
     ww, wh = 1200, 900
@@ -335,6 +366,29 @@ def main() -> None:
     fig = cutout_figure(hr, lo=lo_floor, hi=max(44, lo_floor + 32))
     base.paste(fig, (0, 0), fig.split()[3])
     paste_study(base, WING_BOX, ART / "pilot-wing.png", bg_color(base))
+    if h_png is None:
+        # Banking pass: no head yet (waiting on the owner photo). Emit
+        # an explicitly-labeled PARTIAL — hero + wing on true S, head
+        # zone vacant — and stop. The canonical artifact only ever
+        # exists with all three figures.
+        repaired = undraw_dashes(base, S, gb)
+        audits = audit_zone_ink(
+            base, {f"study zone {i} (+{GHOST_INFLATE}px ghost)": g
+                   for i, g in enumerate(gb)})
+        base.save(ART / "pilot-plate-artwork-headpending.png")
+        prev = base.convert("RGB")
+        tw = 1000
+        prev = prev.resize((tw, int(prev.height * tw / prev.width)))
+        prev.save("/tmp/opencode/pilot-plate-headpending-preview.jpg",
+                  quality=88)
+        log_entry(stage="assembly", kind="PARTIAL (head pending)",
+                  undrawn_dash_pixels=repaired, audits=audits,
+                  elapsed_total_min=round((time.time() - t0) / 60, 1),
+                  note="canonical artwork withheld until the treatment "
+                       "head lands; relaunch completes it")
+        print("\nBANKED PARTIAL (head pending): "
+              "artifacts/pilot-plate-artwork-headpending.png", flush=True)
+        raise SystemExit(3)
     paste_study(base, HEAD_BOX, ART / "pilot-head-female.png",
                 bg_color(base))
     repaired = undraw_dashes(base, S, gb)
@@ -352,12 +406,6 @@ def main() -> None:
     print(f"\nPIL TOTAL {time.time() - t0:.0f}s — artwork: "
           f"artifacts/pilot-plate-artwork.png | preview: "
           f"/tmp/opencode/pilot-plate-artwork-preview.jpg", flush=True)
-
-
-def _to_png_bytes(im: Image.Image) -> bytes:
-    buf = io.BytesIO()
-    im.save(buf, "PNG")
-    return buf.getvalue()
 
 
 if __name__ == "__main__":
