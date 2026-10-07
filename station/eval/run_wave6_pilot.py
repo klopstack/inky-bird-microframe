@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+"""Wave-6 PILOT (owner-approved architecture, 2026-10-07): the substrate
+owns the plate.
+
+Pipeline:
+  S  master substrate = artifacts/exp-S.png (REUSED from the substrate
+     experiment — verified blank, verified editable; journaled).
+  B  female head study — GEN (no male refs in the mix; the sex is carried
+     by the template alone), proven flat contract for a clean cutout.
+  C  wing study — EDIT: [S-crop, aab-flight, mbo-atym-wing] — exercises
+     the paint-on-substrate capability with the owner-approved pattern
+     lineage.
+  D  hero — EDIT: [S + dashed ghost marks at the +100px study keep-outs,
+     wiki-downey-male-a, aab-hero-stump] — owner-approved anatomy
+     lineage, male (dimorphism: female head vs male hero).
+  E  assembly (deterministic, local): base = S; hero figure cutout
+     pasted in place (ramp as the frozen segment_silhouette — graded
+     ramp + enclosure hole-fill + grow5 + feather5 — with `lo` floored
+     at the MASTER substrate's measured mottle p99+4 so a shout pass
+     cannot earn alpha on paper mottling); studies pasted via the
+     frozen paste_study into their grammar boxes; deterministic UN-DRAW
+     of the dash corridor from master S; zone-intrusion audits.
+
+Artwork ONLY — no text layer yet (owner adjudicates the composite first).
+
+Journaled (D-022): prompt-pilot-*.txt + gen-wave6.log JSONL.
+Transport mirrors run_phase2_gen._call (8-step gen / 50-step edit,
+3x retries, 30s backoff).
+"""
+from __future__ import annotations
+
+import io
+import json
+import sys
+import time
+from pathlib import Path
+
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "controller" / "src"))
+sys.path.insert(0, str(HERE))
+import inky_bird_frame  # noqa: E402,F401
+
+from run_phase2_gen import (_ref_b64, HEAD_BODY, HERO_BODY, WING_BODY)  # noqa: E402
+from exp_substrate import b64_jpeg, call, dashed_rect  # noqa: E402
+from plate.constants import (H, HEAD_BOX, W, WING_BOX)  # noqa: E402
+from plate.imaging import _fill_holes, audit_zone_ink, bg_color  # noqa: E402
+from plate.imaging import paste_study  # noqa: E402
+
+ART = HERE / "artifacts"
+LOG = ART / "gen-wave6.log"
+S_PATH = ART / "exp-S.png"
+GHOST_INFLATE = 100  # owner: keep-outs overlap the text regions by ~100px
+
+W6_SUBSTRATE = (
+    "SUBSTRATE CONTRACT: you are painting DIRECTLY ON THE PAPER SHOWN IN "
+    "THE FIRST IMAGE - keep its exact tone, texture, fibre mottling and "
+    "gentle vignette UNCHANGED everywhere; the painting must look as if "
+    "it belonged to this very page from the start. Paint nothing other "
+    "than the described subject. Do not add any extra objects, scenery, "
+    "shadows, frames or markings. ")
+
+FLAT_CONTRACT = (
+    "BACKGROUND CONTRACT: the background is a perfectly flat, matte, "
+    "uniform SOLID COLOUR - warm paper cream, the single tone #FAF7F0 - "
+    "covering the ENTIRE canvas identically. NO paper grain, NO texture, "
+    "NO mottle, NO vignette, NO shadows. The drawing does not touch the "
+    "canvas edges. ")
+
+REF_PREFIX = (
+    "The FIRST image is the sheet of paper you must paint directly on. "
+    "The OTHER images are reference photographs of the real subject - "
+    "match its anatomy and pattern faithfully; do NOT copy their "
+    "backgrounds, lighting or viewpoints. "
+)
+
+# --- female head: frozen HEAD_BODY, sex-parameterized, INSET purged ----
+HEAD_FEMALE_BODY = HEAD_BODY.replace(
+    "Detailed field-guide plate INSET: CLOSE-UP NEAR-PROFILE STUDY of an "
+    "adult male Downy Woodpecker",
+    "Detailed field-guide study: CLOSE-UP NEAR-PROFILE STUDY of an adult "
+    "FEMALE Downy Woodpecker").replace(
+    "a small CRIMSON-RED nape patch at the rear of the crown (no red "
+    "elsewhere), a large dark rounded eye",
+    "a plain black-and-white crown with NO red patch anywhere on the "
+    "head (this bird is a FEMALE), a large dark rounded eye").replace(
+    "restrained palette (jet black, clean white, muted grey, one small "
+    "crimson)",
+    "restrained palette (jet black, clean white, muted grey; no crimson "
+    "anywhere)")
+
+# --- hero: frozen HERO_BODY, wave-6 layout adaptation (journaled) -------
+HERO_W6_BODY = HERO_BODY.replace(
+    "adult MALE, perched on a short weathered dead stump, three-quarter "
+    "FRONT pose facing slightly left, upright posture, feet gripping the "
+    "top of the stump",
+    "adult MALE, perched on a slim bare BRANCH, three-quarter FRONT pose "
+    "facing slightly left, upright posture, feet gripping the branch").replace(
+    "long black tail braced against the rear of the stump",
+    "long black tail angled down toward the LOWER-RIGHT CORNER").replace(
+    "A slim bare branch rises vertically just beside the bird's RIGHT "
+    "flank from top to bottom of the frame; the tail tip crosses naturally "
+    "toward the LOWER-RIGHT CORNER (a deliberate relaxed overlap - do not "
+    "avoid the corner).",
+    "Its perch is a slim bare branch rising vertically just beside the "
+    "bird's RIGHT flank: it starts at the TOP of the frame and ends just "
+    "ABOVE the lower dashed reserved zones (it must not cross into "
+    "them); the tail tip crosses naturally toward the LOWER-RIGHT CORNER "
+    "(a deliberate relaxed overlap - do not avoid the corner).")
+
+# Attempt-2 reinforcement for the female head (one-strengthened-retry
+# policy, applied pre-emptively after att1 landed a LONG sparrow-like
+# bill — the anti-mark — and an engraving register alien to the
+# watercolor hero):
+HEAD_FEMALE_REINFORCE = (
+    "MOST IMPORTANT CORRECTIONS: (1) the bill must be VERY SHORT - about "
+    "the LENGTH OF THE EYE'S DIAMETER; a long, pointed, sparrow-like bill "
+    "is WRONG. (2) render in SOFT DELICATE WATERCOLOUR WASHS with fine "
+    "pencil linework - NOT woodcut, NOT engraving, NOT dense hatching. "
+)
+
+GHOST_CLAUSE = (
+    "Two areas enclosed by DASHED OUTLINES near the bottom of the sheet "
+    "are RESERVED: keep them completely BLANK - the bird, its branch and "
+    "its tail must not paint inside them. The dashed outlines are "
+    "GUIDELINES ONLY and must NOT appear in the finished painting (erase "
+    "them with the paper). Only the very tip of the tail may graze the "
+    "outer corner of a reserved area, and even that sparingly. "
+)
+
+
+def ghost_boxes():
+    gs = []
+    for box in (WING_BOX, HEAD_BOX):
+        gs.append((max(0.0, box[0] - GHOST_INFLATE),
+                   max(0.0, box[1] - GHOST_INFLATE),
+                   min(float(W), box[2] + GHOST_INFLATE),
+                   min(float(H), box[3] + GHOST_INFLATE)))
+    return gs
+
+
+def journal(name: str, text: str) -> None:
+    (ART / f"prompt-pilot-{name}.txt").write_text(text + "\n")
+
+
+def call_stage(kind: str, prompt: str, size: str,
+               refs: list[str] | None = None) -> bytes | None:
+    """Production policy: two STAGE attempts, each with its 3x transport
+    retries (mirrors run_phase2_gen.run_job) — outlives single-event
+    transport storms that exhaust one call() (observed on the wing pass,
+    2026-10-07)."""
+    for attempt in (1, 2):
+        img = call(kind, prompt, size, refs)
+        if img is not None:
+            return img
+    return None
+
+
+def log_entry(**kw) -> None:
+    LOG.open("a").write(json.dumps(kw, ensure_ascii=False) + "\n")
+    print(json.dumps(kw, ensure_ascii=False), flush=True)
+
+
+def cutout_figure(img: Image.Image, lo: int = 12, hi: int = 44,
+                  grow: int = 5, feather: int = 5) -> Image.Image:
+    """Full-canvas alpha cutout of the figure (same ramp as the frozen
+    segment_silhouette — lo/hi graded ramp + enclosure hole-fill + grow
+    + feather) but UNCROPPED, for in-place pasting."""
+    rgb = img.convert("RGB")
+    paper = bg_color(rgb)
+    solid = Image.new("RGB", rgb.size, paper)
+    dc = [ImageChops.difference(rgb.split()[i], solid.split()[i])
+          for i in range(3)]
+    dist = ImageChops.lighter(ImageChops.lighter(dc[0], dc[1]), dc[2])
+    span = max(1, hi - lo)
+    a = dist.point(lambda v: 0 if v <= lo
+                   else (255 if v >= hi else (v - lo) * 255 // span))
+    a = _fill_holes(a)
+    if grow > 0:
+        a = a.filter(ImageFilter.MaxFilter(grow if grow % 2 else grow + 1))
+    if feather > 0:
+        a = a.filter(ImageFilter.GaussianBlur(feather))
+    return Image.merge("RGBA", [*rgb.split(), a])
+
+
+def substrate_noise_lo(img: Image.Image) -> int:
+    """Measured mottle noise floor of the MASTER substrate: the luma-dist
+    from its own ground at which 99% of S's pixels sit below. The hero
+    cutout's `lo` is floored at noise_p99+4 so that — on a SHOUT pass —
+    paper mottling does not earn alpha and smear a foreign texture over
+    the plate. On a whisper pass this stays near the study-tuned 12.
+    (Escalation if it proves insufficient: the u1 binary-mask cutout,
+    owner design step 6.)"""
+    rgb = img.convert("RGB")
+    paper = bg_color(rgb)
+    solid = Image.new("RGB", rgb.size, paper)
+    dc = [ImageChops.difference(rgb.split()[i], solid.split()[i])
+          for i in range(3)]
+    dist = ImageChops.lighter(ImageChops.lighter(dc[0], dc[1]), dc[2])
+    hd = dist.histogram()
+    tot = sum(hd)
+    cum = 0
+    for v in range(256):
+        cum += hd[v]
+        if cum >= 0.99 * tot:
+            return v
+    return 255
+
+
+def undraw_dashes(base: Image.Image, S: Image.Image,
+                  boxes: list[tuple]) -> int:
+    """Restore master-S pixels over the EXACT dash geometry (we drew the
+    dashes: same deterministic walk, dilated 3px), but only where S is
+    paper (bright) and base has gone dark (dash residue or a redrawn
+    line). Returns the number of repaired pixels."""
+    ps = S.convert("L").load()
+    pb = base.convert("L").load()
+    sb, db = S.load(), base.load()
+    repaired = 0
+    colour = (128, 118, 100)
+    for (x0, y0, x1, y1) in boxes:
+        for (sx, sy), (ex, ey) in (((x0, y0), (x1, y0)), ((x0, y1), (x1, y1)),
+                                   ((x0, y0), (x0, y1)), ((x1, y0), (x1, y1))):
+            total = max(abs(ex - sx), abs(ey - sy))
+            travelled = 0.0
+            while travelled < total:
+                seg = min(20, total - travelled)  # dash=20 gap=14 (as drawn)
+                for t in range(max(1, int(seg))):
+                    tt = travelled + t / max(1, int(seg))
+                    fx = int(round(sx + (ex - sx) * tt / total))
+                    fy = int(round(sy + (ey - sy) * tt / total))
+                    for dxo in range(-3, 4):
+                        for dyo in range(-3, 4):
+                            xx, yy = fx + dxo, fy + dyo
+                            if 0 <= xx < W and 0 <= yy < H \
+                                    and ps[xx, yy] > 200 \
+                                    and pb[xx, yy] < 205:
+                                base.putpixel((xx, yy), sb[xx, yy])
+                                repaired += 1
+                travelled += seg + 14
+    del colour
+    return repaired
+
+
+def main() -> None:
+    t0 = time.time()
+    S = Image.open(S_PATH).convert("RGB")
+    assert S.size == (W, H), S.size
+    print(f"S = {S.size} (reused from substrate experiment)", flush=True)
+    gb = ghost_boxes()
+    print(f"ghost boxes (+{GHOST_INFLATE}px): {[tuple(round(v) for v in g) for g in gb]}", flush=True)
+
+    # Resume-friendly: a stage with an existing artifact is not re-paid
+    # (the image slot is expensive and generations are non-deterministic).
+    # B: female head (gen, flat — proven cutout feedstock) --------------
+    h_path = ART / "pilot-head-female.png"
+    p_head = (HEAD_FEMALE_BODY + HEAD_FEMALE_REINFORCE + FLAT_CONTRACT
+              if not h_path.exists() else HEAD_FEMALE_BODY + FLAT_CONTRACT)
+    journal("head-female-att2" if not h_path.exists() else "head-female",
+            p_head)
+    if h_path.exists():
+        h_png = h_path.read_bytes()
+        log_entry(stage="head-female", kind="RESUMED (artifact exists)")
+    else:
+        t1 = time.time()
+        # att1 (unreinforced) landed a long bill + engraving register;
+        # this run goes straight to the strengthened prompt.
+        h_png = call_stage("gen", p_head, "1200x1200")
+        if h_png is None:
+            raise SystemExit("head gen failed")
+        h_path.write_bytes(h_png)
+        log_entry(stage="head-female", kind="gen(att2 reinforced)",
+                  size="1200x1200",
+                  elapsed_s=round(time.time() - t1, 1), bytes=len(h_png),
+                  prompt="prompt-pilot-head-female-att2.txt")
+
+    # C: wing (edit on S crop + pattern refs) ----------------------------
+    ww, wh = 1200, 900
+    wx0, wy0 = (W - ww) // 2, (H - wh) // 2
+    s_crop = S.crop((wx0, wy0, wx0 + ww, wy0 + wh))
+    s_crop.save(ART / "pilot-wing-scrop.png")
+    p_wing = REF_PREFIX + WING_BODY + W6_SUBSTRATE
+    journal("wing", p_wing)
+    w_path = ART / "pilot-wing.png"
+    if w_path.exists():
+        w_png = w_path.read_bytes()
+        log_entry(stage="wing", kind="RESUMED (artifact exists)")
+    else:
+        t2 = time.time()
+        w_png = call_stage("edit", p_wing, f"{ww}x{wh}",
+                           [b64_jpeg(s_crop, 1200),
+                            _ref_b64("aab-flight.jpg"),
+                            _ref_b64("mbo-atym-wing.jpg")])
+        if w_png is None:
+            raise SystemExit("wing edit failed")
+        w_path.write_bytes(w_png)
+        log_entry(stage="wing", kind="edit(substrate+2refs)", size=f"{ww}x{wh}",
+                  elapsed_s=round(time.time() - t2, 1), bytes=len(w_png),
+                  prompt="prompt-pilot-wing.txt")
+
+    # D: hero (edit on ghost-marked S + male refs) -----------------------
+    her = S.copy()
+    dh = ImageDraw.Draw(her)
+    for g in gb:
+        dashed_rect(dh, tuple(int(v) for v in g), (128, 118, 100))
+    her.save(ART / "pilot-hero-scrop.png")
+    p_hero = REF_PREFIX + HERO_W6_BODY + GHOST_CLAUSE + W6_SUBSTRATE
+    journal("hero", p_hero)
+    hr_path = ART / "pilot-hero.png"
+    if hr_path.exists():
+        hr_png = hr_path.read_bytes()
+        log_entry(stage="hero", kind="RESUMED (artifact exists)")
+    else:
+        t3 = time.time()
+        hr_png = call_stage("edit", p_hero, f"{W}x{H}",
+                            [b64_jpeg(her, 1280),
+                             _ref_b64("wiki-downey-male-a.jpg"),
+                             _ref_b64("aab-hero-stump.jpg")])
+        if hr_png is None:
+            raise SystemExit("hero edit failed")
+        hr_path.write_bytes(hr_png)
+        log_entry(stage="hero", kind="edit(substrate+ghost+2refs)",
+                  size=f"{W}x{H}", elapsed_s=round(time.time() - t3, 1),
+                  bytes=len(hr_png), prompt="prompt-pilot-hero.txt")
+    hr = Image.open(io.BytesIO(hr_png)).convert("RGB")
+    if hr.size != (W, H):
+        hr = hr.resize((W, H))
+
+    # E: deterministic assembly ------------------------------------------
+    lo_floor = max(12, substrate_noise_lo(S) + 4)
+    print(f"hero cutout lo floor = {lo_floor} "
+          f"(master-S mottle p99 anchored)", flush=True)
+    base = S.copy()
+    fig = cutout_figure(hr, lo=lo_floor, hi=max(44, lo_floor + 32))
+    base.paste(fig, (0, 0), fig.split()[3])
+    paste_study(base, WING_BOX, ART / "pilot-wing.png", bg_color(base))
+    paste_study(base, HEAD_BOX, ART / "pilot-head-female.png",
+                bg_color(base))
+    repaired = undraw_dashes(base, S, gb)
+    audits = audit_zone_ink(
+        base, {f"study zone {i} (+{GHOST_INFLATE}px ghost)": g
+               for i, g in enumerate(gb)})
+    base.save(ART / "pilot-plate-artwork.png")
+    prev = base.convert("RGB")
+    tw = 1000
+    prev = prev.resize((tw, int(prev.height * tw / prev.width)))
+    prev.save("/tmp/opencode/pilot-plate-artwork-preview.jpg", quality=88)
+    log_entry(stage="assembly", kind="deterministic",
+              undrawn_dash_pixels=repaired, audits=audits,
+              elapsed_total_min=round((time.time() - t0) / 60, 1))
+    print(f"\nPIL TOTAL {time.time() - t0:.0f}s — artwork: "
+          f"artifacts/pilot-plate-artwork.png | preview: "
+          f"/tmp/opencode/pilot-plate-artwork-preview.jpg", flush=True)
+
+
+def _to_png_bytes(im: Image.Image) -> bytes:
+    buf = io.BytesIO()
+    im.save(buf, "PNG")
+    return buf.getvalue()
+
+
+if __name__ == "__main__":
+    main()

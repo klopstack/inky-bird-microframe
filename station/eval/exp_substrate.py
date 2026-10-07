@@ -84,7 +84,13 @@ def call(url_kind: str, prompt: str, size: str,
             resp = urllib.request.urlopen(req, timeout=timeout)
             return base64.b64decode(json.load(resp)["data"][0]["b64_json"])
         except Exception as e:  # noqa: BLE001
-            print(f"  transport {attempt + 1}/3: {type(e).__name__} "
+            body = ""
+            if hasattr(e, "read"):
+                try:
+                    body = e.read().decode(errors="replace")[:240]
+                except Exception:  # noqa: BLE001
+                    body = "(unreadable)"
+            print(f"  transport {attempt + 1}/3: {type(e).__name__} {body} "
                   f"({time.time() - t0:.0f}s)", flush=True)
             time.sleep(30)
     return None

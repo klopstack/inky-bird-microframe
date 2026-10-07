@@ -612,3 +612,27 @@ Next (proposed): full-species PILOT — real downy S, female head + wing
 studies on S crops, ghost-marked hero crop, deterministic un-draw,
 cutout assembly onto S — artwork-only composite presented for owner
 adjudication BEFORE the mask/text investment.
+
+### Pilot interruption + att1 head rejection (2026-10-07)
+
+wave-6 pilot launched; head-female att1 (gen, unreinforced) LANDED and
+was audited offline: machine green (ground_flat PASS sigma 1.267,
+border clean, no text, sex correct - NO red, the reference-free
+strategy worked for sex), EYE red on two counts: (1) bill LONG and
+sparrow-like — the species-defining anti-mark (prompt demanded
+eye-diameter length); (2) register drifted to dense-engraving/woodcut
+vs the hero's watercolor wash. Asset quarantined
+(pilot-head-female-att1-rejected-longbill.png); the head stage now goes
+straight to the strengthened prompt (HEAD_FEMALE_REINFORCE: bill-length
+imperative + wash-not-hatching register anchor).
+
+Wing pass died to three transport deaths and the subsequent /v1/models
+probe came back SERVICE_DOWN — the inference host itself is down, not
+swap turbulence. Runner hardened while offline: call() now prints error
+BODIES (were type-names only), and each stage uses call_stage = 2 stage
+attempts x 3 transport retries (the run_phase2_gen.run_job policy).
+Resume = one command, idempotent (head regenerates with the reinforced
+prompt; wing/hero unaffected). Hierarchy note journaled: deterministic
+preconditions are the FLOOR (this asset passed them), the reviewer
+gate is the CEILING (it would catch the bill), and the anatomy middle
+is where the eye currently sits.

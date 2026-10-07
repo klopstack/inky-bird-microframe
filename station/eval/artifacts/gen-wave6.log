@@ -1,0 +1,2 @@
+{"stage": "head-female", "kind": "gen", "size": "1200x1200", "elapsed_s": 132.7, "bytes": 5569509, "prompt": "prompt-pilot-head-female.txt"}
+{"stage": "head-female", "kind": "RESUMED (artifact exists)"}
