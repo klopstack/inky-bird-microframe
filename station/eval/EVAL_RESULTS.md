@@ -414,3 +414,48 @@ head conditioning) + t13-wing-a2 (surgical correction of the wing-a
 artifacts — first production-correction-path exercise).
 Outstanding: hero paper-contract re-run (in flight), fix wave, assembly,
 real review_plate gate, final owner verdict.
+
+### Paper re-run + QC automation layer (same day)
+
+Hero paper re-run completed 27.5 min: hero-a LANDED ON PAPER
+(sigma=26.45, textured+vignetted ground — in-scope per D-028 rider 3;
+supersedes the flat gen). hero-b NO_IMAGE: sensenova-u1 had been swapped
+UNLOADED, so the 50-step edit triggered a load/swap and the server dropped
+the connection mid-transfer (six ReadErrors across both attempts; runner
+retries exhausted). Stack probed afterwards: endpoint healthy, u1 unloaded
+(load cost falls to the next job). Re-queued as head of the
+t13-hero-b -> fix-wave chain.
+
+Owner directive (2026-10-06): defect catching must land automatic, not via
+human interventions. Response: two autonomous preconditions shipped in
+qc_checks.py, layered cheapest-first:
+
+- border_ink (PIL, zero model cost): dark_frac / ring_deficit / edge_frac.
+  Gated for studies; descriptive for heroes (legal paper texture reads
+  dark 0.63 / edge 0.79 on t13-hero-a — would false-fire any gate).
+  Complementarity proven with ground_flat: the t12 vignette class escapes
+  ring_deficit (0.8) but is caught by sigma (4.17) and vice versa.
+- artifact_probe (ONE Qwen3.8 vision call, temp 0, strict JSON): spurious
+  text + rule-straight structural artifacts (hairline/inset frames,
+  registration marks, halos, watermarks). Raw assets only; NEVER on
+  composed plates (grammar text there is intentional; plate-level text
+  correctness belongs to review_plate).
+
+Live validation 5/5, incl. false-positive traps:
+- wing-a FLAG: text "INSET:" (0.98) + "thin rule-straight rectangular
+  border inset a few pixels from all four edges" (0.92) — the hairline
+  frame that every pixel heuristic provably misses (frame ink ~230 on a
+  232 ground: deficit 0.3, edge 0.0).
+- head-a FLAG: FIVE garbled prompt fragments (0.99) — MORE contamination
+  than human review had logged (one label). The machine over-caught the
+  eye; that is the property we need.
+- wing-b CLEAN (0.97); t11 textured legacy hero CLEAN (no grain/halo FP);
+  t13 paper hero CLEAN (no vignette/frame FP).
+
+Resulting layers: ground_flat + border_ink (deterministic, 0-cost) ->
+artifact_probe (asset-level vision) -> review_plate (plate-level anatomy/
+species/text/composition; existing vendored seam carrying
+correction_findings / resolved_corrections) -> correction loop (findings
+-> templated re-edit -> re-QC to green or retry cap). The hand-written fix
+wave is a MANUAL instantiation of that loop; phase 3 promotes the
+templated form. Human seats retained: aesthetic rulings, final verdict.
