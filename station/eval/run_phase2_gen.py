@@ -99,7 +99,7 @@ HERO_BODY = (
     "digits, no labels, no rulers, no borders, no frames, no captions. "
 )
 WING_BODY = (
-    "Detailed field-guide plate INSET: the WING of a Downy Woodpecker "
+    "Detailed field-guide study of the WING of a Downy Woodpecker "
     "(Dryobates pubescens) spread and viewed from below (ventral), slightly "
     "fanned, complete from carpal joint to the longest secondary, lying "
     "flat. Jet-black feathers densely CHECKERED with neat, ROUNDED, "
@@ -110,7 +110,9 @@ WING_BODY = (
     "scapulars at the leading edge. Painterly ornithological study with "
     "crisp delicate linework, restrained palette (jet black, cream, muted "
     "brown, pale gold). Show ONLY the wing: no bird body, no head, no "
-    "bill, no perch, a thin plain margin around it. "
+    "bill, no perch, a thin plain margin around it. ABSOLUTELY NO text, "
+    "no letters, no words, no digits, no labels, no annotations, no "
+    "arrows, no borders or frames. "
 )
 HEAD_BODY = (
     "Detailed field-guide plate INSET: CLOSE-UP NEAR-PROFILE STUDY of an "
@@ -120,12 +122,15 @@ HEAD_BODY = (
     "the crown (no red elsewhere), a large dark rounded eye. BILL: very "
     "SHORT, STUBBY, dagger-like, straight, black - about the LENGTH OF THE "
     "EYE'S DIAMETER, clearly shorter than half the head (a long or pointed "
-    "bill is WRONG). A suggestion of white underparts below the jaw with a "
-    "few fine throat strokes. Delicate pencil-and-watercolor field-notebook "
-    "study, crisp fine linework, restrained palette (jet black, clean "
-    "white, muted grey, one small crimson). Show ONE head with exactly ONE "
-    "bill (a mirrored or double bill is forbidden); no body, no wing, no "
-    "perch, no branch. "
+    "bill is WRONG); the bill comes to a CLEAN CLOSED POINT at the tip - "
+    "no blunting, no notch, no flare, no smudge. A suggestion of white "
+    "underparts below the jaw with a few fine throat strokes. Delicate "
+    "pencil-and-watercolor field-notebook study, crisp fine linework, "
+    "restrained palette (jet black, clean white, muted grey, one small "
+    "crimson). Show ONE head with exactly ONE bill (a mirrored or double "
+    "bill is forbidden); no body, no wing, no perch, no branch. "
+    "ABSOLUTELY NO text, no letters, no words, no digits, no labels, no "
+    "annotations, no arrows, no borders or frames. "
 )
 COND_FOCUS = {
     "hero": "the compact body proportions, the very short stubby bill and "

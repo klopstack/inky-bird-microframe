@@ -370,3 +370,47 @@ spotting) is generation-side debt, discharged by phase-2 regens under the
 D-028 flat-ground generation contract (#FAF7F0, untextured, no edge
 effects; alpha=0 preferred where supported) + a deterministic
 `ground_flat` gate precondition.
+
+## Phase 2 kickoff — t13 conditioning grid (2026-10-06)
+
+Grid ran 40.7 min: per subject, A = prompt-only (/images/generations,
+8-step) vs B = reference-conditioned (/images/edits, 50-step, priority ref
+first); every attempt journaled; ground contract enforced per D-028
+(studies gated, hero exempt per rider 3).
+
+| job | ch | att | s | sigma | verdict | notes |
+|---|---|---|---|---|---|---|
+| t13-hero-a | gen | 1 | 12 | 0.83 | PASS | flat — superseded by paper re-run |
+| t13-hero-b | edit | 1,2 | 558 | 26.4 | DEGRADED | refs' outdoors leaked into the frame; superseded |
+| t13-wing-a | gen | 1 | 186 | 1.17 | PASS | best fan spread; "INSET:" text bleed + hairline frame + white fleck |
+| t13-wing-b | edit | 2 | 295 | 1.50 | PASS | clean, warmest tones; compact oval |
+| t13-head-a | gen | 1 | 123 | 1.34 | PASS | clean bill tip; "BILL STUBTTT" label + arrow |
+| t13-head-b | edit | 1 | 153 | 1.44 | PASS | right proportions; blunted bill-tip nub |
+
+Findings:
+- Flat-ground contract HELD on all four studies (sigma 1.2-1.5) — the t12
+  vignette pollution is gone at the source. Transport flakes on the edit
+  channel self-healed via retries (hero-b lost; the others survived).
+- Text-bleed bug (mine): the phase-2 prompt rewrite had dropped the t12
+  "ABSOLUTELY NO text" clause and left high-salience trigger tokens
+  ("plate INSET:", triple "STUBBY") — the model transcribed them. Clause
+  restored on all bodies; "INSET" purged. Lesson journaled: prompt tokens
+  are drawable; keep descriptors in anatomy context and the no-text
+  clause unconditional.
+- Blunted bill tip (owner-reported on t13-head-b): conditioning
+  inheritance — the pd-male-front reference photo's tip is soft/ambiguous
+  at its resolution; the edit channel copied the ambiguity. Fix: burtonsville
+  (closed, short, crisply pointed bill) as primary ref + "clean closed
+  point at the tip" clause.
+- Wing coloration shape question (owner): the black-marking shape differed
+  from "most specimens I have seen" — RESOLVED as faithful to the
+  test1.jpg specimen (individual phenotypic variation in downy
+  barring); no palette change (owner was initially surprised, not
+  dissatisfied).
+- Owner: t13-hero-b "finally starts to look like a downy" (reference
+  conditioning delivered on anatomy).
+Fix wave (run_fix_wave.py, queued on the image slot): t13-head-b2 (new
+head conditioning) + t13-wing-a2 (surgical correction of the wing-a
+artifacts — first production-correction-path exercise).
+Outstanding: hero paper-contract re-run (in flight), fix wave, assembly,
+real review_plate gate, final owner verdict.

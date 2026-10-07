@@ -60,9 +60,13 @@ def cell(image: Path, label: str, stats: dict) -> Image.Image | None:
 
 
 def main() -> None:
+    import sys
+    subjects = [a.lower() for a in sys.argv[1:]] or None
     stats = log_stats()
     rows = []
     for subj, legacy, variants in STRIPS:
+        if subjects and subj not in subjects:
+            continue
         cells = []
         leg_label = {"hero": "t11 hero (legacy)", "wing": "t12 wing (legacy)",
                      "head": "t12 head (legacy)"}[subj]
