@@ -1,0 +1,68 @@
+{
+ "p1_alphahole": {
+  "name": "p1-alphahole",
+  "status": 200,
+  "envelope": "json",
+  "mode": "RGBA",
+  "size": [
+   512,
+   512
+  ],
+  "saved": "qwenpm-p1-alphahole.png",
+  "global_change_frac": 0.0,
+  "centre_ink_px": 0,
+  "centre_changed_frac": 0.0,
+  "centre_transparent_frac": 0.0
+ },
+ "p2_mask_file": {
+  "name": "p2-maskfile",
+  "status": 200,
+  "envelope": "json",
+  "mode": "RGBA",
+  "size": [
+   512,
+   512
+  ],
+  "saved": "qwenpm-p2-maskfile.png",
+  "global_change_frac": 0.0,
+  "centre_ink_px": 0,
+  "centre_changed_frac": 0.0,
+  "centre_transparent_frac": 0.0
+ },
+ "p3_protect_centre": {
+  "name": "p3-protect-centre",
+  "status": 200,
+  "envelope": "json",
+  "mode": "RGBA",
+  "size": [
+   512,
+   512
+  ],
+  "saved": "qwenpm-p3-protect-centre.png",
+  "global_change_frac": 0.0006,
+  "centre_ink_px": 126,
+  "centre_changed_frac": 0.0058,
+  "centre_transparent_frac": 0.0
+ },
+ "p3_ctl_free": {
+  "name": "p3ctl-free",
+  "status": 200,
+  "envelope": "json",
+  "mode": "RGBA",
+  "size": [
+   512,
+   512
+  ],
+  "saved": "qwenpm-p3ctl-free.png",
+  "global_change_frac": 0.0012,
+  "centre_ink_px": 286,
+  "centre_changed_frac": 0.0127,
+  "centre_transparent_frac": 0.0
+ },
+ "mask_host": "http://192.168.6.102:8765",
+ "verdict": {
+  "alpha_preserved": false,
+  "mask_file_accepted": true,
+  "mask_constrains": true
+ }
+}

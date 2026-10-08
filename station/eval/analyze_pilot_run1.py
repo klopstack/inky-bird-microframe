@@ -70,6 +70,14 @@ def main() -> None:
     ih = inter.histogram()
     surv = sum(ih[1:])
     band_n = sum(bh[1:])
+    # HONEST variant: hero content (cutout alpha) in the band — feather
+    # fringe, branch/tail crossings — is legitimate ink, not dash
+    # residue. Excluded so the metric measures what the metric claims.
+    fa = cutout_figure(hr, lo=lo, hi=max(44, lo + 32)).split()[3]
+    hm = fa.point(lambda v: 255 if v > 8 else 0)
+    band2 = ImageChops.subtract(band_m, hm)
+    dev_h = ImageChops.subtract(dev, hm)
+    surv_x = sum(ImageChops.multiply(band2, dev_h).histogram()[1:])
 
     # 3) hero-pass drift envelope vs S (qwen-image shout/whisper read)
     dl = ImageChops.difference(S.convert("L"), hr.convert("L"))
@@ -84,7 +92,9 @@ def main() -> None:
     out = {
         "hero_only_intrusion": hero_only or "none (below 3%)",
         "dash_survival": {"band_px": band_n, "deviant_px": surv,
-                          "frac": round(surv / max(1, band_n), 4)},
+                          "frac": round(surv / max(1, band_n), 4),
+                          "deviant_px_excl_hero": surv_x,
+                          "frac_excl_hero": round(surv_x / max(1, band_n), 4)},
         "hero_drift_vs_S": drift,
         "head_ground": head_g, "head_border": head_b,
         "wing_ground_descriptive": wing_g, "wing_border": wing_b,

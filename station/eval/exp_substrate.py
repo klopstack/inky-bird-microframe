@@ -108,7 +108,9 @@ def call(url_kind: str, prompt: str, size: str,
          refs_b64: list[str] | None = None,
          timeout: int = 2400, model: str = MODEL,
          edit_dialect: str | None = None,
-         image_field: str = "image") -> bytes | None:
+         image_field: str = "image",
+         extra_fields: dict | None = None,
+         omit_size: bool = False) -> bytes | None:
     """Unified image-call across backends. Legacy default (u1, JSON
     dialect) is byte-identical to the pre-dispatch behaviour. The
     qwen-image backend declares its dialect AFTER the 2026-10-07
@@ -135,8 +137,16 @@ def call(url_kind: str, prompt: str, size: str,
         else:  # multipart:<field>
             files = [("ref%d.jpg" % i, base64.b64decode(r))
                      for i, r in enumerate(refs_b64 or [])]
-            fields = {"model": model, "prompt": prompt, "n": "1",
-                      "size": size}
+            # omit_size: the UPDATED qwen-image adapter (2026-10-07,
+            # owner-built mask support) rejects `size` when a mask is
+            # present — "the canvas follows image 1". extra_fields
+            # carries the mask_url data-URL (base64; the adapter does
+            # NOT fetch http URLs).
+            fields = {"model": model, "prompt": prompt, "n": "1"}
+            if not omit_size:
+                fields["size"] = size
+            if extra_fields:
+                fields.update(extra_fields)
             if legacy_u1:
                 fields["steps"] = "50"
             body, boundary = _multipart_body(fields, files, image_field)

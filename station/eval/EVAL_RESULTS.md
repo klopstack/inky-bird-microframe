@@ -762,3 +762,69 @@ spend) — hero: nape-position clause + branch terminal; head: trunk
 purge clause, bill stoutness, wash register; (3) gap suite: replay
 the two standardized drift stimuli on qwen-image beside the u1
 envelopes; (4) full gate.
+
+## 2026-10-07, late shift — att5, dash eradication, keep-out carrier probes
+
+att4 (corrected, 2-ref): REGRESSED — whole bird on a trunk with talon
+clusters; bill still long. Quarantined as
+`pilot-head-female-att4-wholebird-regressed.png`. The whole-body
+reference is named contaminant (it supplied the trunk + talons in
+att3 AND att4; model attention followed the larger semantic anchor).
+
+att5 (single-ref, imperative front-loaded): composition FIXED —
+head only, no trunk/feet; flat contract finally honoured (ground
+sigma 0.611 vs 20.06 run-1, border clean); bill still ~1.3 eye
+diameters (qwen bias persists, flagged to owner). Banked as
+`pilot-head-female.png`.
+
+Dash eradication campaign (against the run-1 hero artefact): v1
+tone-erase undershot (sat<28 guard sat exactly on the guide colour's
+own saturation 28); v2 hero-alpha re-seat exposed SELF-DEFEAT — the
+model redrew the guides INTO the hero output, the cutout ramp granted
+them full alpha, and the re-seat re-added the grid just erased
+(survival ROSE 4.9% -> 8.0%); v3 alpha-scrub (rim strips, dist
+20-140, luma 100-225, sat<45) + relative-darkening base erase (no
+absolute S-luma floor: the sl>=198 guard had skipped the vignetted
+plate-edge strips). End state: nominal lines 98-99.5% clean by dense
+scan (zone0-top 54px, zone1-top 200px faint speckle, sides ~0); the
+survival metric's residual is hero-feather-fringe-dominated;
+artifact_probe still flags "dashed grid" at 0.92. Superseded by the
+owner pivot below before convergence.
+
+KEEP-OUT CARRIER PROBES (512^2 S crop, qwen-image; artifacts
+`qwenpm-*`, `qwen-alpha-mask-probe.json`; scripts `probe_alpha_mask.py`
++ `test_hardmask.py`; masks served at http://192.168.6.102:8765 —
+host fetch proven via SSH from the inference box):
+
+| Carrier | Verdict |
+| --- | --- |
+| Alpha hole in the input canvas (owner proposal) | DEAD — flattened to opaque in transit (output hole transparent-frac 0.0 under "change nothing"), and the model paints squarely INTO the hole when told to draw (centre_ink 308, p1b) |
+| `mask` multipart FILE field | Accepted (no 400) — but the bridge does not 400 unknown fields, so acceptance is vacuous; superseded |
+| `mask_url` form field (white=change / black=untouched per Qwen-Image-2.1 docs) | Plumbing ALIVE (host fetches the laptop-served URL) but mechanically INERT: all-black mask + "giant circle" prompt rewrote 39.1% of the canvas (white-mask twin: 30.5%; centre_ink 25600/25600 = the 160^2 box fully inked in BOTH). Centre-protected dot test: 126 centre ink px vs 286 in the free control — dot-size jitter, both dots plainly centred (images `qwenpm-p3*`). At best a weak soft cue; no guarantee |
+
+Carrier ruling: qwen-image on this stack offers NO hard keep-out
+channel. Pipeline contract (supersedes FIX PLAN (1)): (a) dashes die
+at the source — hero input is the CLEAN sheet, no guide ink anywhere
+(whole un-draw/erase/scrub stack demotes to defensive dead code);
+(b) a verbal reservation clause in the hero prompt (soft); (c)
+deterministic feathered alpha-FADE of the hero cutout at the keep-out
+rims in assembly (hard, model-independent). Owner GO owed on the hero
+re-pay under the new contract; banked hero quarantines as fallback
+first.
+
+Wave-6.1 result (2026-10-07, post-adapter-update): the hard mask is
+ACCEPTED on the production shape (`mask_url` data-URL, `size` omitted,
+native 1760x2368 canvas). Hero re-rolled `edit(clean-S+hard-mask+2refs)`,
+112.6 s; run-1 hero quarantined as `pilot-hero-run1-dashes.png` (instant
+fallback). Assembly read: alpha-scrub found 559 px (noise-class),
+un-draw + tone-erase found 0 — there is no guide redraw left to chase.
+Verification: band deviation EXCLUDING hero content = **0 px** (was 7,289);
+artifact_probe verdict **CLEAN** (no dash-grid flag, no spurious text,
+conf 0.95); head/wing ground+border all green; hero-only intrusion none.
+The dash problem class is ELIMINATED AT THE SOURCE; the un-draw/erase/
+scrub stack is retired defence-in-depth (kept, not exercised).
+Delta vs run-1 hero (for the owner's eye): branch is now DIAGONAL and
+terminates above the reserved areas (clause obeyed); lower-left opens
+up; this roll's red patch reads NAPÉ-position (male-correct); the bill
+reads shorter. Owed: owner visual adjudication, then the text stage
+(settled four-piece design) and the real `run_review_local` gate.

@@ -7,3 +7,30 @@
 {"stage": "wing", "kind": "RESUMED (artifact exists)"}
 {"stage": "hero", "kind": "edit(substrate+ghost+2refs)", "size": "1760x2368", "elapsed_s": 127.0, "bytes": 4604958, "prompt": "prompt-pilot-hero.txt"}
 {"stage": "assembly", "kind": "deterministic", "undrawn_dash_pixels": 5876, "audits": ["hero ink in study zone 0 (+100px ghost) zone: 17.5% of pixels dark (<150 lum)", "hero ink in study zone 1 (+100px ghost) zone: 7.5% of pixels dark (<150 lum)"], "elapsed_total_min": 3.2}
+{"stage": "head-female", "kind": "edit(att4 corrected)", "size": "1200x1200", "ref": "web-female-head-dev.jpg+web-female-body-dev.jpg", "elapsed_s": 53.8, "bytes": 2150181, "prompt": "prompt-pilot-head-female-att4-corrected.txt"}
+{"stage": "wing", "kind": "RESUMED (artifact exists)"}
+{"stage": "hero", "kind": "RESUMED (artifact exists)"}
+{"stage": "head-female", "kind": "RESUMED (artifact exists)"}
+{"stage": "wing", "kind": "RESUMED (artifact exists)"}
+{"stage": "hero", "kind": "RESUMED (artifact exists)"}
+{"stage": "assembly", "kind": "deterministic", "undrawn_dash_pixels": 3156, "audits": [], "elapsed_total_min": 0.1}
+{"stage": "head-female", "kind": "edit(att5 single-ref)", "size": "1200x1200", "ref": "web-female-head-dev.jpg", "elapsed_s": 41.4, "bytes": 2029368, "prompt": "prompt-pilot-head-female-att5-singleref.txt"}
+{"stage": "wing", "kind": "RESUMED (artifact exists)"}
+{"stage": "hero", "kind": "RESUMED (artifact exists)"}
+{"stage": "assembly", "kind": "deterministic", "undrawn_dash_pixels": 3156, "audits": [], "elapsed_total_min": 0.8}
+{"stage": "head-female", "kind": "RESUMED (artifact exists)"}
+{"stage": "wing", "kind": "RESUMED (artifact exists)"}
+{"stage": "hero", "kind": "RESUMED (artifact exists)"}
+{"stage": "assembly", "kind": "deterministic", "undrawn_dash_pixels": 3156, "audits": [], "elapsed_total_min": 0.1}
+{"stage": "head-female", "kind": "RESUMED (artifact exists)"}
+{"stage": "wing", "kind": "RESUMED (artifact exists)"}
+{"stage": "hero", "kind": "RESUMED (artifact exists)"}
+{"stage": "assembly", "kind": "deterministic", "undrawn_dash_pixels": 2455, "audits": [], "elapsed_total_min": 0.1}
+{"stage": "head-female", "kind": "RESUMED (artifact exists)"}
+{"stage": "wing", "kind": "RESUMED (artifact exists)"}
+{"stage": "hero", "kind": "RESUMED (artifact exists)"}
+{"stage": "assembly", "kind": "deterministic", "undrawn_dash_pixels": 2165, "audits": [], "elapsed_total_min": 0.1}
+{"stage": "head-female", "kind": "RESUMED (artifact exists)"}
+{"stage": "wing", "kind": "RESUMED (artifact exists)"}
+{"stage": "hero", "kind": "edit(clean-S+hard-mask+2refs)", "size": "native(1760x2368)", "mask": "keep-out 2 boxes", "elapsed_s": 112.6, "bytes": 1314412, "prompt": "prompt-pilot-hero-mask.txt"}
+{"stage": "assembly", "kind": "deterministic", "undrawn_dash_pixels": 0, "audits": [], "elapsed_total_min": 2.0}
