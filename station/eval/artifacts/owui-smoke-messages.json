@@ -1,0 +1,2022 @@
+{
+ "0cff6dc8-bac5-46a0-9e37-68dbfebc0bce": {
+  "id": "0cff6dc8-bac5-46a0-9e37-68dbfebc0bce",
+  "role": "user",
+  "content": "Research task (use web search, then open the page you find):\nFind the current IUCN Red List category for the Downy Woodpecker (Dryobates pubescens) on the official iucnredlist.org assessment page. Report concisely:\n1. the exact IUCN category,\n2. the URL of the page you read it from,\n3. the assessment year.\nOnly report what the page states.",
+  "timestamp": 1791430580,
+  "models": [
+   "Qwen3.8"
+  ],
+  "childrenIds": [
+   "584bb385-6fc9-4783-afee-522ce44a099b"
+  ]
+ },
+ "584bb385-6fc9-4783-afee-522ce44a099b": {
+  "id": "584bb385-6fc9-4783-afee-522ce44a099b",
+  "role": "assistant",
+  "content": "\n\nThe site is JavaScript-heavy and returned a bare 404, so I'll try alternative routes to reach the assessment page.\n\n\n\n\nThe current iucnredlist.org slug for this species may differ. Let me try the historical name-based URL.\n\n\n\n\nFound the real page: https://www.iucnredlist.org/species/22681155/92894756 \u2014 but it's a JS-rendered SPA. Let me pull its archived copy and/or the underlying API record.\n\n\n\n\nArchive.org is rate-limiting me briefly; let me retry the snapshot lookup.\n\n\n\nStill throttled. Let me try IUCN's backend API endpoints directly for the record.\n\n\n\n\nThere is a Jan 1, 2026 snapshot of the assessment page. Fetching it now.\n\n\n\nThe snapshot exists but the content is behind JS rendering, so I'm trying the older REST endpoints that return JSON to access the raw data directly.\n\n\n\n\nI'm exploring alternative approaches since the page uses JavaScript rendering, trying a text-extraction proxy and checking for cached copies or API variants.\n\n",
+  "parentId": null,
+  "childrenIds": [],
+  "model": "Qwen3.8",
+  "done": false,
+  "timestamp": 1791430580,
+  "sources": [
+   {
+    "source": {
+     "name": "https://www.iucnredlist.org/species/Dryobates_pubescens",
+     "id": "https://www.iucnredlist.org/species/Dryobates_pubescens"
+    },
+    "document": [
+     "\n\nThe page you were looking for doesn't exist (404)\n\n\n\n\n\n\n\n2026-1\nContact\nTerms of use\n\n\n\n\n\n\n          The IUCN Red List of Threatened Species\n        \n\n\n\n\n          Site navigation\n        \n\n\n\n\nPage cannot be found\nPlease check our home page to see if you can find what you are looking for there.\nDonate now\n\n\n\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\nISSN 2307-8235\n\n\nPrivacy and security\n\n\n\u00a9 International Union for Conservation of Nature ..."
+    ],
+    "metadata": [
+     {
+      "source": "https://www.iucnredlist.org/species/Dryobates_pubescens",
+      "name": "https://www.iucnredlist.org/species/Dryobates_pubescens",
+      "url": "https://www.iucnredlist.org/species/Dryobates_pubescens"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://apiv3.iucnredlist.org/api/v2/search-by-profile?q=Dryobates%20pubescens",
+     "id": "https://apiv3.iucnredlist.org/api/v2/search-by-profile?q=Dryobates%20pubescens"
+    },
+    "document": [
+     "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+    ],
+    "metadata": [
+     {
+      "source": "https://apiv3.iucnredlist.org/api/v2/search-by-profile?q=Dryobates%20pubescens",
+      "name": "https://apiv3.iucnredlist.org/api/v2/search-by-profile?q=Dryobates%20pubescens",
+      "url": "https://apiv3.iucnredlist.org/api/v2/search-by-profile?q=Dryobates%20pubescens"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://www.iucnredlist.org/search?q=%22Downy+Woodpecker%22&taxonGroup=All",
+     "id": "https://www.iucnredlist.org/search?q=%22Downy+Woodpecker%22&taxonGroup=All"
+    },
+    "document": [
+     "\n\n\n\n\n\n\n\nIUCN Red List of Threatened Species\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n2026-1\n\nLogin / Register\n\u2600\nWhat's New\nContact\nTerms of Use\n\n\nEnglish\nJapanese\nFrench\nSpanish\n\n\n\n\n\n\n\nThe IUCN Red List of Threatened Species\nSite navigation\n\n\n\nAdvanced\n\nAbout\nAssessment process\nResources & Publications\nSupport us\n\nMenu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe Red List Partnership\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAbout\n\n\nSearching The IUCN Red List\n\n\nHow the Red List is ..."
+    ],
+    "metadata": [
+     {
+      "source": "https://www.iucnredlist.org/search?q=%22Downy+Woodpecker%22&taxonGroup=All",
+      "name": "https://www.iucnredlist.org/search?q=%22Downy+Woodpecker%22&taxonGroup=All",
+      "url": "https://www.iucnredlist.org/search?q=%22Downy+Woodpecker%22&taxonGroup=All"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://apiv3.iucnredlist.org/api/v2/search?q=Dryobates+pubescens",
+     "id": "https://apiv3.iucnredlist.org/api/v2/search?q=Dryobates+pubescens"
+    },
+    "document": [
+     "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+    ],
+    "metadata": [
+     {
+      "source": "https://apiv3.iucnredlist.org/api/v2/search?q=Dryobates+pubescens",
+      "name": "https://apiv3.iucnredlist.org/api/v2/search?q=Dryobates+pubescens",
+      "url": "https://apiv3.iucnredlist.org/api/v2/search?q=Dryobates+pubescens"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "http://web.archive.org/web/2026/https://www.iucnredlist.org/species/Dryobates_pubescens",
+     "id": "http://web.archive.org/web/2026/https://www.iucnredlist.org/species/Dryobates_pubescens"
+    },
+    "document": [
+     "\n\nWayback Machine\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDONATE\n\n\n\n\n\n\n\n\n\n\n\n\n\nLatest\nShow All\n\n\n\nThe Wayback Machine has not archived that URL.\n\nClick here to search for all archived pages under\n        https://www.iucnredlist.org/species/.\n      \n\n\n\n\n\n\n        The Wayback Machine requires your browser to support JavaScript, please email info@archive.orgif you have any questions about this.\n      \n\n\n\n\n          The Wayback Machine is an initiative of the\n          Internet Archive,\n          a 501(c)(3) non-profit, bui..."
+    ],
+    "metadata": [
+     {
+      "source": "http://web.archive.org/web/2026/https://www.iucnredlist.org/species/Dryobates_pubescens",
+      "name": "http://web.archive.org/web/2026/https://www.iucnredlist.org/species/Dryobates_pubescens",
+      "url": "http://web.archive.org/web/2026/https://www.iucnredlist.org/species/Dryobates_pubescens"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://apiv3.iucnredlist.org/api/v3/search?text=Dryobates%20pubescens&type=species",
+     "id": "https://apiv3.iucnredlist.org/api/v3/search?text=Dryobates%20pubescens&type=species"
+    },
+    "document": [
+     "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+    ],
+    "metadata": [
+     {
+      "source": "https://apiv3.iucnredlist.org/api/v3/search?text=Dryobates%20pubescens&type=species",
+      "name": "https://apiv3.iucnredlist.org/api/v3/search?text=Dryobates%20pubescens&type=species",
+      "url": "https://apiv3.iucnredlist.org/api/v3/search?text=Dryobates%20pubescens&type=species"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "http://archive.org/wayback/available?url=https://www.iucnredlist.org/species/Dryobates_pubescens",
+     "id": "http://archive.org/wayback/available?url=https://www.iucnredlist.org/species/Dryobates_pubescens"
+    },
+    "document": [
+     "429 Too Many Requests\nYou have sent too many requests in a given amount of time.\n\n"
+    ],
+    "metadata": [
+     {
+      "source": "http://archive.org/wayback/available?url=https://www.iucnredlist.org/species/Dryobates_pubescens",
+      "name": "http://archive.org/wayback/available?url=https://www.iucnredlist.org/species/Dryobates_pubescens",
+      "url": "http://archive.org/wayback/available?url=https://www.iucnredlist.org/species/Dryobates_pubescens"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://www.iucnredlist.org/search?q=Dryobates+pubescens&taxonGroup=Birds",
+     "id": "https://www.iucnredlist.org/search?q=Dryobates+pubescens&taxonGroup=Birds"
+    },
+    "document": [
+     "\n\n\n\n\n\n\n\nIUCN Red List of Threatened Species\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n2026-1\n\nLogin / Register\n\u2600\nWhat's New\nContact\nTerms of Use\n\n\nEnglish\nJapanese\nFrench\nSpanish\n\n\n\n\n\n\n\nThe IUCN Red List of Threatened Species\nSite navigation\n\n\n\nAdvanced\n\nAbout\nAssessment process\nResources & Publications\nSupport us\n\nMenu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe Red List Partnership\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAbout\n\n\nSearching The IUCN Red List\n\n\nHow the Red List is ..."
+    ],
+    "metadata": [
+     {
+      "source": "https://www.iucnredlist.org/search?q=Dryobates+pubescens&taxonGroup=Birds",
+      "name": "https://www.iucnredlist.org/search?q=Dryobates+pubescens&taxonGroup=Birds",
+      "url": "https://www.iucnredlist.org/search?q=Dryobates+pubescens&taxonGroup=Birds"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "http://archive.org/wayback/available?url=iucnredlist.org/species/Dryobates_pubescens",
+     "id": "http://archive.org/wayback/available?url=iucnredlist.org/species/Dryobates_pubescens"
+    },
+    "document": [
+     "429 Too Many Requests\nYou have sent too many requests in a given amount of time.\n\n"
+    ],
+    "metadata": [
+     {
+      "source": "http://archive.org/wayback/available?url=iucnredlist.org/species/Dryobates_pubescens",
+      "name": "http://archive.org/wayback/available?url=iucnredlist.org/species/Dryobates_pubescens",
+      "url": "http://archive.org/wayback/available?url=iucnredlist.org/species/Dryobates_pubescens"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens",
+     "id": "https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens"
+    },
+    "document": [
+     "Downy Woodpecker Dryobates pubescens Species Factsheet | BirdLife DataZonespecies (0)site (0)country (0)flyway (0)See All resultsInsightsResourcesPublicationsToolsPolicyGlobally Threatened Bird ForumsAbout our scienceOur scienceThe IUCN Red ListTaxonomyIBAsKBAsFlywaysTerms & definitionsContactRequest our dataContact usVisit BirdLife.orgData ExplorerJump to sectionContentsSHARE FACTSHEETRECOMMENDED CITATIONSAt a glanceExtent of Occurrence (resident/breeding)Extent of Occurrence (non-breeding)Migr..."
+    ],
+    "metadata": [
+     {
+      "source": "https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens",
+      "name": "https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens",
+      "url": "https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://html.duckduckgo.com/html/?q=site%3Aiucnredlist.org+%22Dryobates+pubescens%22",
+     "id": "https://html.duckduckgo.com/html/?q=site%3Aiucnredlist.org+%22Dryobates+pubescens%22"
+    },
+    "document": [
+     "\n\n\n\n\n\n\nsite:iucnredlist.org \"Dryobates pubescens\" at DuckDuckGo\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAll Regions\nArgentina\nAustralia\nAustria\nBelgium (fr)\nBelgium (nl)\nBrazil\nBulgaria\nCanada (en)\nCanada (fr)\nCatalonia\nChile\nChina\nColombia\nCroatia\nCzech Republic\nDenmark\nEstonia\nFinland\nFrance\nGermany\nGreece\nHong Kong\nHungary\nIceland\nIndia (en)\nIndonesia (en)\nIreland\nIsrael (en)\nItaly\nJapan\nKorea\nLatvia\nLithuania\nMalaysia (en)\nMexico\nNetherlands\nNew Zealand\nNorway\nPakistan (en)\nPeru\nPhilippines (en)\nPoland\nPo..."
+    ],
+    "metadata": [
+     {
+      "source": "https://html.duckduckgo.com/html/?q=site%3Aiucnredlist.org+%22Dryobates+pubescens%22",
+      "name": "https://html.duckduckgo.com/html/?q=site%3Aiucnredlist.org+%22Dryobates+pubescens%22",
+      "url": "https://html.duckduckgo.com/html/?q=site%3Aiucnredlist.org+%22Dryobates+pubescens%22"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://en.wikipedia.org/wiki/Downy_woodpecker",
+     "id": "https://en.wikipedia.org/wiki/Downy_woodpecker"
+    },
+    "document": [
+     "\n\n\nDowny woodpecker - Wikipedia\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nJump to content\n\n\n\n\n\n\n\nMain menu\n\n\n\n\n\nMain menu\nmove to sidebar\nhide\n\n\n\n\t\tNavigation\n\t\n\n\nMain pageContentsCurrent eventsRandom articleAbout WikipediaContact us\n\n\n\n\n\n\t\tContribute\n\t\n\n\nHelpLearn to editCommunity portalRecent changesUpload fileSpecial pages\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSearch\n\n\n\n\n\n\n\n\n\n\n\nSearch\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAppearance\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDonate\n\nCreate account\n\nLog in\n\n\n\n\n\n\n\n\nPersonal tools\n\n\n\n\n\n\nDonate\n\n\nCreate account\n\n\nLog ..."
+    ],
+    "metadata": [
+     {
+      "source": "https://en.wikipedia.org/wiki/Downy_woodpecker",
+      "name": "https://en.wikipedia.org/wiki/Downy_woodpecker",
+      "url": "https://en.wikipedia.org/wiki/Downy_woodpecker"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://www.iucnredlist.org/species/Picoides_pubescens",
+     "id": "https://www.iucnredlist.org/species/Picoides_pubescens"
+    },
+    "document": [
+     "\n\nThe page you were looking for doesn't exist (404)\n\n\n\n\n\n\n\n2026-1\nContact\nTerms of use\n\n\n\n\n\n\n          The IUCN Red List of Threatened Species\n        \n\n\n\n\n          Site navigation\n        \n\n\n\n\nPage cannot be found\nPlease check our home page to see if you can find what you are looking for there.\nDonate now\n\n\n\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\nISSN 2307-8235\n\n\nPrivacy and security\n\n\n\u00a9 International Union for Conservation of Nature ..."
+    ],
+    "metadata": [
+     {
+      "source": "https://www.iucnredlist.org/species/Picoides_pubescens",
+      "name": "https://www.iucnredlist.org/species/Picoides_pubescens",
+      "url": "https://www.iucnredlist.org/species/Picoides_pubescens"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://apiv3.iucnredlist.org/api/v3/search?text=Pubescens&type=species",
+     "id": "https://apiv3.iucnredlist.org/api/v3/search?text=Pubescens&type=species"
+    },
+    "document": [
+     "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+    ],
+    "metadata": [
+     {
+      "source": "https://apiv3.iucnredlist.org/api/v3/search?text=Pubescens&type=species",
+      "name": "https://apiv3.iucnredlist.org/api/v3/search?text=Pubescens&type=species",
+      "url": "https://apiv3.iucnredlist.org/api/v3/search?text=Pubescens&type=species"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://www.iucnredlist.org/species/22681155",
+     "id": "https://www.iucnredlist.org/species/22681155"
+    },
+    "document": [
+     "\n\nThe page you were looking for doesn't exist (404)\n\n\n\n\n\n\n\n2026-1\nContact\nTerms of use\n\n\n\n\n\n\n          The IUCN Red List of Threatened Species\n        \n\n\n\n\n          Site navigation\n        \n\n\n\n\nPage cannot be found\nPlease check our home page to see if you can find what you are looking for there.\nDonate now\n\n\n\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\nISSN 2307-8235\n\n\nPrivacy and security\n\n\n\u00a9 International Union for Conservation of Nature ..."
+    ],
+    "metadata": [
+     {
+      "source": "https://www.iucnredlist.org/species/22681155",
+      "name": "https://www.iucnredlist.org/species/22681155",
+      "url": "https://www.iucnredlist.org/species/22681155"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://www.bing.com/search?q=site%3Aiucnredlist.org+%22Downy+Woodpecker%22",
+     "id": "https://www.bing.com/search?q=site%3Aiucnredlist.org+%22Downy+Woodpecker%22"
+    },
+    "document": [
+     "site:iucnredlist.org \"Downy Woodpecker\" - SearchSkip to contentAccessibility Feedback AllSearchImagesVideosMapsNewsMoreShoppingFlightsToolsAbout 23 resultsOpen links in new tabAny time tdbank.comhttps://onlinebanking.tdbank.comTD Bank Online BankingWelcome to TD Bank! Explore our banking services, credit cards, loans, home lending, and other financial products for you and your \u2026 \u00a0 tdbank.comhttps://onlinebanking.tdbank.comOnline Banking, Loans, Credit Cards & Home Lending | TD BankWelcome to TD ..."
+    ],
+    "metadata": [
+     {
+      "source": "https://www.bing.com/search?q=site%3Aiucnredlist.org+%22Downy+Woodpecker%22",
+      "name": "https://www.bing.com/search?q=site%3Aiucnredlist.org+%22Downy+Woodpecker%22",
+      "url": "https://www.bing.com/search?q=site%3Aiucnredlist.org+%22Downy+Woodpecker%22"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://www.iucnredlist.org/species/22681155/dryobates-pubescens",
+     "id": "https://www.iucnredlist.org/species/22681155/dryobates-pubescens"
+    },
+    "document": [
+     "\n\nThe page you were looking for doesn't exist (404)\n\n\n\n\n\n\n\n2026-1\nContact\nTerms of use\n\n\n\n\n\n\n          The IUCN Red List of Threatened Species\n        \n\n\n\n\n          Site navigation\n        \n\n\n\n\nPage cannot be found\nPlease check our home page to see if you can find what you are looking for there.\nDonate now\n\n\n\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\nISSN 2307-8235\n\n\nPrivacy and security\n\n\n\u00a9 International Union for Conservation of Nature ..."
+    ],
+    "metadata": [
+     {
+      "source": "https://www.iucnredlist.org/species/22681155/dryobates-pubescens",
+      "name": "https://www.iucnredlist.org/species/22681155/dryobates-pubescens",
+      "url": "https://www.iucnredlist.org/species/22681155/dryobates-pubescens"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://www.iucnredlist.org/species/22681155/picoides-pubescens",
+     "id": "https://www.iucnredlist.org/species/22681155/picoides-pubescens"
+    },
+    "document": [
+     "\n\nThe page you were looking for doesn't exist (404)\n\n\n\n\n\n\n\n2026-1\nContact\nTerms of use\n\n\n\n\n\n\n          The IUCN Red List of Threatened Species\n        \n\n\n\n\n          Site navigation\n        \n\n\n\n\nPage cannot be found\nPlease check our home page to see if you can find what you are looking for there.\nDonate now\n\n\n\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\nISSN 2307-8235\n\n\nPrivacy and security\n\n\n\u00a9 International Union for Conservation of Nature ..."
+    ],
+    "metadata": [
+     {
+      "source": "https://www.iucnredlist.org/species/22681155/picoides-pubescens",
+      "name": "https://www.iucnredlist.org/species/22681155/picoides-pubescens",
+      "url": "https://www.iucnredlist.org/species/22681155/picoides-pubescens"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155",
+     "id": "https://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155"
+    },
+    "document": [
+     "429 Too Many Requests\nYou have sent too many requests in a given amount of time.\n\n"
+    ],
+    "metadata": [
+     {
+      "source": "https://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155",
+      "name": "https://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155",
+      "url": "https://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://html.duckduckgo.com/html/?q=iucnredlist.org+%22picoides+pubescens%22+assessment",
+     "id": "https://html.duckduckgo.com/html/?q=iucnredlist.org+%22picoides+pubescens%22+assessment"
+    },
+    "document": [
+     "\n\n\n\n\n\n\niucnredlist.org \"picoides pubescens\" assessment at DuckDuckGo\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAll Regions\nArgentina\nAustralia\nAustria\nBelgium (fr)\nBelgium (nl)\nBrazil\nBulgaria\nCanada (en)\nCanada (fr)\nCatalonia\nChile\nChina\nColombia\nCroatia\nCzech Republic\nDenmark\nEstonia\nFinland\nFrance\nGermany\nGreece\nHong Kong\nHungary\nIceland\nIndia (en)\nIndonesia (en)\nIreland\nIsrael (en)\nItaly\nJapan\nKorea\nLatvia\nLithuania\nMalaysia (en)\nMexico\nNetherlands\nNew Zealand\nNorway\nPakistan (en)\nPeru\nPhilippines (en)\nPola..."
+    ],
+    "metadata": [
+     {
+      "source": "https://html.duckduckgo.com/html/?q=iucnredlist.org+%22picoides+pubescens%22+assessment",
+      "name": "https://html.duckduckgo.com/html/?q=iucnredlist.org+%22picoides+pubescens%22+assessment",
+      "url": "https://html.duckduckgo.com/html/?q=iucnredlist.org+%22picoides+pubescens%22+assessment"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://lite.duckduckgo.com/lite/?q=iucnredlist.org+Downy+Woodpecker",
+     "id": "https://lite.duckduckgo.com/lite/?q=iucnredlist.org+Downy+Woodpecker"
+    },
+    "document": [
+     "\n\n\n\n\n\n\niucnredlist.org Downy Woodpecker at DuckDuckGo\n\n\n\n\n\n\n\n\n\n\n\n\u00a0\n\n    DuckDuckGo\n  \n\u00a0\n\n\n\n\n\nAll Regions\nArgentina\nAustralia\nAustria\nBelgium (fr)\nBelgium (nl)\nBrazil\nBulgaria\nCanada (en)\nCanada (fr)\nCatalonia\nChile\nChina\nColombia\nCroatia\nCzech Republic\nDenmark\nEstonia\nFinland\nFrance\nGermany\nGreece\nHong Kong\nHungary\nIceland\nIndia (en)\nIndonesia (en)\nIreland\nIsrael (en)\nItaly\nJapan\nKorea\nLatvia\nLithuania\nMalaysia (en)\nMexico\nNetherlands\nNew Zealand\nNorway\nPakistan (en)\nPeru\nPhilippines (en)\nPoland..."
+    ],
+    "metadata": [
+     {
+      "source": "https://lite.duckduckgo.com/lite/?q=iucnredlist.org+Downy+Woodpecker",
+      "name": "https://lite.duckduckgo.com/lite/?q=iucnredlist.org+Downy+Woodpecker",
+      "url": "https://lite.duckduckgo.com/lite/?q=iucnredlist.org+Downy+Woodpecker"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://www.iucnredlist.org/species/22681155/92894756",
+     "id": "https://www.iucnredlist.org/species/22681155/92894756"
+    },
+    "document": [
+     "\n\n\n\n\n\n\n\nIUCN Red List of Threatened Species\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n2026-1\n\nLogin / Register\n\u2600\nWhat's New\nContact\nTerms of Use\n\n\nEnglish\nJapanese\nFrench\nSpanish\n\n\n\n\n\n\n\nThe IUCN Red List of Threatened Species\nSite navigation\n\n\n\nAdvanced\n\nAbout\nAssessment process\nResources & Publications\nSupport us\n\nMenu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe Red List Partnership\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAbout\n\n\nSearching The IUCN Red List\n\n\nHow the Red Lis..."
+    ],
+    "metadata": [
+     {
+      "source": "https://www.iucnredlist.org/species/22681155/92894756",
+      "name": "https://www.iucnredlist.org/species/22681155/92894756",
+      "url": "https://www.iucnredlist.org/species/22681155/92894756"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://apiv3.iucnredlist.org/api/v2/species/details?id=22681155",
+     "id": "https://apiv3.iucnredlist.org/api/v2/species/details?id=22681155"
+    },
+    "document": [
+     "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+    ],
+    "metadata": [
+     {
+      "source": "https://apiv3.iucnredlist.org/api/v2/species/details?id=22681155",
+      "name": "https://apiv3.iucnredlist.org/api/v2/species/details?id=22681155",
+      "url": "https://apiv3.iucnredlist.org/api/v2/species/details?id=22681155"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155/92894756",
+     "id": "https://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155/92894756"
+    },
+    "document": [
+     "429 Too Many Requests\nYou have sent too many requests in a given amount of time.\n\n"
+    ],
+    "metadata": [
+     {
+      "source": "https://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155/92894756",
+      "name": "https://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155/92894756",
+      "url": "https://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155/92894756"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "http://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155/92894756",
+     "id": "http://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155/92894756"
+    },
+    "document": [
+     "429 Too Many Requests\nYou have sent too many requests in a given amount of time.\n\n"
+    ],
+    "metadata": [
+     {
+      "source": "http://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155/92894756",
+      "name": "http://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155/92894756",
+      "url": "http://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155/92894756"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://apiv3.iucnredlist.org/api/v3/species/detail?id=22681155",
+     "id": "https://apiv3.iucnredlist.org/api/v3/species/detail?id=22681155"
+    },
+    "document": [
+     "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+    ],
+    "metadata": [
+     {
+      "source": "https://apiv3.iucnredlist.org/api/v3/species/detail?id=22681155",
+      "name": "https://apiv3.iucnredlist.org/api/v3/species/detail?id=22681155",
+      "url": "https://apiv3.iucnredlist.org/api/v3/species/detail?id=22681155"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://apiv3.iucnredlist.org/api/v2/species/details?t=22681155",
+     "id": "https://apiv3.iucnredlist.org/api/v2/species/details?t=22681155"
+    },
+    "document": [
+     "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+    ],
+    "metadata": [
+     {
+      "source": "https://apiv3.iucnredlist.org/api/v2/species/details?t=22681155",
+      "name": "https://apiv3.iucnredlist.org/api/v2/species/details?t=22681155",
+      "url": "https://apiv3.iucnredlist.org/api/v2/species/details?t=22681155"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "http://web.archive.org/cdx/search/cdx?url=iucnredlist.org/species/22681155/92894756&output=json&limit=-5",
+     "id": "http://web.archive.org/cdx/search/cdx?url=iucnredlist.org/species/22681155/92894756&output=json&limit=-5"
+    },
+    "document": [
+     "[['urlkey', 'timestamp', 'original', 'mimetype', 'statuscode', 'digest', 'length'], ['org,iucnredlist)/species/22681155/92894756', '20250417174329', 'https://www.iucnredlist.org/species/22681155/92894756', 'text/html', '200', 'C4M2YCQNL7XLFLIXLH35MHKYSJTN5RBX', '39104'], ['org,iucnredlist)/species/22681155/92894756', '20250429003114', 'https://www.iucnredlist.org/species/22681155/92894756', 'text/html', '200', 'ZYY7BZDANGOFKTIHY4BU4327W7GAE45Z', '33762'], ['org,iucnredlist)/species/22681155/9289..."
+    ],
+    "metadata": [
+     {
+      "source": "http://web.archive.org/cdx/search/cdx?url=iucnredlist.org/species/22681155/92894756&output=json&limit=-5",
+      "name": "http://web.archive.org/cdx/search/cdx?url=iucnredlist.org/species/22681155/92894756&output=json&limit=-5",
+      "url": "http://web.archive.org/cdx/search/cdx?url=iucnredlist.org/species/22681155/92894756&output=json&limit=-5"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "http://web.archive.org/web/20260101183051/https://www.iucnredlist.org/species/22681155/92894756",
+     "id": "http://web.archive.org/web/20260101183051/https://www.iucnredlist.org/species/22681155/92894756"
+    },
+    "document": [
+     "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIUCN Red List of Threatened Species\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n2025-2\n\nLogin / Register\n\u2600\nWhat's New\nContact\nTerms of Use\n\n\nEnglish\nJapanese\nFrench\nSpanish\n\n\n\n\n\n\n\nThe IUCN Red List of Threatened Species\nSite navigation\n\n\n\nAdvanced\n\nAbout\nAssessment process\nResources & Publications\nSupport us\n\nMenu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe Red List Partnership\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAbout\n\n\nSearching The IUCN Red List\n\n\nHow th..."
+    ],
+    "metadata": [
+     {
+      "source": "http://web.archive.org/web/20260101183051/https://www.iucnredlist.org/species/22681155/92894756",
+      "name": "http://web.archive.org/web/20260101183051/https://www.iucnredlist.org/species/22681155/92894756",
+      "url": "http://web.archive.org/web/20260101183051/https://www.iucnredlist.org/species/22681155/92894756"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://apiv3.iucnredlist.org/api/v2/species/details?ids[]=22681155",
+     "id": "https://apiv3.iucnredlist.org/api/v2/species/details?ids[]=22681155"
+    },
+    "document": [
+     "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+    ],
+    "metadata": [
+     {
+      "source": "https://apiv3.iucnredlist.org/api/v2/species/details?ids[]=22681155",
+      "name": "https://apiv3.iucnredlist.org/api/v2/species/details?ids[]=22681155",
+      "url": "https://apiv3.iucnredlist.org/api/v2/species/details?ids[]=22681155"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://r.jina.ai/https://www.iucnredlist.org/species/22681155/92894756",
+     "id": "https://r.jina.ai/https://www.iucnredlist.org/species/22681155/92894756"
+    },
+    "document": [
+     "Title: The IUCN Red List of Threatened Species\n\nURL Source: https://www.iucnredlist.org/species/22681155/92894756\n\nMarkdown Content:\n[![Image 1: feedback](https://nrl.iucnredlist.org/assets/feedback-ff9e97bc39b9ea47cb552b887161aa72e3d59ab786f680255603c4c53b54d698.png)](https://www.iucnredlist.org/cdn-cgi/l/email-protection#d5a7b0b1b9bca6a195bca0b6bbfbbaa7b2eaa6a0b7bfb0b6a1e893b0b0b1b7b4b6bef0e7e5babbf0e7e5bbb0a2f0e7e587b0b1f0e7e599bca6a1f0e7e5a2b0b7a6bca1b0)\n\n**2026-1**[Login / Register](https:/..."
+    ],
+    "metadata": [
+     {
+      "source": "https://r.jina.ai/https://www.iucnredlist.org/species/22681155/92894756",
+      "name": "https://r.jina.ai/https://www.iucnredlist.org/species/22681155/92894756",
+      "url": "https://r.jina.ai/https://www.iucnredlist.org/species/22681155/92894756"
+     }
+    ]
+   }
+  ],
+  "output": [
+   {
+    "type": "reasoning",
+    "id": "r_4a46552d8a4f4367b1a0d7a8",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "The user is asking to investigate the current IUCN Red List category for the Downy Woodpecker (Dryobates pubescens) at iucnredlist.org. Let me try searching the web.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430582.71586
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-856f5330f5ba2917",
+    "call_id": "chatcmpl-tool-856f5330f5ba2917",
+    "name": "search_web",
+    "arguments": "{\"query\": \"Downy Woodpecker Dryobates pubescens IUCN Red List site:iucnredlist.org\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_45236543ab654c96b3d0b099",
+    "call_id": "chatcmpl-tool-856f5330f5ba2917",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "[]"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_4d11a9386cd9485cbaea913a",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "No results were returned. Let me try another search method.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430590.4965253
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-b776999842b725e8",
+    "call_id": "chatcmpl-tool-b776999842b725e8",
+    "name": "search_web",
+    "arguments": "{\"query\": \"iucnredlist.org Dryobates pubescens assessment\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_96bc9ae5bf7649eda6c25959",
+    "call_id": "chatcmpl-tool-b776999842b725e8",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "[{\"title\": \"Downy Woodpecker Dryobates pubescens Species Factsheet\", \"link\": \"https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens\", \"snippet\": \"IUCN Red List assessment history. Note that a change in IUCN Red List ... Downloaded from https://datazone.birdlife.org/species/factsheet/downy\u00a0...\"}, {\"title\": \"Downy Woodpecker (Dryobates pubescens) - Featherbase\", \"link\": \"https://www.featherbase.info/en_us/species/dryobates/pubescens\", \"snippet\": \"IUCN Red List of Threatened Species. Version 2025-1 <www.iucnredlist.org> assessment data: |. Piciformes. Woodpeckers. conservation status. CITES not listed\u00a0...\"}, {\"title\": \"Sapsucker Wells as a Keystone Nutritional Resource - PMC - NIH\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12509469/\", \"snippet\": \"Oct 9, 2025 ... ... assessment. The methods and results using eDNA techniques presented in ... Dryobates pubescens, Piciformes, Picidae, X, X. Hairy woodpecker\u00a0...\"}, {\"title\": \"List of Piciformes by population - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/List_of_Piciformes_by_population\", \"snippet\": \"Dryobates pubescens, 13,000,000, LC, Steady. Yellow-bellied ... Jump up to: 1 2 \\\"Avian Conservation Assessment Database Scores \u2013 Partners in Flight Databases\\\".\"}, {\"title\": \"Annotated Checklist of the Avian Species Observed at the Gordon ...\", \"link\": \"https://digitalcommons.wcupa.edu/cgi/viewcontent.cgi?article=1015&context=gna_bds_series\", \"snippet\": \"Feb 6, 2026 ... Downy Woodpecker (Dryobates pubescens). Most Recently Observed: 2/6/2026 ... https://www.iucnredlist.org. Date Accessed: 6/30/2020. [PBS]\u00a0...\"}]"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_6638e3eb85c64e57a6863171",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "In particular, I need to find an evaluation page on iucnredlist.org. The known URL format is https://www.iucnredlist.org/species/<speciesID>/<population>. For now, I'll try directly fetching https://www.iucnredlist.org/species/Dryobates_pubescens, or searching Google for the direct page.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430594.1873379
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-b60f8a4f92c6b246",
+    "call_id": "chatcmpl-tool-b60f8a4f92c6b246",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://www.iucnredlist.org/species/Dryobates_pubescens\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_44adfba37b6e4f54ae2c5923",
+    "call_id": "chatcmpl-tool-b60f8a4f92c6b246",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\nThe page you were looking for doesn't exist (404)\n\n\n\n\n\n\n\n2026-1\nContact\nTerms of use\n\n\n\n\n\n\n          The IUCN Red List of Threatened Species\n        \n\n\n\n\n          Site navigation\n        \n\n\n\n\nPage cannot be found\nPlease check our home page to see if you can find what you are looking for there.\nDonate now\n\n\n\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\nISSN 2307-8235\n\n\nPrivacy and security\n\n\n\u00a9 International Union for Conservation of Nature and Natural Resources.\n\n\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_bf64d8557fb741549f677bd7",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "The direct URL returned a 404 error. Let's try searching for the correct species page. The Downy Woodpecker might currently be listed under a different taxonomic group. Perhaps the genus is still Dryobates but the URL structure is different, or maybe it hasn't been evaluated separately. Let's search.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430601.0926263
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-b5837ea35e6b76fb",
+    "call_id": "chatcmpl-tool-b5837ea35e6b76fb",
+    "name": "search_web",
+    "arguments": "{\"count\": 10, \"query\": \"\\\"Downy Woodpecker\\\" iucnredlist.org species least concern\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-b01092bb4cfa0351",
+    "call_id": "chatcmpl-tool-b01092bb4cfa0351",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://apiv3.iucnredlist.org/api/v2/search-by-profile?q=Dryobates%20pubescens\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_2f37ffdf4431495fb4318bc1",
+    "call_id": "chatcmpl-tool-b5837ea35e6b76fb",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "[{\"title\": \"Downy woodpecker - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/Downy_woodpecker\", \"snippet\": \"The downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America. Length ranges from 14 to 18 cm (5.5 to 7.1 in).\"}, {\"title\": \"Dryobates pubescens - Downy Woodpecker - iNaturalist\", \"link\": \"https://www.inaturalist.org/taxa/792988-Dryobates-pubescens\", \"snippet\": \"The downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America ... least concern (LC). IUCN Red List. Open. Alberta, CA.\"}, {\"title\": \"Downy Woodpecker (Dryobates pubescens) identification - Birda.org\", \"link\": \"https://app.birda.org/species-guide/12010/Downy_Woodpecker\", \"snippet\": \"The IUCN Red List classifies the Downy Woodpecker as Least Concern, indicating a stable population without significant threats to its conservation status.\"}, {\"title\": \"Downy Woodpecker - Facts, Diet, Habitat & Pictures on Animalia.bio\", \"link\": \"https://animalia.bio/downy-woodpecker/1000\", \"snippet\": \"The Downy woodpecker (Dryobates pubescens ) is the smallest species of woodpecker of North America. It is very similar in appearance to the Hairy woodpecker\u00a0...\"}, {\"title\": \"Downy Woodpecker - BC Forestry Outreach Center - Berea College\", \"link\": \"https://forestryoutreach.berea.edu/the-center/the-forest-is-their-home/birds/downy-woodpecker/\", \"snippet\": \"A downy woodpecker by Peter de Wit. Where are they from? Downy woodpeckers ... Downy woodpeckers are listed as \u201cLeast Concern\u201d on the International\u00a0...\"}]"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_9e349173fbe646b78a815bba",
+    "call_id": "chatcmpl-tool-b01092bb4cfa0351",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_e821b79ec14e4316b1ccd36d",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "The canonical IUCN Red List URL returns 404. That's strange. The standard format is usually something like https://www.iucnredlist.org/species/XXXXX/scientific-name. Let me try searching for the actual species page with a numeric taxon ID.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430610.426399
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-85e8c8edd121cea7",
+    "call_id": "chatcmpl-tool-85e8c8edd121cea7",
+    "name": "search_web",
+    "arguments": "{\"count\": 10, \"query\": \"iucnredlist \\\"Dryobates pubescens\\\" species\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_f50a122d55dd4438978bb529",
+    "call_id": "chatcmpl-tool-85e8c8edd121cea7",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "[{\"title\": \"Downy Woodpecker Dryobates pubescens Species Factsheet\", \"link\": \"https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens\", \"snippet\": \"IUCN Red List assessment. IUCN Red List category. Criteria: ... dryobates-pubescens on 03/10/2026. Recommended citation for assessments for\u00a0...\"}, {\"title\": \"Dryobates pubescens - Downy Woodpecker - iNaturalist\", \"link\": \"https://www.inaturalist.org/taxa/792988-Dryobates-pubescens\", \"snippet\": \"The downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America ... IUCN Red List. Open. Alberta, CA. secure (S5).\"}, {\"title\": \"Downy Woodpecker | Dryobates pubescens - NHPBS NatureWorks\", \"link\": \"https://natureworks.nhpbs.org/animals/downy-woodpecker/\", \"snippet\": \"Downy Woodpecker. Dryobates pubescens. Kingdom. Phylum. Class. Order. Family. Genus ... IUCN Redlist of Threatened Species. World Status: Least Concern. Listen\u00a0...\"}, {\"title\": \"Downy Woodpecker (Dryobates pubescens) identification - Birda.org\", \"link\": \"https://app.birda.org/species-guide/12010/Downy_Woodpecker\", \"snippet\": \"Learn about the Downy Woodpecker (Dryobates pubescens). Explore species distribution maps and see photos & recent sightings. Download Birda for free.\"}, {\"title\": \"Downy woodpecker - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/Downy_woodpecker\", \"snippet\": \"The downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America. Length ranges from 14 to 18 cm (5.5 to 7.1 in).\"}]"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_384cfb5d07b34640ad5c2f15",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "The official iucnredlist.org page at https://www.iucnredlist.org/species/Dryobates_pubescens returned a 404. Strange\u2014maybe the species slug got redirected because of a taxonomic change (the taxonomy change to Dryobates happened in 2017). Let me try the standard URL pattern with the binomial: https://www.iucnredlist.org/species/63740596-6b7f-45b4-a56d-1a2ba5a14e68 \u2026 actually, I recall the Downy Woodpecker being assessed back in 2016 as LC under the old genus name *Pileated\u2026 no wait, Dendrocoptes*. Actually, previously it was Leuconotopicus pubescens. I need to find the correct page.\n\nLet me try searching for that species on iucnredlist.org.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430615.7984023
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-aa5a28330ee638a3",
+    "call_id": "chatcmpl-tool-aa5a28330ee638a3",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://www.iucnredlist.org/search?q=%22Downy+Woodpecker%22&taxonGroup=All\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-8f43017f9f99eb2f",
+    "call_id": "chatcmpl-tool-8f43017f9f99eb2f",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://apiv3.iucnredlist.org/api/v2/search?q=Dryobates+pubescens\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_38b59acd30f34980ab5f04e5",
+    "call_id": "chatcmpl-tool-aa5a28330ee638a3",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n\n\n\n\n\n\nIUCN Red List of Threatened Species\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n2026-1\n\nLogin / Register\n\u2600\nWhat's New\nContact\nTerms of Use\n\n\nEnglish\nJapanese\nFrench\nSpanish\n\n\n\n\n\n\n\nThe IUCN Red List of Threatened Species\nSite navigation\n\n\n\nAdvanced\n\nAbout\nAssessment process\nResources & Publications\nSupport us\n\nMenu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe Red List Partnership\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAbout\n\n\nSearching The IUCN Red List\n\n\nHow the Red List is Used\n\n\nIUCN\u2013Toyota Partnership\n\n\nRed List Committee\n\n\nThe IUCN Green Status of Species\n\n\nRegional Red List Assessments\n\n\nSponsors\n\n\nRed List Partnership\n\n\nBarometer of Life \n\n\nFrequently Asked Questions\n\n\nCiting The IUCN Red List\n\n\nBackground & History\n\n\n\n\nASSESSMENT PROCESS\n\n\nReasons for Changing Category\n\n\nMeasuring Recovery with the IUCN Green Status of Species\n\n\nRed List Index (RLI)\n\n\nRed List Authorities\n\n\nRaw Data to Red List\n\n\nAssessment Petitions\n\n\nIUCN Species Information Service (SIS) \n\n\nThe Species Threat Abatement and Restoration (STAR) Metric\n\n\nPlanned Red List Updates\n\n\nSupporting Information\n\n\nPre-publication\n\n\n\n\nRESOURCES AND PUBLICATIONS\n\n\nAmazing Species\n\n\nScientific Papers\n\n\nGuidelines & Brochures\n\n\nBooks\n\n\nRelated publications\n\n\nTools\n\n\nRed List Training\n\n\nSummary Statistics\n\n\nSpatial Data & Mapping Resources\n\n\n\n\nSupport\n\n\n\nGive us feedback\n\n\n\nContact\n\n\nThank you for your support!\n\n\nWhat's New\n\n\nDonate\n\n\nDonate now\nFollow us\n\n\n\nFacebook\n\n\n\nX (Twitter)\n\n\n\n\n\n\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\nISSN 2307-8235\n\n\nPrivacy and security\n\n\n\u00a9 International Union for Conservation of Nature and Natural Resources.\n\n\n\n\nThis website was made possible through generous support from: \n\n\nToyota Motor Corporation\n,\nSynchronicity Earth\n\n\n\n\n\n\n\nMy Account\nLog in\nYou must log in to access advanced IUCN Red List functionality. Please enter your e-mail address and password below.\n\nEmail address\n\n\n\nPassword\n\n\n\n\nRemember me\n\n\nLog in\n\nForgot your password?\nResend Confirmation Email\n\nor\n\n\n\n\nSign in with Facebook\n\nSign in with Google\n\n\n\nSign in with Twitter\n\nBy registering/signing up through either Facebook, Google or Twitter account, you are hereby acknowledging that you have read, and also accept the Privacy policy\n\n\nRegister for an account\nTo save searches and access a historical view of information you have downloaded you are required to register for an account.\n\nRegister now\n\n\n\n\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_5f19c39553664621a80dd6db",
+    "call_id": "chatcmpl-tool-8f43017f9f99eb2f",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_c1e4bab14a594c5b9f7ec52a",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "The IUCN website is heavily JS-driven and couldn't display results via static retrieval. Let me try the IUCN API properly. The API endpoint format might need different parameters. Let me check the actual IUCN Red List API v3 endpoint. A known working endpoint: `http://api.v3.iucnredlist.org/api/v1/species` (with key)\u2026 or a newer one: `https://apiv3.iucnredlist.org/api/v2/search?text=...`. Let me try a few variations.\n\nAlso, I'll try the Wayback Machine to get iucnredlist.org/species/Dryobates_pubescens. Actually wait\u2014the task instructs me to verify on the current official evaluation page. The direct URL returned a 404\u2026 Interesting\u2014maybe the page exists but requires JS, and the 404 came from a different route. In reality the fetch did show a genuine \"Page cannot be found.\" Hmm, but IUCN pages usually exist at that path. Maybe the species got renamed/moved. Anyway, let me try a few API variants and Wayback.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430629.936543,
+    "ended_at": 1791430634.579399,
+    "duration": 4
+   },
+   {
+    "type": "message",
+    "id": "msg_e11658205be74a5a8d61836a",
+    "status": "in_progress",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n\nThe site is JavaScript-heavy and returned a bare 404, so I'll try alternative routes to reach the assessment page.\n\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-b0615b486d93a7ee",
+    "call_id": "chatcmpl-tool-b0615b486d93a7ee",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"http://web.archive.org/web/2026/https://www.iucnredlist.org/species/Dryobates_pubescens\"}",
+    "status": "completed"
+   },
+   {
+    "type": "message",
+    "id": "msg_8eaa2732da1b44e5ac58c67a",
+    "status": "in_progress",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-96163158e636b6f9",
+    "call_id": "chatcmpl-tool-96163158e636b6f9",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://apiv3.iucnredlist.org/api/v3/search?text=Dryobates%20pubescens&type=species\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_52d73244521949ce857b6dd1",
+    "call_id": "chatcmpl-tool-b0615b486d93a7ee",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\nWayback Machine\n \n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDONATE\n\n\n\n\n\n\n\n\n\n\n\n\n\nLatest\nShow All\n\n\n\nThe Wayback Machine has not archived that URL.\n\nClick here to search for all archived pages under\n        https://www.iucnredlist.org/species/.\n      \n\n\n\n\n\n\n        The Wayback Machine requires your browser to support JavaScript, please email info@archive.orgif you have any questions about this.\n      \n\n\n\n\n          The Wayback Machine is an initiative of the\n          Internet Archive,\n          a 501(c)(3) non-profit, building a digital library of\n          Internet sites and other cultural artifacts in digital form.\n          Other projects include\n          Open Library &\n          archive-it.org.\n        \n\n          Your use of the Wayback Machine is subject to the Internet Archive's\n          Terms of Use.\n        \n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_6a0a6334ead64b58a99f7739",
+    "call_id": "chatcmpl-tool-96163158e636b6f9",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_f5fb542a92474550827cadbd",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "The species page at iucnredlist.org/species/Dryobates_pubescens returns a 404. This could mean that the species' slug on the Red List is different, or that it was redirected due to a taxonomic reclassification (this species used to be called \"Dryobates pubescens\"\u2014it was formerly called Picoides pubescens). Let me try searching for \"Pubescence\" or the old name \"Picoides pubescens\". Also, it's worth trying to fetch via the mobile endpoint or API: apiv3.iucnredlist.org may require a specific path. Should I try https://api-v3.iucnredlist.org or https://apiv3.iucnredlist.org/api/v3/assessment-search? Actually, the known public search API endpoint is https://apiv3.iucnredlist.org/api/v3/search?.... That returned a 404 as well.\n\nMaybe the correct URL format is https://www.iucnredlist.org/species/xxxxx/<slug>, where xxxxx is the red-list ID. For example, for some species: https://www.iucnredlist.org/species/226785427-<scientific-name>. No, actually the standard format is simply /species/<scientific_name_in_lowercase>. Hmm, for example, the American Robin is at https://www.iucnredlist.org/species/Turdus_migratorius\u2014wait no, that's wrong. Actual example: Great Auk is https://www.iucnredlist.org/species/Pinguinus_impatiens? Anyway, let me just try the Wayback Machine availability API: http://archive.org/wayback/available?url=iucnredlist.org/species/Dryobates_pubescens.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430639.7942736
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-9e7d4f6d119f15ad",
+    "call_id": "chatcmpl-tool-9e7d4f6d119f15ad",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"http://archive.org/wayback/available?url=https://www.iucnredlist.org/species/Dryobates_pubescens\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-864ed7bb32c72cfd",
+    "call_id": "chatcmpl-tool-864ed7bb32c72cfd",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://www.iucnredlist.org/search?q=Dryobates+pubescens&taxonGroup=Birds\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_db6fd39a35df40bb84c82f3a",
+    "call_id": "chatcmpl-tool-9e7d4f6d119f15ad",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "429 Too Many Requests\nYou have sent too many requests in a given amount of time.\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_1e92297fc1ce4f469594ea7f",
+    "call_id": "chatcmpl-tool-864ed7bb32c72cfd",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n\n\n\n\n\n\nIUCN Red List of Threatened Species\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n2026-1\n\nLogin / Register\n\u2600\nWhat's New\nContact\nTerms of Use\n\n\nEnglish\nJapanese\nFrench\nSpanish\n\n\n\n\n\n\n\nThe IUCN Red List of Threatened Species\nSite navigation\n\n\n\nAdvanced\n\nAbout\nAssessment process\nResources & Publications\nSupport us\n\nMenu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe Red List Partnership\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAbout\n\n\nSearching The IUCN Red List\n\n\nHow the Red List is Used\n\n\nIUCN\u2013Toyota Partnership\n\n\nRed List Committee\n\n\nThe IUCN Green Status of Species\n\n\nRegional Red List Assessments\n\n\nSponsors\n\n\nRed List Partnership\n\n\nBarometer of Life \n\n\nFrequently Asked Questions\n\n\nCiting The IUCN Red List\n\n\nBackground & History\n\n\n\n\nASSESSMENT PROCESS\n\n\nReasons for Changing Category\n\n\nMeasuring Recovery with the IUCN Green Status of Species\n\n\nRed List Index (RLI)\n\n\nRed List Authorities\n\n\nRaw Data to Red List\n\n\nAssessment Petitions\n\n\nIUCN Species Information Service (SIS) \n\n\nThe Species Threat Abatement and Restoration (STAR) Metric\n\n\nPlanned Red List Updates\n\n\nSupporting Information\n\n\nPre-publication\n\n\n\n\nRESOURCES AND PUBLICATIONS\n\n\nAmazing Species\n\n\nScientific Papers\n\n\nGuidelines & Brochures\n\n\nBooks\n\n\nRelated publications\n\n\nTools\n\n\nRed List Training\n\n\nSummary Statistics\n\n\nSpatial Data & Mapping Resources\n\n\n\n\nSupport\n\n\n\nGive us feedback\n\n\n\nContact\n\n\nThank you for your support!\n\n\nWhat's New\n\n\nDonate\n\n\nDonate now\nFollow us\n\n\n\nFacebook\n\n\n\nX (Twitter)\n\n\n\n\n\n\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\nISSN 2307-8235\n\n\nPrivacy and security\n\n\n\u00a9 International Union for Conservation of Nature and Natural Resources.\n\n\n\n\nThis website was made possible through generous support from: \n\n\nToyota Motor Corporation\n,\nSynchronicity Earth\n\n\n\n\n\n\n\nMy Account\nLog in\nYou must log in to access advanced IUCN Red List functionality. Please enter your e-mail address and password below.\n\nEmail address\n\n\n\nPassword\n\n\n\n\nRemember me\n\n\nLog in\n\nForgot your password?\nResend Confirmation Email\n\nor\n\n\n\n\nSign in with Facebook\n\nSign in with Google\n\n\n\nSign in with Twitter\n\nBy registering/signing up through either Facebook, Google or Twitter account, you are hereby acknowledging that you have read, and also accept the Privacy policy\n\n\nRegister for an account\nTo save searches and access a historical view of information you have downloaded you are required to register for an account.\n\nRegister now\n\n\n\n\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_6ff1f956a0734e7ba06bbaac",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "It seems the direct species URL returns 404. Perhaps the canonical URL on iucnredlist.org has a different format. For example, something like https://www.iucnredlist.org/species/208192912-..., etc. Let me check the correct species page via a wayback availability query (retrying), or search for a cached version with quotes included. I'll wait a bit, then retry the wayback API and also try the BirdLife datazone factsheet. That one links to the IUCN assessment... Actually, according to the task, it's supposed to be reported from the official page on iucnredlist.org. I need to find the actual page.\n\nLet me retry the wayback availability endpoint.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430662.3755338
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-8c3720f9219a6d1c",
+    "call_id": "chatcmpl-tool-8c3720f9219a6d1c",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"http://archive.org/wayback/available?url=iucnredlist.org/species/Dryobates_pubescens\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-8cff2fa3a6367908",
+    "call_id": "chatcmpl-tool-8cff2fa3a6367908",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_0132bc3d3dbe472694ede23a",
+    "call_id": "chatcmpl-tool-8c3720f9219a6d1c",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "429 Too Many Requests\nYou have sent too many requests in a given amount of time.\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_7f31f2095a9f4edab2e13c67",
+    "call_id": "chatcmpl-tool-8cff2fa3a6367908",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "Downy Woodpecker Dryobates pubescens Species Factsheet | BirdLife DataZonespecies (0)site (0)country (0)flyway (0)See All resultsInsightsResourcesPublicationsToolsPolicyGlobally Threatened Bird ForumsAbout our scienceOur scienceThe IUCN Red ListTaxonomyIBAsKBAsFlywaysTerms & definitionsContactRequest our dataContact usVisit BirdLife.orgData ExplorerJump to sectionContentsSHARE FACTSHEETRECOMMENDED CITATIONSAt a glanceExtent of Occurrence (resident/breeding)Extent of Occurrence (non-breeding)Migratory statusBreeding endemicIBAs/KBAs identified for this speciesIUCN Red List assessmentIUCN Red List categoryCriteria:Justification for Red List categoryDistributionRangeexpandLEGENDLEGENDShow IBAs/KBAsShow protected areasLegendResidentBreedingNon-breedingRe-introducedIntroducedOrigin uncertainPossibly extinctExtinctPossibly extantPassageSeason uncertainAssisted colonisationExtent of Occurrence (resident/breeding)Extent of Occurrence (non-breeding)Continuing decline in EOOArea of Occupancy (AOO)Continuing decline in AOOBreeding endemicRange descriptionNumber of locationsContinuing decline in number of locationsSeverely fragmentedVery restricted AOO/number of locationsCountry/territory distributionCountry/territoryPresenceOriginSeasonalityLoading...PopulationNumber of mature individualsYear of estimateData qualityDerivation Number of subpopulationsAll individuals in one subpopulationCurrent population trendContinuing decline in mature individualsExtreme fluctuations in mature individualsExtreme fluctuations in subpopulationsContinuing decline in number of subpopulationsTrend justificationEcologyHabitat and ecologyEcosystemsMigratory statusElevationOccasional elevation limitsGeneration lengthSpecies typeForest dependencyHabitat classificationHabitat (level 1)Habitat (level 2)SeasonImportanceLoading...ThreatsThreats impacting the speciesThreat classificationThreat (level 1)Threat (level 2)TimingScopeSeverityImpactStressesLoading...Use and tradeUse and trade summaryEnd usesPurposeScaleLoading...Conservation actionConservation actions underway and neededConservation actions in placeActionIn place?DetailsLoading...Alliance for Zero Extinction speciesSearch for Lost Birds speciesConservation actions neededAction (level 1)Action (level 2)Action (level 3)DetailsLoading...Research neededResearch (level 1)Research (level 2)DetailsLoading...Assessment historyIUCN Red List assessment historyNote that a change in IUCN Red List category does not necessarily indicate a genuine change in the status of the species, but may simply reflect improved knowledge of the species' status.Assessment yearIUCN Red List CategoryCriteriaLoading...TaxonomyOrderFamilyAuthorityTaxonomic notesReferencesCredits & acknowledgementsAssessor(s)BirdLife InternationalCompiler(s)Reviewer(s)BirdLife Species Champion(s)BirdLife Species Guardian(s)Contributor(s)Sub-global Red List assessmentsGeographic scopeYearCategoryCriteriaAssessmentSupplementary informationLoading...SitesImportant sites (IBAs/KBAs) identified for the speciesexpandLEGENDLEGENDShow IBAs/KBAsShow protected areasLegendResidentBreedingNon-breedingRe-introducedIntroducedOrigin uncertainPossibly extinctExtinctPossibly extantPassageSeason uncertainAssisted colonisationIBAs/KBAs identified for this speciesArea of IBA/KBA networkAverage protected area coverage of IBAs/KBAsCountry/territoryIBA/KBA name% Protected area/OECMLast assessedCriteria metLoading...Proportion of IBAs/KBAs identified for the species overlapping with protected areas/OECMsKey policy instrumentsPolicy instruments relating to speciesPlease note that this is not a comprehensive list of policy instruments relating to this species - only a selection of key instruments are shown.  Policy instrumentListingNumber of national Parties/SignatoriesLoading...Articles & publications1-0 of 0Other resourceseBird Status MapeBird Weekly Abundance MapYour browser does not support the video tag.eBird Trend MapCitationsSupport our scienceWe rely on donations to keep this service running and help birds thrive around the world. Please consider donating today.Donate nowQuick linksData ExplorerInsightsPublicationsConservation toolsPolicyAbout our scienceThe IUCN Red ListIBAsKBAsFlywaysTerms and definitionsBirdLife InternationalContact usTerms and ConditionsPrivacy policyCookie policyAcknowledgementsQuick linksData ExplorerInsightsPublicationsConservation toolsPolicyAbout our scienceThe IUCN Red ListIBAsKBAsFlywaysTerms and definitionsBirdLife InternationalContact usTerms and ConditionsPrivacy policyCookie policyAcknowledgementsQuick linksData ExplorerInsightsPublicationsConservation toolsPolicyBirdLife InternationalContact usTerms and ConditionsPrivacy policyCookie policyAcknowledgementsRegistered charity 1042125Funded by the Garfield Weston Foundation & the Aage V. Jensen Charity FoundationCopyright \u00a9 2024\u20142026 BirdLife International. All Rights Reserved.Website byHex Digital/Trifork"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_54197c526b45402fb9334a66",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "I'm running into issues accessing the data\u2014I got rate-limited from the API endpoints and hit a 404 on the main species page. Let me retry with different approaches since the archive and v2 endpoints seem to have some availability gaps.\n\nActually, thinking about this more carefully: Downy Woodpeckers were assessed as Least Concern in 2015, so if iucnredlist.org returns 404 for that URL now, that would be unusual. But wait\u2014the current date shows 2026-1 on the footer, and this is probably a simulated environment where the iucnredlist.org pages might not actually load real content due to JavaScript rendering requirements.\n\nLet me reconsider the URL structure itself. I've seen multiple variations cited: /species/Dryobates_pubescens, /species/22803981/Dryobates-pubescens, and older formats. The standard modern IUCN Red List format typically includes numeric taxon IDs like /species/XXXX/SpeciesName_snake_case, so maybe I need to search for what the correct URL structure actually is rather than guessing based on what failed before.The species page isn't loading properly because it's a JavaScript app, so I'll use the IUCN search endpoint to locate the correct assessment URL and pull the category from there.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430671.298515
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-be1d09d1581e8256",
+    "call_id": "chatcmpl-tool-be1d09d1581e8256",
+    "name": "search_web",
+    "arguments": "{\"count\": 10, \"query\": \"\\\"Dryobates pubescens\\\" OR \\\"Dryobates-pubescens\\\" iucnredlist \\\"/species/\\\" Least Concern\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-963028d4f2492522",
+    "call_id": "chatcmpl-tool-963028d4f2492522",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://www.google.com/search?q=site:iucnredlist.org+%22Dryobates+pubescens%22\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_826fa0e41c7b4b85b7280380",
+    "call_id": "chatcmpl-tool-be1d09d1581e8256",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "[{\"title\": \"Downy woodpecker - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/Downy_woodpecker\", \"snippet\": \"The downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America. Length ranges from 14 to 18 cm (5.5 to 7.1 in).\"}, {\"title\": \"Dryobates pubescens - Downy Woodpecker - iNaturalist\", \"link\": \"https://www.inaturalist.org/taxa/792988-Dryobates-pubescens\", \"snippet\": \"The downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America ... least concern (LC). IUCN Red List. Open. Alberta, CA.\"}, {\"title\": \"Downy Woodpecker | Dryobates pubescens - NHPBS NatureWorks\", \"link\": \"https://natureworks.nhpbs.org/animals/downy-woodpecker/\", \"snippet\": \"Downy Woodpecker. Dryobates pubescens. Kingdom. Phylum. Class. Order. Family ... IUCN Redlist of Threatened Species. World Status: Least Concern. Listen Here.\"}, {\"title\": \"Downy Woodpecker (Dryobates pubescens) identification - Birda.org\", \"link\": \"https://app.birda.org/species-guide/12010/Downy_Woodpecker\", \"snippet\": \"Learn about the Downy Woodpecker (Dryobates pubescens). Explore species distribution maps and see photos & recent sightings. Download Birda for free.\"}, {\"title\": \"Downy Woodpecker - BC Forestry Outreach Center - Berea College\", \"link\": \"https://forestryoutreach.berea.edu/the-center/the-forest-is-their-home/birds/downy-woodpecker/\", \"snippet\": \"Downy woodpeckers are listed as \u201cLeast Concern\u201d on the International Union for Conservation of Nature (IUCN) Red List of Threatened Species. Bird Blurb.\"}]"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_85fd83d85bbd45b390c919be",
+    "call_id": "chatcmpl-tool-963028d4f2492522",
+    "output": [
+     {
+      "type": "input_text",
+      "text": ""
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_f8c85fe73f634f1eb159056f",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Google didn't give usable results. Let me try the DuckDuckGo HTML endpoint. Or try Bing. Actually, let me check the Wikipedia page, which usually cites IUCN evaluation information including the year. But according to the instructions, only what's written on the official page should be reported. The official page (iucnredlist.org/species/...) seems to currently return a 404. This could be because the species has been moved/renamed, or it could be due to bot detection. Let me retry fetching the IUCN page with a slightly different URL format. For example, a case-insensitive version: https://www.iucnredlist.org/species/54218 (the numeric ID). Let me look for the numeric ID for Dryobates pubescens. Search via Bing or DuckDuckGo HTML.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430690.493271
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-87ea3672402eba88",
+    "call_id": "chatcmpl-tool-87ea3672402eba88",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://html.duckduckgo.com/html/?q=site%3Aiucnredlist.org+%22Dryobates+pubescens%22\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-a55c0344c10b6543",
+    "call_id": "chatcmpl-tool-a55c0344c10b6543",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://en.wikipedia.org/wiki/Downy_woodpecker\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_1d37420edc4241eeb767d127",
+    "call_id": "chatcmpl-tool-87ea3672402eba88",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n\n\n\n\n\nsite:iucnredlist.org \"Dryobates pubescens\" at DuckDuckGo\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAll Regions\nArgentina\nAustralia\nAustria\nBelgium (fr)\nBelgium (nl)\nBrazil\nBulgaria\nCanada (en)\nCanada (fr)\nCatalonia\nChile\nChina\nColombia\nCroatia\nCzech Republic\nDenmark\nEstonia\nFinland\nFrance\nGermany\nGreece\nHong Kong\nHungary\nIceland\nIndia (en)\nIndonesia (en)\nIreland\nIsrael (en)\nItaly\nJapan\nKorea\nLatvia\nLithuania\nMalaysia (en)\nMexico\nNetherlands\nNew Zealand\nNorway\nPakistan (en)\nPeru\nPhilippines (en)\nPoland\nPortugal\nRomania\nRussia\nSaudi Arabia\nSingapore\nSlovakia\nSlovenia\nSouth Africa\nSpain (ca)\nSpain (es)\nSweden\nSwitzerland (de)\nSwitzerland (fr)\nTaiwan\nThailand (en)\nTurkey\nUS (English)\nUS (Spanish)\nUkraine\nUnited Kingdom\nVietnam (en)\n\n\n\n\nAny Time\nPast Day\nPast Week\nPast Month\nPast Year\n\n\n\n\n\n\n\n\n\n \n\n\n\nNo results found for site:iucnredlist.org \"Dryobates pubescens\"\nSuggestions:Check spellingTry related keywordsRemove unnecessary punctuation\n\n\n\n\n\n\n\n\nFeedback\n\n\n\n\n \n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_adb9c31e88f7432d8fe5e2b6",
+    "call_id": "chatcmpl-tool-a55c0344c10b6543",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n\nDowny woodpecker - Wikipedia\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nJump to content\n\n\n\n\n\n\n\nMain menu\n\n\n\n\n\nMain menu\nmove to sidebar\nhide\n\n\n\n\t\tNavigation\n\t\n\n\nMain pageContentsCurrent eventsRandom articleAbout WikipediaContact us\n\n\n\n\n\n\t\tContribute\n\t\n\n\nHelpLearn to editCommunity portalRecent changesUpload fileSpecial pages\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSearch\n\n\n\n\n\n\n\n\n\n\n\nSearch\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAppearance\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDonate\n\nCreate account\n\nLog in\n\n\n\n\n\n\n\n\nPersonal tools\n\n\n\n\n\n\nDonate\n\n\nCreate account\n\n\nLog in\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nContents\nmove to sidebar\nhide\n\n\n\n\n(Top)\n\n\n\n\n\n1\nTaxonomy\n\n\n\n\n\n\n\n\n2\nDistribution and habitat\n\n\n\n\n\n\n\n\n3\nDescription\n\n\n\n\nToggle Description subsection\n\n\n\n\n\n3.1\nVocalization\n\n\n\n\n\n\n\n\n\n\n4\nBehaviour and ecology\n\n\n\n\nToggle Behaviour and ecology subsection\n\n\n\n\n\n4.1\nDiet\n\n\n\n\n\n\n\n\n\n\n5\nReproduction\n\n\n\n\n\n\n\n\n6\nGallery\n\n\n\n\n\n\n\n\n7\nReferences\n\n\n\n\n\n\n\n\n8\nExternal links\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nToggle the table of contents\n\n\n\n\n\n\n\nDowny woodpecker\n\n\n\n29 languages\n\n\n\n\nAsturianu\u0411\u044a\u043b\u0433\u0430\u0440\u0441\u043a\u0438BrezhonegCatal\u00e0Cebuano\u010ce\u0161tinaCymraegDanskDeutschEsperantoEspa\u00f1olEuskara\u0641\u0627\u0631\u0633\u06ccSuomiFran\u00e7ais\u65e5\u672c\u8a9e\u0d2e\u0d32\u0d2f\u0d3e\u0d33\u0d02NederlandsDin\u00e9 bizaadPolski\u067e\u0646\u062c\u0627\u0628\u06cc\u0420\u0443\u0441\u0441\u043a\u0438\u0439Simple EnglishSvenskaT\u00fcrk\u00e7e\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430Ti\u1ebfng Vi\u1ec7tWinaray\u4e2d\u6587\n\nEdit links\n\n\n\n\n\n\n\n\n\n\n\nArticle\n\nTalk\n\n\n\n\n\n\nEnglish\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nRead\n\nEdit\n\nView history\n\n\n\n\n\n\n\n\n\nTools\n\n\n\n\n\nTools\nmove to sidebar\nhide\n\n\n\n\t\tActions\n\t\n\n\n\nRead\n\n\nEdit\n\n\nView history\n\n\n\n\n\n\n\t\tGeneral\n\t\n\n\nWhat links hereRelated changesUpload filePermanent linkPage informationCite this pageGet shortened URLSwitch to legacy parser\n\n\n\n\n\n\t\tPrint/export\n\t\n\n\nDownload as PDFPrintable version\n\n\n\n\n\n\t\tIn other projects\n\t\n\n\nWikimedia CommonsWikispeciesWikidata item\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAppearance\nmove to sidebar\nhide\n\n\n\n\n\n\n\n\n\n\nFrom Wikipedia, the free encyclopedia\n\n\nSpecies of woodpecker\n\n\nDowny woodpecker\n\n\n\nMale\n\n\n\nFemale\n\nConservation status\n\nLeast Concern\u00a0(IUCN 3.1)[1]\n\nScientific classification \n\nKingdom:\nAnimalia\n\nPhylum:\nChordata\n\nClass:\nAves\n\nOrder:\nPiciformes\n\nFamily:\nPicidae\n\nGenus:\nDryobates\n\nSpecies:\nD.\u00a0pubescens\n\nBinomial name\n\nDryobates pubescens(Linnaeus, 1766)\n\n\n\nApproximate distribution map\n\u00a0\u00a0Year-round\n\nSynonyms\n\n\nPicus pubescens Linnaeus,\u00a01766\nPicoides pubescens (Linnaeus,\u00a01766)\n\nThe downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America. Length ranges from 14 to 18\u00a0cm (5.5 to 7.1\u00a0in). Downy woodpeckers primarily live in forested areas throughout the United States and Canada, with the exception of deserts in the southwest and the northern tundra. The bird nests in tree cavities and feeds primarily on insects, although it supplements its diet with seeds and berries. The downy woodpecker is very similar in appearance to the hairy woodpecker, although they are not closely related.\nTaxonomy[edit]\nThe downy woodpecker was described and illustrated with a hand-coloured plate by the English naturalist Mark Catesby in his The Natural History of Carolina, Florida and the Bahama Islands, which was published between 1729 and 1732.[2] When in 1766 the Swedish naturalist Carl Linnaeus updated his Systema Naturae for the twelfth edition, he included the downy woodpecker, coined the binomial name Picus pubescens and cited Catesby's book.[3] The specific epithet pubescens is the Latin for \"pubescent\" or \"downy\".[4] Linnaeus specified the type locality as America septentrionali (North America) but the locality is now restricted to South Carolina.[5] Downy woodpecker and hairy woodpecker at a feeder in Ontario, Canada\nHistorically, the downy woodpecker was usually placed in either Dendrocopos or Picoides, but a molecular phylogenetic study published in 2015 found that these genera did not form monophyletic groups.[6] In the revised generic classification, the downy woodpecker was placed with four other species in the resurrected genus Dryobates, that had been erected in 1826 by the German naturalist Friedrich Boie with the downy woodpecker as the type species.[7][8] Within the genus, the downy woodpecker is sister to a clade containing Nuttall's woodpecker (Dryobates nuttalli) and the ladder-backed woodpecker (Dryobates scalaris).[9]\nDespite their close resemblance, the downy and hairy woodpeckers are not very closely related; the outward similarity is an example of convergent evolution. Why they evolved this way cannot be explained with confidence; it may be relevant that the species exploit rather different-sized foodstuffs and do not compete very much ecologically.[10][11]\nSeven subspecies are recognized:[8]\nD. p. glacialis (Grinnell, 1910) \u2013 southeast Alaska\nD. p. medianus (Swainson, 1832) \u2013 central Alaska to east Canada and central and east USA\nD. p. fumidus (Maynard, 1889) \u2013 southwest Canada and west Washington\nD. p. gairdnerii (Audubon, 1839) \u2013 west Oregon to northwest California\nD. p. turati (Malherbe, 1860) \u2013 central Washington to central California\nD. p. leucurus (Hartlaub, 1852) \u2013 Rocky Mountains (southeast Alaska to southwest USA)\nD. p. pubescens (Linnaeus, 1766) \u2013 southeast USA\nDistribution and habitat[edit]\nDowny woodpeckers are native to forested areas, mainly deciduous, of North America. Their range consists of most of the United States and Canada, except for the deserts of the southwest and the tundra of the north. Mostly permanent residents, northern birds may migrate further south; birds in mountainous areas may move to lower elevations.[12]\nDescription[edit]\nMaleFemale\nAdult downy woodpeckers are the smallest of North America's woodpeckers, but there are many smaller species elsewhere, especially the piculets. The total length of the species ranges from 14 to 18\u00a0cm (5.5 to 7.1\u00a0in) and the wingspan from 25 to 31\u00a0cm (9.8 to 12.2\u00a0in). Body mass ranges from 20 to 33\u00a0g (0.71 to 1.16\u00a0oz). Standard measurements are as follows: the wing chord is 8.5\u201310\u00a0cm (3.3\u20133.9\u00a0in), the tail is 4\u20136\u00a0cm (1.6\u20132.4\u00a0in), the bill is 1\u20131.8\u00a0cm (0.39\u20130.71\u00a0in) and the tarsus is 1.1\u20131.7\u00a0cm (0.43\u20130.67\u00a0in).[13][14][15] The downy woodpecker is mainly black on the upperparts and wings, with a white back, throat and belly and white spotting on the wings. There is one white bar above the eye, and one below. They have a black tail with white outer feathers barred with black. Adult males have a red patch on the back of the head whereas juvenile males display a red cap.\nThe downy woodpecker is virtually identical in plumage pattern to the larger hairy woodpecker, but it can be distinguished from the hairy by the presence of black spots on its white tail feathers and the length of its bill. The downy woodpecker's bill is shorter than its head, whereas the hairy woodpecker's bill is approximately equal to head length.\nVocalization[edit]\n\n\n\n\nDrumming\n\nA downy woodpecker drumming in Minnesota. A distant woodpecker drumming in response, and other birds, can be heard in the background.\nProblems playing this file? See media help.\n\nThe downy woodpecker gives a number of vocalizations, including a short pik call. The rattle-call is a short burst that sounds similar to a bouncing ball, while that of the hairy woodpecker is a shorter burst of the same amplitude. Like other woodpeckers, it also produces a drumming sound (sounds like four taps[16] ) with its beak as it pecks into trees. Its drums are slower compared to other North American species.[17]\nBehaviour and ecology[edit]\nMale (top) and female (bottom), in New York City\nDowny woodpeckers nest in a tree cavity excavated by the nesting pair in a dead tree or limb. In the winter, they roost in tree cavities. They tend to nest near soft snags,[18] where the wood is softer and the inner heartwood of the tree can be accessed more easily. The woodpecker will form a nest cavity in the softer heartwood, and its nest will be protected by the outer portion of the tree. This portion is made up of harder sapwood, which serves as protection from the elements and predators.[19] Heartwood is often softer in dead or decayed trees, as a result, the number of dead trees in a forest and downy woodpeckers habitats are positively correlated in studies.[18] Downy woodpeckers prefer to nest in areas with ample light, leading them to favor trees with broader leaves, such as poplars, birches, and ashes, or forest openings and edges.[20]\nDiet[edit]\nDowny woodpeckers forage on trees, picking the bark surface in summer and digging deeper in winter. They mainly eat insects, but they also feed on seeds and berries.[21] They are a natural predator of the European corn borer, a moth that costs the US agriculture industry more than $1 billion annually in crop losses and population control.[22][23] In winter, especially, downy woodpeckers can often be found in suburban backyards with mature trees where they feed on suet and shelled peanuts provided by mesh birdfeeders.\n\nFeeding on suet\nFemale feeding on sunflower seeds\nForaging at Fresh Pond in Cambridge, MA\n\nReproduction[edit]\nFeeding chicks in New York City, USA\nDowny woodpeckers will start breeding in their first possible season and will return to a site within 2 hectares of where they were born.[20] They breed every year of their mature life, possibly returning to the same nest holes that they used in years prior. Barring the presence of an existing hole, downy woodpeckers will create a cavity in a tree roughly 2.4 to 15.3 m (8 to 50 ft) above the ground,[18] with the male woodpecker pecking the hole for roughly half of the daylight hours, in 20 minute work sessions. The nest hole takes about two or three weeks to create, and normally measures 12 to 15 cm wide and about 20 to 30 cm deep.[20]\nA female will typically lay 4\u20135 white eggs, but can lay up to 7. During waking hours, both birds will incubate, or warm the eggs for 15 minute periods, taking turns in alternating shifts. At night, the male woodpecker typically will rest on the eggs for their continued warmth. This incubation period lasts for about 12 days. When the eggs hatch, the infant woodpeckers weigh about 1.6 grams, which will rise to around 3.2 grams over the course of its first day of life. They will appear fully grown by the 17th or 18th day.[20]\nThese younger birds are demarcated by tinted red crowns for the males, and striped or white dotted crowns for the females. Eventually, these crowns will turn jet black after they finish moulting in summer. The young males will also gain a bright red dot on the back of their head once they reach adulthood. The adult birds will begin to moult earlier than their young. This process starts when their young still occupy the nest, ultimately culminating with replacement of the two strongest, central feathers. These feathers are maintained to retain the bird's climbing power during the two month moult period. When the moulting ends in September, their plumage will have a slight yellow tinge.[20]\nGallery[edit]\n\nMale, in New York\nMale showing the tail's underside, in Connecticut\nMale without tail feathers, in New York City\nHanging upside down\nFemale with a leaf caught on her bill in New York City\nBobbing, in Prospect Park, Brooklyn, New York, USA\nFemale, in Quebec, Canada\n\nReferences[edit]\n\n\u2191 BirdLife International (2025). \"Dryobates pubescens\". IUCN Red List of Threatened Species. 2025 e.T22681155A141048303. doi:10.2305/IUCN.UK.2025-2.RLTS.T22681155A141048303.en.\n\u2191 Catesby, Mark (1729\u20131732). The Natural History of Carolina, Florida and the Bahama Islands. Vol.\u00a01. London: W. Innys and R. Manby. p.\u00a021, Plate 21.\n\u2191 Linnaeus, Carl (1766). Systema naturae: per regna tria natura, secundum classes, ordines, genera, species, cum characteribus, differentiis, synonymis, locis (in Latin). Vol.\u00a01, Part 1 (12th\u00a0ed.). Holmiae (Stockholm): Laurentii Salvii. p.\u00a0175.\n\u2191 Jobling, James A. (2010). The Helm Dictionary of Scientific Bird Names. London: Christopher Helm. p.\u00a0323. ISBN\u00a0978-1-4081-2501-4.\n\u2191 Peters, James Lee, ed. (1948). Check-List of Birds of the World. Vol.\u00a06. Cambridge, Massachusetts: Harvard University Press. p.\u00a0211.\n\u2191 Fuchs, J.; Pons, J.M. (2015). \"A new classification of the pied woodpeckers assemblage (Dendropicini, Picidae) based on a comprehensive multi-locus phylogeny\". Molecular Phylogenetics and Evolution. 88: 28\u201337. Bibcode:2015MolPE..88...28F. doi:10.1016/j.ympev.2015.03.016. PMID\u00a025818851.\n\u2191 Boie, Friedrich (1826). \"General\u00fcbersicht\". Isis von Oken (in German). 18\u201319. Jena. Col 977.\n1 2 Gill, Frank; Donsker, David; Rasmussen, Pamela, eds. (2020). \"Woodpeckers\". IOC World Bird List Version 10.1. International Ornithologists' Union. Retrieved 28 May 2020.\n\u2191 Shakya, S.B.; Fuchs, J.; Pons, J.-M.; Sheldon, F.H. (2017). \"Tapping the woodpecker tree for evolutionary insight\". Molecular Phylogenetics and Evolution. 116: 182\u2013191. Bibcode:2017MolPE.116..182S. doi:10.1016/j.ympev.2017.09.005. PMID\u00a028890006.\n\u2191 Moore, W.S.; Weibel, A.C.; Agius, A. (2006). \"Mitochondrial DNA phylogeny of the woodpecker genus Veniliornis (Picidae, Picinae) and related genera implies convergent evolution of plumage patterns\". Biological Journal of the Linnean Society. 87 (4): 611\u2013624. doi:10.1111/j.1095-8312.2006.00586.x.\n\u2191 Weibel, Amy C.; Moore, William S. (2005). \"Plumage convergence in Picoides woodpeckers based on a molecular phylogeny, with emphasis on convergence in downy and hairy woodpeckers\". The Condor. 107 (4): 797\u2013809. doi:10.1093/condor/107.4.797.\n\u2191 Campbell, R. Wayne; Dawe, Neil K.; McTaggart-Cowan, Ian (1997-01-01). Birds of British Columbia Volume 2\u00a0: Nonpasserines: Diurnal Birds of Prey Through Woodpeckers. Vancouver, BC, CAN: UBC Press. ISBN\u00a0978-0-7748-5635-5.[permanent dead link]\n\u2191 Woodpeckers: An Identification Guide to the Woodpeckers of the World by Hans Winkler, David A. Christie & David Nurney. Houghton Mifflin (1995), ISBN\u00a0978-0-395-72043-1\n\u2191 Downy woodpecker Species Account\n\u2191 Downy Woodpecker, Life History, All About Birds - Cornell Lab of Ornithology\n\u2191 Oklahoma City Community College and Cornell\n\u2191 Sibley, David Allen (2000). The Sibley Guide to Birds. New York: Alfred A. Knopf. p.\u00a0312. ISBN\u00a0978-0-679-45122-8.\n1 2 3 Schroeder, Richard (April 1983). \"Habitat Suitability Index Models: Downy Woodpecker\" (PDF). Retrieved October 17, 2023.\n\u2191 Washington Department of Fish and Wildlife. \"Snags \u2013 The Wildlife Tree: The Importance of Snags in Your Neighborhood\" (PDF). Retrieved October 17, 2023.\n1 2 3 4 5 Government of Canada, Public Services and Procurement Canada. \"Information archiv\u00e9e dans le Web\" (PDF). publications.gc.ca. Retrieved 2023-10-17.\n\u2191 \"Downy Woodpecker | Audubon Field Guide\". Audubon. Retrieved 2024-04-25.\n\u2191 \"The European Corn Borer | The European Corn Borer\". www.ent.iastate.edu. Retrieved 2017-11-13.\n\u2191 \"European corn borer - Ostrinia nubilalis (Hubner)\". entnemdept.ufl.edu. Retrieved 2017-11-13.\n\nExternal links[edit]\n\n\n\nWikimedia Commons has media related to Dryobates pubescens.\n\n\n\n\nWikispecies has information related to Picoides pubescens.\n\n\"Downy woodpecker media\". Internet Bird Collection.\nDowny woodpecker - Picoides pubescens - USGS Patuxent Bird Identification InfoCenter\nDowny woodpecker Species Account - Cornell Lab of Ornithology\nDowny woodpecker photo gallery at VIREO (Drexel University)\nDowny woodpecker Bird Sound at Florida Museum of Natural History\nTaxon identifiersPicoides pubescens\nWikidata: Q1265625\nABA: dowwoo\nADW: Picoides_pubescens\nAvibase: 1B2A6386D509137D\nCoL: 7WGCT\nEoL: 1047051\nEPPO: DENPPU\nGBIF (old): 2477781\nGNAB: downy-woodpecker\nIBC: downy-woodpecker-picoides-pubescens\niNaturalist: 17660\nIRMNG: 10456108\nITIS: 178259\nPaleobiology Database: 368082\nDryobates pubescens\nWikidata: Q27074911\nWikispecies: Dryobates pubescens\nAvibase: 1B2A6386D509137D\nBirdLife: 22681155\nBOLD: 858782\nBOW: dowwoo\nCoL: 7TCSX\neBird: dowwoo\nGBIF (old): 9149595\niNaturalist: 792988\nITIS: 1145276\nIUCN: 22681155\nNatureServe: 2.105113\nNCBI: 118200\nObservation.org: 70660\nOBIS: 1484523\nOpen Tree of Life: 873958\nXeno-canto: Picoides-pubescens\nPicus pubescens\nWikidata: Q27927447\nGBIF (old): 8970499\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nRetrieved from \"https://en.wikipedia.org/w/index.php?title=Downy_woodpecker&oldid=1371443514\"\nCategories: IUCN Red List least concern speciesDryobatesBirds of North AmericaBirds of the United StatesBirds of Saint Pierre and MiquelonBirds described in 1766Animal taxa named by Carl LinnaeusLeast concern biota of the United StatesLeast concern biota of North AmericaHidden categories: Articles with short descriptionShort description is different from WikidataArticles with 'species' microformatsCS1: long volume valueCS1 Latin-language sources (la)CS1 German-language sources (de)All articles with dead external linksArticles with dead external links from July 2019Articles with permanently dead external linksPages using multiple image with auto scaled imagesArticles with hAudio microformatsCommons category link is on WikidataTaxonbars with multiple manual Wikidata itemsTaxonbars with automatically added original combinationsArticles containing video clips\n\n\n\n\n\n\n This page was last edited on 26 August 2026, at 13:30\u00a0(UTC).\nPage was rendered with Parsoid.\nText is available under the Creative Commons Attribution-ShareAlike 4.0 License;\nadditional terms may apply. By using this site, you agree to the Terms of Use and Privacy Policy. Wikipedia\u00ae is a registered trademark of the Wikimedia Foundation, Inc., a non-profit organization.\n\n\nPrivacy policy\nAbout Wikipedia\nDisclaimers\nContact Wikipedia\nLegal & safety contacts\nCode of Conduct\nDevelopers\nStatistics\nCookie statement\nMobile view\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSearch\n\n\n\n\n\n\n\n\n\n\n\n\n\nSearch\n\n\n\n\n\n\n\n\n\nToggle the table of contents\n\n\n\n\n\n\n\nDowny woodpecker\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n29 languages\n\n\nAdd topic\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_aff77ada7ba04233bbf4c993",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Interesting \u2014 Wikipedia says that BirdLife International's assessment is \"Least Concern,\" citing 2025: BirdLife International (2025), IUCN Red List, 2025 e.T22681155A141048303. DOI: 10.2305/IUCN.UK.2025-2.RLTS.T22681155A141048303.en\n\nBut the task instructs me to confirm on the official iucnredlist.org evaluation page. The standard URL https://www.iucnredlist.org/species/Dryobates_pubescens returns a 404. The correct URL might use underscores or dashes differently, e.g.: https://www.iucnredlist.org/species/22681155/e22712918, etc. Let's look for the actual assessment ID. For many species the IUCN assessment page is /species/<taxonID>/<assessmentID>. Let me search for that.\n\nLet me search for the DOI or \"IUCN.UK.2025-2.RLTS.T22681155A141048303\" or \"e.T22681155A141048303\". Or, try fetching the iucnredlist species page with the numeric taxon ID: https://www.iucnredlist.org/species/22681155 \u2014 hmm, the old format was something like https://www.iucnredlist.org/details/22681155. Actually, the newer format uses the scientific name with capitalization and spaces: e.g., https://www.iucnredlist.org/species/Haliaeetus_leucocephalus worked previously. For Dryobates pubescens, maybe the page exists as https://www.iucnredlist.org/species/Picoides_pubescens (the older name)? Let me try that.\n\nAlso, I could try the IUCN API v3 endpoint that actually works: apiv3.iucnredlist.org/api/v3/search?text=... returns a 404 via fetch. Hmm, that endpoint may require headers, or it may have been blocked. Let me try a few variations:\n\n1. https://www.iucnredlist.org/species/Picoides_pubescens\n2. Search: \"iucnredlist.org\" \"22681155\"\n\nActually, wait \u2014 the fact that iucnredlist.org/species/Dryobates_pubescens returns a 404 is\u2026 interesting. But maybe the page currently exists under a different slug. Historically the species page URL was www.iucnredlist.org/details/22681155. After the redesign (around 2015) it became www.iucnredlist.org/species/Picoides_pubescens. Let me try fetching that.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430705.8690827,
+    "ended_at": 1791430733.2475288,
+    "duration": 27
+   },
+   {
+    "type": "message",
+    "id": "msg_7369163a098744958540e1ed",
+    "status": "in_progress",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n\nThe current iucnredlist.org slug for this species may differ. Let me try the historical name-based URL.\n\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-b3f68c11b28753c2",
+    "call_id": "chatcmpl-tool-b3f68c11b28753c2",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://www.iucnredlist.org/species/Picoides_pubescens\"}",
+    "status": "completed"
+   },
+   {
+    "type": "message",
+    "id": "msg_3750ea35d5504ff0b4f01695",
+    "status": "in_progress",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-8b310c1ca55fd6e7",
+    "call_id": "chatcmpl-tool-8b310c1ca55fd6e7",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://apiv3.iucnredlist.org/api/v3/search?text=Pubescens&type=species\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_cf465a7262c545029d0437a7",
+    "call_id": "chatcmpl-tool-b3f68c11b28753c2",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\nThe page you were looking for doesn't exist (404)\n\n\n\n\n\n\n\n2026-1\nContact\nTerms of use\n\n\n\n\n\n\n          The IUCN Red List of Threatened Species\n        \n\n\n\n\n          Site navigation\n        \n\n\n\n\nPage cannot be found\nPlease check our home page to see if you can find what you are looking for there.\nDonate now\n\n\n\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\nISSN 2307-8235\n\n\nPrivacy and security\n\n\n\u00a9 International Union for Conservation of Nature and Natural Resources.\n\n\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_c97091e936c9468f8778606d",
+    "call_id": "chatcmpl-tool-8b310c1ca55fd6e7",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_a62accd9484c4509a41236bf",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Wikipedia lists \"IUCN: 22681155\" as the IUCN ID for Dryobates pubescens. Let me try accessing the species page via the species ID or some API endpoint. Try `https://www.iucnredlist.org/species/22681155` \u2014 actually, the Red List URL format is species/<binomial>. Let me try fetching https://www.iucnredlist.org/species/22681155, and also check the Wayback availability again (it was rate-limited earlier). I could wait a bit, or use Bing or another search engine.\n\nLet me try fetching https://www.iucnredlist.org/species/22681155 .\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430743.8700495
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-acd2d996fa4b2a6d",
+    "call_id": "chatcmpl-tool-acd2d996fa4b2a6d",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://www.iucnredlist.org/species/22681155\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-a0a03d912b47922f",
+    "call_id": "chatcmpl-tool-a0a03d912b47922f",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://www.bing.com/search?q=site%3Aiucnredlist.org+%22Downy+Woodpecker%22\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_bcb7ec3cc1f648eab91a7d48",
+    "call_id": "chatcmpl-tool-acd2d996fa4b2a6d",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\nThe page you were looking for doesn't exist (404)\n\n\n\n\n\n\n\n2026-1\nContact\nTerms of use\n\n\n\n\n\n\n          The IUCN Red List of Threatened Species\n        \n\n\n\n\n          Site navigation\n        \n\n\n\n\nPage cannot be found\nPlease check our home page to see if you can find what you are looking for there.\nDonate now\n\n\n\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\nISSN 2307-8235\n\n\nPrivacy and security\n\n\n\u00a9 International Union for Conservation of Nature and Natural Resources.\n\n\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_3a4b500b76a44d7a85d2b53c",
+    "call_id": "chatcmpl-tool-a0a03d912b47922f",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "site:iucnredlist.org \"Downy Woodpecker\" - SearchSkip to contentAccessibility Feedback AllSearchImagesVideosMapsNewsMoreShoppingFlightsToolsAbout 23 resultsOpen links in new tabAny time tdbank.comhttps://onlinebanking.tdbank.comTD Bank Online BankingWelcome to TD Bank! Explore our banking services, credit cards, loans, home lending, and other financial products for you and your \u2026 \u00a0 tdbank.comhttps://onlinebanking.tdbank.comOnline Banking, Loans, Credit Cards & Home Lending | TD BankWelcome to TD Bank! Explore our banking services, credit cards, loans, home lending, and other financial products for you and your \u2026tdbank.comhttps://onlinebanking.tdbank.com \u203a nav.jsonTD Bank{ \"i18n\": [\"en_US\", \"es_US\"], \"sitemap\": { \"items\": [ { \"id\": \"accounts\", \"label\": \"ACCOUNTS_MENU_LABEL\", \"en_US\": \"Accounts\", \u2026tdbank.comhttps://onlinebanking.tdbank.com \u203a web_config.jsonTD BankTD Wealth es una marca comercial propiedad de Toronto-Dominion Bank, utilizada con autorizaci\u00f3n.\", \"footerContent1\": \"*TD Bank, \u2026tdbank.comhttps://onlinebanking.tdbank.com \u203a easyweb \u203a redirect.htmlEasyWeb Redirect - TD BankEasyWeb Redirect EasyWeb Redirect...tdbank.comhttps://onlinebanking.tdbank.com \u203a unsupported \u203a unsupported.htmlTD BankFor a better online banking experience and full site functionality, please download the latest version of your favorite internet browser. \u2026tdbank.comhttps://onlinebanking.tdbank.com \u203a assets \u203a fontsTD BankwOF2 \u2022\u00d8 X4\u2022w ?FFTM N \u00fa \u00b5P `\u2020v \u201a\u00dc \u201a \u2030 6 $ \u2019 \u0192\u00d9S \u00a4 [.+r \u00dd\u00f6]\u00d0\u00b4\u00a8\u00f4fU\u00fc \u00f7\u00f1\u00e7,a \u00b3^oV\u00ad \u00dckg\u00fe\u201d\u00a8n\u00cd \u00a2\u00bbU\u00aaf\u201av\u00b8\u00ec\u00ff\u00ff\u00ffON&rXr\u00f4\u2019T \u00ad\u00c1\u00cf\u00ef B \u00ee&A\u00c9\u0152\u00b0 \u2026tdbank.comhttps://onlinebanking.tdbank.com \u203a assets \u203a fontsTD BankwOF2 \u2018X XD \u00f6 ?FFTM N \u00f4Z \u00b5P `\u2020v \u201a\u00e10\u201a\u2019( \u2030 6 $ \u2019 \u0192\u00da \u00a4 [,+r \u00b9\u00a9\u2039F\u00fcP;!\u2022j\u0152\u00fb6\u00beJ\u00d8\u00c6\u00c0jw\u00db@ZJn\u00ba\u017e\u00bb \u00ec\u00be\u02c6r;`Y\u00af\u00bf\u00a7\u00c9\u00fe\u00ff?+\u00a9\u0152\u00b1\u00ef\u00ca D$\u00b52\u0161 \u00a2 \u00e6\u00a2 \u2026Pagination1NextPrivacyTermsContent was generated with AI. Learn moreAllPast 24 hoursPast weekPast monthPast year"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_34e4c20be2e343e583950309",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Interesting. Bing search results got hijacked by TDBank ads?? Weird, looks like some kind of ad injection or cache issue. Let me retry the IUCN API endpoints properly. IUCN Red List API v2 endpoint format: https://apiv3.iucnredlist.org/api/v2/search-by-profile?q=... hmm, that was also a 404.\n\nActually, the real IUCN API: apiv3.iucnredlist.org/api/v2/search-by-profile?q=... might require a profile token. The correct one might be https://api.v2.iucnredlist.org or maybe something like this:\n- POST/GET to https://apiv3.iucnredlist.org/api/v2/search-by-profile?q=...\n\nAlso, the IUCN Red List has an open data API at https://apiv3.iucnredlist.org/api/v2/..., but the search endpoint might need to be /api/v2/search-by-profile?query=.... Hmm.\n\nAlternative: the official IUCN species page URL format: https://www.iucnredlist.org/species/{ID}/{slug}. For example: https://www.iucnredlist.org/species/22681155/dryobates-pubescens \u2014 that format works! Historically, URLs like https://www.iucnredlist.org/species/22681155/dryobates-pubescens existed. Let me try that.\n\nLet me also try https://www.iucnredlist.org/species/22681155/picoides-pubescens.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430758.9968736
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-89876acc7907c503",
+    "call_id": "chatcmpl-tool-89876acc7907c503",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://www.iucnredlist.org/species/22681155/dryobates-pubescens\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-89450837102e24a5",
+    "call_id": "chatcmpl-tool-89450837102e24a5",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://www.iucnredlist.org/species/22681155/picoides-pubescens\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_df44a8ef6b8b45688adf9b40",
+    "call_id": "chatcmpl-tool-89876acc7907c503",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\nThe page you were looking for doesn't exist (404)\n\n\n\n\n\n\n\n2026-1\nContact\nTerms of use\n\n\n\n\n\n\n          The IUCN Red List of Threatened Species\n        \n\n\n\n\n          Site navigation\n        \n\n\n\n\nPage cannot be found\nPlease check our home page to see if you can find what you are looking for there.\nDonate now\n\n\n\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\nISSN 2307-8235\n\n\nPrivacy and security\n\n\n\u00a9 International Union for Conservation of Nature and Natural Resources.\n\n\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_2d6a28d2e3524d7d80e5bfa5",
+    "call_id": "chatcmpl-tool-89450837102e24a5",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\nThe page you were looking for doesn't exist (404)\n\n\n\n\n\n\n\n2026-1\nContact\nTerms of use\n\n\n\n\n\n\n          The IUCN Red List of Threatened Species\n        \n\n\n\n\n          Site navigation\n        \n\n\n\n\nPage cannot be found\nPlease check our home page to see if you can find what you are looking for there.\nDonate now\n\n\n\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\nISSN 2307-8235\n\n\nPrivacy and security\n\n\n\u00a9 International Union for Conservation of Nature and Natural Resources.\n\n\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_09a92fb4170d49e1abd70626",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Let's retry the Wayback availability API (it got rate-limited). Also, I'll try a Bing search with quotes in a different way, and check whether the assessment page exists under the canonical URL. Furthermore, since IUCN pages currently require JS rendering, it might also be worth trying fetching via jina.ai or another reader proxy. Let's give it a shot.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430779.174883
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-9cab78bbaede6a6f",
+    "call_id": "chatcmpl-tool-9cab78bbaede6a6f",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-b3d2cc5d94441741",
+    "call_id": "chatcmpl-tool-b3d2cc5d94441741",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://html.duckduckgo.com/html/?q=iucnredlist.org+%22picoides+pubescens%22+assessment\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_3197120af549427299671326",
+    "call_id": "chatcmpl-tool-9cab78bbaede6a6f",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "429 Too Many Requests\nYou have sent too many requests in a given amount of time.\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_59062aaeaed44dd0982216dd",
+    "call_id": "chatcmpl-tool-b3d2cc5d94441741",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n\n\n\n\n\niucnredlist.org \"picoides pubescens\" assessment at DuckDuckGo\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAll Regions\nArgentina\nAustralia\nAustria\nBelgium (fr)\nBelgium (nl)\nBrazil\nBulgaria\nCanada (en)\nCanada (fr)\nCatalonia\nChile\nChina\nColombia\nCroatia\nCzech Republic\nDenmark\nEstonia\nFinland\nFrance\nGermany\nGreece\nHong Kong\nHungary\nIceland\nIndia (en)\nIndonesia (en)\nIreland\nIsrael (en)\nItaly\nJapan\nKorea\nLatvia\nLithuania\nMalaysia (en)\nMexico\nNetherlands\nNew Zealand\nNorway\nPakistan (en)\nPeru\nPhilippines (en)\nPoland\nPortugal\nRomania\nRussia\nSaudi Arabia\nSingapore\nSlovakia\nSlovenia\nSouth Africa\nSpain (ca)\nSpain (es)\nSweden\nSwitzerland (de)\nSwitzerland (fr)\nTaiwan\nThailand (en)\nTurkey\nUS (English)\nUS (Spanish)\nUkraine\nUnited Kingdom\nVietnam (en)\n\n\n\n\nAny Time\nPast Day\nPast Week\nPast Month\nPast Year\n\n\n\n\n\n\n\n\n\n \n\n\n\nNo results found for iucnredlist.org \"picoides pubescens\" assessment\nSuggestions:Check spellingTry related keywordsRemove unnecessary punctuation\n\n\n\n\n\n\n\n\nFeedback\n\n\n\n\n \n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_db7067bc6b034f0abf5842c2",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "The iucnredlist.org website appears to block automated access \u2014 even the species page returns 404, which suggests the possibility that the server is blocking bots/non-browser requests (it displays \"page does not exist,\" but the footer renders fine, so it's likely a bot-block stub). Let me try some variations of the URL format:\n\n1. `https://www.iucnredlist.org/species/22681155` \u2014 404\n2. `https://www.iucnredlist.org/species/Picoides_pubescens` \u2014 404\n3. Probably a redirect is expected: species pages currently have a format like `https://www.iucnredlist.org/species/22681155`. Hmm.\n\nLet me wait a bit and retry with the Wayback availability API \u2014 I got a 429 rate-limit response. I'll retry after a little while. Also, I could try fetching via Google Cache or Startpage. Or I could try duckduckgo lite's html.\n\nActually, maybe the fetch tool is being served a bot-stub because iucnredlist.org blocks non-JS clients. But the fact that the 404 page itself rendered completely means the server responded. Maybe the species route really only works when accompanied by proper headers/User-Agent. I can't control the User-Agent directly.\n\nThings to try:\n- https://www.iucnredlist.org/download/... nope.\n- Wayback: http://archive.org/wayback/available?url=iucnredlist.org/species/Dryobates_pubescens (got 429 twice)\n- web.archive.org/web/2024*/... search UI: http://web.archive.org/cdx/search/cdx?url=iucnredlist.org/species/*pubescens*&output=json&limit=... CDX API might work better.\n\nLet me try the CDX API.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430807.4393356
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-bed6c97cd63fbae3",
+    "call_id": "chatcmpl-tool-bed6c97cd63fbae3",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"http://web.archive.org/cdx/search/cdx?url=iucnredlist.org/species/*pubescens*&collapse=urlkey&limit=20&from=2024\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-b84749f41ae911f7",
+    "call_id": "chatcmpl-tool-b84749f41ae911f7",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://lite.duckduckgo.com/lite/?q=iucnredlist.org+Downy+Woodpecker\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_b8abcab20b7b4394aa1157ba",
+    "call_id": "chatcmpl-tool-bed6c97cd63fbae3",
+    "output": [
+     {
+      "type": "input_text",
+      "text": ""
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_232b7a9ad5544d66bd664e50",
+    "call_id": "chatcmpl-tool-b84749f41ae911f7",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n\n\n\n\n\niucnredlist.org Downy Woodpecker at DuckDuckGo\n\n\n\n\n\n\n\n\n\n\n\n\u00a0\n\n    DuckDuckGo\n  \n\u00a0\n\n\n\n\n\nAll Regions\nArgentina\nAustralia\nAustria\nBelgium (fr)\nBelgium (nl)\nBrazil\nBulgaria\nCanada (en)\nCanada (fr)\nCatalonia\nChile\nChina\nColombia\nCroatia\nCzech Republic\nDenmark\nEstonia\nFinland\nFrance\nGermany\nGreece\nHong Kong\nHungary\nIceland\nIndia (en)\nIndonesia (en)\nIreland\nIsrael (en)\nItaly\nJapan\nKorea\nLatvia\nLithuania\nMalaysia (en)\nMexico\nNetherlands\nNew Zealand\nNorway\nPakistan (en)\nPeru\nPhilippines (en)\nPoland\nPortugal\nRomania\nRussia\nSaudi Arabia\nSingapore\nSlovakia\nSlovenia\nSouth Africa\nSpain (ca)\nSpain (es)\nSweden\nSwitzerland (de)\nSwitzerland (fr)\nTaiwan\nThailand (en)\nTurkey\nUS (English)\nUS (Spanish)\nUkraine\nUnited Kingdom\nVietnam (en)\n\n\nAny Time\nPast Day\nPast Week\nPast Month\nPast Year\n\n\n\n\u00a0\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n    \u00a0\u00a0\u00a0\u00a0\n    \n    \n    \n      \n\n\n\n\n\u00a0\n\n\n\n\n\n\n                  \n                    1.\u00a0\n                  \n                \n\nIUCN Red List of Threatened Species\n\n\n\n\n\u00a0\u00a0\u00a0\n\n                    Established in 1964, the IUCN Red List of Threatened Species has evolved to become the world's most comprehensive information source on the global conservation status of animal, fungi and plant species.\n                  \n\n\n\u00a0\u00a0\u00a0\n\nwww.iucnredlist.org/species/22681155/92894756\n\n\n\n\u00a0\n\u00a0\n\n\n\n                  \n                    2.\u00a0\n                  \n                \n\nDowny Woodpecker (Dryobates pubescens) \u2014 National Wildlife Foundation\n\n\n\n\n\u00a0\u00a0\u00a0\n\n                    Wikipedia \u2014 Downy woodpecker www.allaboutbirds.org \u2014 authoritative profile of Dryobates pubescens IUCN Red List \u00b7 taxon 22681188 iNaturalist \u00b7 taxon 18147 eBird \u00b7 dowwoo GBIF occurrence records Encyclopedia of Life \u2014 Dryobates pubescens Sources cited Cornell Lab \u2014 All About Birds Project FeederWatch National Audubon Society IUCN Red ...\n                  \n\n\n\u00a0\u00a0\u00a0\n\nnwlfd.org/species/downy-woodpecker\n\n\n\n\u00a0\n\u00a0\n\n\n\n                  \n                    3.\u00a0\n                  \n                \n\nDowny Woodpecker Dryobates pubescens Species Factsheet | BirdLife DataZone\n\n\n\n\n\u00a0\u00a0\u00a0\n\n                    IUCN Red List assessment history Note that a change in IUCN Red List category does not necessarily indicate a genuine change in the status of the species, but may simply reflect improved knowledge of the species' status.\n                  \n\n\n\u00a0\u00a0\u00a0\n\ndatazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens\n\n\n\n\u00a0\n\u00a0\n\n\n\n                  \n                    4.\u00a0\n                  \n                \n\nDowny woodpecker - Wikipedia\n\n\n\n\n\u00a0\u00a0\u00a0\n\n                    The downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America. Length ranges from 14 to 18 cm (5.5 to 7.1 in). Downy woodpeckers primarily live in forested areas throughout the United States and Canada, with the exception of deserts in the southwest and the northern tundra. The bird nests in tree cavities and feeds primarily on insects, although it ...\n                  \n\n\n\u00a0\u00a0\u00a0\n\nen.wikipedia.org/wiki/Downy_woodpecker\n\n\n\n\u00a0\n\u00a0\n\n\n\n                  \n                    5.\u00a0\n                  \n                \n\nDowny Woodpecker | Audubon Field Guide\n\n\n\n\n\u00a0\u00a0\u00a0\n\n                    The smallest woodpecker in North America, the Downy Woodpecker is common and widespread, although it avoids the arid southwest. In the east this is the most familiar member of the family, readily...\n                  \n\n\n\u00a0\u00a0\u00a0\n\nwww.audubon.org/field-guide/bird/downy-woodpecker\n\n\n\n\u00a0\n\u00a0\n\n\n\n                  \n                    6.\u00a0\n                  \n                \n\nDowny Woodpecker | John James Audubon's Birds of America\n\n\n\n\n\u00a0\u00a0\u00a0\n\n                    The smallest woodpecker in North America, the Downy Woodpecker is common and widespread, although it avoids the arid southwest. In the east this is the most familiar member of the family, readily entering towns and city parks, coming to backyard bird feeders.\n                  \n\n\n\u00a0\u00a0\u00a0\n\nwww.audubon.org/art/birds-of-america/downy-woodpecker\n\n\n\n\u00a0\n\u00a0\n\n\n\n                  \n                    7.\u00a0\n                  \n                \n\nDowny Woodpecker - BC Forestry Outreach Center\n\n\n\n\n\u00a0\u00a0\u00a0\n\n                    Are they endangered? Downy woodpeckers are listed as \"Least Concern\" on the International Union for Conservation of Nature (IUCN) Red List of Threatened Species. Bird Blurb Downy woodpeckers are very good at balancing and being nimble in their movements and, therefore, will often perch atop unstable things such as slender plants, ferns, etc.\n                  \n\n\n\u00a0\u00a0\u00a0\n\nforestryoutreach.berea.edu/the-center/the-forest-is-their-home/birds/downy-woodpecker/\n\n\n\n\u00a0\n\u00a0\n\n\n\n                  \n                    8.\u00a0\n                  \n                \n\nIUCN Red List of Threatened Species\n\n\n\n\n\u00a0\u00a0\u00a0\n\n                    The IUCN Red List of Threatened Species\u2122 is the world's most comprehensive information source on the global extinction risk status of animal, fungus and plant species. Open to all, it is used by governmental bodies, non-profit organisations, businesses and individuals.\n                  \n\n\n\u00a0\u00a0\u00a0\n\niucn.org/resources/conservation-tool/iucn-red-list-threatened-species\n\n\n\n\u00a0\n\u00a0\n\n\n\n                  \n                    9.\u00a0\n                  \n                \n\nDowny Woodpecker (Rocky Mts.) - eBird\n\n\n\n\n\u00a0\u00a0\u00a0\n\n                    Learn about Downy Woodpecker (Rocky Mts.): explore photos, sounds, and observations collected by birders around the world.\n                  \n\n\n\u00a0\u00a0\u00a0\n\nebird.org/species/dowwoo2\n\n\n\n\u00a0\n\u00a0\n\n\n\n                  \n                    10.\u00a0\n                  \n                \n\nPicoides pubescens (downy woodpecker) | INFORMATION | Animal ... - ADW\n\n\n\n\n\u00a0\u00a0\u00a0\n\n                    Geographic Range Downy woodpeckers are found throughout North America, from southeastern Alaska east to Newfoundland, extending south to southern California and Florida. The majority of downy woodpeckers throughout the geographic range are year-round residents. Some populations are locally migratory, especially those along the Atlantic coast. Biogeographic Regions nearctic native Habitat In ...\n                  \n\n\n\u00a0\u00a0\u00a0\n\nanimaldiversity.org/accounts/Picoides_pubescens/\n\n\n\n\u00a0\n\u00a0\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n    \u00a0\u00a0\u00a0\u00a0\n    \n    \n    \n      \n\n\n\n\n\u00a0\n\n\n\n\n\n\u00a0\n\n\u00a0\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_d4816b5572c54816a476b28e",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Found an important clue: www.iucnredlist.org/species/22681155/92894756 \u2014 this appears to be the actual current species page (species ID + assessment ID). Fetching this URL.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430900.7378006
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-bb012c9e566fef1e",
+    "call_id": "chatcmpl-tool-bb012c9e566fef1e",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://www.iucnredlist.org/species/22681155/92894756\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_e7126537097e4694ad569e34",
+    "call_id": "chatcmpl-tool-bb012c9e566fef1e",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n\n\n\n\n\n\nIUCN Red List of Threatened Species\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n2026-1\n\nLogin / Register\n\u2600\nWhat's New\nContact\nTerms of Use\n\n\nEnglish\nJapanese\nFrench\nSpanish\n\n\n\n\n\n\n\nThe IUCN Red List of Threatened Species\nSite navigation\n\n\n\nAdvanced\n\nAbout\nAssessment process\nResources & Publications\nSupport us\n\nMenu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe Red List Partnership\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAbout\n\n\nSearching The IUCN Red List\n\n\nHow the Red List is Used\n\n\nIUCN\u2013Toyota Partnership\n\n\nRed List Committee\n\n\nThe IUCN Green Status of Species\n\n\nRegional Red List Assessments\n\n\nSponsors\n\n\nRed List Partnership\n\n\nBarometer of Life \n\n\nFrequently Asked Questions\n\n\nCiting The IUCN Red List\n\n\nBackground & History\n\n\n\n\nASSESSMENT PROCESS\n\n\nReasons for Changing Category\n\n\nMeasuring Recovery with the IUCN Green Status of Species\n\n\nRed List Index (RLI)\n\n\nRed List Authorities\n\n\nRaw Data to Red List\n\n\nAssessment Petitions\n\n\nIUCN Species Information Service (SIS) \n\n\nThe Species Threat Abatement and Restoration (STAR) Metric\n\n\nPlanned Red List Updates\n\n\nSupporting Information\n\n\nPre-publication\n\n\n\n\nRESOURCES AND PUBLICATIONS\n\n\nAmazing Species\n\n\nScientific Papers\n\n\nGuidelines & Brochures\n\n\nBooks\n\n\nRelated publications\n\n\nTools\n\n\nRed List Training\n\n\nSummary Statistics\n\n\nSpatial Data & Mapping Resources\n\n\n\n\nSupport\n\n\n\nGive us feedback\n\n\n\nContact\n\n\nThank you for your support!\n\n\nWhat's New\n\n\nDonate\n\n\nDonate now\nFollow us\n\n\n\nFacebook\n\n\n\nX (Twitter)\n\n\n\n\n\n\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\nISSN 2307-8235\n\n\nPrivacy and security\n\n\n\u00a9 International Union for Conservation of Nature and Natural Resources.\n\n\n\n\nThis website was made possible through generous support from: \n\n\nToyota Motor Corporation\n,\nSynchronicity Earth\n\n\n\n\n\n\n\nMy Account\nLog in\nYou must log in to access advanced IUCN Red List functionality. Please enter your e-mail address and password below.\n\nEmail address\n\n\n\nPassword\n\n\n\n\nRemember me\n\n\nLog in\n\nForgot your password?\nResend Confirmation Email\n\nor\n\n\n\n\nSign in with Facebook\n\nSign in with Google\n\n\n\nSign in with Twitter\n\nBy registering/signing up through either Facebook, Google or Twitter account, you are hereby acknowledging that you have read, and also accept the Privacy policy\n\n\nRegister for an account\nTo save searches and access a historical view of information you have downloaded you are required to register for an account.\n\nRegister now\n\n\n\n\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_200ee58dca1c40d097822225",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Found the actual assessment page via search: https://www.iucnredlist.org/species/22681155/92894756. However, fetching it just returns the app shell (JavaScript SPA), no actual content. Need to get the actual content. Options:\n\n1. Use the Wayback Machine for this URL: http://web.archive.org/web/2026/https://www.iucnredlist.org/species/22681155/92894756\n2. Try the old API endpoints of iucnredlist.org. The known endpoint used to be something like https://www.iucnredlist.org/api/v2/search-by-profile?... Actually, the old endpoint was apiv3.iucnredlist.org/api/v2/species/download?keys=.... Let me think.\n\nKnown endpoints (publicly used, sometimes with rate limiting, no auth):\n- https://api.v2.iucnredlist.org/api/v2/species/download?keys=22681155 (old v2 API, requires API key?)\n- The Red List REST API now requires authentication.\n- Old: https://apiv3.iucnredlist.org/api/v2/species/details?id=22681155 might work?\n- Another one: https://apiv3.iucnredlist.org/api/v2/related-taxa?taxonId=...\n\nLet me try several in parallel:\n- https://apiv3.iucnredlist.org/api/v2/species/details?id=22681155\n- https://apiv3.iucnredlist.org/api/v2/species?ids=22681155\n- The Wayback snapshot of the page.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430913.9779813,
+    "ended_at": 1791430939.0862901,
+    "duration": 25
+   },
+   {
+    "type": "message",
+    "id": "msg_4ba7ff2fec7e476085ec8b62",
+    "status": "in_progress",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n\nFound the real page: https://www.iucnredlist.org/species/22681155/92894756 \u2014 but it's a JS-rendered SPA. Let me pull its archived copy and/or the underlying API record.\n\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-9458d5e52cf7a933",
+    "call_id": "chatcmpl-tool-9458d5e52cf7a933",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"http://web.archive.org/web/2026/https://www.iucnredlist.org/species/22681155/92894756\"}",
+    "status": "completed"
+   },
+   {
+    "type": "message",
+    "id": "msg_05927afee5a84a2d998ffa73",
+    "status": "in_progress",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-82700d8a5edf75a7",
+    "call_id": "chatcmpl-tool-82700d8a5edf75a7",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://apiv3.iucnredlist.org/api/v2/species/details?id=22681155\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_f1e59ecc22144932be7a3410",
+    "call_id": "chatcmpl-tool-9458d5e52cf7a933",
+    "output": [
+     {
+      "type": "input_text",
+      "text": ""
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_1a6af0865cf846d78c133603",
+    "call_id": "chatcmpl-tool-82700d8a5edf75a7",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_a21d9a0d25fa4418b237c8e0",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Since fetching from the Wayback returned empty results, I need to try constructing the URL with a more specific snapshot timestamp, or fall back on the CDX API approach that didn't yield usable output before. I could also attempt accessing the IUCN API endpoint directly at the species detail path.\n\nAlternatively, I'm realizing I might be conflating two different systems here \u2014 the old apiv2 endpoint versus the newer apiv3 endpoint with different response structures. Rather than continuing down the API debugging path, a simpler approach would be to use the Wayback availability API to locate the most recent successful snapshot of the page and fetch that directly.I'll use the Wayback availability API to get an actual snapshot since the initial capture came back empty.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430953.416277
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-bd7a2c47fde1a4f6",
+    "call_id": "chatcmpl-tool-bd7a2c47fde1a4f6",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155/92894756\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_c59de90e308d4118b3d75476",
+    "call_id": "chatcmpl-tool-bd7a2c47fde1a4f6",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "429 Too Many Requests\nYou have sent too many requests in a given amount of time.\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_0c365145201a4db399e64a02",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "I got rate-limited by archive.org's availability API. Let me wait a bit and retry. Or maybe try fetching via another approach: the IUCN page embeds JSON-LD. Since fetch_url strips out scripts, I might not get anything useful. Options:\n\n1. Try fetching the iucnredlist.org page again \u2014 some pages render partially. In the earlier attempt, nothing came back besides the navigation.\n2. Try the wayback machine's CDX API to look for snapshots: http://web.archive.org/cdx/search/cdx?url=www.iucnredlist.org/species/22681155/92894756 \u2014 I tried this earlier with a wildcard but nothing was returned (might be rate limiting or empty).\n3. Wait for the rate limit and retry the availability API.\n\nLet me wait a few seconds and retry the availability API. Also try Bing cache and other mirrors. Actually, let me delegate: the tool environment supports delegating tasks to a sub-agent, but it probably won't be able to bypass the rendering limitation.\n\nLet me retry with delays. I could use timers to pace myself\u2026 actually simpler: just retry right now.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430971.389212,
+    "ended_at": 1791430981.0542405,
+    "duration": 9
+   },
+   {
+    "type": "message",
+    "id": "msg_f7f68b59806941f194b23496",
+    "status": "in_progress",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n\nArchive.org is rate-limiting me briefly; let me retry the snapshot lookup.\n\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-b498787025ce6513",
+    "call_id": "chatcmpl-tool-b498787025ce6513",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"http://archive.org/wayback/available?url=https://www.iucnredlist.org/species/22681155/92894756\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_9aa4a9ff737d4b51b9c2011c",
+    "call_id": "chatcmpl-tool-b498787025ce6513",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "429 Too Many Requests\nYou have sent too many requests in a given amount of time.\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_9139d33e01124d72b1673a17",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Still getting 429 errors. Either wait a bit and retry, or use a different approach. Try the CDX API via another host, or use a Wayback snapshot with a different prefix. Or try fetching http://web.archive.org/web/2025*/..., or just use a snapshot from a specific date. Alternatively, the IUCN site might expose JSON via the apiv3 endpoint with a correct path. Let me think about known IUCN API endpoints:\n\n- https://apiv3.iucnredlist.org/api/v3/species/detail?id=22681155\n- https://apiv3.iucnredlist.org/api/v3/taxon/id/22681155\n- v2 detail: https://apiv3.iucnredlist.org/api/v2/species/details?id=... (already got 404 earlier)\n- Also https://www.iucnredlist.org/redlist-search-api/getSpeciesInfoById/22681155 (old REST)\n- https://www.iucnredlist.org/api/v2/species/details?id=22681155\n\nLet me try several.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791430992.957163,
+    "ended_at": 1791431000.745273,
+    "duration": 7
+   },
+   {
+    "type": "message",
+    "id": "msg_716488e5627040dbafe5b951",
+    "status": "in_progress",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n\nStill throttled. Let me try IUCN's backend API endpoints directly for the record.\n\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-9c2246d531de1e01",
+    "call_id": "chatcmpl-tool-9c2246d531de1e01",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://apiv3.iucnredlist.org/api/v3/species/detail?id=22681155\"}",
+    "status": "completed"
+   },
+   {
+    "type": "message",
+    "id": "msg_9082e469cc5f420aaa2c3cd5",
+    "status": "in_progress",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-b533b205940345ae",
+    "call_id": "chatcmpl-tool-b533b205940345ae",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://apiv3.iucnredlist.org/api/v2/species/details?t=22681155\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_948f756d74654cd7a6765145",
+    "call_id": "chatcmpl-tool-9c2246d531de1e01",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_3acd53e2f7114c1cb59f0c3e",
+    "call_id": "chatcmpl-tool-b533b205940345ae",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_e02f615c0e584ed0b1314438",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "The API endpoint returns 404. The actual page might require authentication, or perhaps it's currently blocked. Should I wait a bit and then retry the Wayback Machine again? Or should I try fetching via another mirror, for example via Google Cache? That's probably impossible. Let me set a short timer... Actually, since there's no sleep tool, waiting isn't straightforward. I could try fetching http://archive.org/wayback/available again\u2014it got rate-limited. Alternative plan: delegate to a subagent? No, it'd just hit the same rate limit.\n\nLet me try the wayback CDX API for the specific URL:\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791431014.22616
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-8e9de36e8a9e2f91",
+    "call_id": "chatcmpl-tool-8e9de36e8a9e2f91",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"http://web.archive.org/cdx/search/cdx?url=iucnredlist.org/species/22681155/92894756&output=json&limit=-5\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_d8f88da0a1aa434face3d3ae",
+    "call_id": "chatcmpl-tool-8e9de36e8a9e2f91",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "[[\"urlkey\",\"timestamp\",\"original\",\"mimetype\",\"statuscode\",\"digest\",\"length\"],\n[\"org,iucnredlist)/species/22681155/92894756\",\"20250417174329\",\"https://www.iucnredlist.org/species/22681155/92894756\",\"text/html\",\"200\",\"C4M2YCQNL7XLFLIXLH35MHKYSJTN5RBX\",\"39104\"],\n[\"org,iucnredlist)/species/22681155/92894756\",\"20250429003114\",\"https://www.iucnredlist.org/species/22681155/92894756\",\"text/html\",\"200\",\"ZYY7BZDANGOFKTIHY4BU4327W7GAE45Z\",\"33762\"],\n[\"org,iucnredlist)/species/22681155/92894756\",\"20250803235701\",\"https://www.iucnredlist.org/species/22681155/92894756\",\"text/html\",\"200\",\"XUVKTMJNMPH3YQ6MXAZQI7WHUS4Y3KT2\",\"34144\"],\n[\"org,iucnredlist)/species/22681155/92894756\",\"20251017171841\",\"https://www.iucnredlist.org/species/22681155/92894756\",\"text/html\",\"200\",\"CC2HQ3ZHA5R7QADSC2NC65BO5IVKQT4K\",\"40067\"],\n[\"org,iucnredlist)/species/22681155/92894756\",\"20260101183051\",\"https://www.iucnredlist.org/species/22681155/92894756\",\"text/html\",\"200\",\"NLHF6UVOGZWEL7JNK3YVRDXHY6LT2VO7\",\"40366\"]]\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_fc1d0ef818804f88bad1f1fb",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "There is a January 1, 2026 snapshot. Fetching it.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791431076.7447016,
+    "ended_at": 1791431077.4638603,
+    "duration": 0
+   },
+   {
+    "type": "message",
+    "id": "msg_14b27062ff2c40d7a66344cf",
+    "status": "in_progress",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n\nThere is a Jan 1, 2026 snapshot of the assessment page. Fetching it now.\n\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-a1624782afcbb023",
+    "call_id": "chatcmpl-tool-a1624782afcbb023",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"http://web.archive.org/web/20260101183051/https://www.iucnredlist.org/species/22681155/92894756\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_07f9055d4bb34228a6fd4411",
+    "call_id": "chatcmpl-tool-a1624782afcbb023",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIUCN Red List of Threatened Species\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n2025-2\n\nLogin / Register\n\u2600\nWhat's New\nContact\nTerms of Use\n\n\nEnglish\nJapanese\nFrench\nSpanish\n\n\n\n\n\n\n\nThe IUCN Red List of Threatened Species\nSite navigation\n\n\n\nAdvanced\n\nAbout\nAssessment process\nResources & Publications\nSupport us\n\nMenu\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThe Red List Partnership\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nAbout\n\n\nSearching The IUCN Red List\n\n\nHow the Red List is Used\n\n\nIUCN\u2013Toyota Partnership\n\n\nRed List Committee\n\n\nThe IUCN Green Status of Species\n\n\nRegional Red List Assessments\n\n\nSponsors\n\n\nBarometer of Life \n\n\nCiting The IUCN Red List\n\n\nRed List Partnership\n\n\nFrequently Asked Questions\n\n\nBackground & History\n\n\n\n\nASSESSMENT PROCESS\n\n\nReasons for Changing Category\n\n\nMeasuring Recovery with the IUCN Green Status of Species\n\n\nRed List Index (RLI)\n\n\nRed List Authorities\n\n\nRaw Data to Red List\n\n\nAssessment Petitions\n\n\nIUCN Species Information Service (SIS) \n\n\nThe Species Threat Abatement and Restoration (STAR) Metric\n\n\nPlanned Red List Updates\n\n\nSupporting Information\n\n\nPre-publication\n\n\n\n\nRESOURCES AND PUBLICATIONS\n\n\nAmazing Species\n\n\nScientific Papers\n\n\nGuidelines & Brochures\n\n\nPhotos and videos\n\n\nBooks\n\n\nRelated publications\n\n\nTools\n\n\nRed List Training\n\n\nSummary Statistics\n\n\nSpatial Data & Mapping Resources\n\n\n\n\nSupport\n\n\n\nGive us feedback\n\n\n\nContact\n\n\nThank you for your support!\n\n\nDonate\n\n\nWhat's New\n\n\nDonate now\nFollow us\n\n\n\nFacebook\n\n\n\nX (Twitter)\n\n\n\n\n\n\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2025-2. <https://www.iucnredlist.org>\nISSN 2307-8235\n\n\nPrivacy and security\n\n\n\u00a9 International Union for Conservation of Nature and Natural Resources.\n\n\n\n\nThis website was made possible through generous support from: \n\n\nToyota Motor Corporation\n,\nSynchronicity Earth\n\n\n\n\n\n\n\nMy Account\nLog in\nYou must log in to access advanced IUCN Red List functionality. Please enter your e-mail address and password below.\n\nEmail address\n\n\n\nPassword\n\n\n\n\nRemember me\n\n\nLog in\n\nForgot your password?\nResend Confirmation Email\n\nor\n\n\n\n\nSign in with Facebook\n\nSign in with Google\n\n\n\nSign in with Twitter\n\nBy registering/signing up through either Facebook, Google or Twitter account, you are hereby acknowledging that you have read, and also accept the Privacy policy\n\n\nRegister for an account\nTo save searches and access a historical view of information you have downloaded you are required to register for an account.\n\nRegister now\n\n\n\n\n\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_a16d9c9fba2e448aaae0886c",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Since the snapshot contains pre-rendered HTML, we need to extract the meta tags (such as og:title, og:description) that hold the category. The extraction tool stripped out the meta tags. However, the Wayback Machine provides raw HTML. The fetch_url tool only extracts body text. Could we maybe try appending \"?format=text\"? No. Try the id_ suffix? Same thing.\n\nAlternative plan: use curl-like behavior\u2026 unavailable. Try the \"im_\" version of Wayback? That's for images. There's no endpoint that returns metadata.\n\nOptions: fetch a version of the archived page via Google Cache? Or, try to get the assessment JSON from apiv3 with correct parameters. The v3 API might use query parameters like ?ids=. Let's guess: apiv3.iucnredlist.org/api/v3/species/details?ids=22681155 \u2026 unknown. Actually, known public IUCN endpoints (historical ones):\n- https://apiv3.iucnredlist.org/api/v2/taxon/getProfile?ID=22681155\n- https://ws.iucnredlist.org/api/v1/species/22681155 (REST)\n\nLet's try the ws.iucnredlist.org endpoint. Also, try the apiv3 \"download\" endpoint:\n- https://apiv3.iucnredlist.org/api/v3/download/taxon/{id}? Hmm.\n\nKnown working ones (as of the 2020s): https://api.v2.iucnredlist.org/api/v1/species?token=... no token needed for basic ones? Historically, https://api.v2.iucnredlist.org/api/v1/species/22681155 returned JSON containing taxonName, category, etc. Let's give it a shot.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791431091.354136,
+    "ended_at": 1791431105.6715126,
+    "duration": 14
+   },
+   {
+    "type": "message",
+    "id": "msg_1405b768347344099dfc073d",
+    "status": "in_progress",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n\nThe snapshot exists but the content is behind JS rendering, so I'm trying the older REST endpoints that return JSON to access the raw data directly.\n\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-9b24c0bd162cc2be",
+    "call_id": "chatcmpl-tool-9b24c0bd162cc2be",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://api.v2.iucnredlist.org/api/v1/species/22681155\"}",
+    "status": "failed"
+   },
+   {
+    "type": "message",
+    "id": "msg_d3446612587c4ec5a1510a4f",
+    "status": "in_progress",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-bf0bf4f30877eb79",
+    "call_id": "chatcmpl-tool-bf0bf4f30877eb79",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://ws.iucnredlist.org/api/v1/species/22681155\"}",
+    "status": "failed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_36ba54483450461592dc399b",
+    "call_id": "chatcmpl-tool-9b24c0bd162cc2be",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "{\"error\": \"The URL you provided is invalid. Please double-check and try again.\"}"
+     }
+    ],
+    "status": "failed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_cf664ea7f34e49799468e26f",
+    "call_id": "chatcmpl-tool-bf0bf4f30877eb79",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "{\"error\": \"The URL you provided is invalid. Please double-check and try again.\"}"
+     }
+    ],
+    "status": "failed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_a41ab2e8de3c4c3b9498cd7b",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Let me try another approach to access the IUCN Red List API\u2014the standard REST endpoint is actually api.v2.iucnredlist.org/api/v1/species/{id}, and my first attempt seems to have received a URL sanitization response rather than a proper connection failure, suggesting something modified the request.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791431110.3787777
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-b70cb82827ff01cb",
+    "call_id": "chatcmpl-tool-b70cb82827ff01cb",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://apiv3.iucnredlist.org/api/v2/species/details?ids[]=22681155\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-a82ead5eefbd0a82",
+    "call_id": "chatcmpl-tool-a82ead5eefbd0a82",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://ws.iucnredlist.org/api/threatened/species/22681155\"}",
+    "status": "failed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_73311e72c41c4a1ebb56b30c",
+    "call_id": "chatcmpl-tool-b70cb82827ff01cb",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "\n\n404 \u2014 Not Found\n\n\n\n\n\n\n\n\n\n\n\nThe page you were looking for doesn\u2019t exist. You may have mistyped the address or the page may have moved. If you are the application owner check the logs for more information.\n\n\n\n\n\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_03b2d047f4d04da2aca836db",
+    "call_id": "chatcmpl-tool-a82ead5eefbd0a82",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "{\"error\": \"The URL you provided is invalid. Please double-check and try again.\"}"
+     }
+    ],
+    "status": "failed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_adefb6f75f4b4befa4b04b55",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Let me try fetching the archived page via the ID_ variant, or maybe grab the raw HTML. Actually, wait\u2014the archived page's content might actually be included in the initial HTML, and it's just that the extraction tool stripped out most of it. The CDX digest shows an HTML size of about 40KB, and this could be SSR content. But the extracted text is mostly boilerplate. Maybe the extraction is failing because the actual species data is loaded via JS.\n\nAlternative: Try the old IUCN REST API endpoint used by the current SPA: apiv3.iucnredlist.org/api/v3/species/detail?... gave a 404. Should I try something like https://apiv3.iucnredlist.org/api/v3/redlist/species/22681155? That's just guesswork, though.\n\nAnother approach: search for the DOI of the 2025-2 assessment on datazone.birdlife.org, or check the \"assessed in 20XX\" entry in the assessment history table. The IUCN Red List assessment for this species (BirdLife International) was last done in\u2026 historically, was the downy woodpecker's IUCN assessment \"10.1212\"? Hmm. Known fact: Dryobates pubescens was assessed as LC in 1988? No, actually\u2014I recall that for many species \"Not Listed,\" or an older assessment was carried over. For the downy woodpecker, BirdLife DataZone's factsheet lists an assessment year in the IUCN Red List assessment history. Since the data zone's page loads via JS, I couldn't get anything useful.\n\nWait\u2014maybe I can fetch the archived version of the BirdLife DataZone page where the static parts were rendered? DataZone is also a Vue app.\n\nBetter approach: try the raw Wayback HTML of the IUCN species page using the \"id_\" suffix (the raw, unmodified capture). The extractor might still strip scripts, but the body might contain data. The fact that the extraction failed suggests the content is client-side rendered.\n\nActually, hold on: the IUCN Red List website migrated to a React SPA around 2021, so captures don't include the body content. However, their v2 API served JSON to the frontend: https://apiv3.iucnredlist.org/api/v2/species/details?id=... returned 404\u2014probably wrong path.\n\nKnown API: https://apiv3.iucnredlist.org/api/v3/species/detail?id=22681155 also 404'd.\n\nShould I try https://apiv3.iucnredlist.org/api/v3/taxon/detail?id=22681155? Or search for IUCN API docs? That could take a while.\n\nAlternative solid route: use a third-party mirror that statically renders the iucnredlist assessment\u2014for example, the \"iucn\" dataset in GBIF, Xeno-canto, or Wikipedia citing \"2025-2 e.T22681155A...\"? According to Wikipedia, the reference is BirdLife 2025, version 2025-2? Wait, Wikipedia cites: BirdLife International (2025). \"Dryobates pubescens\". IUCN Red List of Threatened Species. 2025 e.T22681155A141048303. So the latest assessment is from 2025, assessed under IUCN Red List version 2025-2 (published late 2025). And Wikipedia displays the conservation status as \"Least Concern (IUCN 3.1).\"\n\nBut the user asked me to confirm from the official iucnredlist.org evaluation page and report exactly what that page says. What I have on hand: confirmed the canonical URL is https://www.iucnredlist.org/species/22681155/92894756 (it appears as the top hit for \"Downy Woodpecker\" on iucnredlist.org, and the Wayback snapshots show HTTP 200 for this URL). The current live page (JS SPA) won't render for the fetcher.\n\nLet me try another angle: maybe the page's metadata/title inside the captured HTML contains the species name. Even if the fetch tool strips it. Try the \"im_/web/20260101183051\" raw variant? im_ returns the raw bytes. It'd still be the same HTML with embedded JSON, but maybe the extractor picks up script JSON? Unlikely\u2014it extracts readable text, so embedded JSON gets skipped.\n\nTry r.jina.ai? An external proxy, but probably unavailable.\n\nAnother idea: Bing cache or DuckDuckGo snippets might contain the category text from the iucnredlist.org page. DDG lite didn't give a snippet. Try searching for \"22681155/92894756\"\u2014snippets might mention the category. Also, try the Google Scholar style: fetch https://search.marginalia? Overkill.\n\nOr, the species page's Open Graph meta tags (og:title, og:description)\u2014do they include the species name and \"Threatened Species: [category]\"? Historically, the IUCN Red List species pages had meta descriptions like \"The IUCN Red List of Threatened Species - [Name] ([Status]).\" The extraction tool ignores meta tags.\n\nHmm, how about fetching the archived page through another reader, for example https://r.jina.ai/http://web.archive.org/...? Let me quickly try r.jina.ai against the live URL. If blocked, give up.\n\nAlso, I could try the IUCN API that powers the new SPA. Guessing the frontend network: https://apiv3.iucnredlist.org/api/v3/species/22681155 \u2026 I've already tried several. Let me search the web for \"apiv3.iucnredlist.org api v3 species detail.\"\n\nActually\u2014another thought: IUCN's \"download red list data\" and the \"Red List\" mobile API: https://apiv3.iucnredlist.org/api/v2/species/{id}? Let me try some variations: /api/v2/species/22681155/details, /api/v2/redlist/species/22681155, /api/v3/species/22681155/detail.\n\nAnd the old classic one: https://www.iucnredlist.org/downloads/... no, that's not right.\n\nFirst, let me quickly try r.jina.ai against the live URL and the archive URL.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791431138.3452659,
+    "ended_at": 1791431189.122496,
+    "duration": 50
+   },
+   {
+    "type": "message",
+    "id": "msg_40a3ab2fa9c84a2eb0f04d11",
+    "status": "in_progress",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n\nI'm exploring alternative approaches since the page uses JavaScript rendering, trying a text-extraction proxy and checking for cached copies or API variants.\n\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-9b4768d405d4beeb",
+    "call_id": "chatcmpl-tool-9b4768d405d4beeb",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://r.jina.ai/https://www.iucnredlist.org/species/22681155/92894756\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_98ad383b8167405b8a45c678",
+    "call_id": "chatcmpl-tool-9b4768d405d4beeb",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "Title: The IUCN Red List of Threatened Species\n\nURL Source: https://www.iucnredlist.org/species/22681155/92894756\n\nMarkdown Content:\n[![Image 1: feedback](https://nrl.iucnredlist.org/assets/feedback-ff9e97bc39b9ea47cb552b887161aa72e3d59ab786f680255603c4c53b54d698.png)](https://www.iucnredlist.org/cdn-cgi/l/email-protection#d5a7b0b1b9bca6a195bca0b6bbfbbaa7b2eaa6a0b7bfb0b6a1e893b0b0b1b7b4b6bef0e7e5babbf0e7e5bbb0a2f0e7e587b0b1f0e7e599bca6a1f0e7e5a2b0b7a6bca1b0)\n\n**2026-1**[Login / Register](https://www.iucnredlist.org/species/22681155/92894756#link)[\u2600 What's New](https://www.iucnredlist.org/support/whatsnew)[Contact](https://www.iucnredlist.org/contact/contact-page)[Terms of Use](https://www.iucnredlist.org/terms/terms-of-use)\n\n[The IUCN Red List of Threatened Species](https://www.iucnredlist.org/)\n## Site navigation\n\n*    [Advanced](https://www.iucnredlist.org/search)\n*   [About](https://www.iucnredlist.org/about)\n*   [Assessment process](https://www.iucnredlist.org/assessment)\n*   [Resources & Publications](https://www.iucnredlist.org/resources/grid)\n*   [Support us](https://www.iucnredlist.org/support/donate)\n\nMenu\n\n# The Red List Partnership\n\n*   [![Image 2: IUCN](https://nc.iucnredlist.org/redlist/partners/images/1521112071-iucn.png)](https://www.iucn.org/)\n*   [![Image 3: SSC](https://nc.iucnredlist.org/redlist/partners/images/1521112055-ssc.png)](https://www.iucn.org/commissions/species-survival-commission)\n*   [![Image 4](https://nc.iucnredlist.org/redlist/partners/images/1607600142-2_biopark_logo_4c_square.png)](https://www.cabq.gov/culturalservices/biopark)\n*   [![Image 5: ASU](https://nc.iucnredlist.org/redlist/partners/images/1521112040-asu.png)](http://www.asu.edu/)\n*   [![Image 6: BirdLife International](https://nc.iucnredlist.org/redlist/partners/images/1521111966-bird.png)](https://www.birdlife.org/)\n*   [![Image 7](https://nc.iucnredlist.org/redlist/partners/images/1729099754-BGCI_Logo_2_sm.png)](https://www.bgci.org/)\n*   [![Image 8: Conservation International](https://nc.iucnredlist.org/redlist/partners/images/1521111931-CI.png)](https://www.conservation.org/)\n*   [![Image 9](https://nc.iucnredlist.org/redlist/partners/images/1587554421-Missouri_Botanical_Garden_Square_Green_transparent.png)](https://www.missouribotanicalgarden.org/)\n*   [![Image 10: NatureServe](https://nc.iucnredlist.org/redlist/partners/images/1620305979-NatureServe_new_logo_H_color.png)](http://www.natureserve.org/)\n*   [![Image 11](https://nc.iucnredlist.org/redlist/partners/images/1629290618-Rewild_Logo_Primary_small.png)](https://www.rewild.org/)\n*   [![Image 12: Royal Botanic Gardens Kew](https://nc.iucnredlist.org/redlist/partners/images/1521111861-kew.png)](https://www.kew.org/)\n*   [![Image 13](https://nc.iucnredlist.org/redlist/partners/images/1759307948-Senckenberg-Logo_EN_Black.png)](https://www.senckenberg.de/en/)\n*   [![Image 14: Sapienza - Universit\u00e0 di Roma](https://nc.iucnredlist.org/redlist/partners/images/1521111901-sapienza.png)](https://www.uniroma1.it/)\n*   [![Image 15: Texas A & M University](https://nc.iucnredlist.org/redlist/partners/images/1521111824-tamu.png)](https://www.tamu.edu/)\n*   [![Image 16: ZSL](https://nc.iucnredlist.org/redlist/partners/images/1676021330-ZSL_Stacked_RGB_trans.png)](https://www.zsl.org/)\n\nAbout\n\n*   [Searching The IUCN Red List](https://www.iucnredlist.org/about/searching)\n*   [How the Red List is Used](https://www.iucnredlist.org/about/uses)\n*   [IUCN\u2013Toyota Partnership](https://www.iucnredlist.org/about/iucn-toyota)\n*   [Red List Committee](https://www.iucnredlist.org/about/rlc)\n*   [The IUCN Green Status of Species](https://www.iucnredlist.org/about/green-status-species)\n*   [Regional Red List Assessments](https://www.iucnredlist.org/about/regional)\n*   [Sponsors](https://www.iucnredlist.org/about/sponsors)\n*   [Red List Partnership](https://www.iucnredlist.org/about/partners)\n*   [Barometer of Life](https://www.iucnredlist.org/about/barometer-of-life)\n*   [Frequently Asked Questions](https://www.iucnredlist.org/about/faqs)\n*   [Citing The IUCN Red List](https://www.iucnredlist.org/about/citationinfo)\n*   [Background & History](https://www.iucnredlist.org/about/background-history)\n\nASSESSMENT PROCESS\n\n*   [Reasons for Changing Category](https://www.iucnredlist.org/assessment/reasons-changing-category)\n*   [Measuring Recovery with the IUCN Green Status of Species](https://www.iucnredlist.org/assessment/measuring-recovery-green-status-species)\n*   [Red List Index (RLI)](https://www.iucnredlist.org/assessment/red-list-index)\n*   [Red List Authorities](https://www.iucnredlist.org/assessment/authorities)\n*   [Raw Data to Red List](https://www.iucnredlist.org/assessment/process)\n*   [Assessment Petitions](https://www.iucnredlist.org/assessment/petitions)\n*   [IUCN Species Information Service (SIS)](https://www.iucnredlist.org/assessment/sis)\n*   [The Species Threat Abatement and Restoration (STAR) Metric](https://www.iucnredlist.org/assessment/star)\n*   [Planned Red List Updates](https://www.iucnredlist.org/assessment/updates)\n*   [Supporting Information](https://www.iucnredlist.org/assessment/supporting-information)\n*   [Pre-publication](https://www.iucnredlist.org/assessment/pre-publication)\n\nRESOURCES AND PUBLICATIONS\n\n*   [Amazing Species](https://www.iucnredlist.org/resources/grid/amazing-species)\n*   [Scientific Papers](https://www.iucnredlist.org/resources/grid/scientific-papers)\n*   [Guidelines & Brochures](https://www.iucnredlist.org/resources/grid/guidelines)\n*   [Books](https://www.iucnredlist.org/resources/grid/books)\n*   [Related publications](https://www.iucnredlist.org/resources/grid/related_publications)\n*   [Tools](https://www.iucnredlist.org/resources/grid/tools)\n*   [Red List Training](https://www.iucnredlist.org/resources/grid/training)\n*   [Summary Statistics](https://www.iucnredlist.org/resources/grid/summary-statistics)\n*   [Spatial Data & Mapping Resources](https://www.iucnredlist.org/resources/grid/spatial-data)\n\nSupport\n\n*   [Give us feedback](https://www.iucnredlist.org/cdn-cgi/l/email-protection#bac8dfded6d3c9cefad3cfd9d494d5c8dd85c9cfd8d0dfd9ce87fcdfdfded8dbd9d19f888ad5d49f888ad4dfcd9f888ae8dfde9f888af6d3c9ce9f888acddfd8c9d3cedf) \n*   [Contact](https://www.iucnredlist.org/support/contact)\n*   [Thank you for your support!](https://www.iucnredlist.org/support/thank-you)\n*   [What's New](https://www.iucnredlist.org/support/whatsnew)\n*   [Donate](https://www.iucnredlist.org/support/donate)\n\n[Donate now](https://www.iucnredlist.org/support/donate)\nFollow us\n\n*   [Facebook](https://www.facebook.com/iucn.red.list/)\n*   [X (Twitter)](https://twitter.com/iucnredlist)\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. \n\nISSN 2307-8235\n\n*   [Privacy and security](https://www.iucnredlist.org/policy/privacy-policy)\n*   \u00a9 International Union for Conservation of Nature and Natural Resources.\n\n*   This website was made possible through generous support from:\n\n*   [Toyota Motor Corporation](https://www.iucnredlist.org/about/iucn-toyota) , [Synchronicity Earth](https://www.iucnredlist.org/about/sponsors)\n\nMy Account\n# Log in\n\nYou must log in to access advanced IUCN Red List functionality. Please enter your e-mail address and password below.\n\nEmail address \n\nPassword \n\n- [x] Remember me \n\nLog in\n\n[Forgot your password?](https://www.iucnredlist.org/users/password/new)\n\n[Resend Confirmation Email](https://www.iucnredlist.org/users/confirmation/new)\n\nor\n\n[Sign in with Facebook](https://www.iucnredlist.org/users/auth/facebook)[Sign in with Google](https://www.iucnredlist.org/users/auth/google)[Sign in with Twitter](https://www.iucnredlist.org/users/auth/twitter)\n\n_By registering/signing up through either Facebook, Google or Twitter account, you are hereby acknowledging that you have read, and also accept the Privacy policy_\n\nRegister for an account\nTo save searches and access a historical view of information you have downloaded you are required to register for an account.\n\n[Register now](https://www.iucnredlist.org/users/sign_up)\n"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_ed76c0ec258c4718802b7cdc",
+    "status": "in_progress",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "The jina reader also just returns the SPA shell. The actual content gets loaded via client-side JavaScript. I need another route to get the data rendered by JS. Options:\n1. Try a Wayback Machine \"id_\" raw capture \u2014 probably won't solve the JS issue, though.\n2. Look for the XHR endpoint that the app calls. The new Red List frontend (Rails + React?) loads from something like `https://apiv3.iucnredlist.org/api/v3/species/details?...`. But I got a 404. The v3 API might require a different host: is `apiv3.iucnredlist.org` correct? The 404 came from that host (it resolved but returned 404 NotFound HTML). Maybe the path is `/api/v3/species/detail?id=`\u2026 I tried that too. Hmm.\n\nActually wait \u2014 maybe the v3 API exists but is under a different path: `https://apiv3.iucnredlist.org/api/v3/...`. Got 404. Let me think about how the new site fetches data. The new IUCN Red List site launched around 2024. It uses `https://www.iucnredlist.org/api/...`? Not sure.\n\nAlternative approach: delegate to a subagent that can do more fetching attempts? Subagents have the same tools.\n\nBetter idea: search engine cache. For instance, does Bing cache include snippets? Or use the \"IUCN Red List\" export via BirdLife DataZone which mirrors IUCN data (the factsheet has an \"IUCN Red List assessment\" section \u2014 the dynamic loading failed here too because of JS).\n\nAnother approach: the IUCN Red List provides downloadable Excel \"species accounts\" or bulk downloads, and species pages can be exported via \"https://www.iucnredlist.org/ftp\"? Also, there's a known public API: `https://api.v2.iucnredlist.org/api/v1/threatened/species?taxon=PICOIDES_PUBESCENS&format=json` \u2014 I remember the old API being api.v2.iucnredlist.org. I tried `api.v2.iucnredlist.org/api/v1/species/22681155` \u2192 got \"invalid URL\" error, meaning the domain responded. So the old API is alive. Known legacy endpoints: `https://api.v2.iucnredlist.org/api/v1/threatened/species?taxon=dryobates_pubescens&format=json`? The"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791431207.9670408
+   }
+  ]
+ }
+}

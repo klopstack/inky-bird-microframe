@@ -1,0 +1,27 @@
+
+
+That URL was a guess and doesn't resolve. Let me locate the actual species page.
+
+
+
+
+The IUCN site itself is blocking direct discovery so far. Let me try to find the actual species page URL on iucnredlist.org via another search engine.
+
+
+
+
+Let me check Wikipedia's reference, which typically links directly to the IUCN species page.
+
+
+
+
+Wikipedia cites the assessment ID (T22681155/A141048303). Let me open the official IUCN page directly.
+
+
+Verified directly on the official IUCN Red List page:
+
+1. **Category:** Least Concern (LC) — evaluated under IUCN Red List criteria ver 3.1
+2. **URL:** https://www.iucnredlist.org/species/22681155/141048303
+3. **Assessment year:** 2025 (page states it was last assessed 12 June 2025 and published in 2025)
+
+The page abstract reads: "Dryobates pubescens has most recently been assessed for The IUCN Red List of Threatened Species in 2025. Dryobates pubescens is listed as Least Concern." The assessor of record is BirdLife International (IUCN SSC Bird Red List Authority).

@@ -1,0 +1,21 @@
+{
+ "chat_id": "c3078bca-6dd2-4389-b8fb-3f94479b2371",
+ "final_keys": [
+  "childrenIds",
+  "content",
+  "done",
+  "id",
+  "model",
+  "parentId",
+  "role",
+  "timestamp"
+ ],
+ "done": false,
+ "content": "",
+ "tool_calls": null,
+ "metadata": {},
+ "all_message_ids": [
+  "0cff6dc8-bac5-46a0-9e37-68dbfebc0bce",
+  "584bb385-6fc9-4783-afee-522ce44a099b"
+ ]
+}

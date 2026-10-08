@@ -1,0 +1,47 @@
+[
+ {
+  "id": "wiki-upperwing-spotting",
+  "run_tag": "wing-claims-1",
+  "quote": "The downy woodpecker is mainly black on the upperparts and wings, with a white back, throat and belly and white spotting on the wings.",
+  "provenance_class": "SOURCE",
+  "note": "sole dorsal-wing sentence in the wiki article"
+ },
+ {
+  "id": "aab-photocaption",
+  "run_tag": "wing-claims-1",
+  "quote": "Small with a short bill. White below, upperparts mostly black with a white back and bold white spots in the wings.",
+  "provenance_class": "SOURCE"
+ },
+ {
+  "id": "aab-colorpattern-1",
+  "run_tag": "wing-claims-1",
+  "quote": "Downy Woodpeckers give a checkered black-and-white impression.",
+  "provenance_class": "SOURCE"
+ },
+ {
+  "id": "aab-colorpattern-2",
+  "run_tag": "wing-claims-1",
+  "quote": "The black upperparts are checked with white on the wings, the head is boldly striped, and the back has a broad white stripe down the center.",
+  "provenance_class": "SOURCE"
+ },
+ {
+  "id": "aab-western-dark",
+  "run_tag": "wing-claims-1",
+  "quote": "Downy Woodpeckers in the West are darker overall, and they tend to have less white in the wings than birds from eastern North America.",
+  "provenance_class": "SOURCE",
+  "note": "regional variation — palette input for plates"
+ },
+ {
+  "id": "aud-description",
+  "run_tag": "wing-claims-1",
+  "quote": "The Downy Woodpecker has a white back, striped face, and very short, stubby bill. Note the black bars on white outer tail feathers. Male has red nape spot. In Rockies, less white spotting on wings.",
+  "provenance_class": "SOURCE",
+  "note": "Kaufman text via Audubon field guide"
+ },
+ {
+  "id": "iucn-category",
+  "run_tag": "iucn-ab",
+  "quote": "Dryobates pubescens has most recently been assessed for The IUCN Red List of Threatened Species in 2025. Dryobates pubescens is listed as Least Concern.",
+  "provenance_class": "SOURCE"
+ }
+]

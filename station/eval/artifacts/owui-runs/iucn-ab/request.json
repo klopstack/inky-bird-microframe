@@ -1,0 +1,11 @@
+{
+ "tag": "iucn-ab",
+ "model": "Qwen3.8",
+ "prompt": "Research task (use web search, then open the page you find):\nFind the current IUCN Red List category for the Downy Woodpecker (Dryobates pubescens) on the official iucnredlist.org assessment page. Report concisely:\n1. the exact IUCN category,\n2. the URL of the page you read it from,\n3. the assessment year.\nOnly report what the page states.",
+ "features": {
+  "web_search": true,
+  "code_interpreter": false
+ },
+ "chat_id": "87bd6566-dd10-474e-af3d-87e1aa37722b",
+ "elapsed_s": 202.8
+}
