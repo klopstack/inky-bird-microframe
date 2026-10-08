@@ -655,6 +655,11 @@ def main() -> None:
         # footprints (same placement as the paste, feather + dilate
         # guard) + the title band - not the bounding boxes: strictly
         # less imposed on the hero's allowed space.
+        # wave-6.4 ARMS HERE (blocked on bridge change (b)): pass
+        # size="1504x2048" (Qwen's round-down of the 1760x2368 plate ask)
+        # ALONGSIDE the mask. Today's contract forces size omission on
+        # the mask path, which leaves the hero at the 896x1184 default
+        # bucket - the root of the owner's 100%-zoom "hash" report.
         mk = study_keepout_mask(
             (W, H), 1.0,
             [(WING_BOX, ART / "pilot-wing.png"),
