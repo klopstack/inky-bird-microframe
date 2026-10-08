@@ -869,3 +869,10 @@ Wing roll ledger (qwen-image, 1200x900 on the S crop):
 
 Owed: owner picks the plate wing (ref-cond roll-4, active, vs
 gen-only pilot-wing-noref.png), then the text stage.
+Boarding decision (2026-10-07): the owner BOARDS THE GEN-ONLY wing
+(architecture point: the specimen that proves the corrected grammar
+carries the pattern unassisted). Ref-cond roll-4 banked as
+pilot-wing-roll4-refcond-qwen.png; active asset =
+pilot-wing-noref.png content at pilot-wing.png. Re-assembly local,
+all gates green (wing ground/border pass, probe clean, band residue
+excl. hero = 0). PLATE ART COMPLETE pending the text stage.
