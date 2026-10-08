@@ -1,0 +1,11 @@
+{
+ "tag": "wing-claims-1",
+ "model": "Qwen3.8",
+ "prompt": "Research task (use web search, open each source page, quote verbatim):\nStudy the UPperside (dorsal) wing pattern of the Downy Woodpecker (Dryobates pubescens) from at least two of these sources: the Wikipedia article \"Downy woodpecker\", the All About Birds Downy Woodpecker guide page, or the Audubon Downy Woodpecker species account.\n\nFor EACH source you use, provide:\n1. the URL you actually opened, and\n2. VERBATIM quote(s) of every sentence that describes: (a) the white marks on the black upperwing (spots, bars, their size/roundness, where they sit), (b) the outer primaries and their tips, (c) any plain or unmarked area on the wing.\n\nFinally, in one labeled sentence answer: does any source describe a solid white or pale-grey PANEL or PATCH (a continuous area, not individual marks) anywhere on the upperside of the wing? Answer SUPPORTED / CONTRADICTED / NOT ADDRESSED per source, then overall.\n\nQuote exactly; do not paraphrase the quotations. If a page cannot be loaded, say so explicitly and move to another source.",
+ "features": {
+  "web_search": true,
+  "code_interpreter": false
+ },
+ "chat_id": "0ea059fc-87f8-4adb-b3cc-7b8017149c9b",
+ "elapsed_s": 196.8
+}

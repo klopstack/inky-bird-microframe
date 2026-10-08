@@ -1,0 +1,794 @@
+{
+ "ffc58514-6ea4-4cb8-a733-28a45e53cc31": {
+  "id": "ffc58514-6ea4-4cb8-a733-28a45e53cc31",
+  "role": "user",
+  "content": "Research task (use web search, then open the page you find):\nFind the current IUCN Red List category for the Downy Woodpecker (Dryobates pubescens) on the official iucnredlist.org assessment page. Report concisely:\n1. the exact IUCN category,\n2. the URL of the page you read it from,\n3. the assessment year.\nOnly report what the page states.",
+  "timestamp": 1791475538,
+  "models": [
+   "Qwen3.8"
+  ],
+  "childrenIds": [
+   "6d79d825-e4a9-4e9f-903a-d1b75dd42a44"
+  ]
+ },
+ "6d79d825-e4a9-4e9f-903a-d1b75dd42a44": {
+  "id": "6d79d825-e4a9-4e9f-903a-d1b75dd42a44",
+  "role": "assistant",
+  "content": "\n\nThat URL was a guess and doesn't resolve. Let me locate the actual species page.\n\n\n\n\nThe IUCN site itself is blocking direct discovery so far. Let me try to find the actual species page URL on iucnredlist.org via another search engine.\n\n\n\n\nLet me check Wikipedia's reference, which typically links directly to the IUCN species page.\n\n\n\n\nWikipedia cites the assessment ID (T22681155/A141048303). Let me open the official IUCN page directly.\n\n\nVerified directly on the official IUCN Red List page:\n\n1. **Category:** Least Concern (LC) \u2014 evaluated under IUCN Red List criteria ver 3.1\n2. **URL:** https://www.iucnredlist.org/species/22681155/141048303\n3. **Assessment year:** 2025 (page states it was last assessed 12 June 2025 and published in 2025)\n\nThe page abstract reads: \"Dryobates pubescens has most recently been assessed for The IUCN Red List of Threatened Species in 2025. Dryobates pubescens is listed as Least Concern.\" The assessor of record is BirdLife International (IUCN SSC Bird Red List Authority).",
+  "parentId": null,
+  "childrenIds": [],
+  "model": "Qwen3.8",
+  "done": true,
+  "timestamp": 1791475538,
+  "sources": [
+   {
+    "source": {
+     "name": "https://www.iucnredlist.org/species/35471738/87294498",
+     "id": "https://www.iucnredlist.org/species/35471738/87294498"
+    },
+    "document": [
+     "2026-1 Login / Register \u2600 What's NewContact Terms of Use \n2026-1 Contact Terms of use\nThe IUCN Red List of Threatened Species\nSite navigation\nPage cannot be found\n\nPlease check our home page to see if you can find what you are looking for there.\n\nDonate now\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\n\n \n\nISSN 2307-8235\n\nPrivacy and security \n\n\u00a9 International Union for Conservation of Nature and Natural Resources.\n\nTHE RED LIST PARTNERSHIP\n\nA..."
+    ],
+    "metadata": [
+     {
+      "source": "https://www.iucnredlist.org/species/35471738/87294498",
+      "name": "https://www.iucnredlist.org/species/35471738/87294498",
+      "url": "https://www.iucnredlist.org/species/35471738/87294498"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://duckduckgo.com/html/?q=iucnredlist.org+%22Dryobates+pubescens%22",
+     "id": "https://duckduckgo.com/html/?q=iucnredlist.org+%22Dryobates+pubescens%22"
+    },
+    "document": [
+     "All Regions\nArgentina\nAustralia\nAustria\nBelgium (fr)\nBelgium (nl)\nBrazil\nBulgaria\nCanada (en)\nCanada (fr)\nCatalonia\nChile\nChina\nColombia\nCroatia\nCzech Republic\nDenmark\nEstonia\nFinland\nFrance\nGermany\nGreece\nHong Kong\nHungary\nIceland\nIndia (en)\nIndonesia (en)\nIreland\nIsrael (en)\nItaly\nJapan\nKorea\nLatvia\nLithuania\nMalaysia (en)\nMexico\nNetherlands\nNew Zealand\nNorway\nPakistan (en)\nPeru\nPhilippines (en)\nPoland\nPortugal\nRomania\nRussia\nSaudi Arabia\nSingapore\nSlovakia\nSlovenia\nSouth Africa\nSpain (ca)\nSpa..."
+    ],
+    "metadata": [
+     {
+      "source": "https://duckduckgo.com/html/?q=iucnredlist.org+%22Dryobates+pubescens%22",
+      "name": "https://duckduckgo.com/html/?q=iucnredlist.org+%22Dryobates+pubescens%22",
+      "url": "https://duckduckgo.com/html/?q=iucnredlist.org+%22Dryobates+pubescens%22"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://duckduckgo.com/html/?q=%22iucnredlist.org%2Fspecies%22+%22Dryobates+pubescens%22",
+     "id": "https://duckduckgo.com/html/?q=%22iucnredlist.org%2Fspecies%22+%22Dryobates+pubescens%22"
+    },
+    "document": [
+     "All Regions\nArgentina\nAustralia\nAustria\nBelgium (fr)\nBelgium (nl)\nBrazil\nBulgaria\nCanada (en)\nCanada (fr)\nCatalonia\nChile\nChina\nColombia\nCroatia\nCzech Republic\nDenmark\nEstonia\nFinland\nFrance\nGermany\nGreece\nHong Kong\nHungary\nIceland\nIndia (en)\nIndonesia (en)\nIreland\nIsrael (en)\nItaly\nJapan\nKorea\nLatvia\nLithuania\nMalaysia (en)\nMexico\nNetherlands\nNew Zealand\nNorway\nPakistan (en)\nPeru\nPhilippines (en)\nPoland\nPortugal\nRomania\nRussia\nSaudi Arabia\nSingapore\nSlovakia\nSlovenia\nSouth Africa\nSpain (ca)\nSpa..."
+    ],
+    "metadata": [
+     {
+      "source": "https://duckduckgo.com/html/?q=%22iucnredlist.org%2Fspecies%22+%22Dryobates+pubescens%22",
+      "name": "https://duckduckgo.com/html/?q=%22iucnredlist.org%2Fspecies%22+%22Dryobates+pubescens%22",
+      "url": "https://duckduckgo.com/html/?q=%22iucnredlist.org%2Fspecies%22+%22Dryobates+pubescens%22"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens",
+     "id": "https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens"
+    },
+    "document": [
+     "This website uses cookies\nWe use cookies to offer you a better experience and analyse site traffic. By clicking the 'Ok, I consent' button, you understand and consent to the use of cookies in accordance with our Privacy Policy.\nThe GPC signal is honored\nShow details\nAllow all cookies\nCustomize\nUse necessary cookies only\nInsights\nResources\nAbout our science\nVISIT BIRDLIFE.ORG\nDATA EXPLORER\nDowny Woodpecker\nDryobates pubescens\nPicidae (Woodpeckers)\nNumber of mature individuals\n13,000,000\nPopulatio..."
+    ],
+    "metadata": [
+     {
+      "source": "https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens",
+      "name": "https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens",
+      "url": "https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://www.bing.com/search?q=iucnredlist.org+species+%22Dryobates+pubescens%22",
+     "id": "https://www.bing.com/search?q=iucnredlist.org+species+%22Dryobates+pubescens%22"
+    },
+    "document": [
+     "Skip to content\nAccessibility Feedback\nRewards\nALLWEBSEARCHSHOPPINGIMAGESVIDEOSMAPS\nMORE\nAbout 23,700 results\nIUCN Red List of Threatened Species\nhttps://www.iucnredlist.org \u203a en\nIUCN Red List of Threatened Species\n\nJul 9, 2026\u00a0\u00b7 The IUCN Red List is a critical indicator of the health of the world\u2019s biodiversity. Far more than a list of species and their \u2026\n\nof Threatened Species\n\nWe would like to show you a description here but the site won\u2019t allow us.\n\nSearching The Iucn Red List\n\nSearching The..."
+    ],
+    "metadata": [
+     {
+      "source": "https://www.bing.com/search?q=iucnredlist.org+species+%22Dryobates+pubescens%22",
+      "name": "https://www.bing.com/search?q=iucnredlist.org+species+%22Dryobates+pubescens%22",
+      "url": "https://www.bing.com/search?q=iucnredlist.org+species+%22Dryobates+pubescens%22"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://en.wikipedia.org/wiki/Downy_woodpecker",
+     "id": "https://en.wikipedia.org/wiki/Downy_woodpecker"
+    },
+    "document": [
+     "Downy woodpecker\n| Downy woodpecker | |\n|---|---|\n| Male | |\n| Female | |\n| Scientific classification | |\n| Kingdom: | Animalia |\n| Phylum: | Chordata |\n| Class: | Aves |\n| Order: | Piciformes |\n| Family: | Picidae |\n| Genus: | Dryobates |\n| Species: | D. pubescens |\n| Binomial name | |\n| Dryobates pubescens (Linnaeus, 1766) | |\n| Approximate distribution map\nYear-round | |\n| Synonyms | |\n- Picus pubescens Linnaeus, 1766\n- Picoides pubescens (Linnaeus, 1766)\n|\nThe downy woodpecker (Dryobates pub..."
+    ],
+    "metadata": [
+     {
+      "source": "https://en.wikipedia.org/wiki/Downy_woodpecker",
+      "name": "https://en.wikipedia.org/wiki/Downy_woodpecker",
+      "url": "https://en.wikipedia.org/wiki/Downy_woodpecker"
+     }
+    ]
+   },
+   {
+    "source": {
+     "name": "https://www.iucnredlist.org/species/22681155/141048303",
+     "id": "https://www.iucnredlist.org/species/22681155/141048303"
+    },
+    "document": [
+     "2026-1 Login / Register \u2600 What's NewContact Terms of Use \nThe IUCN Red List of Threatened Species\nSite navigation\nSearch:\nSearch\nAdvanced\nAbout\nAssessment process\nResources & Publications\nMore\nJump to Downy Woodpecker: In detail\niTranslate page\nPowered by Translate\nDowny Woodpecker\n\nDryobates pubescens\n\nABSTRACT\n\nDowny Woodpecker Dryobates pubescens has most recently been assessed for The IUCN Red List of Threatened Species in 2025. Dryobates pubescens is listed as Least Concern.\n\nDownload\nText ..."
+    ],
+    "metadata": [
+     {
+      "source": "https://www.iucnredlist.org/species/22681155/141048303",
+      "name": "https://www.iucnredlist.org/species/22681155/141048303",
+      "url": "https://www.iucnredlist.org/species/22681155/141048303"
+     }
+    ]
+   }
+  ],
+  "output": [
+   {
+    "type": "reasoning",
+    "id": "r_bb9f400c7f4743e88f709deb",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "The user is asking to research the IUCN Red List category of the Downy Woodpecker (Dryobates pubescens) on iucnredlist.org. Let me try searching the web for this.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791475541.5840783
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-a07a579aec199481",
+    "call_id": "chatcmpl-tool-a07a579aec199481",
+    "name": "search_web",
+    "arguments": "{\"query\": \"Downy Woodpecker Dryobates pubescens iucnredlist.org IUCN Red List assessment\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_baba6b4ec96b42178b41ef6a",
+    "call_id": "chatcmpl-tool-a07a579aec199481",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "[{\"title\": \"Downy Woodpecker (Dryobates pubescens) - Featherbase\", \"link\": \"https://www.featherbase.info/en_us/species/dryobates/pubescens\", \"snippet\": \"Downy Woodpecker. Dryobates pubescens. species of Picidae ... IUCN Red List of Threatened Species. Version 2025-1 <www.iucnredlist.org> assessment data: |\u00a0...\"}, {\"title\": \"Downy Woodpecker (Dryobates pubescens) - Featherbase\", \"link\": \"https://www.featherbase.info/ru/species/dryobates/pubescens\", \"snippet\": \"IUCN Red List of Threatened Species. Version 2025-1 <www.iucnredlist.org> assessment data: |. Piciformes. Woodpeckers. conservation status. CITES not listed\u00a0...\"}, {\"title\": \"Annotated Checklist of the Avian Species Observed at the Gordon ...\", \"link\": \"https://digitalcommons.wcupa.edu/cgi/viewcontent.cgi?article=1015&context=gna_bds_series\", \"snippet\": \"Feb 6, 2026 ... IUCN Status: Data are from the The IUCN Red List of Threatened Species (IUCN 2020). ... Downy Woodpecker (Dryobates pubescens). Most Recently\u00a0...\"}, {\"title\": \"SNAPSHOT USA 2024: Year 6 of the Coordinated National Camera ...\", \"link\": \"https://onlinelibrary.wiley.com/doi/10.1111/geb.70229\", \"snippet\": \"Apr 26, 2026 ... Red-bellied woodpecker, Melanerpes carolinus, 49, 31, 19. Bird, Grey ... Downy woodpecker, Dryobates pubescens, 16, 13, 11. Bird, Loggerhead\u00a0...\"}, {\"title\": \"A Biodiversity Survey of the New Hope Creek Floodplain and Hollow ...\", \"link\": \"https://dconc.gov/Engineering-and-Environmental1/Open-Space-Program/2023-NCBP-Biological-Inventory-DCo.pdf\", \"snippet\": \"Dec 31, 2022 ... Downy Woodpecker (Dryobates pubescens). P. +. +. WSB/WSBF. Great ... referencing species found in NEHO against assessment lists of IUCN Red List.\"}]"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_57bf5ee459724bbfbc38118b",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "The search didn't directly yield the page from iucnredlist.org. Let me try searching more specifically.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791475545.2118864
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-b293d9c2014bb7c2",
+    "call_id": "chatcmpl-tool-b293d9c2014bb7c2",
+    "name": "search_web",
+    "arguments": "{\"query\": \"site:iucnredlist.org Dryobates pubescens\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_7cc51bc37e304e5a83723a46",
+    "call_id": "chatcmpl-tool-b293d9c2014bb7c2",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "[]"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_2e02188b517049da9e932c58",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "No results. Let me try another approach. It might also be a good idea to grab the direct IUCN red list page. The URL format is https://www.iucnredlist.org/species/<redlist-id>. I need the red list ID for Dryobates pubescens. Let me search again.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791475548.157726
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-844b975321c792c5",
+    "call_id": "chatcmpl-tool-844b975321c792c5",
+    "name": "search_web",
+    "arguments": "{\"query\": \"\\\"Dryobates pubescens\\\" \\\"Least Concern\\\" IUCN Red List\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_b1a8ba42e8ee4a618eb725b4",
+    "call_id": "chatcmpl-tool-844b975321c792c5",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "[{\"title\": \"Dryobates pubescens - Downy Woodpecker - iNaturalist\", \"link\": \"https://www.inaturalist.org/taxa/792988-Dryobates-pubescens\", \"snippet\": \"The downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America ... least concern (LC). IUCN Red List. Open. Alberta, CA.\"}, {\"title\": \"Downy Woodpecker (Dryobates pubescens) identification - Birda.org\", \"link\": \"https://app.birda.org/species-guide/12010/Downy_Woodpecker\", \"snippet\": \"Dryobates pubescens ... The IUCN Red List classifies the Downy Woodpecker as Least Concern, indicating a stable population without significant threats to its\u00a0...\"}, {\"title\": \"Downy woodpecker - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/Downy_woodpecker\", \"snippet\": \"The downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America. ... Least Concern (IUCN 3.1). Scientific classification\u00a0...\"}, {\"title\": \"Downy Woodpecker Animal Facts - Dryobates pubescens\", \"link\": \"https://a-z-animals.com/animals/downy-woodpecker/\", \"snippet\": \"... Dryobates pubescens). Bill notably short for a woodpecker-about one-third the ... According to the IUCN Red List, they are classified as of least concern.\"}, {\"title\": \"Downy Woodpecker - Facts, Diet, Habitat & Pictures on Animalia.bio\", \"link\": \"https://animalia.bio/downy-woodpecker/1000\", \"snippet\": \"The Downy woodpecker (Dryobates pubescens ) is the smallest species of woodpecker of North America. ... Currently, this species is classified as Least Concern\u00a0...\"}]"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_1b9b663bf76c419ab9085ed3",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Secondary sources indicate \"Least Concern,\" but the task requires opening the actual iucnredlist.org evaluation page. Let's try to obtain the page directly. A common URL pattern: https://www.iucnredlist.org/species/... . For now, let me try fetching the species page directly: https://www.iucnredlist.org/species/... I need the correct ID. I'll try searching again, or attempt fetching https://www.iucnredlist.org/search?q=... \u2014 though site-internal search might not work via fetching. Should I try https://apiv3.iucnredlist.org? That would require an API key.\n\nAnyway, let's just fetch a candidate URL: http://www.iucnredlist.org/species/42782/114412563 ? Not sure. I'll try Google cache via fetch: https://www.google.com/search?q=... probably won't work. Try Bing search? The search tool is the primary means. Let me try another web search: \"iucnredlist.org Downy Woodpecker species\".\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791475552.981272
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-8425d4e3976aab3a",
+    "call_id": "chatcmpl-tool-8425d4e3976aab3a",
+    "name": "search_web",
+    "arguments": "{\"query\": \"\\\"iucnredlist.org\\\" Downy Woodpecker species assessment\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_35808d2ba9c64b6f93f482b1",
+    "call_id": "chatcmpl-tool-8425d4e3976aab3a",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "[{\"title\": \"Downy Woodpecker (Dryobates pubescens) - Featherbase\", \"link\": \"https://www.featherbase.info/en_us/species/dryobates/pubescens\", \"snippet\": \"IUCN Red List of Threatened Species. Version 2025-1 <www.iucnredlist.org> assessment data: |. Piciformes. Woodpeckers. conservation status. CITES not listed\u00a0...\"}, {\"title\": \"Table 7: Species changing IUCN Red List Status (2024\u20132025)\", \"link\": \"https://nc.iucnredlist.org/redlist/content/attachment_files/2025-2_RL_Table7.pdf\", \"snippet\": \"Oct 10, 2025 ... at the time of the previous assessment; taxonomic changes; corrections to mistakes made in previous assessments, etc. ... Yellow-browed Woodpecker.\"}, {\"title\": \"Woodpecker - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/Woodpecker\", \"snippet\": \"Iucnredlist.org. 31 August 2020. Retrieved May 5, 2026. \u2191 \\\"IUCN Red List of ... \\\"Information Exploitation By Downy Woodpeckers in Mixed-Species Flocks\\\".\"}, {\"title\": \"Hairy Woodpecker Leuconotopicus villosus Species Factsheet\", \"link\": \"https://datazone.birdlife.org/species/factsheet/hairy-woodpecker-leuconotopicus-villosus\", \"snippet\": \"Available at: https://www.iucnredlist.org. (Accessed: 10 December 2020) ... Recommended citation for assessments for more than one species: BirdLife\u00a0...\"}, {\"title\": \"Annotated Checklist of the Avian Species Observed at the Gordon ...\", \"link\": \"https://digitalcommons.wcupa.edu/cgi/viewcontent.cgi?article=1005&context=gna_bird_series\", \"snippet\": \"Jan 24, 2022 ... Downy Woodpecker (Picoides pubescens). Most Recently Observed: 12/18 ... https://www.iucnredlist.org. Date Accessed: 6/30/2020. [PBS]\u00a0...\"}]"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_7e7e6dc4b5bc4f00bd5f40f2",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Let's try fetching the direct IUCN Red List page. The standard URL pattern is either something like https://www.iucnredlist.org/species/<ID>/<name>, or currently https://www.iucnredlist.org/species/60115725/Dryobates-pubescens. Let me guess the URL and try fetching it directly. In fact, the IUCN page for the downy woodpecker is: https://www.iucnredlist.org/species/60115725/75661656 ... I'm not confident about the ID. Anyway, let me just try fetching the search result URL pattern. Better approach: fetch https://www.iucnredlist.org/redirect/search?q=Dryobates+pubescens ? That might require JS. Let's give it a shot.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791475562.551467
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-bfa5c8082071a26a",
+    "call_id": "chatcmpl-tool-bfa5c8082071a26a",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://www.iucnredlist.org/redirect/search?q=Dryobates%20pubescens\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_cc65100ba37848da8cacf45b",
+    "call_id": "chatcmpl-tool-bfa5c8082071a26a",
+    "output": [
+     {
+      "type": "input_text",
+      "text": ""
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_597a7b4ac4064c65a323b305",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Let me try to directly guess the standard IUCN Red List URL. For the Downy Woodpecker, it would probably be something like https://www.iucnredlist.org/species/XXXXXX/Dryobates-pubescens. Let me search for the exact URL.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791475600.1880589
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-a0b49cfd8953b5b8",
+    "call_id": "chatcmpl-tool-a0b49cfd8953b5b8",
+    "name": "search_web",
+    "arguments": "{\"query\": \"iucnredlist.org/species \\\"Dryobates-pubescens\\\" OR \\\"downy woodpecker\\\"\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_fc4c853883054c858e3fc817",
+    "call_id": "chatcmpl-tool-a0b49cfd8953b5b8",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "[{\"title\": \"Downy Woodpecker Dryobates pubescens Species Factsheet\", \"link\": \"https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens\", \"snippet\": \"IUCN Red List assessment. IUCN Red ... Downloaded from https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens on 03/10/2026\u00a0...\"}, {\"title\": \"Dryobates pubescens - Downy Woodpecker - iNaturalist\", \"link\": \"https://www.inaturalist.org/taxa/792988-Dryobates-pubescens\", \"snippet\": \"The downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America. (Source: Wikipedia, '', http://en.wikipedia.org/wiki\u00a0...\"}, {\"title\": \"Downy Woodpecker (Dryobates pubescens) identification - Birda.org\", \"link\": \"https://app.birda.org/species-guide/12010/Downy_Woodpecker\", \"snippet\": \"Learn about the Downy Woodpecker (Dryobates pubescens). Explore species ... The IUCN Red List classifies the Downy Woodpecker as Least Concern\u00a0...\"}, {\"title\": \"Downy woodpecker - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/Downy_woodpecker\", \"snippet\": \"The downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America. Length ranges from 14 to 18 cm (5.5 to 7.1 in).\"}, {\"title\": \"Dryobates pubescens (Linnaeus, 1766) - GBIF\", \"link\": \"https://www.gbif.org/taxon/7TCSX\", \"snippet\": \"Dryobates pubescens (Linnaeus, 1766). Downy Woodpecker. EukaryotaAnimalia ... Species 2000 & ITIS Catalogue of Life: 2007 Annual Checklist Taxonomic\u00a0...\"}]"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_2d6de6088cc94b078a687b43",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "I need the actual assessment page on iucnredlist.org. Let me try fetching the likely URL directly.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791475610.0923343
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-a1d647f16566f534",
+    "call_id": "chatcmpl-tool-a1d647f16566f534",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://www.iucnredlist.org/species/35471738/87294498\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_16ec71cdad0c459cb860c50d",
+    "call_id": "chatcmpl-tool-a1d647f16566f534",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "2026-1 Login / Register \u2600 What's NewContact Terms of Use \n2026-1 Contact Terms of use\nThe IUCN Red List of Threatened Species\nSite navigation\nPage cannot be found\n\nPlease check our home page to see if you can find what you are looking for there.\n\nDonate now\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\n\n \n\nISSN 2307-8235\n\nPrivacy and security \n\n\u00a9 International Union for Conservation of Nature and Natural Resources.\n\nTHE RED LIST PARTNERSHIP\n\nABOUT\n\nSearching The IUCN Red List\nHow the Red List is Used\nIUCN\u2013Toyota Partnership\nRed List Committee\nThe IUCN Green Status of Species\nRegional Red List Assessments\nSponsors\nRed List Partnership\nBarometer of Life\nFrequently Asked Questions\nCiting The IUCN Red List\nBackground & History\n\nASSESSMENT PROCESS\n\nReasons for Changing Category\nMeasuring Recovery with the IUCN Green Status of Species\nRed List Index (RLI)\nRed List Authorities\nRaw Data to Red List\nAssessment Petitions\nIUCN Species Information Service (SIS)\nThe Species Threat Abatement and Restoration (STAR) Metric\nPlanned Red List Updates\nSupporting Information\nPre-publication\n\nRESOURCES AND PUBLICATIONS\n\nAmazing Species\nScientific Papers\nGuidelines & Brochures\nBooks\nRelated publications\nTools\nRed List Training\nSummary Statistics\nSpatial Data & Mapping Resources\n\nSUPPORT\n\nGive us feedback\nContact\nThank you for your support!\nWhat's New\nDonate\nDonate now\n\nFOLLOW US\n\n Facebook\n X (Twitter)\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\n\n \n\nISSN 2307-8235\n\nPrivacy and security \n\n\u00a9 International Union for Conservation of Nature and Natural Resources.\n\nThis website was made possible through generous support from:\n\n Toyota Motor Corporation , Synchronicity Earth"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_74be7e8fba9f43d79b2193b3",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "It seems the URL I guessed is wrong. I need to find the actual IUCN Red List page for Dryobates pubescens. Let me try searching via the IUCN search API endpoint or another approach.\n\nLet me try fetching the IUCN red list search page, or use a known approach: the IUCN site supports search via /redirect/search. That returned nothing. I'll try different queries on search engines, or Google cache. Or, the IUCN red list species pages sometimes appear via DuckDuckGo HTML search.\n\nLet me try the search endpoint directly.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791475620.902148,
+    "ended_at": 1791475624.316707,
+    "duration": 3
+   },
+   {
+    "type": "message",
+    "id": "msg_af06874676b24f1383277905",
+    "status": "completed",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n\nThat URL was a guess and doesn't resolve. Let me locate the actual species page.\n\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-800cb0032b14efc7",
+    "call_id": "chatcmpl-tool-800cb0032b14efc7",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://duckduckgo.com/html/?q=iucnredlist.org+%22Dryobates+pubescens%22\"}",
+    "status": "completed"
+   },
+   {
+    "type": "message",
+    "id": "msg_e5f5835b50cc44559811ac4f",
+    "status": "completed",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-ada5b6b5c89c6e51",
+    "call_id": "chatcmpl-tool-ada5b6b5c89c6e51",
+    "name": "search_web",
+    "arguments": "{\"query\": \"\\\"Inspurg\\\" OR \\\"IUCN\\\" dryobates pubescens redlist species/ evaluation year 2016\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_bc188ab23fc44e8fa7d40627",
+    "call_id": "chatcmpl-tool-800cb0032b14efc7",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "All Regions\nArgentina\nAustralia\nAustria\nBelgium (fr)\nBelgium (nl)\nBrazil\nBulgaria\nCanada (en)\nCanada (fr)\nCatalonia\nChile\nChina\nColombia\nCroatia\nCzech Republic\nDenmark\nEstonia\nFinland\nFrance\nGermany\nGreece\nHong Kong\nHungary\nIceland\nIndia (en)\nIndonesia (en)\nIreland\nIsrael (en)\nItaly\nJapan\nKorea\nLatvia\nLithuania\nMalaysia (en)\nMexico\nNetherlands\nNew Zealand\nNorway\nPakistan (en)\nPeru\nPhilippines (en)\nPoland\nPortugal\nRomania\nRussia\nSaudi Arabia\nSingapore\nSlovakia\nSlovenia\nSouth Africa\nSpain (ca)\nSpain (es)\nSweden\nSwitzerland (de)\nSwitzerland (fr)\nTaiwan\nThailand (en)\nTurkey\nUS (English)\nUS (Spanish)\nUkraine\nUnited Kingdom\nVietnam (en)\nAny Time\nPast Day\nPast Week\nPast Month\nPast Year\nDowny Woodpecker Dryobates pubescens Species Factsheet | BirdLife DataZone\ndatazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens\nDowny Woodpecker\nDryobates pubescens\nPicidae (Woodpeckers) Number of mature individuals 13,000,000 Population trend Stable\nFile:Dryobates pubescens map.svg - Wikimedia Commons\ncommons.wikimedia.org/wiki/File:Dryobates_pubescens_map.svg\n2026-04-01T00:00:00.0000000\nFile:\nDryobates pubescens\nmap.svg Download all sizes Use this file on the web Use this file on a wiki Email a link to this file Information about reusing\nFeedback"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_9ce3ee36cb1d4d3dad2c8239",
+    "call_id": "chatcmpl-tool-ada5b6b5c89c6e51",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "[{\"title\": \"Effect of habitat quality and quantity on the occurrence and ...\", \"link\": \"https://www.sciencedirect.com/science/article/pii/S0006320725004094\", \"snippet\": \"The lesser spotted woodpecker (Dryobates minor) is the smallest woodpecker species in ... The IUCN Red List of Threatened Species. (2023). Google Scholar. Jones\u00a0...\"}, {\"title\": \"Downy Woodpecker (Dryobates pubescens) - Featherbase\", \"link\": \"https://www.featherbase.info/ru/species/dryobates/pubescens\", \"snippet\": \"country allocations. extant. Canada \u00b7 Mexico \u00b7 Saint Pierre and Miquelon \u00b7 United States of America \u00b7 source: IUCN 2025. IUCN Red List of Threatened Species.\"}, {\"title\": \"Annotated Checklist of the Avian Species Observed at the Gordon ...\", \"link\": \"https://digitalcommons.wcupa.edu/cgi/viewcontent.cgi?article=1015&context=gna_bds_series\", \"snippet\": \"Feb 6, 2026 ... IUCN Status: Data are from the The IUCN Red List of Threatened Species (IUCN 2020). ... Downy Woodpecker (Dryobates pubescens). Most\u00a0...\"}, {\"title\": \"Linking habitat preferences and fitness across scales for a relict bird ...\", \"link\": \"https://pmc.ncbi.nlm.nih.gov/articles/PMC12501267/\", \"snippet\": \"Oct 6, 2025 ... ... (Dryobates pubescens) rather than nuthatches that are facultative excavators. ... The IUCN Red List of Threatened Species. Version 2023-1. (2024).\"}, {\"title\": \"SNAPSHOT USA 2024: Year 6 of the Coordinated National Camera ...\", \"link\": \"https://onlinelibrary.wiley.com/doi/10.1111/geb.70229\", \"snippet\": \"Apr 26, 2026 ... ... of Nature (IUCN) Red List of Threatened Species (2023; https://iucnredlist.org) and the American Society of Mammalogists Mammal Diversity\u00a0...\"}]"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_b87da9b950c645658bac0cb2",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Let me try to find the exact IUCN page via the DuckDuckGo search results. The DDG html search didn't show the iucnredlist.org link. Let me try Bing search or another approach. Let me try fetching a bing search or the featherbase page to get the exact IUCN URL/citation. Actually, better: try the iucnredlist search API endpoint or just construct candidate URLs.\n\nCommon known fact: Downy Woodpecker IUCN Least Concern, assessed 2016 by BirdLife. Let me verify via fetching. The typical URL format is https://www.iucnredlist.org/species/NNNNNN/NNNNNN.\n\nLet me try searching with different engine terms.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791475636.193362
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-91858782c1a3db8d",
+    "call_id": "chatcmpl-tool-91858782c1a3db8d",
+    "name": "search_web",
+    "arguments": "{\"query\": \"downy woodpecker Dryobates pubescens IUCN Red List assessment BirdLife 2016 Least Concern cited version 3.1\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-950fedd1d27144a8",
+    "call_id": "chatcmpl-tool-950fedd1d27144a8",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://duckduckgo.com/html/?q=%22iucnredlist.org%2Fspecies%22+%22Dryobates+pubescens%22\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_5d67db10378f42a4a4f365ab",
+    "call_id": "chatcmpl-tool-91858782c1a3db8d",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "[{\"title\": \"About Cooper's Hawk - Maryland Biodiversity Project\", \"link\": \"https://www.marylandbiodiversity.com/species/1006\", \"snippet\": \"An adult Cooper\\\\'s Hawk on Kent Island, Queen Anne\\\\'s Co., Maryland (1/15/2011). Photo by Mark Johnson MBP List.\"}, {\"title\": \"Downy Woodpecker Dryobates pubescens Species Factsheet | BirdLife DataZone\", \"link\": \"https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens\", \"snippet\": \"IUCN Red List assessment history Note that a change in IUCN Red List category does not necessarily indicate a genuine change in the status of the species, but may simply reflect improved knowledge of the species' status.\"}, {\"title\": \"Chromosome-level genome assembly and transcriptome analysis of ...\", \"link\": \"https://academic.oup.com/jhered/article/117/1/107/8161304\", \"snippet\": \"1, and Downy woodpecker (Dryobates pubescens) GCF_014839835.1. In addition ... BirdLife International. Strix uralensis . The IUCN Red List of Threatened Species.\"}, {\"title\": \"Downy woodpecker - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/Downy_woodpecker\", \"snippet\": \"The downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America. Length ranges from 14 to 18 cm (5.5 to 7.1 in). Downy woodpeckers primarily live in forested areas throughout the United States and Canada, with the exception of deserts in the southwest and the northern tundra. The bird nests in tree cavities and feeds primarily on insects, although it ...\"}, {\"title\": \"NWT Species 2021-2025 - Government of Northwest Territories\", \"link\": \"https://www.gov.nt.ca/ecc/sites/ecc/files/resources/nwt_species_report_2021-25_final4c.pdf\", \"snippet\": \"... 2016-2020: General status ranks of wild species in the Northwest Territories. QH106.2 N67 N87 2021 333.95'22097193 C2016-909899-4. Suggested citation\u00a0...\"}]"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_00329805a176439b88c26d5a",
+    "call_id": "chatcmpl-tool-950fedd1d27144a8",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "All Regions\nArgentina\nAustralia\nAustria\nBelgium (fr)\nBelgium (nl)\nBrazil\nBulgaria\nCanada (en)\nCanada (fr)\nCatalonia\nChile\nChina\nColombia\nCroatia\nCzech Republic\nDenmark\nEstonia\nFinland\nFrance\nGermany\nGreece\nHong Kong\nHungary\nIceland\nIndia (en)\nIndonesia (en)\nIreland\nIsrael (en)\nItaly\nJapan\nKorea\nLatvia\nLithuania\nMalaysia (en)\nMexico\nNetherlands\nNew Zealand\nNorway\nPakistan (en)\nPeru\nPhilippines (en)\nPoland\nPortugal\nRomania\nRussia\nSaudi Arabia\nSingapore\nSlovakia\nSlovenia\nSouth Africa\nSpain (ca)\nSpain (es)\nSweden\nSwitzerland (de)\nSwitzerland (fr)\nTaiwan\nThailand (en)\nTurkey\nUS (English)\nUS (Spanish)\nUkraine\nUnited Kingdom\nVietnam (en)\nAny Time\nPast Day\nPast Week\nPast Month\nPast Year\nNo results found for\n\"iucnredlist.org/species\" \"Dryobates pubescens\"\nSuggestions\n:\nCheck spelling\nTry related keywords\nRemove unnecessary punctuation\nFeedback"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_62dc3e37bbcd474d8fe06c53",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "BirdLife's factsheet usually contains links and evaluations (evaluations). To confirm the evaluation year and IUCN category, let's fetch it. Also, try searching for the official IUCN page via Bing or another search engine.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791475650.8400486
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-82ac2bab617af22f",
+    "call_id": "chatcmpl-tool-82ac2bab617af22f",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-9e3e455f5290fe91",
+    "call_id": "chatcmpl-tool-9e3e455f5290fe91",
+    "name": "search_web",
+    "arguments": "{\"query\": \"bing.com iucnredlist.org downy woodpecker species page Dryobates pubescens assessment\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_56f86778e9884cffb59a7853",
+    "call_id": "chatcmpl-tool-82ac2bab617af22f",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "This website uses cookies\nWe use cookies to offer you a better experience and analyse site traffic. By clicking the 'Ok, I consent' button, you understand and consent to the use of cookies in accordance with our Privacy Policy.\nThe GPC signal is honored\nShow details\nAllow all cookies\nCustomize\nUse necessary cookies only\nInsights\nResources\nAbout our science\nVISIT BIRDLIFE.ORG\nDATA EXPLORER\nDowny Woodpecker\nDryobates pubescens\nPicidae (Woodpeckers)\nNumber of mature individuals\n13,000,000\nPopulation trend\nStable\nLC\nIUCN Red List category\nLeast Concern\nImage \u00a9 Ken Behrens - https://www.ken-behrens.com/\nContents\nIUCN Red List assessment\nDistribution\nPopulation\nEcology\nUse and trade\nConservation action\nAssessment history\nTaxonomy\nReferences\nCredits & acknowledgements\nSites\nOther resources\nCitations\nSHARE FACTSHEET\nRECOMMENDED CITATIONS\nAt a glance\nExtent of Occurrence (resident/breeding)\n21,200,000 km\u00b2\nMigratory status\nNot a Migrant\nBreeding endemic\nNo\nIBAs/KBAs identified for this species\n-\nIUCN Red List assessment\nYear of last assessment\n2025\nIUCN Red List category\nEX\nEW\nCR\nEN\nVU\nNT\nLC\n\nLeast Concern\n\nDD\nCriteria:\nN/A\nJustification for Red List category\n\nThis species has an extremely large range, and hence does not approach the thresholds for Vulnerable under the range size criterion (extent of occurrence under 20,000 km\u00b2 combined with a declining or fluctuating range size, habitat extent/quality, or population size and a small number of locations or severe fragmentation). The population size is extremely large, and hence does not approach the thresholds for Vulnerable under the population size criterion (under 10,000 mature individuals with a continuing decline estimated to be over 10% in ten years or three generations, or with a specified population structure). The population trend appears to be stable, and hence the species does not approach the thresholds for Vulnerable under the population trend criterion (over 30% decline over ten years or three generations). For these reasons the species is evaluated as Least Concern.\n\nREAD LESS\nDistribution\nRange\n\n\u00a9 OpenStreetMap contributors.\n+\n-\nEXPAND\nLEGEND\n\nShow IBAs/KBAs\n\nShow protected areas\n\nLegend\n\nResident\nBreeding\nNon-breeding\nRe-introduced\nIntroduced\nOrigin uncertain\nPossibly extinct\nExtinct\nPossibly extant\nPassage\nSeason uncertain\nAssisted colonisation\nExtent of Occurrence (resident/breeding)\n21,200,000 km\u00b2\nContinuing decline in EOO\nUnknown\nArea of Occupancy (AOO)\nUnknown\nContinuing decline in AOO\nNo\nBreeding endemic\nNo\nCountry/territory distribution\n\nCountry/territory\n\t\nPresence\n\t\nOrigin\n\t\nSeasonality\n\nCanada\tExtant\tNative\tResident\nMexico\tExtant\tNative\tResident\nSt Pierre and Miquelon (to France)\tExtant\tNative\tResident\nUSA\tExtant\tNative\tResident\nPopulation\nNumber of mature individuals\n13,000,000\nYear of estimate\n2011\nData quality\nPoor\nDerivation\nEstimated\nNumber of subpopulations\n-\nAll individuals in one subpopulation\nNo\nPopulation information\n\nThe global population size is estimated at 13,000,000 mature individuals (Partners in Flight 2024). The species' population in North America (USA and Canada) is estimated to have a slightly negative annual trend (Partners in Flight 2024), which equates to a small decline in population size over 10 years.\n\nCurrent population trend\nStable\nDerivation\nInferred\nA2: Past population change\n-\nA3: Future population change\n-\nA4: Past & future population change \n-\nContinuing decline in mature individuals\nNo\nExtreme fluctuations in mature individuals\nNo\nExtreme fluctuations in subpopulations\nNo\nContinuing decline in number of subpopulations\nUnknown\nTrend justification\n\nThis species is considered to have a medium dependency on forest habitat, and tree cover is estimated to have declined by 8% within its mapped range over the past ten years (Global Forest Watch 2022, using Hansen\u00a0et al.\u00a0[2013] data and methods disclosed therein). However, Partners in Flight (2024) shows the population has fluctuated over time, and eBird trends from 2012-2022 indicate a significant increase in the population (Fink\u00a0et al.\u00a02023). As such, the population trend is considered stable.\n\nEcology\nEcosystems\nTerrestrial\nMigratory status\nNot a Migrant\nElevation\n0 - 2,750 m\nOccasional elevation limits\n-\nGeneration length\n2.9 years\nSpecies type\nLandbird\nForest dependency\nMedium\nHabitat classification\n\nHabitat (level 1)\n\t\nHabitat (level 2)\n\t\nSeason\n\t\nImportance\n\nArtificial/Terrestrial\tUrban Areas\tResident\tSuitable\nForest\tBoreal\tResident\tSuitable\nForest\tSubtropical/Tropical Moist Lowland\tResident\tSuitable\nForest\tTemperate\tResident\tSuitable\nUse and trade\nUse and trade summary\n\nThis species has been reported as used in trade at a low prevalence, being found in two of the seven trade datasets evaluated (Donald\u00a0et al. 2024).\n\nEnd uses\n\nPurpose\n\t\nScale\n\nPets/display animals, horticulture\tInternational\nConservation action\nConservation actions in place\n\nAction\n\t\nIn place?\n\t\nDetails\n\nAction recovery plan\tNo\t-\nSystematic monitoring scheme\tYes\tCovered by North American Christmas Bird Count and Breeding Bird Survey, with high reliability scores for both. See: http://stateofthebirds.audubon.org/cbid/report.php.\nConservation sites identified\tYes, over entire range\t-\nInvasive species control or prevention\tNo\t-\nHarvest management plan\t-\t-\nSuccessfully reintroduced/introduced benignly\tNo\t-\nSubject to ex-situ conservation\tNo\t-\nSubject to recent education and awareness programmes\tNo\t-\nIncluded in international legislation\tNo\t-\nSubject to any international management/trade controls\tNo\t-\nAlliance for Zero Extinction species\nNo\nSearch for Lost Birds species\nNo\nAssessment history\nIUCN Red List assessment history\n\nNote that a change in IUCN Red List category does not necessarily indicate a genuine change in the status of the species, but may simply reflect improved knowledge of the species' status.\n\nAssessment year\n\t\nIUCN Red List Category\n\t\nCriteria\n\n2025\t\nLeast Concern\n\t\n2016\t\nLeast Concern\n\t\n2012\t\nLeast Concern\n\t\n2009\t\nLeast Concern\n\t\n2008\t\nLeast Concern\n\t\n2004\t\nLeast Concern\n\t\n2000\t\nLower Risk/Least Concern\n\t\n1994\t\nLower Risk/Least Concern\n\t\n1988\t\nLower Risk/Least Concern\n\t\nTaxonomy\nOrder\nPiciformes\nFamily\nPicidae\nAuthority\n(Linnaeus, 1766)\nTaxonomic notes\n\nDryobates pubescens (del Hoyo and Collar 2014) was previously placed in the genus Picoides.\n\nTaxonomic sources\n\ndel Hoyo, J., Collar, N.J., Christie, D.A., Elliott, A. and Fishpool, L.D.C. 2014. HBW and BirdLife International Illustrated Checklist of the Birds of the World. Volume 1: Non-passerines. Lynx Edicions BirdLife International, Barcelona, Spain and Cambridge, UK.\nReferences\n\nBird, J.P., Martin, R., Ak\u00e7akaya, H.R., Gilroy, J., Burfield, I.J., Garnett, S.G., Symes, A., Taylor, J., \u015eekercio\u011flu, \u00c7.H. and Butchart, S.H.M. 2020. Generation lengths of the world\u2019s birds and their implications for extinction risk. Conservation Biology 34: 1252-1261. DOI: 10.1111/cobi.13486.\n\n\n\n\nDonald, P.F., Fernando, E., Brown, L., Busana, M., Butchart, S.H.M., Chng, S., Colina, A.d.l., Ferreira, J.M., Jain, A., Jones, V.R., Lapido, R., Malsch, K., McDougall, A., Muccio, C., Nguyen, D., Outhwaite, W., Petrovan, S.O., Stafford, C., Sutherland, W.J., Tallowin, O. & Safford, R. 2024 (in press). Assessing the global prevalence of wild birds in trade.\n\n\n\n\nFink, D., Auer, T., Johnston, A., Strimas-Mackey, M., Ligocki, S., Robinson, O., Hochachka, W., Jeromczyk, L., Crowley, C., Dunham, K., Stillman, A., Davies, I., Rodewald, A., Ruiz-Gutierrez, V. and Wood, C. 2023. eBird Status and Trends, Data Version: 2022. Ithaca, New York. Cornell Lab of Ornithology. Available at: https://doi.org/10.2173/ebirdst.2022. (Accessed: 13/02/2024).\n\n\n\n\nGlobal Forest Watch. 2022. Interactive Forest Change Mapping Tool. Available at: http://www.globalforestwatch.org/.\n\n\n\n\nHansen, M.C., Potapov, P.V., Moore, R., Hancher, M., Turubanova, S.A., Tyukavina, A., Thau, D., Stehman, S.V., Goetz, S.J., Loveland, T.R., Kommareddy, A., Egorov, A., Chini, L., Justice, C.O. and Townshend, J.R.G. 2013. High-resolution global maps of 21st-century forest cover change. Science 342: 850-853.\n\n\n\n\nIUCN. 2025. The IUCN Red List of Threatened Species. Version 2025-2. Available at: www.iucnredlist.org. (Accessed: 11 October 2025).\n\n\n\n\nPartners in Flight. 2024. Avian Conservation Assessment Database, version 2024. Available at: http://pif.birdconservancy.org/ACAD. (Accessed: July 1st, 2024).\n\n\n\nREAD LESS\nCredits & acknowledgements\nAssessor(s)\nBirdLife International\nCompiler(s)\nRichardson, L., Rutherford, C.A.\nReviewer(s)\nMartin, R.\nBirdLife Species Champion(s)\n-\nBirdLife Species Guardian(s)\n-\nContributor(s)\nPanjabi, A.\nSites\nImportant sites (IBAs/KBAs) identified for the species\n\n\u00a9 OpenStreetMap contributors.\n+\n-\nEXPAND\nLEGEND\n\nShow IBAs/KBAs\n\nShow protected areas\n\nLegend\n\nResident\nBreeding\nNon-breeding\nRe-introduced\nIntroduced\nOrigin uncertain\nPossibly extinct\nExtinct\nPossibly extant\nPassage\nSeason uncertain\nAssisted colonisation\nIBAs/KBAs identified for this species\n-\nArea of IBA/KBA network\n0.00 km\u00b2\nAverage protected area coverage of IBAs/KBAs\nN/A\nCountry/territory\n\t\nIBA/KBA name\n\t\n% Protected area/OECM\n\t\nLast assessed\n\t\nCriteria met\n\n\n\t\n\t\n\t\n\t\n\n\n\t\n\t\n\t\n\t\n\nNo data\n\n\t\n\t\n\t\n\t\n\n\n\t\n\t\n\t\n\t\nOther resources\nVisit the Conservation Evidence website.\nActions\n\t\nStudies\n\n\nProvide artificial nesting sites for woodpeckers\n\t\nWoodpecker excavation and use of cavities in polystyrene snags\n\n\nProvide artificial nesting sites for woodpeckers\n\t\nDowny woodpecker sexes select different cavity sites: an experiment using artificial snags\n\n\nProvide artificial nesting sites for woodpeckers\n\t\nHabitat and snag selection by woodpeckers in a clear-cut: an analysis using artificial snags\n\n\nClear or open patches in forests\n\t\nUse of even-aged stands by winter and spring bird communities\n\n\nProvide artificial nesting sites for songbirds\nProvide artificial nesting sites for woodpeckers\n\t\nArtificial trees as a cavity substrate for woodpeckers\neBird Status Map\n\neBird Trend Map\n\nFink, D., T. Auer, A. Johnston, M. Strimas-Mackey, S. Ligocki, O. Robinson, W. Hochachka, L. Jaromczyk, C. Crowley, K. Dunham, A. Stillman, I. Davies, A. Rodewald, V. Ruiz-Gutierrez, C. Wood (2023) eBird Status and Trends, Data Version: 2022; Released: 2023. Cornell Lab of Ornithology, Ithaca, New York. https://doi.org/10.2173/ebirdst.2022\n\nFind out more about eBird status and trends maps at: https://ebird.org/science/status-and-trends\n\nThis material uses data from the eBird Status and Trends Project at the Cornell Lab of Ornithology, eBird.org. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the Cornell Lab of Ornithology.\n\nCitations\nRecommended citation:\nBirdLife International (2025). Species factsheet: Downy Woodpecker Dryobates pubescens.\u00a0Downloaded from\u00a0https://datazone.birdlife.org/species/factsheet/downy-woodpecker-dryobates-pubescens \u00a0on 08/10/2026\nRecommended citation for assessments for more than one species:\nBirdLife International (2026) IUCN Red List for birds.\u00a0Downloaded from\u00a0https://datazone.birdlife.org \u00a0on 08/10/2026\nSupport our science\n\nWe rely on donations to keep this service running and help birds thrive around the world. Please consider donating today.\n\nDONATE NOW\nQuick links\nData Explorer\nInsights\nPublications\nConservation tools\nPolicy\nAbout our science\nThe IUCN Red List\nIBAs\nKBAs\nFlyways\nTerms and definitions\nBirdLife International\nContact us\nTerms and Conditions\nPrivacy policy\nCookie policy\nAcknowledgements\nRegistered charity 1042125\nFunded by the Garfield Weston Foundation & the Aage V. Jensen Charity Foundation\nCopyright \u00a9 2024\u20142026 BirdLife International. All Rights Reserved.\nWebsite by\nHex Digital\n/\nTrifork\nExtent of Occurrence (resident/breeding)\n\nA parameter used to measure the spatial spread of the areas currently occupied by a species, excluding cases of vagrancy. It is calculated by drawing a Minimum Convex Polygon around the species\u2019 mapped range. The EOO shown here is for the resident/breeding range of the species. In the case of migratory species, estimates of EOO for application to IUCN Red List assessments are based on the minimum of the breeding or non-breeding (wintering) areas, but not both, because such species are dependent on both areas, and the bulk of the population is found in only one of these areas at any time.\n\nExtent of Occurrence (resident/breeding)\n\nA parameter used to measure the spatial spread of the areas currently occupied by a species, excluding cases of vagrancy. It is calculated by drawing a Minimum Convex Polygon around the species\u2019 mapped range. The EOO shown here is for the resident/breeding range of the species. In the case of migratory species, estimates of EOO for application to IUCN Red List assessments are based on the minimum of the breeding or non-breeding (wintering) areas, but not both, because such species are dependent on both areas, and the bulk of the population is found in only one of these areas at any time.\n\nMigratory status\n\nMovement patterns of each species are categorised as:\n\nFull migrant: A substantial proportion of the global or regional population makes regular or seasonal cyclical movements beyond the breeding range, with predictable timing and destinations. This includes species that may be migratory only in part of their range or part of their population, short-distance migrants, and species that occasionally may respond to unusual conditions in a semi-nomadic way. Migratory species may require conservation action (at specific sites and/or beyond sites) along their migration routes.\n\nAltitudinal migrant: Regularly/seasonally makes cyclical movements to higher/lower elevations with predictable timing and destinations. Partial altitudinal migrants might not be best conserved at the site scale alone, if individual sites do not encompass the full altitudinal range of the species.\n\nNomadic: Moves in response to resources that are sporadic in time and distribution. Nomadic species may congregate, but not predictably in terms of location and timing. Nomadic species have evolved to move but usually cannot be conserved at the site scale alone.\n\nNot a migrant: Not nomadic or migratory (full or altitudinal) as defined above.\n\nUnknown: Not known if the taxon has any movement patterns.\n\nMigratory status\n\nMovement patterns of each species are categorised as:\n\nFull migrant: A substantial proportion of the global or regional population makes regular or seasonal cyclical movements beyond the breeding range, with predictable timing and destinations. This includes species that may be migratory only in part of their range or part of their population, short-distance migrants, and species that occasionally may respond to unusual conditions in a semi-nomadic way. Migratory species may require conservation action (at specific sites and/or beyond sites) along their migration routes.\n\nAltitudinal migrant: Regularly/seasonally makes cyclical movements to higher/lower elevations with predictable timing and destinations. Partial altitudinal migrants might not be best conserved at the site scale alone, if individual sites do not encompass the full altitudinal range of the species.\n\nNomadic: Moves in response to resources that are sporadic in time and distribution. Nomadic species may congregate, but not predictably in terms of location and timing. Nomadic species have evolved to move but usually cannot be conserved at the site scale alone.\n\nNot a migrant: Not nomadic or migratory (full or altitudinal) as defined above.\n\nUnknown: Not known if the taxon has any movement patterns.\n\nBreeding endemic\n\nA species that is only found in a specific geographical area (usually a country), and nowhere else. A \u201cbreeding endemic\u201d is a species that breeds only in a single country, but may occur in other countries during other stages its annual cycle.\n\nBreeding endemic\n\nA species that is only found in a specific geographical area (usually a country), and nowhere else. A \u201cbreeding endemic\u201d is a species that breeds only in a single country, but may occur in other countries during other stages its annual cycle.\n\nIBAs/KBAs identified for this species\n\nImportant Bird and Biodiversity Areas (IBAs) and Key Biodiversity Areas (KBAs) are sites identified as being internationally significant for the conservation of birds and other biodiversity, based on a set of standardised, data-driven criteria.\n\nIBAs/KBAs identified for this species\n\nImportant Bird and Biodiversity Areas (IBAs) and Key Biodiversity Areas (KBAs) are sites identified as being internationally significant for the conservation of birds and other biodiversity, based on a set of standardised, data-driven criteria.\n\nIUCN Red List assessment category\n\nThe IUCN Red List Categories and Criteria are an objective and widely accepted system for classifying species according to their extinction risk. Species are divided into eight categories\u2014Extinct (EX), Extinct in the Wild (EW), Critically Endangered (CR), Endangered (EN), Vulnerable (VU), Near Threatened (NT), Least Concern (LC) and Data Deficient (DD). Those categorised as Vulnerable, Endangered or Critically Endangered are considered globally threatened. Read more about the IUCN Categories and Criteria.\n\nLeast Concern: A species is Least Concern when it has been evaluated against the criteria and does not qualify for Critically Endangered, Endangered, Vulnerable or Near Threatened.\n\nDownload map\n\nDownload a .zip with the current map view and its legend as .png files\n\nI agree to the terms of use, disclaimer and errors and omissions statement\n\nDOWNLOAD\nRequest spatial data\n\nRequest BirdLife DataZone data for non-commercial use.\n\nREQUEST DATA FORM\nShare this map\n\nYou can share this map using the options below:\n\nCOPY LINK\nExtent of Occurrence (resident/breeding)\n\nA parameter used to measure the spatial spread of the areas currently occupied by a species, excluding cases of vagrancy. It is calculated by drawing a Minimum Convex Polygon around the species\u2019 mapped range. The EOO shown here is for the resident/breeding range of the species. In the case of migratory species, estimates of EOO for application to IUCN Red List assessments are based on the minimum of the breeding or non-breeding (wintering) areas, but not both, because such species are dependent on both areas, and the bulk of the population is found in only one of these areas at any time.\n\nExtent of Occurrence (resident/breeding)\n\nA parameter used to measure the spatial spread of the areas currently occupied by a species, excluding cases of vagrancy. It is calculated by drawing a Minimum Convex Polygon around the species\u2019 mapped range. The EOO shown here is for the resident/breeding range of the species. In the case of migratory species, estimates of EOO for application to IUCN Red List assessments are based on the minimum of the breeding or non-breeding (wintering) areas, but not both, because such species are dependent on both areas, and the bulk of the population is found in only one of these areas at any time.\n\nContinuing decline in EOO\n\nNo justification\n\nContinuing decline in EOO\n\nNo justification\n\nArea of Occupancy (AOO)\n\nA scaled metric that represents the area within the Extent of Occurrence (EOO) that is occupied by a taxon, excluding cases of vagrancy. It reflects the fact that a species may not occur throughout the entirety of its EOO\u2014there may be patches of unsuitable or unoccupied habitat. In the case of migratory species, estimates of AOO for application to IUCN Red List assessments are based on the minimum of the breeding or non-breeding (wintering) areas, but not both, because such species are dependent on both areas, and the bulk of the population is found in only one of these areas at any time.\n\nArea of Occupancy (AOO)\n\nA scaled metric that represents the area within the Extent of Occurrence (EOO) that is occupied by a taxon, excluding cases of vagrancy. It reflects the fact that a species may not occur throughout the entirety of its EOO\u2014there may be patches of unsuitable or unoccupied habitat. In the case of migratory species, estimates of AOO for application to IUCN Red List assessments are based on the minimum of the breeding or non-breeding (wintering) areas, but not both, because such species are dependent on both areas, and the bulk of the population is found in only one of these areas at any time.\n\nContinuing decline in AOO\n\nNo justification\n\nContinuing decline in AOO\n\nNo justification\n\nBreeding endemic\n\nA species that breeds only in a single country, but may occur in other countries during other stages its annual cycle.\n\nBreeding endemic\n\nA species that breeds only in a single country, but may occur in other countries during other stages its annual cycle.\n\nCountry/territory distribution\n\nFor each country that a species occurs in, or has occurred at some point in the past, it is assigned a presence, occurrence and seasonality code. Read more\n\nNumber of mature individuals\n\nIndividuals known, estimated or inferred to be capable of producing offspring. This does not include juveniles, senescent individuals, suppressed individuals, or individuals in subpopulations whose densities are too low for fertilization to occur.\n\nNote that for some species, population size is presented in the form of a minimum to maximum plausible range, followed by a best estimate.\n\nNumber of mature individuals\n\nIndividuals known, estimated or inferred to be capable of producing offspring. This does not include juveniles, senescent individuals, suppressed individuals, or individuals in subpopulations whose densities are too low for fertilization to occur.\n\nNote that for some species, population size is presented in the form of a minimum to maximum plausible range, followed by a best estimate.\n\nNumber of subpopulations\n\nGeographically or otherwise distinct groups in a population between which there is little demographic or genetic exchange (typically one successful migrant individual or gamete per year or less). Species may be at greater risk when the population is subdivided into many small spatial units or when most individuals are concentrated into one such unit.\n\nNumber of subpopulations\n\nGeographically or otherwise distinct groups in a population between which there is little demographic or genetic exchange (typically one successful migrant individual or gamete per year or less). Species may be at greater risk when the population is subdivided into many small spatial units or when most individuals are concentrated into one such unit.\n\nContinuing decline in mature individuals\n\nNo justification\n\nContinuing decline in mature individuals\n\nNo justification\n\nExtreme fluctuations in mature individuals\n\nNo justification\n\nExtreme fluctuations in mature individuals\n\nNo justification\n\nExtreme fluctuations in subpopulations\n\nNo justification\n\nExtreme fluctuations in subpopulations\n\nNo justification\n\nContinuing decline in number of subpopulations\n\nNo justification\n\nContinuing decline in number of subpopulations\n\nNo justification\n\nMigratory status\n\nMovement patterns of each species are categorised as:\n\nFull migrant: A substantial proportion of the global or regional population makes regular or seasonal cyclical movements beyond the breeding range, with predictable timing and destinations. This includes species that may be migratory only in part of their range or part of their population, short-distance migrants, and species that occasionally may respond to unusual conditions in a semi-nomadic way. Migratory species may require conservation action (at specific sites and/or beyond sites) along their migration routes.\n\nAltitudinal migrant: Regularly/seasonally makes cyclical movements to higher/lower elevations with predictable timing and destinations. Partial altitudinal migrants might not be best conserved at the site scale alone, if individual sites do not encompass the full altitudinal range of the species.\n\nNomadic: Moves in response to resources that are sporadic in time and distribution. Nomadic species may congregate, but not predictably in terms of location and timing. Nomadic species have evolved to move but usually cannot be conserved at the site scale alone.\n\nNot a migrant: Not nomadic or migratory (full or altitudinal) as defined above.\n\nUnknown: Not known if the taxon has any movement patterns.\n\nMigratory status\n\nMovement patterns of each species are categorised as:\n\nFull migrant: A substantial proportion of the global or regional population makes regular or seasonal cyclical movements beyond the breeding range, with predictable timing and destinations. This includes species that may be migratory only in part of their range or part of their population, short-distance migrants, and species that occasionally may respond to unusual conditions in a semi-nomadic way. Migratory species may require conservation action (at specific sites and/or beyond sites) along their migration routes.\n\nAltitudinal migrant: Regularly/seasonally makes cyclical movements to higher/lower elevations with predictable timing and destinations. Partial altitudinal migrants might not be best conserved at the site scale alone, if individual sites do not encompass the full altitudinal range of the species.\n\nNomadic: Moves in response to resources that are sporadic in time and distribution. Nomadic species may congregate, but not predictably in terms of location and timing. Nomadic species have evolved to move but usually cannot be conserved at the site scale alone.\n\nNot a migrant: Not nomadic or migratory (full or altitudinal) as defined above.\n\nUnknown: Not known if the taxon has any movement patterns.\n\nElevation\n\nElevation is recorded as the altitude(s) at which the species usually occurs, excluding extreme records.\n\nElevation\n\nElevation is recorded as the altitude(s) at which the species usually occurs, excluding extreme records.\n\nGeneration length\n\nThe average age of parents of the current cohort (i.e. newborn individuals in the population). Generation length therefore reflects the turnover rate of breeding individuals in a population. It is greater than the age at first breeding and less than the age of the oldest breeding individual, except in taxa that breed only once. Read more\n\nGeneration length\n\nThe average age of parents of the current cohort (i.e. newborn individuals in the population). Generation length therefore reflects the turnover rate of breeding individuals in a population. It is greater than the age at first breeding and less than the age of the oldest breeding individual, except in taxa that breed only once. Read more\n\nSpecies type\n\nSpecies are classified into three groups based on their ecological dependence on wetland and marine habitats. Read more\n\nSpecies type\n\nSpecies are classified into three groups based on their ecological dependence on wetland and marine habitats. Read more\n\nHabitat classification\n\nHabitats utilised by species are coded using the IUCN Habitats Classification Scheme. The scheme uses a hierarchical structure to describe terrestrial, wetland and marine habitats.\n\nFor each species, habitat suitability is coded as:\n\nSuitable: the species occurs in the habitat regularly or frequently. A suitable habitat may also be coded as being of Major Importance. This indicates that it is important for the survival of the species, either because it has an absolute requirement for the habitat at some point in its lifecycle (e.g. for breeding or as a critical food source), or it is the primary habitat (or one of two primary habitats) within which the species usually occurs or within which most individuals occur.\n\nMarginal: The species occurs in the habitat only irregularly or infrequently, or only a small proportion of individuals are found in the habitat.\n\nUnknown: The habitat is of unknown importance to the species\n\nFor some species, seasonality of habitat occurrence is important (e.g. migratory species) and this may also be recorded against each habitat.\n\nUse and trade\n\nConsumptive use of birds\u2014for example as food, medicine or pets\u2014is common in many parts of the world. Information on use and trade is included in the IUCN Red List assessment of relevant species to highlight the species\u2019 importance to human health and livelihoods, and to inform the extinction risk assessment. It is important to note that utilisation of a species does not always pose a threat\u2014where exploitation is unsustainable and is driving population decline, it will be listed in the threats section of the Red List assessment.\n\nEnd uses\n\nEnd uses for species that are harvested from the wild are coded using the IUCN General Use and Trade Classification Scheme.\n\nConservation actions in place\n\nConservation actions in place and needed are recorded as part of the IUCN Red List assessment for each species, and in some site assessments. These are coded using the IUCN Conservation Actions Classification Scheme and the IUCN Research Needed Classification Scheme.\n\nAlliance for Zero Extinction species\n\nThe Alliance for Zero Extinction is a joint initiative of biodiversity organisations from around the world working to prevent extinctions by promoting the identification, safeguarding and effective conservation of key sites that are the last remaining refuges of one or more Endangered or Critically Endangered species. Find out more at https://zeroextinction.org/\n\nAlliance for Zero Extinction species\n\nThe Alliance for Zero Extinction is a joint initiative of biodiversity organisations from around the world working to prevent extinctions by promoting the identification, safeguarding and effective conservation of key sites that are the last remaining refuges of one or more Endangered or Critically Endangered species. Find out more at https://zeroextinction.org/\n\nSearch for Lost Birds species\n\nThe Search for Lost Birds is a global partnership that strives to understand and promote bird species that are \u201clost\u201d\u2014i.e. that have not been confirmed alive by photographic, audio or genetic information for over 10 years in the wild, and which have no ex-situ population under human care. A variety of reasons may lead to a species becoming lost. For example, they may be hard to identify or detect, live in remote locations that are rarely visited by researchers and birdwatchers, be on the verge of extinction, or have already gone extinct. Find out more at https://searchforlostbirds.org/\n\nSearch for Lost Birds species\n\nThe Search for Lost Birds is a global partnership that strives to understand and promote bird species that are \u201clost\u201d\u2014i.e. that have not been confirmed alive by photographic, audio or genetic information for over 10 years in the wild, and which have no ex-situ population under human care. A variety of reasons may lead to a species becoming lost. For example, they may be hard to identify or detect, live in remote locations that are rarely visited by researchers and birdwatchers, be on the verge of extinction, or have already gone extinct. Find out more at https://searchforlostbirds.org/\n\nImportant sites (IBAs/KBAs) identified for the species\n\nImportant Bird and Biodiversity Areas (IBAs) and Key Biodiversity Areas (KBAs) are sites identified as being internationally significant for the conservation of birds and other biodiversity, based on a set of standardised, data-driven criteria.\n\nSites shown here are those where the species meets at at least one of the criteria needed for the site to qualify as an IBA/KBA. Note that no site information is shown for sensitive species.\n\nDownload map\n\nDownload a .zip with the current map view and its legend as .png files\n\nI agree to the terms of use, disclaimer and errors and omissions statement\n\nDOWNLOAD\nRequest spatial data\n\nRequest BirdLife DataZone data for non-commercial use.\n\nREQUEST DATA FORM\nShare this map\n\nYou can share this map using the options below:\n\nCOPY LINK"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_3e44563f9ef5457c9194ad8a",
+    "call_id": "chatcmpl-tool-9e3e455f5290fe91",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "[{\"title\": \"Downy woodpecker - Wikipedia\", \"link\": \"https://en.wikipedia.org/wiki/Downy_woodpecker\", \"snippet\": \"The downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America. Length ranges from 14 to 18 cm (5.5 to 7.1 in). Downy woodpeckers primarily live in forested areas throughout the United States and Canada, with the exception of deserts in the southwest and the northern tundra. The bird nests in tree cavities and feeds primarily on insects, although it ...\"}, {\"title\": \"Downy Woodpecker (Dryobates pubescens) \u2014 National Wildlife Foundation\", \"link\": \"https://nwlfd.org/species/downy-woodpecker\", \"snippet\": \"Top questions What people ask about Dryobates pubescens What is the conservation status of the downy woodpecker? The downy woodpecker is currently classified as Least Concern on the IUCN Red List of Threatened Species. What does the downy woodpecker eat? Insects (especially gall-forming wasps, caterpillars, beetle larvae); seeds (sunflower, peanut butter, suet at feeders); some berries. How ...\"}, {\"title\": \"IUCN Red List of Threatened Species\", \"link\": \"https://www.iucnredlist.org/en\", \"snippet\": \"Established in 1964, the IUCN Red List of Threatened Species has evolved to become the world's most comprehensive information source on the global conservation status of animal, fungi and plant species.\"}, {\"title\": \"Downy Woodpecker (Dryobates pubescens) | U.S. Fish & Wildlife Service\", \"link\": \"https://www.fws.gov/species/downy-woodpecker-dryobates-pubescens\", \"snippet\": \"fws.gov An official website of the Department of the Interior\"}, {\"title\": \"Downy Woodpecker | Audubon Field Guide\", \"link\": \"https://www.audubon.org/field-guide/bird/downy-woodpecker\", \"snippet\": \"The smallest woodpecker in North America, the Downy Woodpecker is common and widespread, although it avoids the arid southwest. In the east this is the most familiar member of the family, readily...\"}]"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_a193d16561d3402589176d5b",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Let me try accessing iucnredlist.org directly via Bing search or a similar search engine. The DuckDuckGo HTML search didn't yield any direct hits. I'll try searching for \"dryobates-pubescens\" within iucnredlist.org on Bing.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791475671.96485,
+    "ended_at": 1791475673.3946338,
+    "duration": 1
+   },
+   {
+    "type": "message",
+    "id": "msg_d45d997d4cb845089476b8bb",
+    "status": "completed",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n\nThe IUCN site itself is blocking direct discovery so far. Let me try to find the actual species page URL on iucnredlist.org via another search engine.\n\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-9999ea84c1bbc495",
+    "call_id": "chatcmpl-tool-9999ea84c1bbc495",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://www.bing.com/search?q=iucnredlist.org+species+%22Dryobates+pubescens%22\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_dd112d5b7ac4495d9b2c2e64",
+    "call_id": "chatcmpl-tool-9999ea84c1bbc495",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "Skip to content\nAccessibility Feedback\nRewards\nALLWEBSEARCHSHOPPINGIMAGESVIDEOSMAPS\nMORE\nAbout 23,700 results\nIUCN Red List of Threatened Species\nhttps://www.iucnredlist.org \u203a en\nIUCN Red List of Threatened Species\n\nJul 9, 2026\u00a0\u00b7 The IUCN Red List is a critical indicator of the health of the world\u2019s biodiversity. Far more than a list of species and their \u2026\n\nof Threatened Species\n\nWe would like to show you a description here but the site won\u2019t allow us.\n\nSearching The Iucn Red List\n\nSearching The Iucn Red List - IUCN Red List of Threatened Species\n\nBackground & History\n\nBackground & History Established in 1964, the International Union for Conservation \u2026\n\nSis\n\nSis - IUCN Red List of Threatened Species\n\nAssessment Petitions\n\nPetitions may be made against current listings of species, subspecies or \u2026\n\nAmazing Species\n\nAmazing Species - IUCN Red List of Threatened Species\n\nAssessment Process\n\nAssessment Process - IUCN Red List of Threatened Species\n\nNews\n\nNews - IUCN Red List of Threatened Species\n\nDonate\n\nThe IUCN Red List is the leading information source on the conservation \u2026\n\nRed List Authorities\n\nRed List Authorities (RLAs) oversee the assessment of species within their remit \u2026\n\nSee results only from iucnredlist.org\n\u00a0\nSHEBA\u00ae\nhttps://www.shebahopegrows.com \u203a Sheba \u203a Coral_Reefs\nProtect The Coral Reefs | For The Health Of Our Oceans\nSponsored\nHelp Us Restore Coral Reefs By Reading More. More Coral Today, More Fish Tomorrow. Learn About Coral Restoration By The Makers Of SHEBA\u00ae And Protect The Coral Reefs.\n\n1040 Hanes Mall Blvd, Winston Salem \u00b7 5.9 mi \u00b7 (336) 774-9687\n\nPremium Wet Cat Food\nLifestyle\nFAQ\nShop Now\nWhy Sheba\nCat Treats\nBirdLife Data Zone\nhttps://datazone.birdlife.org \u203a species \u203a factsheet \u203a ...\nDowny Woodpecker Dryobates pubescens Species Factsheet | BirdLife \u2026\n\nNote that a change in IUCN Red List category does not necessarily indicate a genuine change in the status of the species, but may \u2026\n\nnwlfd.org\nhttps://nwlfd.org \u203a species \u203a downy-woodpecker\nDowny Woodpecker (Dryobates pubescens) \u2014 National \u2026\n\nApr 28, 2026\u00a0\u00b7 The downy woodpecker is a species of woodpecker, the smallest in North America. Length \u2026\n\nWikipedia\nhttps://en.wikipedia.org \u203a wiki \u203a Dryobates\nDryobates - Wikipedia\n\nDryobates is a genus of birds in the woodpecker family Picidae. The species are widely distributed and \u2026\n\niNaturalist\nhttps://www.inaturalist.org \u203a taxa\nEastern Downy Woodpecker (Subspecies Dryobates pubescens\n\n\"Establishment means\" describes how a species arrived where it currently occurs. Introduced means it arrived because of human \u2026\n\nGBIF\nhttps://www.gbif.org \u203a species\nDryobates pubescens (Linnaeus, 1766) - GBIF\n\nName Synonyms Picoides pubescens (Linnaeus, 1766) Homonyms Dryobates pubescens (Linnaeus, 1766) Common names Downy \u2026\n\nGBIF\nhttps://www.gbif.org \u203a species\nDryobates pubescens (Linnaeus, 1766) - GBIF\n\nCitation (for citing occurrences, please see guidelines) Dryobates pubescens (Linnaeus, 1766) in GBIF Secretariat (2023). GBIF \u2026\n\nDeep dive into iucnredlist.org species \"Dryobates pubescens\"\niucn threatened species list\niucn endangered species\nvulnerable species iucn\ndryobates species\ndryobates\ndryobates wiki\nSome results have been removed\n1\n2\n3\n4\nDeep dive into iucnredlist.org species \"Dryobates pubescens\"\niucn threatened species list\niucn endangered species\nvulnerable species iucn\ndryobates species\ndryobates\ndryobates wiki\n\u00a9 2026 Microsoft\nPrivacy and Cookies\nLegal\nAdvertise\nAbout our ads\nHelp\nFeedback\nYour Privacy Choices\nConsumer Health Privacy"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_b9dea14a97f045f785f094c4",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "The Bing search didn't turn up a direct species page. I'll try searching specifically for known IUCN assessment citations for the Downy Woodpecker \u2014 for example, citations in papers like \"BirdLife International 2016. Dryobates pubescens.\" Also, I'll check whether the Wikipedia article cites the IUCN page with a URL. Additionally, I could check whether Wayback Machine snapshots of iucnredlist.org/species/... pages for Dryobates exist.\n\nFirst, let me fetch the Wikipedia page and grab the reference URLs.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791475689.8601935,
+    "ended_at": 1791475694.7312808,
+    "duration": 4
+   },
+   {
+    "type": "message",
+    "id": "msg_673289cb2b61413c93dc610d",
+    "status": "completed",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n\nLet me check Wikipedia's reference, which typically links directly to the IUCN species page.\n\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-b591d67450c5d6f0",
+    "call_id": "chatcmpl-tool-b591d67450c5d6f0",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://en.wikipedia.org/wiki/Downy_woodpecker\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_5090de2823b24197820d2c3f",
+    "call_id": "chatcmpl-tool-b591d67450c5d6f0",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "Downy woodpecker\n| Downy woodpecker | |\n|---|---|\n| Male | |\n| Female | |\n| Scientific classification | |\n| Kingdom: | Animalia |\n| Phylum: | Chordata |\n| Class: | Aves |\n| Order: | Piciformes |\n| Family: | Picidae |\n| Genus: | Dryobates |\n| Species: | D. pubescens |\n| Binomial name | |\n| Dryobates pubescens (Linnaeus, 1766) | |\n| Approximate distribution map\nYear-round | |\n| Synonyms | |\n- Picus pubescens Linnaeus, 1766\n- Picoides pubescens (Linnaeus, 1766)\n|\nThe downy woodpecker (Dryobates pubescens) is a species of woodpecker, the smallest in North America. Length ranges from 14 to 18 cm (5.5 to 7.1 in). Downy woodpeckers primarily live in forested areas throughout the United States and Canada, with the exception of deserts in the southwest and the northern tundra. The bird nests in tree cavities and feeds primarily on insects, although it supplements its diet with seeds and berries. The downy woodpecker is very similar in appearance to the hairy woodpecker, although they are not closely related.\nTaxonomy\n[edit]The downy woodpecker was described and illustrated with a hand-coloured plate by the English naturalist Mark Catesby in his The Natural History of Carolina, Florida and the Bahama Islands, which was published between 1729 and 1732.[2] When in 1766 the Swedish naturalist Carl Linnaeus updated his Systema Naturae for the twelfth edition, he included the downy woodpecker, coined the binomial name Picus pubescens and cited Catesby's book.[3] The specific epithet pubescens is the Latin for \"pubescent\" or \"downy\".[4] Linnaeus specified the type locality as America septentrionali (North America) but the locality is now restricted to South Carolina.[5]\nHistorically, the downy woodpecker was usually placed in either Dendrocopos or Picoides, but a molecular phylogenetic study published in 2015 found that these genera did not form monophyletic groups.[6] In the revised generic classification, the downy woodpecker was placed with four other species in the resurrected genus Dryobates, that had been erected in 1826 by the German naturalist Friedrich Boie with the downy woodpecker as the type species.[7][8] Within the genus, the downy woodpecker is sister to a clade containing Nuttall's woodpecker (Dryobates nuttalli) and the ladder-backed woodpecker (Dryobates scalaris).[9]\nDespite their close resemblance, the downy and hairy woodpeckers are not very closely related; the outward similarity is an example of convergent evolution. Why they evolved this way cannot be explained with confidence; it may be relevant that the species exploit rather different-sized foodstuffs and do not compete very much ecologically.[10][11]\nSeven subspecies are recognized:[8]\n- D. p. glacialis (Grinnell, 1910) \u2013 southeast Alaska\n- D. p. medianus (Swainson, 1832) \u2013 central Alaska to east Canada and central and east USA\n- D. p. fumidus (Maynard, 1889) \u2013 southwest Canada and west Washington\n- D. p. gairdnerii (Audubon, 1839) \u2013 west Oregon to northwest California\n- D. p. turati (Malherbe, 1860) \u2013 central Washington to central California\n- D. p. leucurus (Hartlaub, 1852) \u2013 Rocky Mountains (southeast Alaska to southwest USA)\n- D. p. pubescens (Linnaeus, 1766) \u2013 southeast USA\nDistribution and habitat\n[edit]Downy woodpeckers are native to forested areas, mainly deciduous, of North America. Their range consists of most of the United States and Canada, except for the deserts of the southwest and the tundra of the north. Mostly permanent residents, northern birds may migrate further south; birds in mountainous areas may move to lower elevations.[12]\nDescription\n[edit]Adult downy woodpeckers are the smallest of North America's woodpeckers, but there are many smaller species elsewhere, especially the piculets. The total length of the species ranges from 14 to 18 cm (5.5 to 7.1 in) and the wingspan from 25 to 31 cm (9.8 to 12.2 in). Body mass ranges from 20 to 33 g (0.71 to 1.16 oz). Standard measurements are as follows: the wing chord is 8.5\u201310 cm (3.3\u20133.9 in), the tail is 4\u20136 cm (1.6\u20132.4 in), the bill is 1\u20131.8 cm (0.39\u20130.71 in) and the tarsus is 1.1\u20131.7 cm (0.43\u20130.67 in).[13][14][15] The downy woodpecker is mainly black on the upperparts and wings, with a white back, throat and belly and white spotting on the wings. There is one white bar above the eye, and one below. They have a black tail with white outer feathers barred with black. Adult males have a red patch on the back of the head whereas juvenile males display a red cap.\nThe downy woodpecker is virtually identical in plumage pattern to the larger hairy woodpecker, but it can be distinguished from the hairy by the presence of black spots on its white tail feathers and the length of its bill. The downy woodpecker's bill is shorter than its head, whereas the hairy woodpecker's bill is approximately equal to head length.\nVocalization\n[edit]The downy woodpecker gives a number of vocalizations, including a short pik call. The rattle-call is a short burst that sounds similar to a bouncing ball, while that of the hairy woodpecker is a shorter burst of the same amplitude. Like other woodpeckers, it also produces a drumming sound (sounds like four taps[16] ) with its beak as it pecks into trees. Its drums are slower compared to other North American species.[17]\nBehaviour and ecology\n[edit]Downy woodpeckers nest in a tree cavity excavated by the nesting pair in a dead tree or limb. In the winter, they roost in tree cavities. They tend to nest near soft snags,[18] where the wood is softer and the inner heartwood of the tree can be accessed more easily. The woodpecker will form a nest cavity in the softer heartwood, and its nest will be protected by the outer portion of the tree. This portion is made up of harder sapwood, which serves as protection from the elements and predators.[19] Heartwood is often softer in dead or decayed trees, as a result, the number of dead trees in a forest and downy woodpeckers habitats are positively correlated in studies.[18] Downy woodpeckers prefer to nest in areas with ample light, leading them to favor trees with broader leaves, such as poplars, birches, and ashes, or forest openings and edges.[20]\nDiet\n[edit]Downy woodpeckers forage on trees, picking the bark surface in summer and digging deeper in winter. They mainly eat insects, but they also feed on seeds and berries.[21] They are a natural predator of the European corn borer, an invasive moth that costs the US agriculture industry more than $1 billion annually in crop losses and population control.[22][23] In winter, especially, downy woodpeckers can often be found in suburban backyards with mature trees where they feed on suet and shelled peanuts provided by mesh birdfeeders.\nReproduction\n[edit]Downy woodpeckers will start breeding in their first possible season and will return to a site within 2 hectares of where they were born.[20] They breed every year of their mature life, possibly returning to the same nest holes that they used in years prior. Barring the presence of an existing hole, downy woodpeckers will create a cavity in a tree roughly 2.4 to 15.3 m (8 to 50 ft) above the ground,[18] with the male woodpecker pecking the hole for roughly half of the daylight hours, in 20 minute work sessions. The nest hole takes about two or three weeks to create, and normally measures 12 to 15 cm wide and about 20 to 30 cm deep.[20]\nA female will typically lay 4\u20135 white eggs, but can lay up to 7. During waking hours, both birds will incubate, or warm the eggs for 15 minute periods, taking turns in alternating shifts. At night, the male woodpecker typically will rest on the eggs for their continued warmth. This incubation period lasts for about 12 days. When the eggs hatch, the infant woodpeckers weigh about 1.6 grams, which will rise to around 3.2 grams over the course of its first day of life. They will appear fully grown by the 17th or 18th day.[20]\nThese younger birds are demarcated by tinted red crowns for the males, and striped or white dotted crowns for the females. Eventually, these crowns will turn jet black after they finish moulting in summer. The young males will also gain a bright red dot on the back of their head once they reach adulthood. The adult birds will begin to moult earlier than their young. This process starts when their young still occupy the nest, ultimately culminating with replacement of the two strongest, central feathers. These feathers are maintained to retain the bird's climbing power during the two month moult period. When the moulting ends in September, their plumage will have a slight yellow tinge.[20]\nGallery\n[edit]- Male, in New York\n- Male showing the tail's underside, in Connecticut\n- Male without tail feathers, in New York City\n- Hanging upside down\n- Female with a leaf caught on her bill in New York City\n- Bobbing, in Prospect Park, Brooklyn, New York, USA\n- Female, in Quebec, Canada\nReferences\n[edit]- \u2191 BirdLife International (2025). \"Dryobates pubescens\". IUCN Red List of Threatened Species. 2025 e.T22681155A141048303. doi:10.2305/IUCN.UK.2025-2.RLTS.T22681155A141048303.en.\n- \u2191 Catesby, Mark (1729\u20131732). The Natural History of Carolina, Florida and the Bahama Islands. Vol. 1. London: W. Innys and R. Manby. p. 21, Plate 21.\n- \u2191 Linnaeus, Carl (1766). Systema naturae: per regna tria natura, secundum classes, ordines, genera, species, cum characteribus, differentiis, synonymis, locis (in Latin). Vol. 1, Part 1 (12th ed.). Holmiae (Stockholm): Laurentii Salvii. p. 175.\n- \u2191 Jobling, James A. (2010). The Helm Dictionary of Scientific Bird Names. London: Christopher Helm. p. 323. ISBN 978-1-4081-2501-4.\n- \u2191 Peters, James Lee, ed. (1948). Check-List of Birds of the World. Vol. 6. Cambridge, Massachusetts: Harvard University Press. p. 211.\n- \u2191 Fuchs, J.; Pons, J.M. (2015). \"A new classification of the pied woodpeckers assemblage (Dendropicini, Picidae) based on a comprehensive multi-locus phylogeny\". Molecular Phylogenetics and Evolution. 88: 28\u201337. Bibcode:2015MolPE..88...28F. doi:10.1016/j.ympev.2015.03.016. PMID 25818851.\n- \u2191 Boie, Friedrich (1826). \"General\u00fcbersicht\". Isis von Oken (in German). 18\u201319. Jena. Col 977.\n- Jump up to: 1 2 Gill, Frank; Donsker, David; Rasmussen, Pamela, eds. (2020). \"Woodpeckers\". IOC World Bird List Version 10.1. International Ornithologists' Union. Retrieved 28 May 2020.\n- \u2191 Shakya, S.B.; Fuchs, J.; Pons, J.-M.; Sheldon, F.H. (2017). \"Tapping the woodpecker tree for evolutionary insight\". Molecular Phylogenetics and Evolution. 116: 182\u2013191. Bibcode:2017MolPE.116..182S. doi:10.1016/j.ympev.2017.09.005. PMID 28890006.\n- \u2191 Moore, W.S.; Weibel, A.C.; Agius, A. (2006). \"Mitochondrial DNA phylogeny of the woodpecker genus Veniliornis (Picidae, Picinae) and related genera implies convergent evolution of plumage patterns\". Biological Journal of the Linnean Society. 87 (4): 611\u2013624. doi:10.1111/j.1095-8312.2006.00586.x.\n- \u2191 Weibel, Amy C.; Moore, William S. (2005). \"Plumage convergence in Picoides woodpeckers based on a molecular phylogeny, with emphasis on convergence in downy and hairy woodpeckers\". The Condor. 107 (4): 797\u2013809. doi:10.1093/condor/107.4.797.\n- \u2191 Campbell, R. Wayne; Dawe, Neil K.; McTaggart-Cowan, Ian (1997-01-01). Birds of British Columbia Volume 2 : Nonpasserines: Diurnal Birds of Prey Through Woodpeckers. Vancouver, BC, CAN: UBC Press. ISBN 978-0-7748-5635-5.[permanent dead link]\n- \u2191 Woodpeckers: An Identification Guide to the Woodpeckers of the World by Hans Winkler, David A. Christie & David Nurney. Houghton Mifflin (1995), ISBN 978-0-395-72043-1\n- \u2191 Downy woodpecker Species Account\n- \u2191 Downy Woodpecker, Life History, All About Birds - Cornell Lab of Ornithology\n- \u2191 Oklahoma City Community College and Cornell\n- \u2191 Sibley, David Allen (2000). The Sibley Guide to Birds. New York: Alfred A. Knopf. p. 312. ISBN 978-0-679-45122-8.\n- Jump up to: 1 2 3 Schroeder, Richard (April 1983). \"Habitat Suitability Index Models: Downy Woodpecker\" (PDF). Retrieved October 17, 2023.\n- \u2191 Washington Department of Fish and Wildlife. \"Snags \u2013 The Wildlife Tree: The Importance of Snags in Your Neighborhood\" (PDF). Retrieved October 17, 2023.\n- Jump up to: 1 2 3 4 5 Government of Canada, Public Services and Procurement Canada. \"Information archiv\u00e9e dans le Web\" (PDF). publications.gc.ca. Retrieved 2023-10-17.\n- \u2191 \"Downy Woodpecker | Audubon Field Guide\". Audubon. Retrieved 2024-04-25.\n- \u2191 \"The European Corn Borer | The European Corn Borer\". www.ent.iastate.edu. Retrieved 2017-11-13.\n- \u2191 \"European corn borer - Ostrinia nubilalis (Hubner)\". entnemdept.ufl.edu. Retrieved 2017-11-13.\nExternal links\n[edit]- \"Downy woodpecker media\". Internet Bird Collection.\n- Downy woodpecker - Picoides pubescens - USGS Patuxent Bird Identification InfoCenter\n- Downy woodpecker Species Account - Cornell Lab of Ornithology\n- Downy woodpecker photo gallery at VIREO (Drexel University)\n- Downy woodpecker Bird Sound at Florida Museum of Natural History"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_1a6e8a0c90c540b2ac7897f5",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "From Wikipedia, I got the DOI citation: `2025 e.T22681155A141048303. doi:10.2305/IUCN.UK.2025-2.RLTS.T22681155A141048303.en.` The species ID is T22681155, and the assessment ID is A141048303. Therefore, the URL for the IUCN Red List page should be:\n\n`https://www.iucnredlist.org/species/22681155/141048303`\n\nLet me try fetching this.\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791475709.6040459,
+    "ended_at": 1791475712.2188091,
+    "duration": 2
+   },
+   {
+    "type": "message",
+    "id": "msg_8f1a017fc2d6400d87156b16",
+    "status": "completed",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "\n\nWikipedia cites the assessment ID (T22681155/A141048303). Let me open the official IUCN page directly.\n\n"
+     }
+    ]
+   },
+   {
+    "type": "function_call",
+    "id": "chatcmpl-tool-ab92d7547ce3e6ff",
+    "call_id": "chatcmpl-tool-ab92d7547ce3e6ff",
+    "name": "fetch_url",
+    "arguments": "{\"url\": \"https://www.iucnredlist.org/species/22681155/141048303\"}",
+    "status": "completed"
+   },
+   {
+    "type": "function_call_output",
+    "id": "fco_ae34f97ed63842c18717a379",
+    "call_id": "chatcmpl-tool-ab92d7547ce3e6ff",
+    "output": [
+     {
+      "type": "input_text",
+      "text": "2026-1 Login / Register \u2600 What's NewContact Terms of Use \nThe IUCN Red List of Threatened Species\nSite navigation\nSearch:\nSearch\nAdvanced\nAbout\nAssessment process\nResources & Publications\nMore\nJump to Downy Woodpecker: In detail\niTranslate page\nPowered by Translate\nDowny Woodpecker\n\nDryobates pubescens\n\nABSTRACT\n\nDowny Woodpecker Dryobates pubescens has most recently been assessed for The IUCN Red List of Threatened Species in 2025. Dryobates pubescens is listed as Least Concern.\n\nDownload\nText Overview\n\nTHE RED LIST ASSESSMENTi\n\nBirdLife International. 2025. Dryobates pubescens. The IUCN Red List of Threatened Species 2025: e.T22681155A141048303. https://dx.doi.org/10.2305/IUCN.UK.2025-2.RLTS.T22681155A141048303.en.\u00a0Accessed on 08 October 2026.\n\nLAST ASSESSED\n\n12 June 2025\n\nSCOPE OF ASSESSMENT\n\nGlobal\n\nAssessment in detail\n\nPOPULATION TREND\n\nStable\n\nNUMBER OF MATURE INDIVIDUALS\n\n13,000,000\n\nPopulation in detail\n\nHABITAT AND ECOLOGY\n\nForest, Artificial/Terrestrial\n\nHabitat and ecology in detail\n\nGEOGRAPHIC RANGE\n\n+\n\u2212\nLeaflet | Powered by Esri | Esri, HERE, Garmin, FAO, NOAA, EPA, AAFC, NRCan\n\nEXTANT (RESIDENT)\n\nBirdLife International and Handbook of the Birds of the World 2002. Dryobates pubescens. The IUCN Red List of Threatened Species. Version 2026-1\nGeographic range in detail\nTaxonomy\nAssessment Information\nGeographic Range\nPopulation\nHabitat and Ecology\nThreats\nUse and Trade\nConservation Actions\nBibliography\nExternal Data\nExpand all\nTaxonomy\nKINGDOM\n\nAnimalia\n\nPHYLUM\n\nChordata\n\nCLASS\n\nAves\n\nORDER\n\nPiciformes\n\nFAMILY\n\nPicidae\n\nGENUS\n\nDryobates\n\nTaxonomy in detail\nSCIENTIFIC NAME\n\nDryobates pubescens\n\nAUTHORITY\n\n(Linnaeus, 1766)\n\nSYNONYMS\n\nPicoides pubescens (Linnaeus, 1766)\n\nCOMMON NAMES\nEnglish\n\nDowny Woodpecker\n\nTAXONOMIC SOURCES\n\ndel Hoyo, J., Collar, N.J., Christie, D.A., Elliott, A. and Fishpool, L.D.C. 2014. HBW and BirdLife International Illustrated Checklist of the Birds of the World. Volume 1: Non-passerines. Lynx Edicions BirdLife International, Barcelona, Spain and Cambridge, UK.\n\nIDENTIFICATION INFORMATION\nTAXONOMIC NOTES\nDryobates pubescens (del Hoyo and Collar 2014) was previously placed in the genus Picoides.\nAssessment Information\nGlobal Assessment\nIUCN RED LIST CATEGORY AND CRITERIA - GLOBAL ASSESSMENT\n\nLeast Concern\u00a0\n\nver 3.1\nDATE ASSESSED\n\n12 June 2025\n\nYEAR PUBLISHED\n\n2025\n\nAssessment Information in detail\nYEAR LAST SEEN\n\nPREVIOUSLY PUBLISHED RED LIST ASSESSMENTS\n2016 \u2014 Least Concern (LC)\n2012 \u2014 Least Concern (LC) as Picoides pubescens\n2009 \u2014 Least Concern (LC) as Picoides pubescens\n2008 \u2014 Least Concern (LC) as Picoides pubescens\n2004 \u2014 Least Concern (LC) as Picoides pubescens\n2000 \u2014 Lower Risk/least concern (LR/lc) as Picoides pubescens\n1994 \u2014 Lower Risk/least concern (LR/lc) as Picoides pubescens\n1988 \u2014 Lower Risk/least concern (LR/lc) as Picoides pubescens\nREGIONAL ASSESSMENTS\nASSESSOR(S)\n\nBirdLife International\n\nREVIEWER(S)\n\nMartin, R.\n\nCONTRIBUTOR(S)\n\nPanjabi, A.\n\nFACILITATOR(S) / COMPILER(S)\n\nRutherford, C.A. & Richardson, L.\n\nPARTNER(S) / INSTITUTION(S)\n\nBirdLife International\n\nAUTHORITY / AUTHORITIES\n\nIUCN SSC Bird Red List Authority (BirdLife International)\n\nJUSTIFICATION\nThis species has an extremely large range, and hence does not approach the thresholds for Vulnerable under the range size criterion (extent of occurrence under 20,000 km\u00b2 combined with a declining or fluctuating range size, habitat extent/quality, or population size and a small number of locations or severe fragmentation). The population size is extremely large, and hence does not approach the thresholds for Vulnerable under the population size criterion (under 10,000 mature individuals with a continuing decline estimated to be over 10% in ten years or three generations, or with a specified population structure). The population trend appears to be stable, and hence the species does not approach the thresholds for Vulnerable under the population trend criterion (over 30% decline over ten years or three generations). For these reasons the species is evaluated as Least Concern.\nGeographic Range\nNATIVE\nExtant (resident)\n\nCanada; Mexico; Saint Pierre and Miquelon; United States\n\nNUMBER OF LOCATIONS\n\nUPPER ELEVATION LIMIT\n\n2,750 metres\n\nLOWER ELEVATION LIMIT\n\n0 metres\n\nGeographic Range in detail\nESTIMATED AREA OF OCCUPANCY (AOO) (KM\u00b2)\nENDEMIC TO THE EU\nNo\nCONTINUING DECLINE IN AREA OF OCCUPANCY (AOO)\nNo\nEXTREME FLUCTUATIONS IN AREA OF OCCUPANCY (AOO)\nNo\nESTIMATED EXTENT OF OCCURRENCE (EOO) (KM\u00b2)\n21200000\nCONTINUING DECLINE IN EXTENT OF OCCURRENCE (EOO)\nUnknown\nEXTREME FLUCTUATIONS IN EXTENT OF OCCURRENCE (EOO)\nNo\nCONTINUING DECLINE IN NUMBER OF LOCATIONS\nUnknown\nEXTREME FLUCTUATIONS IN THE NUMBER OF LOCATIONS\nNo\nRANGE DESCRIPTION\n\n\nPopulation\nCURRENT POPULATION TREND\n\nStable\n\nNUMBER OF MATURE INDIVIDUALS\n\n13,000,000\n\nPOPULATION SEVERELY FRAGMENTED\n\nNo\n\nCONTINUING DECLINE OF MATURE INDIVIDUALS\n\nNo\n\nPopulation in detail\nEXTREME FLUCTUATIONS\nNo\nNO. OF SUBPOPULATIONS\nCONTINUING DECLINE IN SUBPOPULATIONS\nUnknown\nEXTREME FLUCTUATIONS IN SUBPOPULATIONS\nNo\nALL INDIVIDUALS IN ONE SUBPOPULATION\nNo\nNO. OF INDIVIDUALS IN LARGEST SUBPOPULATION\nPERCENT CHANGE IN PAST\nREDUCTION OR INCREASE\nPAST POPULATION REDUCTION BASIS\nCAUSES OF REDUCTION (PAST)\nPERCENT CHANGE IN FUTURE\nREDUCTION OR INCREASE\nFUTURE POPULATION REDUCTION BASIS\nCAUSES OF REDUCTION (FUTURE)\nONGOING PERCENT CHANGE (PAST AND FUTURE)\nREDUCTION OR INCREASE\nONGOING POPULATION REDUCTION BASIS\nCAUSES OF REDUCTION (ONGOING)\nDESCRIPTION\nThe global population size is estimated at 13,000,000 mature individuals (Partners in Flight 2024). The species' population in North America (USA and Canada) is estimated to have a slightly negative annual trend (Partners in Flight 2024), which equates to a small decline in population size over 10 years.\n\n\nTrend Justification:\u00a0This species is considered to have a medium dependency on forest habitat, and tree cover is estimated to have declined by 8% within its mapped range over the past ten years (Global Forest Watch 2022, using Hansen\u00a0et al.\u00a0[2013] data and methods disclosed therein). However, Partners in Flight (2024) shows the population has fluctuated over time, and eBird trends from 2012-2022 indicate a significant increase in the population (Fink\u00a0et al.\u00a02023). As such, the population trend is considered stable.\nHabitat and Ecology\nSYSTEM\nTerrestrial\nHABITAT TYPE\n\nForest, Artificial/Terrestrial\n\nGENERATION LENGTH (YEARS)\n\n2.85 years\n\nCONGREGATORY\n\nMOVEMENT PATTERNS\n\nNot a Migrant\n\nCONTINUING DECLINE IN AREA, EXTENT AND/OR QUALITY OF HABITAT\n\nNo\n\nHabitat and Ecology in detail\nHABITAT AND ECOLOGY\n\n\nCLASSIFICATION SCHEME\nHabitats\tSeason\tSuitability\tMajor importance\n1. Forest\t1.1. Forest - Boreal\t\tResident\tSuitable\tNo\n\t1.4. Forest - Temperate\t\tResident\tSuitable\tNo\n\t1.6. Forest - Subtropical/Tropical Moist Lowland\t\tResident\tSuitable\tNo\n14. Artificial/Terrestrial\t14.5. Artificial/Terrestrial - Urban Areas\t\tResident\tSuitable\tNo\nThreats\nThreats in detail\nTHREATS\nCLASSIFICATION SCHEME\nThreats\tTiming\tStresses\tScope\tSeverity\tInvasive species\tVirus\nUse and Trade\nPets/display animals, horticulture\nLocal: \u2718National: \u2718International: \u2714\nUse and Trade in detail\nUSE AND TRADE\nThis species has been reported as used in trade at a low prevalence, being found in two of the seven trade datasets evaluated (Donald\u00a0et al. 2024).\nConservation Actions\nIn-place research and monitoring\nAction Recovery Plan : No\nSystematic monitoring scheme : Yes\nIn-place land/water protection\nConservation sites identified : Yes, over entire range\nOccurs in at least one protected area : No\nInvasive species control or prevention : No\nIn-place species management\nSuccessfully reintroduced or introduced benignly : No\nSubject to ex-situ conservation : No\nIn-place education\nSubject to recent education and awareness programmes : No\nIncluded in international legislation : No\nSubject to any international management / trade controls : No\nConservation Actions in detail\nCONSERVATION ACTIONS\nCONSERVATION ACTIONS CLASSIFICATION SCHEME\nConservation Actions Needed\tNotes\n\n\nRESEARCH CLASSIFICATION SCHEME\nResearch Needed\tNotes\nBibliography\nRed List Bibliography\n\nBird, J.P., Martin, R., Ak\u00e7akaya, H.R., Gilroy, J., Burfield, I.J., Garnett, S.G., Symes, A., Taylor, J., \u015eekercio\u011flu, \u00c7.H. and Butchart, S.H.M. 2020. Generation lengths of the world\u2019s birds and their implications for extinction risk. Conservation Biology 34: 1252-1261. DOI: 10.1111/cobi.13486.\n\nDonald, P.F., Fernando, E., Brown, L., Busana, M., Butchart, S.H.M., Chng, S., Colina, A.d.l., Ferreira, J.M., Jain, A., Jones, V.R., Lapido, R., Malsch, K., McDougall, A., Muccio, C., Nguyen, D., Outhwaite, W., Petrovan, S.O., Stafford, C., Sutherland, W.J., Tallowin, O. & Safford, R. 2024 (in press). Assessing the global prevalence of wild birds in trade.\n\nFink, D., Auer, T., Johnston, A., Strimas-Mackey, M., Ligocki, S., Robinson, O., Hochachka, W., Jeromczyk, L., Crowley, C., Dunham, K., Stillman, A., Davies, I., Rodewald, A., Ruiz-Gutierrez, V. and Wood, C. 2023. eBird Status and Trends, Data Version: 2022. Ithaca, New York. Cornell Lab of Ornithology. Available at: https://doi.org/10.2173/ebirdst.2022. (Accessed: 13/02/2024).\n\nGlobal Forest Watch. 2022. Interactive Forest Change Mapping Tool. Available at: http://www.globalforestwatch.org/.\n\nHansen, M.C., Potapov, P.V., Moore, R., Hancher, M., Turubanova, S.A., Tyukavina, A., Thau, D., Stehman, S.V., Goetz, S.J., Loveland, T.R., Kommareddy, A,. Egorov, A., Chini, L., Justice, C.O. and Townshend, J.R.G. 2013. High-resolution global maps of 21st-century forest cover change. Science 342: 850-853.\n\nIUCN. 2025. The IUCN Red List of Threatened Species. Version 2025-2. Available at: www.iucnredlist.org. (Accessed: 10 October 2025).\n\nPartners in Flight. 2024. Avian Conservation Assessment Database, version 2024. Available at: http://pif.birdconservancy.org/ACAD. Accessed on 1st July 2024.\n\nEXTERNAL DATA\nImages and External Links\nImages and External Links in detail\niNaturalist.org observations\nSearch sites for species\nCITES Legislation from Species+\nDATA SOURCE\n\nThe information below is from the Species+ website.\n\nCITES Legislation from Species+ in detail\nEx situ data from Species360\nDATA SOURCE\n\nThe information below is from Species360's Zoological Information Management System (ZIMS)\n\nEx situ data from Species360 in detail\nStudies and Actions from Conservation Evidence\nDATA SOURCE\n\nThe information below is from the Conservation Evidence website.\n\nStudies and Actions from Conservation Evidence in detail\nSEARCH TERMS: \"DRYOBATES PUBESCENS\", \"PICIDAE\"\nTHE RED LIST PARTNERSHIP\n\nABOUT\n\nSearching The IUCN Red List\nHow the Red List is Used\nIUCN\u2013Toyota Partnership\nRed List Committee\nThe IUCN Green Status of Species\nRegional Red List Assessments\nSponsors\nRed List Partnership\nBarometer of Life\nFrequently Asked Questions\nCiting The IUCN Red List\nBackground & History\n\nASSESSMENT PROCESS\n\nReasons for Changing Category\nMeasuring Recovery with the IUCN Green Status of Species\nRed List Index (RLI)\nRed List Authorities\nRaw Data to Red List\nAssessment Petitions\nIUCN Species Information Service (SIS)\nThe Species Threat Abatement and Restoration (STAR) Metric\nPlanned Red List Updates\nSupporting Information\nPre-publication\n\nRESOURCES AND PUBLICATIONS\n\nAmazing Species\nScientific Papers\nGuidelines & Brochures\nBooks\nRelated publications\nTools\nRed List Training\nSummary Statistics\nSpatial Data & Mapping Resources\n\nSUPPORT\n\nGive us feedback\nContact\nThank you for your support!\nWhat's New\nDonate\nDonate now\n\nFOLLOW US\n\n Facebook\n X (Twitter)\n\nIUCN 2026. The IUCN Red List of Threatened Species. Version 2026-1. <https://www.iucnredlist.org>\n\n \n\nISSN 2307-8235\n\nPrivacy and security \n\n\u00a9 International Union for Conservation of Nature and Natural Resources.\n\nThis website was made possible through generous support from:\n\n Toyota Motor Corporation , Synchronicity Earth"
+     }
+    ],
+    "status": "completed"
+   },
+   {
+    "type": "reasoning",
+    "id": "r_91af9c8c78004b6abf570f2b",
+    "status": "completed",
+    "start_tag": "<think>",
+    "end_tag": "</think>",
+    "attributes": {
+     "type": "reasoning_content"
+    },
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Found the official IUCN page: https://www.iucnredlist.org/species/22681155/141048303\n\nWhat the page states:\n- Category: Least Concern (based on version 3.1 of the criteria)\n- Assessed date: June 12, 2025\n- Publication year: 2025\n- Abstract: \"Recently evaluated for the IUCN Red List of Threatened Species in 2025. Dryobates pubescens is listed as Least Concern.\"\n\nTherefore:\n1. Exact category: Least Concern (LC)\n2. URL: https://www.iucnredlist.org/species/22681155/141048303\n3. Assessment year: 2025 (assessed on June 12, 2025)\n"
+     }
+    ],
+    "summary": null,
+    "started_at": 1791475732.28152,
+    "ended_at": 1791475735.439166,
+    "duration": 3
+   },
+   {
+    "type": "message",
+    "id": "msg_9c686e3a77fe4121b389f93d",
+    "status": "completed",
+    "role": "assistant",
+    "content": [
+     {
+      "type": "output_text",
+      "text": "Verified directly on the official IUCN Red List page:\n\n1. **Category:** Least Concern (LC) \u2014 evaluated under IUCN Red List criteria ver 3.1\n2. **URL:** https://www.iucnredlist.org/species/22681155/141048303\n3. **Assessment year:** 2025 (page states it was last assessed 12 June 2025 and published in 2025)\n\nThe page abstract reads: \"Dryobates pubescens has most recently been assessed for The IUCN Red List of Threatened Species in 2025. Dryobates pubescens is listed as Least Concern.\" The assessor of record is BirdLife International (IUCN SSC Bird Red List Authority)."
+     }
+    ]
+   }
+  ]
+ }
+}
