@@ -876,3 +876,41 @@ pilot-wing-roll4-refcond-qwen.png; active asset =
 pilot-wing-noref.png content at pilot-wing.png. Re-assembly local,
 all gates green (wing ground/border pass, probe clean, band residue
 excl. hero = 0). PLATE ART COMPLETE pending the text stage.
+
+## 2026-10-07, wave-6.2 text stage — built, verified, green (commit dafbe83)
+
+Ratified four-piece design implemented in the shared plate/ package
+(feature-flagged so the wave-5 static path stays byte-stable for the
+goldens):
+
+1. Alpha-seeded river — layout.River unions the hero's EXACT cutout
+   alpha with the luminance threshold (qwen washed mid-tones defeat the
+   <150 test; the cutout ramp does not). Studies' boxes still occupy as
+   rects.
+2. Measured-capacity budgets — flow mode now builds the river FIRST and
+   drives fit/prepare from corridor_capacity() (10th pct of free-run
+   widths down the span) instead of the static box width (the wave-5
+   blow-up root).
+3. Overflow raises — FlowWriter.emit no longer draws blindly after 60
+   failed placement hops; it RAISES (corridor exhausted at y / no free
+   run wide enough). Silence was the failure mode.
+4. Feathered paper backing under every text line + the title band
+   (owner step 8) — title backing is what carries legibility over the
+   hero branch reaching the top edge.
+
+Pilot result (10s local, zero model spend, ZERO reword calls — the
+content fit the capacity-fit budget as written): title centred over the
+branch (backed, legible), Behaviour rivers around the head beak and the
+tail, left column in the branch-free gutter, dual zero-based scale,
+stamps. Gates: probe clean, dash residue excl. hero 0, wing gate pass,
+hero-only intrusion none.
+
+Gate-contract honesty log: the first two textured-plate probe runs
+FLAGGED — first on mere text PRESENCE (calibration predates the text
+stage), then on the body-length SCALE (perfectly straight rules read as
+model weirdness under the raw-asset contract). Both were stale
+expectations, not image tampering: artifact_probe gained expect_text +
+a SYSTEM_TEXTURED whitelist (illustration/script-type/software-chrome
+are provenance classes; only FOREIGN marks flag — frames not ours,
+watermarks, halos, dash residue inside figures, non-script lettering).
+Third run: clean, artifacts [].
