@@ -656,10 +656,13 @@ def main() -> None:
         # guard) + the title band - not the bounding boxes: strictly
         # less imposed on the hero's allowed space.
         # wave-6.4 ARMS HERE (blocked on bridge change (b)): pass
-        # size="1504x2048" (Qwen's round-down of the 1760x2368 plate ask)
-        # ALONGSIDE the mask. Today's contract forces size omission on
-        # the mask path, which leaves the hero at the 896x1184 default
-        # bucket - the root of the owner's 100%-zoom "hash" report.
+        # size="1760x2368" ALONGSIDE the mask. Pixel-budget reading
+        # (owner deep-read: the "2048" is a ~4.2MP TOTAL budget, not a
+        # long-edge cap; 1760x2368 = 4.17MP, both dims mult-of-32): the
+        # hero renders PLATE-NATIVE - cut on it directly, zero resize,
+        # the interpolation thread dissolves. Today's contract forces
+        # size omission on the mask path, leaving the hero at the
+        # 896x1184 default - the root of the 100%-zoom "hash" report.
         mk = study_keepout_mask(
             (W, H), 1.0,
             [(WING_BOX, ART / "pilot-wing.png"),

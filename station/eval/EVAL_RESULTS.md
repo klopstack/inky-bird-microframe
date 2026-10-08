@@ -1020,3 +1020,21 @@ mask contract imposes is what leaves the hero at the 896x1184
 default). Armed next step (wave-6.4): one hero re-roll at
 size=1504x2048 under the silhouette + title keep-out (its first
 exercise), cut-on-native, LANCZOS to plate, zoom A/B vs Pass-B.
+
+## 2026-10-08 (rev.), resolution law REVISED by owner deep-read
+
+"2048" is Qwen-Image-2.1's TOTAL PIXEL BUDGET (~4.2 MP), NOT a long-
+edge cap. Check: 1760x2368 = 4.17 MP (fits), both dims multiples of
+32 (1760 = 55x32, 2368 = 74x32) - the PLATE SIZE ITSELF is a
+legitimate request. (Under the old reading, 1504x2048 = 3.08 MP was
+conservative-but-valid; the pre-update era's 1504x2048 return then
+reflects THAT ERA'S explicit size, not a cap.) Consequence: the armed
+wave-6.4 re-roll targets size="1760x2368" - the hero raster ARRIVES
+PLATE-NATIVE, the cut runs on it directly at the classic grow/feather
+5/5 (the pipeline already no-ops the resize when raster == plate),
+and the interpolation/resolution thread dissolves: model output =
+plate pixels. Prerequisites unchanged: bridge (a) malformed size ->
+400; (b) mask path forwards a valid 1:1 size (validate against image
+1, fail loud). Side benefit for future species: the same budget
+admits ~4MP study renders (studies currently request ~1.1-1.4 MP and
+downscale happily into their boxes - no defect, no action).
