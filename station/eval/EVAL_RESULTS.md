@@ -997,3 +997,26 @@ bucket >= plate size at aspect ~0.743 (e.g. 1344x1808, 1536x2064, or
 1760x2368 exact; the pre-update era DID return 1504x2048 on this
 aspect, so the capability existed). Owed: owner's bridge table, then
 one hero re-roll under the silhouette mask at the larger bucket.
+
+## 2026-10-08 (cont.), resolution forensics closed by owner bridge debug
+
+Owner traced the 896x1184 default: size must arrive as exact
+"WIDTHxHEIGHT" (spaces tolerated); malformed values ("x" glyph, "auto")
+were SILENTLY IGNORED -> default 896x1184. Fix inbound: return 400.
+Furthermore Qwen rounds requested dims DOWN to multiples of 32 and caps
+the long edge at 2048 without telling the caller. Law check against
+evidence: 1200x900 -> 1184x896 and 1200x1200 -> 1184x1184 match the
+observed study rasters exactly; the pre-update-era 1504x2048 hero =
+Qwen's round-down of the true plate ask 1760x2368 (2368 -> 2048 cap,
+1760 -> 1522 -> 1504). MAX hero raster = 1504x2048 (3.08 MP, 2.9x the
+current pixel count; the plate then remains a gentle 1.17x LANCZOS
+upscale - the same regime as the studies' downscale, which is why the
+studies read sharp).
+
+Bridge changes owed: (a) malformed size -> 400 [owner, in flight];
+(b) mask path must ACCEPT a valid size, validate it 1:1 with image 1,
+and forward it to Qwen (today: size+mask = 400; the size omission the
+mask contract imposes is what leaves the hero at the 896x1184
+default). Armed next step (wave-6.4): one hero re-roll at
+size=1504x2048 under the silhouette + title keep-out (its first
+exercise), cut-on-native, LANCZOS to plate, zoom A/B vs Pass-B.
