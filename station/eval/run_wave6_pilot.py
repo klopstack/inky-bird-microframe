@@ -53,12 +53,20 @@ from plate.chrome import stamp_grid_plan  # noqa: E402
 from plate.compose import vector_pass  # noqa: E402
 from plate.constants import (H, HEAD_BOX, W, WING_BOX)  # noqa: E402
 from plate.imaging import _fill_holes, audit_zone_ink, bg_color  # noqa: E402
-from plate.imaging import paint_stamps, paste_study  # noqa: E402
+from plate.imaging import (paint_stamps, paste_study,  # noqa: E402
+                           study_keepout_mask)
 
 ART = HERE / "artifacts"
 LOG = ART / "gen-wave6.log"
 S_PATH = ART / "exp-S.png"
-GHOST_INFLATE = 100  # owner: keep-outs overlap the text regions by ~100px
+# wave-6.3 keep-out geometry (2026-10-08, owner): the 100px ghost inflation
+# is RETIRED for masking — text placement is protected by the alpha-seeded
+# river + exact-box occupancy now, so the mask only needs to guard the
+# studies' feathered edges (~12px) plus model-slop headroom. A title band
+# JOINS the mask so the hero's composition drops below it (owner:
+# "artwork too high on the page"). Proven never-masked: the scale area.
+MASK_PAD = 24.0
+TITLE_MASK_BOX = (400.0, 0.0, 1360.0, 300.0)
 
 W6_SUBSTRATE = (
     "SUBSTRATE CONTRACT: you are painting DIRECTLY ON THE PAPER SHOWN IN "
@@ -201,11 +209,14 @@ GHOST_CLAUSE = (
 # change). The keep-out is therefore enforced mechanically; this clause
 # carries only the SPATIAL INTENT, in words, with no drawable referent.
 MASK_CLAUSE = (
-    "Two areas near the bottom of the sheet are RESERVED for detail "
-    "plates that will be printed there later: keep them completely "
+    "Three areas of the sheet are RESERVED and must stay completely "
     "BLANK - the bird, its branch and its tail must not paint inside or "
-    "cross them. Only the very tip of the tail may graze the outer "
-    "corner of a reserved area, and even that sparingly. "
+    "cross them: a wide band across the TOP CENTRE of the sheet "
+    "(reserved for the printed title - the branch may meet the top edge "
+    "only from the far top-left or top-right corner), and two square "
+    "areas at the BOTTOM (reserved for detail plates). Only the very "
+    "tip of the tail may graze the outer corner of a bottom reserved "
+    "area, and even that sparingly. "
 )
 
 # Wave-6.2 (2026-10-07): WING PATTERN ADAPTATION. Owner adjudication:
@@ -260,30 +271,34 @@ WING_SINGLE_REF_COND = (
 )
 
 
-def ghost_boxes():
+def ghost_boxes(pad: float = MASK_PAD):
     gs = []
     for box in (WING_BOX, HEAD_BOX):
-        gs.append((max(0.0, box[0] - GHOST_INFLATE),
-                   max(0.0, box[1] - GHOST_INFLATE),
-                   min(float(W), box[2] + GHOST_INFLATE),
-                   min(float(H), box[3] + GHOST_INFLATE)))
+        gs.append((max(0.0, box[0] - pad),
+                   max(0.0, box[1] - pad),
+                   min(float(W), box[2] + pad),
+                   min(float(H), box[3] + pad)))
     return gs
 
 
+def mask_data_url(m: Image.Image) -> str:
+    """Encode a full-canvas L mask as the data URL the updated
+    adapter demands (it does not fetch http URLs — its own 400
+    says so). The mask must be 1:1 with the canvas it accompanies."""
+    buf = io.BytesIO()
+    m.save(buf, "PNG")
+    return "data:image/png;base64," + base64.b64encode(
+        buf.getvalue()).decode()
+
+
 def keep_out_mask_data_url(Wd: int, Hd: int, boxes) -> str:
-    """Hard keep-out mask for the updated adapter: white = change,
-    BLACK = untouched, one PNG encoded as a data URL (the adapter does
-    not fetch http URLs — its own 400 says so). Native canvas size, so
-    mask and canvas stay 1:1 (send the canvas full-size, not
-    b64_downscaled, when using it)."""
+    """Rectangle keep-out mask (white = change, BLACK =
+    untouched), 1:1 with the canvas."""
     m = Image.new("L", (Wd, Hd), 255)
     dr = ImageDraw.Draw(m)
     for (x0, y0, x1, y1) in boxes:
         dr.rectangle([int(x0), int(y0), int(x1), int(y1)], fill=0)
-    buf = io.BytesIO()
-    m.save(buf, "PNG")
-    return ("data:image/png;base64,"
-            + base64.b64encode(buf.getvalue()).decode())
+    return mask_data_url(m)
 
 
 def journal(name: str, text: str) -> None:
@@ -540,8 +555,10 @@ def main() -> None:
     S = Image.open(S_PATH).convert("RGB")
     assert S.size == (W, H), S.size
     print(f"S = {S.size} (reused from substrate experiment)", flush=True)
-    gb = ghost_boxes()
-    print(f"ghost boxes (+{GHOST_INFLATE}px): {[tuple(round(v) for v in g) for g in gb]}", flush=True)
+    gb = ghost_boxes()                  # study keep-outs (+ the band ops)
+    gb_mask = gb + [TITLE_MASK_BOX]     # mask additionally forbids the title band
+    print(f"keep-out mask boxes (+{MASK_PAD:.0f}px studies, +title band): "
+          f"{[tuple(round(v) for v in g) for g in gb_mask]}", flush=True)
 
     # Resume-friendly: a stage with an existing artifact is not re-paid
     # (the image slot is expensive and generations are non-deterministic).
@@ -634,30 +651,54 @@ def main() -> None:
         log_entry(stage="hero", kind="RESUMED (artifact exists)")
     else:
         t3 = time.time()
+        # wave-6.3 (owner): keep-out = the studies' ACTUAL silhouette
+        # footprints (same placement as the paste, feather + dilate
+        # guard) + the title band - not the bounding boxes: strictly
+        # less imposed on the hero's allowed space.
+        mk = study_keepout_mask(
+            (W, H), 1.0,
+            [(WING_BOX, ART / "pilot-wing.png"),
+             (HEAD_BOX, ART / "pilot-head-female.png")],
+            extra_boxes=[TITLE_MASK_BOX], dilate=24)
         hr_png = call_stage("edit", p_hero, f"{W}x{H}",
                             [b64_jpeg(her, H),
-                             _ref_b64("wiki-downey-male-a.jpg"),
+                             _ref_b64("wiki-downy-male-a.jpg"),
                              _ref_b64("aab-hero-stump.jpg")],
-                            extra_fields={"mask_url":
-                                          keep_out_mask_data_url(W, H, gb)},
+                            extra_fields={"mask_url": mask_data_url(mk)},
                             omit_size=True)
         if hr_png is None:
             raise SystemExit("hero edit failed")
         hr_path.write_bytes(hr_png)
-        log_entry(stage="hero", kind="edit(clean-S+hard-mask+2refs)",
-                  size="native(1760x2368)", mask="keep-out 2 boxes",
+        log_entry(stage="hero",
+                  kind="edit(clean-S+silhouette-keepout+2refs)",
+                  size="native(1760x2368)",
+                  mask="sil(2 studies)+title band",
+
                   elapsed_s=round(time.time() - t3, 1),
                   bytes=len(hr_png), prompt="prompt-pilot-hero-mask.txt")
     hr = Image.open(io.BytesIO(hr_png)).convert("RGB")
-    if hr.size != (W, H):
-        hr = hr.resize((W, H))
+    print(f"hero raster as received: {hr.size} (adapter bucket; "
+          f"plate {W}x{H})", flush=True)
 
     # E: deterministic assembly ------------------------------------------
     lo_floor = max(12, substrate_noise_lo(S) + 4)
     print(f"hero cutout lo floor = {lo_floor} "
           f"(master-S mottle p99 anchored)", flush=True)
     base = S.copy()
-    fig = cutout_figure(hr, lo=lo_floor, hi=max(44, lo_floor + 32))
+    # wave-6.3: cut on the RECEIVED raster (ramp thresholds are
+    # scale-invariant luma distances; grow/feather track the scale so
+    # the PLATE-scale edge behaviour is unchanged), then ONE LANCZOS
+    # resize of the RGBA. Old chain: default bicubic RGB upscale first,
+    # cut after - double interpolation amplifying the model's block
+    # noise (the "hash" at 100% zoom). The raster itself is the next
+    # step: the adapter buckets ~1.06MP by aspect only (probe_bucket
+    # 2026-10-08) - supersampling is an adapter-side change.
+    k = hr.width / W
+    fig = cutout_figure(hr, lo=lo_floor, hi=max(44, lo_floor + 32),
+                        grow=max(1, int(round(5 * k))),
+                        feather=max(1, int(round(5 * k))))
+    if fig.size != (W, H):
+        fig = fig.resize((W, H), Image.LANCZOS)
     fig, scrubbed = scrub_dash_alpha(fig, gb)
     print(f"dash alpha scrubbed out of the hero cutout: {scrubbed}px",
           flush=True)
@@ -673,7 +714,7 @@ def main() -> None:
           f"tone-px restored from master S, hero re-seated in band",
           flush=True)
     hero_only = audit_zone_ink(
-        base, {f"hero-only zone{i} (+{GHOST_INFLATE}px ghost)": g
+        base, {f"hero-only zone{i} (+{MASK_PAD:.0f}px)": g
                for i, g in enumerate(gb)})
     paste_study(base, WING_BOX, ART / "pilot-wing.png", bg_color(base))
     if h_png is None:

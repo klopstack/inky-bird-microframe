@@ -266,6 +266,40 @@ def paste_study(img: Image.Image, box, path, paper: tuple[int, int, int]) -> Non
               seg.split()[3])
 
 
+def study_keepout_mask(canvas_wh, sf, box_paths, extra_boxes=(),
+                       dilate: float = 24) -> Image.Image:
+    """Hero-generation keep-out mask (wave-6.3, 2026-10-08; owner):
+    white = changeable, BLACK = untouched, at `sf`x plate scale (the
+    mask is 1:1 with the canvas it accompanies). Blacks the
+    studies' ACTUAL silhouette footprints - the SAME
+    segment/tight-crop/contain placement paste_study applies (mask
+    and paste can never disagree about where a study lands), dilated
+    by `dilate` plate-px for the feathered edge and model-slop
+    headroom - instead of the bounding boxes, imposing strictly LESS
+    on the hero's allowed space. `extra_boxes` (plate coords) are
+    blacked as rectangles (the title band has no silhouette)."""
+    cw, ch = int(round(canvas_wh[0])), int(round(canvas_wh[1]))
+    m = Image.new("L", (cw, ch), 255)
+    d = ImageDraw.Draw(m)
+    for (x0, y0, x1, y1) in extra_boxes:
+        d.rectangle([int(x0 * sf), int(y0 * sf), int(x1 * sf),
+                     int(y1 * sf)], fill=0)
+    ker = 2 * max(1, int(round(dilate * sf))) + 1
+    for box, path in box_paths:
+        st = Image.open(path).convert("RGB")
+        seg = tight_crop(segment_silhouette(st))
+        bw, bh = (box[2] - box[0]) * sf, (box[3] - box[1]) * sf
+        s = min(bw / seg.width, bh / seg.height)
+        nw, nh = max(1, int(seg.width * s)), max(1, int(seg.height * s))
+        seg = seg.resize((nw, nh), Image.LANCZOS)
+        ox = int(round(box[0] * sf)) + (int(round(bw)) - nw) // 2
+        oy = int(round(box[1] * sf)) + (int(round(bh)) - nh) // 2
+        sil = seg.split()[3].point(lambda v: 255 if v > 8 else 0)
+        sil = sil.filter(ImageFilter.MaxFilter(ker))
+        m.paste(0, (ox, oy), sil)
+    return m
+
+
 def paint_stamps(img: Image.Image, plan: list[dict]) -> None:
     """Paint the planned swatch pixels (canvas-mutating; MUST precede the
     Draw pass). Entries: name/cx/cy/rgb from chrome.stamp_grid_plan."""

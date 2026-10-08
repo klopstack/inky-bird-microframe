@@ -36,8 +36,14 @@ RULE_X0 = 0.830 * W                              # scale strip starts x 0.830
 # the bottom to the page edge (owner: "still a lot of space between the
 # studies and the bottom of the page"). Same horizontal placements as
 # wave 5.2 (owner: "placements are right"). NO captions. ~66% combined.
-WING_BOX = (0.026 * W, 0.780 * H, 0.342 * W, 0.984 * H)
-HEAD_BOX = (0.356 * W, 0.780 * H, 0.672 * W, 0.984 * H)
+# wave-6.3 (2026-10-08, owner): the wing study is LANDSCAPE (fan
+# ~2.06:1) - the near-square box left it floating at 56% coverage.
+# Stretch the wing box toward the subject's shape; the head slides
+# over (owner: "that is fine"), stopping short of the stamp grid
+# (STAMP_ZONE starts 0.835W). Both studies then fill ~91% of their
+# boxes; the head trades ~16% linear size for the wing gaining 1.6x.
+WING_BOX = (0.026 * W, 0.780 * H, 0.540 * W, 0.984 * H)
+HEAD_BOX = (0.557 * W, 0.780 * H, 0.821 * W, 0.984 * H)
 # Palette stamp grid (label-free), below the gauge, 2 cols / 2-3 rows.
 STAMP_ZONE = (0.835 * W, 0.818 * H, 0.985 * W, 0.975 * H)
 STAMP_COLS = 2

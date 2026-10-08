@@ -961,3 +961,39 @@ reference + gate for species text feeding grammars. Outstandings
 gate stage; profile_prompt run under the gate, re-baselined against
 profile-low.json; example-retrieval role x sex x view matrix from the
 iNat pool.
+
+## 2026-10-08, wave-6.3 — layout refinements + resolution forensics
+
+Owner directives after Pass-B sign-off (new hero ADOPTED, two layout
+changes, plus a defect report at 100% zoom):
+
+1. Wing box STRETCHED to the subject's landscape shape, head slid over
+   (owner: "that is fine"): WING_BOX 556x483 -> 904x483 (wing coverage
+   56% -> ~91%), HEAD_BOX (0.356-0.672W) -> (0.557-0.821W), right edge
+   stopped short of STAMP_ZONE (0.835W). Head trades ~16% linear size,
+   fills ~91% (was 92%). Stamps untouched.
+2. Keep-out mask for hero generation now uses the studies' ACTUAL
+   SILHOUETTES (plate/imaging.study_keepout_mask: same
+   segment/tight-crop/contain placement as paste_study + 24px dilate)
+   plus the title band — not bounding boxes. Strictly less imposed
+   space. Live on the NEXT hero roll (mask is a generation-time input;
+   current roll unaffected).
+3. INTERPOLATION FIX (zero-cost): assembly now cuts the figure on the
+   RECEIVED raster (ramp thresholds are scale-invariant luma distances;
+   grow/feather track scale so plate-scale edge behaviour is unchanged)
+   and does ONE LANCZOS resize of the RGBA. Old chain: default bicubic
+   RGB 2x upscale first, cut after — double interpolation.
+
+Resolution forensics (probe_bucket.py): the hero raster arrives at
+896x1184 — the adapter's bucket is ASPECT-SELECTED FROM A FIXED SET
+(~1.06MP; a 264x355 canvas STILL returned 896x1184, so bucket choice
+ignores canvas scale). The plate is therefore a 2x bicubic UPSCALE of
+the figure while the studies (1184px) are 2x DOWNSCALES — explaining
+the owner's "hashed/pixelated at 100%" report (diffusion block noise
+amplified by the upsample; the studies' sharpness is their downscale).
+The LANCZOS fix removes the upsample RINGING but cannot remove in-source
+noise. Supersampling the figure is ADAPTER-SIDE: the bridge needs a
+bucket >= plate size at aspect ~0.743 (e.g. 1344x1808, 1536x2064, or
+1760x2368 exact; the pre-update era DID return 1504x2048 on this
+aspect, so the capability existed). Owed: owner's bridge table, then
+one hero re-roll under the silhouette mask at the larger bucket.
