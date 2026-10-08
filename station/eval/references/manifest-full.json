@@ -339,5 +339,18 @@
   "width": 2041,
   "height": 2858,
   "sha256": "8c34b561c52353c0df7f376a8c92a42b29bdbcd813755d6457a1c4fcd68ac23e"
+ },
+ {
+  "source": "web-owner-supplied",
+  "file": "references/full/web-downy-wingflight-dev.jpg",
+  "url": "https://preview.redd.it/downy-woodpecker-wing-spread-v0-dakx1fd7evbe1.jpeg",
+  "gallery_alt": "Downy Woodpecker wing spread in flight",
+  "caption": "Owner-supplied web photograph (2026-10-07): downy in flight, BOTH wings fully spread (dorsal and ventral views visible). Supplied as the wing-pattern reference after the owner adjudicated the banked wing's solid pale leading-edge panel as a species anomaly. PRIMARY pattern conditioner for the wing study: white exists only as discrete spots on dark feathers (bold on coverts, finer toward primaries), outer primaries dusky, no solid panel anywhere. The solid cream fan visible near the tail is the UNDERTAIL COVERTS (body structure, outside the wing study's scope).",
+  "credit": "unknown web author (via preview.redd.it)",
+  "lic": "DEV-CLASS-nonredistributable-replace-before-integration",
+  "role": "wing",
+  "width": 1080,
+  "height": 1350,
+  "sha256": "b93fdc88c30dc8ef43c9241e5706ee7d67b46a5830bbf0c4009195a473722dd1"
  }
 ]

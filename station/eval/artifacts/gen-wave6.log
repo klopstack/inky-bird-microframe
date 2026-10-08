@@ -34,3 +34,16 @@
 {"stage": "wing", "kind": "RESUMED (artifact exists)"}
 {"stage": "hero", "kind": "edit(clean-S+hard-mask+2refs)", "size": "native(1760x2368)", "mask": "keep-out 2 boxes", "elapsed_s": 112.6, "bytes": 1314412, "prompt": "prompt-pilot-hero-mask.txt"}
 {"stage": "assembly", "kind": "deterministic", "undrawn_dash_pixels": 0, "audits": [], "elapsed_total_min": 2.0}
+{"stage": "head-female", "kind": "RESUMED (artifact exists)"}
+{"stage": "wing", "kind": "edit(substrate+2refs)", "size": "1200x900", "elapsed_s": 59.9, "bytes": 1906999, "prompt": "prompt-pilot-wing.txt"}
+{"stage": "hero", "kind": "RESUMED (artifact exists)"}
+{"stage": "assembly", "kind": "deterministic", "undrawn_dash_pixels": 0, "audits": [], "elapsed_total_min": 1.1}
+{"stage": "head-female", "kind": "RESUMED (artifact exists)"}
+{"stage": "wing", "kind": "edit(patternfix+single-ref)", "size": "1200x900", "ref": "web-downy-wingflight-dev.jpg", "elapsed_s": 44.9, "bytes": 1931551, "prompt": "prompt-pilot-wing-patternfix.txt"}
+{"stage": "hero", "kind": "RESUMED (artifact exists)"}
+{"stage": "assembly", "kind": "deterministic", "undrawn_dash_pixels": 0, "audits": [], "elapsed_total_min": 0.8}
+{"stage": "head-female", "kind": "RESUMED (artifact exists)"}
+{"stage": "wing", "kind": "edit(leadsentence+single-ref)", "size": "1200x900", "ref": "web-downy-wingflight-dev.jpg", "elapsed_s": 44.6, "bytes": 1745967, "prompt": "prompt-pilot-wing-leadsentence.txt"}
+{"stage": "hero", "kind": "RESUMED (artifact exists)"}
+{"stage": "assembly", "kind": "deterministic", "undrawn_dash_pixels": 0, "audits": [], "elapsed_total_min": 0.8}
+{"stage": "wing-noref", "kind": "edit(grammar-only-no-ref)", "size": "1200x900", "elapsed_s": 32.5, "bytes": 1966183, "prompt": "prompt-pilot-wing-noref-grammaronly.txt"}

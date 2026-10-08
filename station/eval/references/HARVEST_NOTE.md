@@ -103,3 +103,17 @@ white-spotted greater coverts). Role split: head-closeup = PRIMARY
 anatomy conditioner (face pattern, bill length), body = secondary
 (proportions, posture). Original URL not captured — an example-gather
 task (promotion prerequisite) would close that gap going forward.
+
+2026-10-07 (late shift): wing-pattern reference
+- web-downy-wingflight-dev.jpg — 1080x1350, downy in flight, both wings
+  fully spread (dorsal + ventral visible). Owner-supplied
+  (preview.redd.it link) the same evening he adjudicated the banked
+  wing's solid pale leading-edge panel as a species anomaly. Same
+  class as above: DEV-CLASS, NON-REDISTRIBUTABLE, no license record —
+  replace with a provenanced asset before the integration suite. Role:
+  PRIMARY pattern conditioner for the wing study. Anatomical read:
+  white on the wing exists ONLY as discrete spots on dark feathers
+  (bold on the coverts, finer and sparser toward the primaries; outer
+  primaries dusky); the solid cream area visible near the tail is the
+  undertail coverts — a vent body structure, out of scope for a
+  wing-only study.

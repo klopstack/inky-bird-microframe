@@ -206,6 +206,57 @@ MASK_CLAUSE = (
     "corner of a reserved area, and even that sparingly. "
 )
 
+# Wave-6.2 (2026-10-07): WING PATTERN ADAPTATION. Owner adjudication:
+# the banked u1 wing shows a solid pale-grey fan at the leading edge
+# (plus buff tips) that does not exist on the real downy. ROOT CAUSE:
+# the frozen WING_BODY DEMANDED it ("a broad pale grey-white panel of
+# lesser coverts and scapulars at the leading edge") — qwen rendered
+# the sentence literally; u1 softened it enough to pass review. The
+# grammar is the journal of record: fix the grammar, not the symptom.
+# Conditioner: the owner's in-flight photo (dev class).
+WING_OWNER_REF_NAME = "web-downy-wingflight-dev.jpg"  # references/full/
+WING_W6_BODY = WING_BODY.replace(
+    "white and pale-gold spots - the white marks are short "
+    "ROUNDED bars",
+    "white spots (creamy-white at most) - the white marks are short "
+    "ROUNDED bars").replace(
+    "never streaked or tear-shaped; a bold solid black panel over the "
+    "inner wing; fine pale edging on the greater coverts; a broad "
+    "pale grey-white panel of lesser coverts and scapulars at the "
+    "leading edge.",
+    "never streaked or tear-shaped; the spots are boldest on the inner "
+    "coverts and grow FINER AND SPARSER toward the outer primaries. "
+    "Every pale element on this wing is a DISCRETE SPOT or short bar "
+    "on a dark feather - there is NO solid white or pale panel "
+    "ANYWHERE on the wing, including the leading edge: the lesser "
+    "coverts carry the same dense rounded spotting, and the outer "
+    "primaries are dusky grey-black with only fine small spots. "
+    "Every feather TIP is black - no buff, tan, cream or rusty "
+    "pigment on any tip.").replace(
+    "restrained palette (jet black, cream, muted brown, pale gold)",
+    "restrained palette (jet black, cream, muted brown)")
+# Attention front-loading (the head lesson, applied to the wing):
+# roll-3 copied the reference's whole in-flight SCENE because the
+# wing-alone restriction sat mid-grammar, after the reference
+# promises. The imperative leads now.
+WING_LEAD = (
+    "Produce a study of ONE SPREAD WOODPECKER WING by ITSELF - a "
+    "single DETACHED wing, slightly fanned, lying flat on the "
+    "paper. There must be NO bird body, NO head, NO bill, NO tail, "
+    "NO legs, NO other creature and NO perch anywhere in the image "
+    "- the wing ALONE. "
+)
+WING_SINGLE_REF_COND = (
+    "The accompanying photograph shows a real DOWNY WOODPECKER as "
+    "a WHOLE bird in flight, both wings fully spread. Use it ONLY "
+    "as a wing-pattern reference: match the distribution and scale "
+    "of the white spots (bold on the coverts, finer toward the "
+    "primaries) and the dusky, dark character of the outer "
+    "primaries. Do NOT copy the photograph's bird body, pose, "
+    "snow, branches, motion or viewpoint; produce a NEW flat "
+    "painterly study of the WING ALONE on the given paper. "
+)
+
 
 def ghost_boxes():
     gs = []
@@ -527,13 +578,28 @@ def main() -> None:
                   elapsed_s=round(time.time() - t1, 1), bytes=len(h_png),
                   prompt="prompt-pilot-head-female-att5-singleref.txt")
 
-    # C: wing (edit on S crop + pattern refs) ----------------------------
+    # C: wing — WAVE-6.2 (2026-10-07): PATTERN FIX. The banked u1
+    # wing carried a solid pale leading-edge panel the species does
+    # not have (grammar root-cause — WING_BODY demanded it; the
+    # owner's in-flight reference photo adjudicated it). Roll-2 was
+    # paid this same hour on the OLD spec by accident (runner
+    # launched before the fix landed) and is archived as
+    # pilot-wing-roll2-oldspec-qwen.png — datum: qwen reproduces
+    # the panel from the old grammar, as expected. Roll-3 (this):
+    # fixed grammar + the owner's photo as the SINGLE pattern
+    # reference (single-ref lesson from the head). Retires the
+    # last u1-fed asset — the plate becomes single-backend.
+    # Roll-3 paid but copied the reference's whole in-flight scene
+    # (archived as pilot-wing-roll3-scene-copy-qwen.png); roll-4
+    # front-loads the wing-alone imperative.
     ww, wh = 1200, 900
     wx0, wy0 = (W - ww) // 2, (H - wh) // 2
     s_crop = S.crop((wx0, wy0, wx0 + ww, wy0 + wh))
     s_crop.save(ART / "pilot-wing-scrop.png")
-    p_wing = REF_PREFIX + WING_BODY + W6_SUBSTRATE
-    journal("wing", p_wing)
+    p_wing = (WING_LEAD + REF_PREFIX + WING_SINGLE_REF_COND
+              + WING_W6_BODY
+              + W6_SUBSTRATE)
+    journal("wing-leadsentence", p_wing)
     w_path = ART / "pilot-wing.png"
     if w_path.exists():
         w_png = w_path.read_bytes()
@@ -542,14 +608,14 @@ def main() -> None:
         t2 = time.time()
         w_png = call_stage("edit", p_wing, f"{ww}x{wh}",
                            [b64_jpeg(s_crop, 1200),
-                            _ref_b64("aab-flight.jpg"),
-                            _ref_b64("mbo-atym-wing.jpg")])
+                            _ref_b64(WING_OWNER_REF_NAME)])
         if w_png is None:
             raise SystemExit("wing edit failed")
         w_path.write_bytes(w_png)
-        log_entry(stage="wing", kind="edit(substrate+2refs)", size=f"{ww}x{wh}",
+        log_entry(stage="wing", kind="edit(leadsentence+single-ref)",
+                  size=f"{ww}x{wh}", ref=WING_OWNER_REF_NAME,
                   elapsed_s=round(time.time() - t2, 1), bytes=len(w_png),
-                  prompt="prompt-pilot-wing.txt")
+                  prompt="prompt-pilot-wing-leadsentence.txt")
 
     # D: hero — WAVE-6.1 (2026-10-07): edit on CLEAN S (no dashed
     # guides — they were the redraw bait) + HARD keep-out mask. The

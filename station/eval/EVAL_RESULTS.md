@@ -828,3 +828,44 @@ terminates above the reserved areas (clause obeyed); lower-left opens
 up; this roll's red patch reads NAPÉ-position (male-correct); the bill
 reads shorter. Owed: owner visual adjudication, then the text stage
 (settled four-piece design) and the real `run_review_local` gate.
+
+## 2026-10-07, wing saga (wave-6.2) — species-defect adjudication + A/B
+
+Owner adjudicated the banked u1 wing: a solid pale leading-edge panel
+(plus buff tips) the species does not have; supplied an in-flight
+photo as ground truth (intaked DEV-CLASS:
+references/full/web-downy-wingflight-dev.jpg; manifest + harvest
+note). Root cause: the frozen WING_BODY grammar DEMANDED the panel
+("a broad pale grey-white panel of lesser coverts and scapulars at
+the leading edge") — authored 2026-10-06 20:23 (d07d360, phase-2
+drafting; a passerine-plate habit conflated with downy fact). u1
+softened the sentence in rendering; qwen draws it literally. The
+grammar is the journal of record: fixed AT the grammar level
+(WING_W6_BODY) + new detector probe_wing_pattern.py (solid_panel /
+buff_tips / spot_gradient / wing-only).
+
+Wing roll ledger (qwen-image, 1200x900 on the S crop):
+- roll-2: paid ACCIDENTALLY on the old spec (patch script asserted
+  and aborted, but the launch chain fired — operator error; strict
+  &&-discipline since). Archived pilot-wing-roll2-oldspec-qwen.png;
+  datum: the old grammar reproduces the panel under qwen, as
+  predicted.
+- roll-3: fixed grammar + owner photo (single ref) — pattern FIXED
+  (panel/buff absent) but the model copied the reference's whole
+  in-flight SCENE (composition breach of the wing-alone clause).
+  Archived pilot-wing-roll3-scene-copy-qwen.png; datum: single-ref
+  over-anchoring when the subject imperative sits mid-grammar.
+- roll-4: + WING_LEAD (wing-alone imperative front-loaded, the head
+  lesson) — ALL GREEN (wing-only, no panel, no buff, gradient ok).
+  ACTIVE plate wing (pilot-wing.png).
+- A/B CONTROL (wing_noref.py — gen-only arm, corrected grammar, NO
+  reference): ALSO ALL GREEN. FINDING: the corrected text alone
+  carries the wing pattern — unlike the head's bill, which prompt
+  space could NOT carry (A/B, att1/att2 long bills). Rule of thumb
+  for the gap ledger: text carries QUALITATIVE ARRANGEMENTS (spot
+  distribution, absence of panels, subject scope) but not
+  QUANTITATIVE MORPHOMETRY (proportional ratios); the photograph
+  remains the primary carrier of fine proportions.
+
+Owed: owner picks the plate wing (ref-cond roll-4, active, vs
+gen-only pilot-wing-noref.png), then the text stage.
