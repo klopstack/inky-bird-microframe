@@ -1,0 +1,6 @@
+Research task (use web search, then open the page you find):
+Find the current IUCN Red List category for the Downy Woodpecker (Dryobates pubescens) on the official iucnredlist.org assessment page. Report concisely:
+1. the exact IUCN category,
+2. the URL of the page you read it from,
+3. the assessment year.
+Only report what the page states.
