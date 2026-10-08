@@ -914,3 +914,50 @@ a SYSTEM_TEXTURED whitelist (illustration/script-type/software-chrome
 are provenance classes; only FOREIGN marks flag — frames not ours,
 watermarks, halos, dash residue inside figures, non-script lettering).
 Third run: clean, artifacts [].
+
+## 2026-10-08, retrieval track folded into main (merge 0ea66cf; branch eval/retrieval @ a897722)
+
+Forked session improved the textual-information / example-retrieval line
+(owner steer: species text must come from retrieved, cited material).
+Folded --no-ff as a pure-additive overlay (18 new files, +4006, zero
+overlap with the wave-6.2 file sets); main worktree clean before and
+after. Track ledger: station/eval/RETRIEVAL.md.
+
+Shipped:
+- Research generation via the owner's Open WebUI 0.11.4 endpoint
+  (192.168.3.96:3000, SearXNG-backed web_search; OWUI_API_TOKEN from
+  secrets.env), Qwen3.8 driving the agentic loop. Post-Camoufox fetch
+  graft (cloudflare-pass + load-wait + section-expand), the loop is
+  proven on the hardest case: the JS-rendered IUCN SPA (iucn-ab run:
+  dead-URL recovery -> assessment id from Wikipedia -> rendered official
+  page -> Least Concern, assessed 12 Jun 2025, matching the iNat taxon
+  record independently).
+- `owui_research.py` runner: seed -> kick -> poll the LEGACY
+  /api/tasks/chat/{id} -> harvest by position (OWUI re-keys message
+  ids); tag-keyed immutable artifacts per run (request/messages/content/
+  digest).
+- `claim_binder.py`: verbatim claim quotes must be CONTAINED in the
+  bytes the run persisted; no model on the verification side. Evidence
+  schema settled from the happy path: sources[] chips are ~503-char
+  PREVIEWS; the authoritative evidence is the assistant `output`
+  transcript (function_call <-> function_call_output linked by
+  call_id) holding FULL rendered page text (12-13 kB fetches
+  measured). First binding: 7/7 strict FOUND.
+- Corpus verdict (wing-claims-1 run): the wave-2 authored
+  pale-leading-edge-panel sentence is CONTRADICTED by all three sources
+  (Wikipedia / AAB / Audubon — exhaustive descriptions list only
+  discrete wing marks; model's epistemic caveat preserved). Bonus
+  palette input: western populations darker, less wing white.
+  Provenance classes settled: SOURCE:<url> (binder-verified) /
+  OWNER-OBS:<asset> / STYLE: — untagged factual sentences fail the
+  gate.
+
+Convergence with the plate line: the owner-adjudicated wing pattern fix
+at grammar level (61c9328) and the gen-only wing board (1499b95)
+resolved the same defect from the lineage side; wing-claims-1 + binder
+supply the evidence-side corroboration and become the standing
+reference + gate for species text feeding grammars. Outstandings
+(tracked in RETRIEVAL.md): URL post-pass fused with the binder into one
+gate stage; profile_prompt run under the gate, re-baselined against
+profile-low.json; example-retrieval role x sex x view matrix from the
+iNat pool.

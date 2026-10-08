@@ -10,7 +10,10 @@ d07d360) that no source supports — the real downy's upperside wing is white
 ONLY as discrete marks on dark feathers (owner reference photo, 2026-10-07
 night, `references/full/web-downy-wingflight-dev.jpg`).
 
-Branch: `eval/retrieval` (off main @ 2e643b3). Gitignored inputs
+Branch: `eval/retrieval` (off main @ 2e643b3). FOLDED INTO MAIN
+2026-10-08 as --no-ff merge 0ea66cf (pure-additive, zero overlap with
+the wave-6.2 file sets); the worktree stays as this session's
+workspace. Gitignored inputs
 (`reference/`, `secrets.env`) are SYMLINKED from the main checkout — do
 not commit through them.
 
@@ -146,10 +149,13 @@ Un-tagged factual sentences FAIL.
    re-baseline against `profile-low.json` (recollection citations) —
    the concrete seam-closing demo. Scope question (profile first vs
    both prompt families) still open for the owner.
-3. Grammar claim-binding gate into the plate line: the wing re-roll
-   (parent session, unpaid/uncommitted) consumes `wing-claims-1` as
-   its text authority; primaries/tips sentences carry OWNER-OBS
-   (owner's flight photo), not SOURCE.
+3. Grammar claim-binding as standing rule (the wing re-roll has LANDED
+   on the lineage side: fix 61c9328, gen-only board 1499b95, text
+   stage dafbe83 — the uncommitted premise is stale): every species-
+   prose sentence in the plate grammars carries exactly one
+   SOURCE:/OWNER-OBS:/STYLE: tag; `wing-claims-1` + the binder
+   retro-corroborate the fix; primaries/tips sentences remain OWNER-OBS
+   (owner's flight photo — no text source covers it).
 4. Example retrieval: iNat observation search → role×sex×view matrix
    curation with license classes (REDISTRIB / INTERNAL / DEV), the
    `web-downy-wingflight-dev.jpg` cell included; vision auto-tagging of
