@@ -49,9 +49,11 @@ import inky_bird_frame  # noqa: E402,F401
 
 from run_phase2_gen import (_ref_b64, HEAD_BODY, HERO_BODY, WING_BODY)  # noqa: E402
 from exp_substrate import b64_jpeg, call, dashed_rect  # noqa: E402
+from plate.chrome import stamp_grid_plan  # noqa: E402
+from plate.compose import vector_pass  # noqa: E402
 from plate.constants import (H, HEAD_BOX, W, WING_BOX)  # noqa: E402
 from plate.imaging import _fill_holes, audit_zone_ink, bg_color  # noqa: E402
-from plate.imaging import paste_study  # noqa: E402
+from plate.imaging import paint_stamps, paste_study  # noqa: E402
 
 ART = HERE / "artifacts"
 LOG = ART / "gen-wave6.log"
@@ -696,13 +698,42 @@ def main() -> None:
         raise SystemExit(3)
     paste_study(base, HEAD_BOX, ART / "pilot-head-female.png",
                 bg_color(base))
+    # F: TEXT + CHROME (wave-6 text stage, 2026-10-07; ratified design):
+    #   * river seeded with the hero's EXACT cutout alpha (wash-proof);
+    #   * fit/prepare budgets driven by MEASURED corridor capacity
+    #     (dry-run flow simulation), not the static box width — the
+    #     wave-5 blow-up root;
+    #   * Overflow RAISED instead of a silent draw on a crowded band;
+    #   * feathered substrate-paper backing under every line + the title
+    #     band (owner step 8).
+    # Deterministic + local; the LLM reword-to-fit escape is cached,
+    # journaled, and only fires when a section misses the capacity-fit
+    # budget. Stamps precede the Draw (canvas-mutation discipline).
+    import fixtures as _fx  # noqa: E402  (lazy: adds controller SRC path)
+    prof = _fx.profile()
+    sp = _fx.species()
+    paint_stamps(base, stamp_grid_plan(prof))
+    d_vec = ImageDraw.Draw(base)
+    changes = vector_pass(d_vec, base, prof, sp, "caveat", flow=True,
+                          hero_alpha=fig.split()[3], backing=True,
+                          paper=bg_color(base))
+    print(f"text stage: flow(capacity-fit, alpha-seeded) + backing; "
+          f"reworded={sorted(c['section'] for c in changes) or 'none'}",
+          flush=True)
+    if changes:
+        (ART / "pilot-plate-artwork.reword.json").write_text(
+            json.dumps({"plate": "pilot-plate-artwork.png", "style": "caveat",
+                        "changes": changes}, indent=1, ensure_ascii=False))
     audits = hero_only
     base.save(ART / "pilot-plate-artwork.png")
     prev = base.convert("RGB")
     tw = 1000
     prev = prev.resize((tw, int(prev.height * tw / prev.width)))
     prev.save("/tmp/opencode/pilot-plate-artwork-preview.jpg", quality=88)
-    log_entry(stage="assembly", kind="deterministic",
+    log_entry(stage="assembly", kind="deterministic+text",
+              text_mode="flow(alpha-seeded,capacity-fit,overflow-raises,"
+                        "paper-backing)",
+              reworded=sorted(c["section"] for c in changes) or None,
               undrawn_dash_pixels=repaired, audits=audits,
               elapsed_total_min=round((time.time() - t0) / 60, 1))
     print(f"\nPIL TOTAL {time.time() - t0:.0f}s — artwork: "

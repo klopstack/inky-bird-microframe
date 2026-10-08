@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import copy
 
-from PIL import ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from . import reword
 from .constants import (BEHAVIOR_BOX, COL_X0, COL_X1, COL_Y0, COL_Y1,
@@ -250,25 +250,64 @@ class FlowWriter:
     engine serve the left column AND the top-right Behavior zone)."""
 
     def __init__(self, d: ImageDraw.ImageDraw, river: River, p: Pen,
-                 x0: float, x1: float, y0: float, y1: float) -> None:
+                 x0: float, x1: float, y0: float, y1: float,
+                 base: Image.Image | None = None,
+                 paper: tuple[int, int, int] | None = None) -> None:
         self.d, self.river, self.p = d, river, p
         self.x0, self.x1, self.y0, self.y1 = x0, x1, y0, y1
         self.cursor = y0
+        # wave-6 step-8 backing context (optional; static callers pass
+        # none and the writer behaves exactly as wave-5 did)
+        self.base, self.paper = base, paper
 
     def emit(self, text: str, ft) -> None:
+        """Place ONE line in the river. RAISES Overflow when no free run
+        exists — wave-6: the old loop drew blindly at the last tried
+        coordinate after 60 failed hops (the silent-overlap failure mode;
+        silence is a data error, per the scale_bounds doctrine)."""
         d, r, p = self.d, self.river, self.p
         box_w = d.textlength(text, font=ft)
         px, py = self.x0, self.cursor
+        cand: float | None = None
         for _ in range(60):
             cand = r.place(py, self.x0, self.x1, box_w)
             if cand is not None:
                 px = cand
                 break
             py += p.lead * 0.5
+            if py > self.y1:
+                raise Overflow(
+                    f"flow corridor exhausted at y~{py:.0f} (zone floor "
+                    f"{self.y1:.0f}); line {text[:32]!r}")
+        if cand is None:
+            raise Overflow(
+                f"no free run wide enough for a {box_w:.0f}px line "
+                f"{text[:32]!r} near y={self.cursor:.0f} in "
+                f"x[{self.x0:.0f},{self.x1:.0f}]")
+        self._back(px, py, box_w)
         ink = CREAM_INK if r.dark((px - 2, py - 4, px + box_w + 2,
                                    py + p.lead)) else INK
         d.text((px, py), text, font=ft, fill=ink)
         self.cursor = max(py, self.cursor) + p.lead
+
+    def _back(self, x: float, y: float, w: float) -> None:
+        """Feathered substrate-paper scrape UNDER one line (owner step 8,
+        wave-6): the lettering sits on a clean scrap of the sheet even
+        where washes or fringes bleed into the free run. No-op unless the
+        writer was given backing context."""
+        if self.base is None or self.paper is None:
+            return
+        p = self.p
+        x0, y0 = max(0, int(x) - 8), max(0, int(y) - 6)
+        x1 = min(self.base.width, int(x + w) + 8)
+        y1 = min(self.base.height, int(y + p.lead) + 2)
+        if x1 - x0 < 16 or y1 - y0 < 16:
+            return
+        m = Image.new("L", (x1 - x0, y1 - y0), 0)
+        ImageDraw.Draw(m).rounded_rectangle(
+            [5, 5, m.width - 6, m.height - 6], radius=12, fill=215)
+        m = m.filter(ImageFilter.GaussianBlur(6))
+        self.base.paste(Image.new("RGB", m.size, self.paper), (x0, y0), m)
 
     def words(self, ws: list[str], ft) -> None:
         d, r, p = self.d, self.river, self.p

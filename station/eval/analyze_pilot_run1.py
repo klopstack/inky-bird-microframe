@@ -100,8 +100,12 @@ def main() -> None:
         "wing_ground_descriptive": wing_g, "wing_border": wing_b,
     }
     # 5) one vision call: text + structural artifacts on the artwork
+    # (FULLY-TEXTURED plate: our deterministic typography is expected;
+    # expect_text=True admits it — flags still fire on structural
+    # artifacts or ink the deterministic pipeline did not draw)
     out["artifact_probe"] = artifact_probe(
-        str(ART / "pilot-plate-artwork.png"), max_side=1024)
+        str(ART / "pilot-plate-artwork.png"), max_side=1024,
+        expect_text=True)
     print(json.dumps(out, indent=1, ensure_ascii=False))
 
 

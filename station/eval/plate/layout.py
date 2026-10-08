@@ -3,15 +3,22 @@
 'A flow around the bill' core (direction 1 of the flow brainstorm,
 2026-10-06). Occupancy is a thresholded, dilation-dilated darkness map at
 half resolution; a text line may only occupy a CONTINUOUS free run, so
-paragraphs wrap around illustration intrusions instead of overlapping."""
+paragraphs wrap around illustration intrusions instead of overlapping.
+
+wave-6 additions (2026-10-07): the constructor optionally UNIONs the
+hero's exact cutout alpha with the luminance threshold (washed mid-tones
+fool the <150 test, the cutout ramp does not), and corridor_capacity()
+reports MEASURED span capacity so flow budgets stop being the static box
+width (the wave-5 blow-up root)."""
 from __future__ import annotations
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageChops, ImageFilter
 
 
 class River:
     def __init__(self, img: Image.Image, margin: int = 8,
-                 lead: float = 54) -> None:
+                 lead: float = 54,
+                 hero_alpha: Image.Image | None = None) -> None:
         self.scale = 2
         self.lead_ref = lead
         lum = img.convert("L")
@@ -19,6 +26,14 @@ class River:
         dark = lum.point(lambda v: 255 if v < 150 else 0)
         k = 2 * margin + 1
         dark = dark.filter(ImageFilter.MaxFilter(k))
+        # wave-6: seed the river with the hero's EXACT cutout alpha (union
+        # with the luminance threshold). The washed mid-tones of a qwen
+        # hero defeat the <150 darkness test; the cutout ramp never lies
+        # about where the figure is.
+        if hero_alpha is not None:
+            a = hero_alpha.convert("L").resize(img.size, Image.BILINEAR)
+            a = a.point(lambda v: 255 if v > 8 else 0)
+            dark = ImageChops.lighter(dark, a.filter(ImageFilter.MaxFilter(k)))
         s = 1 // self.scale
         self.mask = dark.resize((img.width // 2, img.height // 2), Image.BILINEAR)
         self.mask = self.mask.point(lambda v: 255 if v > 40 else 0)
@@ -77,7 +92,32 @@ class River:
         self.mp = self.mask.load()
 
 
-def build_river(img: Image.Image, lead: float = 54) -> River:
-    r = River(img)
+def build_river(img: Image.Image, lead: float = 54,
+                hero_alpha: Image.Image | None = None) -> River:
+    r = River(img, hero_alpha=hero_alpha)
     r.lead_ref = lead
     return r
+
+
+def corridor_capacity(r: River, x0: float, x1: float, y0: float,
+                      y1: float, lead: float) -> float:
+    """Conservative corridor width for budgeting: the 10th percentile of
+    free-run widths sampled one line apart (every `lead` px) down
+    [y0, y1]. Flow mode drives fit/prepare from THIS instead of the static
+    box width — wave-5's blow-up was a pen sized for the widest plausible
+    line meeting a corridor that narrows mid-span (around the body and
+    tail), then wrap exploding past the zone floor."""
+    vals: list[float] = []
+    saved = r.lead_ref
+    r.lead_ref = lead
+    try:
+        y = y0
+        while y < y1:
+            vals.append(r.avail(y, x0, x1))
+            y += lead
+    finally:
+        r.lead_ref = saved
+    if not vals:
+        return max(0.0, x1 - x0)
+    vals.sort()
+    return vals[max(0, len(vals) // 10)]
