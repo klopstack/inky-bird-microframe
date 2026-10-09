@@ -63,3 +63,9 @@
 {"stage": "wing", "kind": "RESUMED (artifact exists)"}
 {"stage": "hero", "kind": "RESUMED (artifact exists)"}
 {"stage": "assembly", "kind": "deterministic+text", "text_mode": "flow(alpha-seeded,capacity-fit,overflow-raises,paper-backing)", "reworded": null, "undrawn_dash_pixels": 0, "audits": [], "elapsed_total_min": 0.1}
+{"stage": "head-female", "kind": "RESUMED (artifact exists)"}
+{"stage": "wing", "kind": "RESUMED (artifact exists)"}
+{"stage": "head-female", "kind": "RESUMED (artifact exists)"}
+{"stage": "wing", "kind": "RESUMED (artifact exists)"}
+{"stage": "head-female", "kind": "RESUMED (artifact exists)"}
+{"stage": "wing", "kind": "RESUMED (artifact exists)"}

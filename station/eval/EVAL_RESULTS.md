@@ -1072,3 +1072,29 @@ back 1760x2368: plate-native, cut on it directly, zero resize.
 Secondary: malformed size -> 400 on the edit path.
 Hero re-roll (silhouette+title keep-out, Pass-B fallback banked)
 ARMED and one ping away.
+
+## 2026-10-08/09, bridge fixed - preflight green, hero re-roll in flight
+
+Owner's second bridge pass delivered the core fix (probe3 CONFIRMS):
+the mask/edit path now HONORS IMAGE-1 DIMENSIONS within the pixel
+budget - canvas 544x704 (legal dims, in budget) came back 544x704
+(before: 896x1152). Owner ruling on the remaining probe finding:
+"auto" as a size is an INTENTIONAL OpenAI-compat sentinel (ignored,
+not an error) - the 400 expectation for "auto" is withdrawn; garbage
+values (multiplication glyph etc.) still owe a 400.
+
+Ref-name incident: the first relaunch crashed on FileNotFoundError -
+the hero's reference string in the runner carried a typo ("downy");
+the harvested file has ALWAYS been "wiki-downey-male-a.jpg"
+(manifest: "File:Downey Woodpecker (male) a.jpg", CC BY-SA 2.0,
+2519x2519, sha256 ae6d2ae9... VERIFIED against the disk file). Code
+now uses the manifest-canonical name; the conditioning source is
+unchanged (male, crimson nape, barred wing, on-trunk - visually
+verified against the roll's intent).
+
+Ops incident: the foreground 30-min shell timeout CLIPPED the first
+full-canvas render (the 4.17MP hero is ~11x the 0.38MP probe's pixel
+count and needs the runway) - one bounded payment lost (client killed
+mid-response), no partial write, relaunched in the BACKGROUND (no
+timeout ceiling). Standing reminder: keep the machine awake through
+the payment window.

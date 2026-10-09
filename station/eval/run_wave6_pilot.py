@@ -670,7 +670,7 @@ def main() -> None:
             extra_boxes=[TITLE_MASK_BOX], dilate=24)
         hr_png = call_stage("edit", p_hero, f"{W}x{H}",
                             [b64_jpeg(her, H),
-                             _ref_b64("wiki-downy-male-a.jpg"),
+                             _ref_b64("wiki-downey-male-a.jpg"),  # harvested name (manifest sha-verified)
                              _ref_b64("aab-hero-stump.jpg")],
                             extra_fields={"mask_url": mask_data_url(mk)},
                             omit_size=True)
