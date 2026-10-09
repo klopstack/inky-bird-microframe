@@ -151,11 +151,17 @@ def call(url_kind: str, prompt: str, size: str,
                 fields["steps"] = "50"
             body, boundary = _multipart_body(fields, files, image_field)
             ctype = f"multipart/form-data; boundary={boundary}"
+    # wave-6.4 (2026-10-08): the OLD handler clobbered `body` with the
+    # error text, so transport 2/3 resent an EMPTY payload — guaranteed
+    # waste — and the print swallowed e.args (a silent TypeError hid a
+    # real client bug for days). Preserve the original payload across
+    # attempts and print args loud when there is no HTTP error body.
+    orig_body = body
     for attempt in range(3):
         t0 = time.time()
         try:
             req = urllib.request.Request(
-                url, data=body,
+                url, data=orig_body,
                 headers={"Content-Type": ctype,
                          "Authorization": "Bearer sk-noop"})
             resp = urllib.request.urlopen(req, timeout=timeout)
@@ -166,14 +172,15 @@ def call(url_kind: str, prompt: str, size: str,
                   f"({time.time() - t0:.0f}s)", flush=True)
             time.sleep(30)
         except Exception as e:  # noqa: BLE001
-            body = ""
+            err_body = ""
             if hasattr(e, "read"):
                 try:
-                    body = e.read().decode(errors="replace")[:240]
+                    err_body = e.read().decode(errors="replace")[:240]
                 except Exception:  # noqa: BLE001
-                    body = "(unreadable)"
-            print(f"  transport {attempt + 1}/3: {type(e).__name__} {body} "
-                  f"({time.time() - t0:.0f}s)", flush=True)
+                    err_body = "(unreadable)"
+            detail = err_body or repr(e.args)[:240]
+            print(f"  transport {attempt + 1}/3: {type(e).__name__} "
+                  f"{detail} ({time.time() - t0:.0f}s)", flush=True)
             time.sleep(30)
     return None
 

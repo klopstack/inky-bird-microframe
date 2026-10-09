@@ -1038,3 +1038,37 @@ plate pixels. Prerequisites unchanged: bridge (a) malformed size ->
 1, fail loud). Side benefit for future species: the same budget
 admits ~4MP study renders (studies currently request ~1.1-1.4 MP and
 downscale happily into their boxes - no defect, no action).
+
+## 2026-10-08, post-adapter-update preflight (hero re-roll STILL BLOCKED)
+
+Owner's bridge update shipped; preflight (probe_adapter2.py + probe3,
+mini canvases, ~6 small payments, zero hero-scale waste):
+
+Backend confirmed ComfyUI w/ QwenImage21 nodes (surfaced via a
+transient TextEncodeQwenImage21 crash on the first probe3 — one
+watch-item for the owner's side).
+
+Findings:
+1. size + mask -> clean rejection now: "`size` cannot be combined
+   with a mask: the canvas follows image 1". Good (old: ambiguous
+   400). But the promised consequence does not hold: image-1 dims are
+   IGNORED — canvas 544x704 (legal, in budget) -> 896x1152 back; the
+   old probe (264x355 -> 896x1184) stands. The mask path normalises to
+   a ~1.06MP aspect-bucket family no matter what the canvas measures.
+2. Malformed size ("auto", no mask) on the EDIT path STILL silently
+   rendered (896x1152) — the 400 fix is not live there.
+3. OUR BUG (fixed): exp_substrate.call()'s except-handler clobbered
+   `body` with the error text, so transports 2/3 resent an EMPTY
+   payload (guaranteed waste) and the print swallowed e.args. Now:
+   orig_body preserved across attempts, e.args printed loud. Every
+   earlier "3-retry" window was really one real attempt.
+
+THE OWED FIX (one, on their side): on the mask/edit path, render size
+= the uploaded image-1 dims, clamped to the ~4.2MP pixel budget and
+rounded DOWN to mult-of-32 — decoupled from the resolution knob that
+encodes references (the OOM sink, keep refs ~1MP as agreed). With
+canvas 1760x2368 (4.17MP, dims already mult-of-32) the hero must come
+back 1760x2368: plate-native, cut on it directly, zero resize.
+Secondary: malformed size -> 400 on the edit path.
+Hero re-roll (silhouette+title keep-out, Pass-B fallback banked)
+ARMED and one ping away.
