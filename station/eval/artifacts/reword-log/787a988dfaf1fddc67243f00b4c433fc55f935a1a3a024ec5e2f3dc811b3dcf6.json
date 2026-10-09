@@ -1,0 +1,23 @@
+{
+ "key": "787a988dfaf1fddc67243f00b4c433fc55f935a1a3a024ec5e2f3dc811b3dcf6",
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": false,
+   "errors": [
+    "still over the line budget"
+   ],
+   "draft": "Drums on trunks and branches; digs insects from crevices and under bark. Pairs feed together year-round. Nests in self-excavated cavities in dead or living trees.",
+   "raw_tail": "{\n  \"text\": \"Drums on trunks and branches; digs insects from crevices and under bark. Pairs feed together year-round. Nests in self-excavated cavities in dead or living trees.\"\n}"
+  },
+  {
+   "attempt": 2,
+   "ok": false,
+   "errors": [
+    "still over the line budget"
+   ],
+   "draft": "Climbs trunks and branches to drum. Excavates insects from crevices and under bark. Pairs feed together year-round. Nests in self-excavated cavities in dead or live trees.",
+   "raw_tail": "{\n  \"text\": \"Climbs trunks and branches to drum. Excavates insects from crevices and under bark. Pairs feed together year-round. Nests in self-excavated cavities in dead or live trees.\"\n}"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "key": "6f1c7b0522c94bfc253c2a1ed103631101fd9bf38973cd74c855ea71ee72a896",
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": false,
+   "errors": [
+    "call failed: ValueError: no JSON object in model output"
+   ],
+   "draft": null,
+   "raw_tail": ""
+  },
+  {
+   "attempt": 2,
+   "ok": false,
+   "errors": [
+    "call failed: ValueError: no JSON object in model output"
+   ],
+   "draft": null,
+   "raw_tail": ""
+  },
+  {
+   "attempt": 1,
+   "ok": true,
+   "errors": [],
+   "draft": "Climbs vertically on trunks and branches to drum and excavate insect prey; forages in crevices and under bark. Pairs form and feed together year-round. Nests in self-excavated cavities in dead or living trees.",
+   "raw_tail": "{\n  \"text\": \"Climbs vertically on trunks and branches to drum and excavate insect prey; forages in crevices and under bark. Pairs form and feed together year-round. Nests in self-excavated cavities in dead or living trees.\"\n}"
+  }
+ ]
+}

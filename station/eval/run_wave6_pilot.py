@@ -763,10 +763,18 @@ def main() -> None:
     sp = _fx.species()
     paint_stamps(base, stamp_grid_plan(prof))
     d_vec = ImageDraw.Draw(base)
+    fit_report: dict = {}
     changes = vector_pass(d_vec, base, prof, sp, "caveat", flow=True,
                           hero_alpha=fig.split()[3], backing=True,
-                          paper=bg_color(base))
-    print(f"text stage: flow(capacity-fit, alpha-seeded) + backing; "
+                          paper=bg_color(base), report=fit_report)
+    fit_str = " | ".join(
+        f"{z}: scale={r['scale']}, margin {r['margin_px']:.0f}px"
+        + (f", SALVAGED (reworded {r['reworded']})" if r.get("salvaged")
+           else "")
+        for z, r in fit_report.items())
+    print(f"text stage: flow(dry-run-sim fit, alpha-seeded) + backing;",
+          flush=True)
+    print(f"flow fit: {fit_str}; "
           f"reworded={sorted(c['section'] for c in changes) or 'none'}",
           flush=True)
     if changes:
@@ -780,8 +788,9 @@ def main() -> None:
     prev = prev.resize((tw, int(prev.height * tw / prev.width)))
     prev.save("/tmp/opencode/pilot-plate-artwork-preview.jpg", quality=88)
     log_entry(stage="assembly", kind="deterministic+text",
-              text_mode="flow(alpha-seeded,capacity-fit,overflow-raises,"
+              text_mode="flow(alpha-seeded,dry-run-sim-fit,overflow-raises,"
                         "paper-backing)",
+              flow_fit=fit_report,
               reworded=sorted(c["section"] for c in changes) or None,
               undrawn_dash_pixels=repaired, audits=audits,
               elapsed_total_min=round((time.time() - t0) / 60, 1))

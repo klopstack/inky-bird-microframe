@@ -1,0 +1,12 @@
+{
+ "key": "4196d7aee20134a84f88c54a70f2a67c714f70e9cf75ba9047a9db252e47aef3",
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "errors": [],
+   "draft": "Climbs trunks and branches to drum; excavates insects from crevices and under bark. Pairs form and feed together year-round. Nests in self-excavated cavities in dead or living trees.",
+   "raw_tail": "{\n  \"text\": \"Climbs trunks and branches to drum; excavates insects from crevices and under bark. Pairs form and feed together year-round. Nests in self-excavated cavities in dead or living trees.\"\n}"
+  }
+ ]
+}

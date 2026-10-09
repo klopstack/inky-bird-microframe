@@ -1098,3 +1098,92 @@ count and needs the runway) - one bounded payment lost (client killed
 mid-response), no partial write, relaunched in the BACKGROUND (no
 timeout ceiling). Standing reminder: keep the machine awake through
 the payment window.
+
+## 2026-10-09, hero lands PLATE-NATIVE; flow capacity fit promoted to dry-run simulation (wave-6.4)
+
+Bridge fix CONFIRMED end-to-end: the mask/edit path now honors image-1
+dims under the ~4.2MP budget (probe3: 544x704 -> 544x704). Full-canvas
+hero re-roll paid ONCE (820.5s) and returned **(1760, 2368) raster =
+plate-native**: cutout k=1.0 (grow/feather 5/5, no resize), 0px dash
+scrub, mask respected. The interpolation thread is CLOSED — model
+output IS plate pixels. The old 896-class Pass-B hero remains archived
+(pilot-hero-passB-896.png) as the one-move fallback; Pass-A likewise.
+
+First assembly with the native hero tripped the OLD 10th-percentile
+corridor budget in the text stage (Overflow, zero-payment, local):
+the new composition puts the branch web across the corridor mouth
+(left-col free-runs p10 = 110px vs median 513px; worst rows y~380-580)
+and the behavior zone across the bird's head/body (median run ~120px,
+~28 lead-lines physically available at min pen, ~33 needed as-written).
+Diagnosis: the 10th-pct width budget prices EVERY line at the tightest
+pinch and cannot see the flow's per-line adaptivity — it false-alarm
+Overflows (and pins the pen to the floor) when the hero crowds the
+corridor mouth. A scratch dry-run of the REAL flow (same
+place()/avail() arithmetic as emit) showed the as-written copy FITS:
+left column @0.76 (9px — thinner than a certified margin) and
+behavior nowhere above 0.72, where it clears by 29px.
+
+Wave-6.4 (ratified architecture, all local/deterministic): the FLOW
+path is now ARBITRATED BY THE DRY-RUN SIMULATION (plate/compose
+_flow_fit + _sim_flow; text_panels FlowWriter trace; layout
+corridor_samples):
+  * pen selection = largest scale (0.04 steps, 0.72 floor) whose sim
+    clears the zone floor with a 12px certified margin;
+  * sim failure at the floor pen -> ESCALATING REWORD SALVAGE (max 2
+    rounds, longest unit first, numbers-verbatim/no-ellipsis/0.4x-floor
+    guarantees, cached + journaled, D-022);
+  * reword candidates are validated BY THE SAME SIM (reword.fit_text
+    embed oracle) — static (width, lines) math is not a valid
+    feasibility predicate in a heterogeneous corridor (observed: a
+    "31-line-fitting" draft that physically did not flow);
+  * reword cache keys are SALTed with the river fingerprint (a
+    sim-certified rewrite is hero-specific, never portable across
+    heroes); salvage prompt is steered by a SIM-CALIBRATED hard
+    character budget (word-prefix probes through the same oracle) —
+    the model demonstrably cannot self-measure rendered lines
+    (190-char drafts against a ~150-char corridor), and the physical
+    line count of the box caps the prompt budget (phys_lines);
+  * Overflow now carries evidence (cursor vs floor, deficit, rounds,
+    sections reworded); the static path is untouched (fit_pen/prepare
+    at box width — wave-5 goldens stay meaningful).
+
+Reword infrastructure incidents, journaled as found:
+  * reword MAX_TOKENS 1000 -> 8000: Qwen3.8's 'low' thinking tail ate
+    the old cap (measured 817 reasoning + 61 content on the plain
+    prompt; 3000/3000 finish=length, EMPTY content, on the harder
+    sim-steered prompt). Empty replies now raise a SELF-DESCRIBING
+    error carrying finish_reason + token accounting.
+  * reword prompt: the line target became a HARD COUNTED CHARACTER
+    LIMIT (rule 5) — analytic estimates understeered the model.
+
+Outcome (artifacts/pilot-plate-artwork.png, sha f7c74be4...):
+  * left column: scale 0.72, margin 34px, AS-WRITTEN (no reword)
+  * behavior: scale 0.72, margin 47px, SALVAGED by one reword
+    (1 model attempt, 60s, cache b8120604d3fa): 189 -> 114 chars
+    (0.60x, no numeric tokens at stake); "dead or living trees"
+    specificity conceded to the corridor. Audit file
+    pilot-plate-artwork.reword.json written (D-022). NOTE FOR OWNER:
+    the behavior wrap is visibly choppy in this roll because the bird
+    sits mid-zone; the condensed copy is the capacity-fit consequence
+    — flagged for your ruling (accept / prefer a reroll that keeps the
+    right-center clearer).
+  * gates: artifact_probe CLEAN (text conf 0.97, zero structural
+    artifacts), hero-only intrusion none, dash survival 0.26% excl.
+    hero (noise-tier), studies ground/border all pass.
+  * DOUBLE-RUN BYTE-IDENTITY: re-run sha1 f7c74be4... == f7c74be4...
+    (sim scan + cached reword are deterministic).
+  * 100%-zoom chest A/B (same plate-region box, 4x nearest): Pass-B
+    shows the upsampled mush (the "hash"); Pass-C resolves individual
+    feathers and crisp wing-bars. Different poses (fresh roll), same
+    plate coordinates — the texture contrast is the point.
+
+Ops notes: one bounded payment lost to my own 30-min foreground
+timeout on the first full-canvas attempt (server-side render moot, no
+partial write); re-launched in background, no ceiling. Hero reference
+typo fixed to the manifest-canonical wiki-downey-male-a.jpg
+(sha-verified) before launch.
+
+Next: owner verdict on the plate (look + behavior-condensation ruling),
+then run_review_local.py (production seam reviewer) on this plate,
+golden re-record (tests still encode wave-5.4f/pre-6.3 geometry),
+phase-3 promotion, gap-quantification suite.

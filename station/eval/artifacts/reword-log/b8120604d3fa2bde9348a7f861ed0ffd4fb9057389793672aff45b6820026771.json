@@ -1,0 +1,33 @@
+{
+ "key": "b8120604d3fa2bde9348a7f861ed0ffd4fb9057389793672aff45b6820026771",
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": false,
+   "errors": [
+    "call failed: RuntimeError: empty model content (finish='length', completion_tokens=3000, reasoning_tokens=3000 — the thinking phase likely ate the budget; raise MAX_TOKENS)"
+   ],
+   "draft": null,
+   "raw_tail": "",
+   "oracle": "dry-run-sim"
+  },
+  {
+   "attempt": 2,
+   "ok": false,
+   "errors": [
+    "call failed: RuntimeError: empty model content (finish='length', completion_tokens=3000, reasoning_tokens=3000 — the thinking phase likely ate the budget; raise MAX_TOKENS)"
+   ],
+   "draft": null,
+   "raw_tail": "",
+   "oracle": "dry-run-sim"
+  },
+  {
+   "attempt": 1,
+   "ok": true,
+   "errors": [],
+   "draft": "Climbs trunks to drum and excavate insects; forages in crevices, under bark. Pairs feed year-round. Nests in self-dug tree cavities.",
+   "raw_tail": "{\n  \"text\": \"Climbs trunks to drum and excavate insects; forages in crevices, under bark. Pairs feed year-round. Nests in self-dug tree cavities.\"\n}",
+   "oracle": "dry-run-sim"
+  }
+ ]
+}

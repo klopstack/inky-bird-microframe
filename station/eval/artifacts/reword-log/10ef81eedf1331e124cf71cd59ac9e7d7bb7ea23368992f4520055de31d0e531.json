@@ -1,0 +1,25 @@
+{
+ "key": "10ef81eedf1331e124cf71cd59ac9e7d7bb7ea23368992f4520055de31d0e531",
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": false,
+   "errors": [
+    "still over the line budget (dry-run sim)"
+   ],
+   "draft": "Climbs trunks and branches vertically to drum and excavate insect prey; forages in crevices and under bark. Mates pair and feed together year-round. Nests in self-excavated cavities in dead or live trees.",
+   "raw_tail": "{\n  \"text\": \"Climbs trunks and branches vertically to drum and excavate insect prey; forages in crevices and under bark. Mates pair and feed together year-round. Nests in self-excavated cavities in dead or live trees.\"\n}",
+   "oracle": "dry-run-sim"
+  },
+  {
+   "attempt": 2,
+   "ok": false,
+   "errors": [
+    "still over the line budget (dry-run sim)"
+   ],
+   "draft": "Climbs vertically on trunks and branches to drum and excavate insect prey; forages in crevices and under bark. Pairs bond and feed together year-round. Nests in self-dug cavities in dead or living trees.",
+   "raw_tail": "{\n  \"text\": \"Climbs vertically on trunks and branches to drum and excavate insect prey; forages in crevices and under bark. Pairs bond and feed together year-round. Nests in self-dug cavities in dead or living trees.\"\n}",
+   "oracle": "dry-run-sim"
+  }
+ ]
+}

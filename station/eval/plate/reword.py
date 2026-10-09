@@ -50,6 +50,13 @@ MODEL = os.environ.get("IBF_EVAL_CHAT_MODEL", "Qwen3.8")
 AUTH = "Bearer " + os.environ.get("IBF_EVAL_TOKEN", "sk-noop")
 TIMEOUT_S = 600
 MAX_ATTEMPTS = 2
+# Completion budget incl. THINKING: Qwen3.8 at reasoning_effort 'low'
+# shows a fat thinking tail — 817 tok on the plain reword prompt, a full
+# 3000 (finishing 'length', zero content) on the harder sim-steered
+# salvage prompt (2026-10-09, journal-visible). 8000 leaves content real
+# head-room without approaching the model context limit; the cost is a
+# few extra seconds per attempt on the local stack.
+MAX_TOKENS = 8000
 
 SCHEMA = {
     "name": "section_reword",
@@ -88,7 +95,7 @@ def _target_chars(d, ft, max_w: float, max_lines: int) -> int:
 
 
 def _validate(text: str | None, orig: str, d, ft, max_w: float,
-              max_lines: int) -> list[str]:
+              max_lines: int, embed=None) -> list[str]:
     if not isinstance(text, str) or not text.strip():
         return ["empty or non-string output"]
     errs: list[str] = []
@@ -97,7 +104,16 @@ def _validate(text: str | None, orig: str, d, ft, max_w: float,
     missing = _tokens(orig) - _tokens(text)
     if missing:
         errs.append(f"drops numeric/unit tokens: {sorted(missing)}")
-    if not fits(text, d, ft, max_w, max_lines):
+    if embed is not None:
+        # FLOW ZONE: the corridor is heterogeneous, so the only honest
+        # line-budget oracle is the dry-run sim the caller supplies
+        # (candidate text embedded in the zone and re-certified).
+        if not embed(text):
+            errs.append("still over the line budget (dry-run sim: the "
+                        f"draft, at {len(text)} characters, physically "
+                        "does not flow inside the corridor — trim it "
+                        "further and re-derive, do not merely rephrase)")
+    elif not fits(text, d, ft, max_w, max_lines):
         errs.append("still over the line budget")
     ratio = len(text) / max(1, len(orig))
     if ratio > 1.0:
@@ -114,7 +130,7 @@ def _prompt(label: str, orig: str, max_lines: int, target: int,
         "small e-ink plate. Section label: "
         f"'{label}'. Original text:\n<<<\n{orig}\n>>>\n"
         f"It must fit in at most {max_lines} rendered line(s) in a narrow "
-        f"hand-lettered font - aim for at most {target} characters.\n"
+        f"hand-lettered font.\n"
         "Rewrite the section SHORTER, obeying ALL rules:\n"
         "1. Keep EVERY number, measurement, unit and figure token EXACTLY "
         "as in the original (do not round, convert, or drop any).\n"
@@ -123,6 +139,11 @@ def _prompt(label: str, orig: str, max_lines: int, target: int,
         "3. Complete words only; NO ellipses of any kind (never '...', "
         "never '\u2026', no dash standing in for omitted text).\n"
         "4. Answer in English.\n"
+        f"5. HARD CHARACTER LIMIT: the rewrite must be at most {target} "
+        f"characters long, counting everything (spaces included). Count "
+        f"them before answering; if your draft exceeds the limit, cut it "
+        f"until it does. The limit is a hard physical constraint, not a "
+        "style suggestion.\n"
     )
     if prev_errs:
         p += ("\nYour previous draft was REJECTED because: "
@@ -155,7 +176,7 @@ def _llm(prompt: str) -> str:
     payload = {
         "model": MODEL,
         "messages": [{"role": "user", "content": prompt}],
-        "max_tokens": 1000,
+        "max_tokens": MAX_TOKENS,
         "reasoning_effort": "low",
         "response_format": {"type": "json_schema", "json_schema": SCHEMA},
     }
@@ -165,13 +186,27 @@ def _llm(prompt: str) -> str:
         headers={"Content-Type": "application/json", "Authorization": AUTH},
     )
     resp = json.load(urllib.request.urlopen(req, timeout=TIMEOUT_S))
-    return (resp["choices"][0]["message"].get("content") or "").strip()
+    ch = resp["choices"][0]
+    content = (ch.get("message", {}).get("content") or "").strip()
+    if not content:
+        # Self-describing failure: the classic mode is the thinking phase
+        # consuming the completion budget (surface the token accounting so
+        # the journal says WHY, not just 'empty').
+        det = (resp.get("usage")
+               or {}).get("completion_tokens_details", {})
+        raise RuntimeError(
+            f"empty model content (finish={ch.get('finish_reason')!r}, "
+            f"completion_tokens={resp.get('usage', {}).get('completion_tokens')}, "
+            f"reasoning_tokens={det.get('reasoning_tokens')} — the thinking "
+            f"phase likely ate the budget; raise MAX_TOKENS)")
+    return content
 
 
 def _key(label: str, text: str, style: str, face_pt: int,
-         max_w: float, max_lines: int) -> str:
+         max_w: float, max_lines: int, salt: str = "",
+         target: str = "") -> str:
     raw = "|".join([MODEL, label, text, style, str(face_pt),
-                    str(int(max_w)), str(max_lines)])
+                    str(int(max_w)), str(max_lines), salt, target])
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
@@ -200,21 +235,36 @@ def _log_entry(key: str, entry: dict) -> None:
 
 
 def fit_text(text: str, *, label: str, d, ft, max_w: float, max_lines: int,
-             style: str = "?", face_pt: int = 0) -> tuple[str, str]:
-    """Return (text, status) that provably fits max_lines at max_w px / ft.
+             style: str = "?", face_pt: int = 0, embed=None,
+             salt: str = "", target_chars: int | None = None,
+             ) -> tuple[str, str]:
+    """Return (text, status) that provably fits the line budget.
     Status: 'as-written' | 'cache:<key12>' | 'model:<attempts>'.
-    Raises RewordError when no safe rewrite is obtainable."""
-    if fits(text, d, ft, max_w, max_lines):
+    Raises RewordError when no safe rewrite is obtainable.
+
+    `embed` (flow zones only): callable candidate_text -> bool, the
+    DRY-RUN-SIM oracle replacing the static wrap check — a flow corridor
+    is heterogeneous, so static (width, lines) math is not a valid
+    feasibility predicate there. When given, `max_w`/`max_lines` steer
+    the PROMPT only, and the cache is salted (acceptance is
+    river/hero-specific, never portable across heroes).
+    `target_chars`: an externally MEASURED hard character budget (sim-
+    calibration, flow zones); overrides the analytic estimate in the
+    prompt so the model aims at what the corridor demonstrably carries."""
+    if embed is None and fits(text, d, ft, max_w, max_lines):
         return text, "as-written"
-    key = _key(label, text, style, face_pt, max_w, max_lines)
+    key = _key(label, text, style, face_pt, max_w, max_lines, salt,
+               str(target_chars) if target_chars is not None else "")
     cached = _cache_read(key)
-    if cached is not None and not _validate(cached, text, d, ft, max_w, max_lines):
+    if (cached is not None
+            and not _validate(cached, text, d, ft, max_w, max_lines, embed)):
         return cached, f"cache:{key[:12]}"
     if os.environ.get("PLATE_REWORD_OFFLINE") == "1":
         raise RewordError(
             f"section {label!r} over budget and rewording is disabled "
             "(PLATE_REWORD_OFFLINE=1)")
-    target = _target_chars(d, ft, max_w, max_lines)
+    target = (target_chars if target_chars is not None
+              else _target_chars(d, ft, max_w, max_lines))
     errs: list[str] = []
     t0 = time.monotonic()
     for att in range(1, MAX_ATTEMPTS + 1):
@@ -225,10 +275,11 @@ def fit_text(text: str, *, label: str, d, ft, max_w: float, max_lines: int,
         except Exception as e:  # network down / malformed reply
             err_list = [f"call failed: {type(e).__name__}: {e}"]
         else:
-            err_list = _validate(cand, text, d, ft, max_w, max_lines)
+            err_list = _validate(cand, text, d, ft, max_w, max_lines, embed)
         _log_entry(key, {"attempt": att, "ok": not err_list,
                          "errors": err_list, "draft": cand,
-                         "raw_tail": (raw or "")[-500:]})
+                         "raw_tail": (raw or "")[-500:],
+                         "oracle": "dry-run-sim" if embed else "static-wrap"})
         if not err_list:
             _cache_write(key, cand, {"label": label,
                                      "source_sha": hashlib.sha256(

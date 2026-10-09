@@ -16,6 +16,7 @@ Rules implemented here (owner specs, 2026-10-06):
 from __future__ import annotations
 
 import copy
+import math
 
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -199,6 +200,133 @@ def prepare(d: ImageDraw.ImageDraw, p: Pen, blocks: list[dict],
     return out, changes
 
 
+def salvage_fit(d: ImageDraw.ImageDraw, p: Pen, blocks: list[dict],
+                max_w: float, deficit_lines: float, style: str,
+                section: str = "zone", zone_sim=None, salt: str = "",
+                phys_lines: float | None = None) -> tuple[list[dict],
+                                                         list[dict]]:
+    """Flow-mode salvage (wave-6.4): the dry-run flow proved the zone
+    overflows its floor EVEN AT THE MINIMUM PEN, so the content itself
+    must shrink. Compress the longest compressible UNITS — paragraph
+    values, then bullet items, then measurement values (labels and
+    headings are never reworded) — via reword.fit_text (numbers verbatim,
+    no ellipsis, length floor 0.4x, cached + journaled) until the
+    estimated line count at `max_w` drops by `deficit_lines`. Determinism:
+    candidate order is by as-written line count, ties by block order.
+    `zone_sim` (flow): the DRY-RUN-SIM oracle candidate_blocks -> bool;
+    each reword candidate is embedded in the zone and re-certified by it
+    (the static width/lines math only steers the prompt, since a flow
+    corridor is heterogeneous). Returns (new_blocks, changes); the
+    CALLER re-validates with a fresh dry-run (the estimate here is only
+    a targeting aid). `phys_lines`: the real number of lead-lines the
+    zone box can hold; caps the reword prompt budget so the model aims
+    at geometry the box can physically carry, not wrap-counts at one
+    narrow width (a 120-px-wide static estimate overstated what fits —
+    2026-10-09 behavior salvage)."""
+    out = copy.deepcopy(blocks)
+    changes: list[dict] = []
+    fval, flab = p.f("reg", "val"), p.f("bold", "lab")
+
+    def _unit_lines(txt: str, w: float) -> int:
+        return max(1, len(wrap(d, txt, fval, w)))
+
+    # (lines_now, width, getter, setter, embed-factory, label-tag)
+    # longest first. embed_factory(unit_value) -> (candidate_blocks)
+    # swaps the candidate into a fresh deep copy of `out` for the sim.
+    cands: list[list] = []
+
+    def _swap_para(bi: int, v: str) -> list[dict]:
+        t = copy.deepcopy(out)
+        t[bi]["value"] = v
+        return t
+
+    def _swap_bullet(bi: int, ip: int, v: str) -> list[dict]:
+        t = copy.deepcopy(out)
+        t[bi]["items"][ip] = v
+        return t
+
+    def _swap_meas(bi: int, rp_: int, v: str) -> list[dict]:
+        t = copy.deepcopy(out)
+        t[bi]["rows"][rp_][1] = v
+        return t
+
+    for bi, blk in enumerate(out):
+        if blk["kind"] == "para":
+            w = max_w
+            cands.append([_unit_lines(blk["value"], w), w,
+                          lambda b=blk: b["value"],
+                          lambda v, b=blk: b.update(value=v),
+                          lambda v, i=bi: _swap_para(i, v),
+                          f"{section}/{blk['label']}"])
+        elif blk["kind"] == "bullets":
+            w = max_w - 36
+            for ip, item in enumerate(list(blk["items"])):
+                cands.append([_unit_lines(item, w), w,
+                              lambda b=blk, pp=ip: b["items"][pp],
+                              lambda v, b=blk, pp=ip:
+                              b["items"].__setitem__(pp, v),
+                              lambda v, i=bi, ii=ip: _swap_bullet(i, ii, v),
+                              f"{section}/{blk['label']}#{ip + 1}"])
+        else:  # measurements
+            for rp_, row in enumerate(list(blk["rows"])):
+                lw = d.textlength(row[0] + ": ", font=flab)
+                w = max_w - lw - 8
+                cands.append([_unit_lines(row[1], w), w,
+                              lambda b=blk, pp=rp_: b["rows"][pp][1],
+                              lambda v, b=blk, pp=rp_:
+                              b["rows"][pp].__setitem__(1, v),
+                              lambda v, i=bi, rr=rp_: _swap_meas(i, rr, v),
+                              f"{section}/{row[0]}"])
+    cands.sort(key=lambda c: -c[0])
+
+    # Sim-calibrated HARD character budget (flow zones): the longest
+    # word-aligned PREFIX of the longest unit that the corridor
+    # demonstrably carries — measured with the SAME oracle as
+    # validation, so no optimism. Models cannot self-measure rendered
+    # lines (observed: 190-char drafts against a ~150-char corridor);
+    # steer with a measured number, not an analytic estimate.
+    calib_target = None
+    if zone_sim is not None and cands:
+        _, _, get0, _, emb0, _ = cands[0]
+        words = get0().split()
+        best = 0
+        for f10 in (9, 8, 7, 6, 5):
+            n = max(3, int(len(words) * f10 / 10))
+            if n >= len(words):
+                continue
+            probe = " ".join(words[:n])
+            if probe and zone_sim(emb0(probe)):
+                best = len(probe)
+                break
+        calib_target = max(20, best - 4) if best else None
+
+    total = sum(_block_lines(d, p, b, max_w) for b in out)
+    target = max(total - deficit_lines, 0.0)
+    for lines_now, w, get, set, embedf, tag in cands:
+        if total <= target:
+            break
+        if lines_now <= 1:
+            continue  # nothing to compress
+        cut = min(lines_now - 1, max(1, int(math.floor(total - target + 0.5))))
+        mlines = lines_now - cut
+        if phys_lines is not None:
+            mlines = min(mlines, max(2, int(phys_lines)))
+        unit = get()
+        nv, st = reword.fit_text(unit, label=tag.split("/")[-1], d=d,
+                                 ft=fval, max_w=w, max_lines=mlines,
+                                 style=style, face_pt=p.sizes["val"],
+                                 embed=(lambda cand, ef=embedf:
+                                        zone_sim(ef(cand)))
+                                 if zone_sim is not None else None,
+                                 salt=salt, target_chars=calib_target)
+        if st != "as-written":
+            changes.append({"section": tag, "before": unit, "after": nv,
+                            "status": st})
+        set(nv)
+        total = sum(_block_lines(d, p, b, max_w) for b in out)
+    return out, changes
+
+
 # --------------------------------------------------------------------------
 # Drawers
 # --------------------------------------------------------------------------
@@ -252,13 +380,18 @@ class FlowWriter:
     def __init__(self, d: ImageDraw.ImageDraw, river: River, p: Pen,
                  x0: float, x1: float, y0: float, y1: float,
                  base: Image.Image | None = None,
-                 paper: tuple[int, int, int] | None = None) -> None:
+                 paper: tuple[int, int, int] | None = None,
+                 trace: list | None = None) -> None:
         self.d, self.river, self.p = d, river, p
         self.x0, self.x1, self.y0, self.y1 = x0, x1, y0, y1
         self.cursor = y0
         # wave-6 step-8 backing context (optional; static callers pass
         # none and the writer behaves exactly as wave-5 did)
         self.base, self.paper = base, paper
+        # wave-6.4: optional per-block cursor trace (index, y_before,
+        # y_after) for the dry-run flow simulator — dry callers pass a
+        # list, production/emission passes none (zero behaviour change)
+        self.trace = trace
 
     def emit(self, text: str, ft) -> None:
         """Place ONE line in the river. RAISES Overflow when no free run
@@ -334,6 +467,7 @@ def draw_left_flow(w: "FlowWriter", blocks: list[dict]) -> None:
     gap = SECTION_GAP_LINES * p.lead
     n = len(blocks)
     for i, blk in enumerate(blocks):
+        y_before = w.cursor if w.trace is not None else 0.0
         if blk["kind"] == "measurements":
             for row in blk["rows"]:
                 w.emit(f"{row[0]}: {row[1]}", fval)
@@ -349,6 +483,8 @@ def draw_left_flow(w: "FlowWriter", blocks: list[dict]) -> None:
                 w.words(ws, fval)
         if i < n - 1:
             w.cursor += gap
+        if w.trace is not None:
+            w.trace.append((i, y_before, w.cursor))
     assert w.cursor <= w.y1 + 60, \
         f"flow overflow: {w.cursor:.0f}/{w.y1:.0f}"
 
@@ -356,8 +492,11 @@ def draw_left_flow(w: "FlowWriter", blocks: list[dict]) -> None:
 def draw_behavior_flow(w: "FlowWriter", blk: dict) -> None:
     """Behavior section flowing around the hero inside BEHAVIOR_BOX."""
     fval, fhead = w.p.f("reg", "val"), w.p.f("bold", "head")
+    y_before = w.cursor if w.trace is not None else 0.0
     w.emit(blk["label"] + ":", fhead)
     w.words(blk["value"].split(), fval)
+    if w.trace is not None:
+        w.trace.append((0, y_before, w.cursor))
     assert w.cursor <= w.y1 + 60, \
         f"behavior flow overflow: {w.cursor:.0f}/{w.y1:.0f}"
 

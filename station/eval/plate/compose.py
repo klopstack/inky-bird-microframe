@@ -24,7 +24,9 @@ cache); the golden test asserts double-run byte-identity.
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
@@ -35,10 +37,123 @@ from .constants import (BEHAVIOR_BOX, COL_X0, COL_X1, COL_Y0, COL_Y1,
 from .fonts import Pen
 from .imaging import (audit_zone_ink, bg_color, flatten_rgba, paint_stamps,
                       paste_study, wipe)
-from .layout import build_river, corridor_capacity
-from .text_panels import (FlowWriter, behavior_block, draw_behavior_flow,
+from .layout import build_river, corridor_samples
+from .text_panels import (FIT_MIN_SCALE, FIT_STEP, FlowWriter, Overflow,
+                          behavior_block, draw_behavior_flow,
                           draw_behavior_static, draw_left_flow,
-                          draw_left_static, fit_pen, left_blocks, prepare)
+                          draw_left_static, fit_pen, left_blocks, prepare,
+                          salvage_fit)
+
+# Wave-6.4 flow-truth floor margin (px): a dry-run pass is only CERTIFIED
+# when its cursor clears the zone floor by this much — the sim runs on the
+# IDENTICAL river the real emit will use, so the margin only needs to
+# absorb float drift / per-place grid rounding across ~40 lines.
+FLOW_FLOOR_MARGIN_PX = 12.0
+
+
+def _sim_flow(river, pen, blocks, x0: float, x1: float, y0: float, y1: float,
+              behavior: bool = False,
+              trace: list | None = None) -> tuple[float, bool]:
+    """Dry-run one zone's flow on the REAL river, drawing into a discarded
+    scratch canvas (no backing). Returns (cursor, completed). Uses the
+    exact same place()/avail() arithmetic as the production emit, so a
+    passing sim certifies the real pass (structurally, not statistically).
+    `trace` collects per-block (index, y_before, y_after) when given."""
+    river.lead_ref = pen.lead
+    scratch = Image.new("RGB", (16, 16), (255, 255, 255))
+    wl = FlowWriter(ImageDraw.Draw(scratch), river, pen, x0, x1, y0, y1,
+                    trace=trace)
+    try:
+        if behavior:
+            draw_behavior_flow(wl, blocks[0])
+        else:
+            draw_left_flow(wl, blocks)
+    except (Overflow, AssertionError):
+        return wl.cursor, False
+    return wl.cursor, True
+
+
+def _flow_fit(d, base_pen, river, blocks, x0: float, x1: float, y0: float,
+              y1: float, style: str, zone: str, behavior: bool = False,
+              report: dict | None = None) -> tuple:
+    """Wave-6.4 flow-mode capacity fit: the LARGEST scale in
+    [FIT_MIN_SCALE, 1.0] (step FIT_STEP) whose DRY-RUN flow clears the zone
+    floor with FLOW_FLOOR_MARGIN_PX. The 10th-percentile-width budget
+    (fit_pen/prepare) is a blunt surrogate — it prices EVERY line at the
+    tightest pinch, so a hero that crowds the corridor mouth false-alarm
+    Overflow (and pins the pen to the floor) even when the per-line flow
+    is wide elsewhere on the span. Here the river ITSELF is the arbiter:
+    same input as the emitter, same arithmetic. If even the minimum pen
+    overflows, salvage via rewording (longest unit first, numbers verbatim,
+    no ellipsis — the owner-ratified escape) and re-certify with a fresh
+    sim; still failing -> Overflow WITH EVIDENCE (silence is a data error).
+    Returns (pen, blocks, changes)."""
+    floor = y1 - FLOW_FLOOR_MARGIN_PX
+    n_steps = int(round((1.0 - FIT_MIN_SCALE) / FIT_STEP))
+    for i in range(n_steps + 1):
+        s = round(1.0 - i * FIT_STEP, 2)
+        pen = Pen(base_pen.sc, scale=s)
+        cursor, ok = _sim_flow(river, pen, blocks, x0, x1, y0, y1,
+                               behavior=behavior)
+        if ok and cursor <= floor:
+            if report is not None:
+                report[zone] = {"scale": s,
+                                "margin_px": round(y1 - cursor, 1),
+                                "salvaged": False}
+            return pen, blocks, []
+    # Minimum-pen dry-run still overflows -> the content must shrink.
+    # ESCALATING salvage, max 2 rounds: on a failed sim the unplaced
+    # remainder is only partly observable (the cursor sticks at the last
+    # placed line), so the deficit estimate floors at (2*round) lines and
+    # grows; each round re-certifies against the REAL river before
+    # declaring victory.
+    pen = Pen(base_pen.sc, scale=FIT_MIN_SCALE)
+    samp = corridor_samples(river, x0, x1, y0, y1, pen.lead)
+    med_w = float(sorted(samp)[len(samp) // 2]) if samp else max(0.0, x1 - x0)
+
+    def zone_sim(trial_blocks: list) -> bool:
+        """The dry-run-sim oracle for reword candidates in this zone."""
+        c, ok = _sim_flow(river, pen, trial_blocks, x0, x1, y0, y1,
+                          behavior=behavior)
+        return ok and c <= floor
+
+    # Cache salt: a sim-certified rewrite is river/hero-specific and must
+    # never be reused against a different hero's corridor.
+    salt = "flow|" + zone + "|" + hashlib.sha1(
+        river.mask.tobytes()).hexdigest()[:12]
+    work_blocks, changes = blocks, []
+    cursor, ok = 0.0, False
+    for rnd in (1, 2):
+        trace: list = []
+        cursor, ok = _sim_flow(river, pen, work_blocks, x0, x1, y0, y1,
+                               behavior=behavior, trace=trace)
+        if ok and cursor <= floor:
+            break
+        last_y = max([cursor] + [t[2] for t in trace])
+        deficit = (math.ceil(max(last_y - floor, 0.0) / pen.lead)
+                   + (0 if ok else 2 * rnd))
+        work_blocks, ch = salvage_fit(d, pen, work_blocks, med_w, deficit,
+                                      style, zone, zone_sim=zone_sim,
+                                      salt=salt,
+                                      phys_lines=(y1 - y0) / pen.lead - 2)
+        changes.extend(ch)
+    # FINAL certification on the post-salvage blocks (the in-loop sims
+    # feed deficit math; this one is the claim):
+    cursor, ok = _sim_flow(river, pen, work_blocks, x0, x1, y0, y1,
+                           behavior=behavior)
+    if not ok or cursor > floor:
+        secs = sorted({c["section"] for c in changes})
+        raise Overflow(
+            f"{zone}: dry-run flow exhausts the corridor even at scale "
+            f"{FIT_MIN_SCALE} after {len(changes)} reword round(s) "
+            f"(cursor {cursor:.0f} vs floor {floor:.0f}; last deficit "
+            f"{deficit} line(s); reworded: {secs or 'none'})")
+    if report is not None:
+        report[zone] = {"scale": FIT_MIN_SCALE,
+                        "margin_px": round(y1 - cursor, 1),
+                        "salvaged": True,
+                        "reworded": sorted({c["section"] for c in changes})}
+    return pen, work_blocks, changes
 
 
 def _title_backing(img: Image.Image, p: Pen, common: str, scientific: str,
@@ -66,6 +181,7 @@ def vector_pass(d: ImageDraw.ImageDraw, img: Image.Image, profile: dict,
                 hero_alpha: Image.Image | None = None,
                 backing: bool = False,
                 paper: tuple[int, int, int] | None = None,
+                report: dict | None = None,
                 ) -> list[dict]:
     """Vector phase of a plate (wave-6.2, 2026-10-07): title, left
     column, Behavior, dual scale — SHARED by compose() and the wave-6
@@ -73,12 +189,15 @@ def vector_pass(d: ImageDraw.ImageDraw, img: Image.Image, profile: dict,
     except the line ones) belong to the CALLER and must precede its Draw
     instance. Returns the reword changes for the D-022 audit file.
 
-    Wave-6 text-stage upgrades (owner-ratified 2026-10-07):
+    Wave-6 text-stage upgrades (owner-ratified 2026-10-07; refined
+    wave-6.4 2026-10-09):
       * flow mode builds the river FIRST, optionally seeded with the
-        hero's exact cutout alpha, and the fit/prepare budgets are driven
-        by the MEASURED corridor capacity (10th pct of free-run widths
-        down the span) instead of the static box width — the wave-5
-        blow-up root;
+        hero's exact cutout alpha, and its capacity is ARBITRATED BY THE
+        DRY-RUN FLOW SIMULATION (_flow_fit: largest pen scale whose sim
+        clears the zone floor; reword salvage; Overflow with evidence) —
+        the earlier 10th-pct-width budget (the wave-5 blow-up fix) is a
+        blunt surrogate that false-alarms when the hero crowds the
+        corridor mouth; the static path keeps the width-budget fit;
       * FlowWriter.emit RAISES Overflow instead of drawing blindly on a
         crowded band;
       * every text line (and the title band) gets a feathered
@@ -99,33 +218,42 @@ def vector_pass(d: ImageDraw.ImageDraw, img: Image.Image, profile: dict,
     mode = "flow" if flow else "static"
     changes: list[dict] = []
 
-    # wave-6: budget from MEASURED corridor capacity (flow mode only)
-    col_fit_avail, beh_fit_avail = col_avail, beh_avail
+    # wave-6.4: the FLOW path is arbitrated by the DRY-RUN FLOW SIMULATION
+    # on the real river (_flow_fit): the 10th-percentile-width budget
+    # prices every line at the tightest pinch and false-alarm Overflows
+    # when the hero crowds the corridor mouth, blind to the flow's
+    # per-line adaptivity. The STATIC path keeps fit_pen/prepare at the
+    # box width — byte-identical to wave-5/6 (goldens unchanged).
     river = None
+    col_blocks = left_blocks(profile)
+    b_blk = behavior_block(profile)
+    pc = pb = None
+    col_prep, b_prep = col_blocks, None
     if flow:
         river = build_river(img, lead=p.lead, hero_alpha=hero_alpha)
         river.occupy_rect(WING_BOX)
         river.occupy_rect(HEAD_BOX)
-        col_fit_avail = min(
-            col_avail, corridor_capacity(river, COL_X0 + 16, COL_X1 - 16,
-                                         COL_Y0, COL_Y1, p.lead))
-        beh_fit_avail = min(
-            beh_avail, corridor_capacity(river, bx0 + 8, bx1 - 8, by0, by1,
-                                         p.lead))
-
-    col_blocks = left_blocks(profile)
-    pc = fit_pen(d, p, col_blocks, COL_Y1 - COL_Y0, col_fit_avail, mode)
-    col_prep, ch = prepare(d, pc, col_blocks, COL_Y1 - COL_Y0,
-                           col_fit_avail, style, "left column")
-    changes.extend(ch)
-
-    b_blk = behavior_block(profile)
-    pb = None
-    if b_blk is not None:
-        pb = fit_pen(d, p, [b_blk], by1 - by0, beh_fit_avail, mode)
-        b_prep, ch = prepare(d, pb, [b_blk], by1 - by0, beh_fit_avail, style,
-                             "behavior")
+        pc, col_prep, ch = _flow_fit(d, p, river, col_blocks,
+                                     COL_X0 + 16, COL_X1 - 16, COL_Y0,
+                                     COL_Y1, style, "left column",
+                                     report=report)
         changes.extend(ch)
+        if b_blk is not None:
+            pb, b_prep, ch = _flow_fit(d, p, river, [b_blk], bx0 + 8,
+                                       bx1 - 8, by0, by1, style,
+                                       "behavior", behavior=True,
+                                       report=report)
+            changes.extend(ch)
+    else:
+        pc = fit_pen(d, p, col_blocks, COL_Y1 - COL_Y0, col_avail, mode)
+        col_prep, ch = prepare(d, pc, col_blocks, COL_Y1 - COL_Y0, col_avail,
+                               style, "left column")
+        changes.extend(ch)
+        if b_blk is not None:
+            pb = fit_pen(d, p, [b_blk], by1 - by0, beh_avail, mode)
+            b_prep, ch = prepare(d, pb, [b_blk], by1 - by0, beh_avail,
+                                 style, "behavior")
+            changes.extend(ch)
 
     if flow:
         assert river is not None

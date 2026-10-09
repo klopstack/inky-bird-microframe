@@ -99,14 +99,10 @@ def build_river(img: Image.Image, lead: float = 54,
     return r
 
 
-def corridor_capacity(r: River, x0: float, x1: float, y0: float,
-                      y1: float, lead: float) -> float:
-    """Conservative corridor width for budgeting: the 10th percentile of
-    free-run widths sampled one line apart (every `lead` px) down
-    [y0, y1]. Flow mode drives fit/prepare from THIS instead of the static
-    box width — wave-5's blow-up was a pen sized for the widest plausible
-    line meeting a corridor that narrows mid-span (around the body and
-    tail), then wrap exploding past the zone floor."""
+def corridor_samples(r: River, x0: float, x1: float, y0: float,
+                     y1: float, lead: float) -> list[float]:
+    """Free-run widths (px) sampled one line apart (every `lead` px) down
+    [y0, y1], top to bottom."""
     vals: list[float] = []
     saved = r.lead_ref
     r.lead_ref = lead
@@ -117,6 +113,18 @@ def corridor_capacity(r: River, x0: float, x1: float, y0: float,
             y += lead
     finally:
         r.lead_ref = saved
+    return vals
+
+
+def corridor_capacity(r: River, x0: float, x1: float, y0: float,
+                      y1: float, lead: float) -> float:
+    """Conservative corridor width for budgeting: the 10th percentile of
+    free-run widths sampled one line apart (every `lead` px) down
+    [y0, y1]. Flow mode drives fit/prepare from THIS instead of the static
+    box width — wave-5's blow-up was a pen sized for the widest plausible
+    line meeting a corridor that narrows mid-span (around the body and
+    tail), then wrap exploding past the zone floor."""
+    vals = corridor_samples(r, x0, x1, y0, y1, lead)
     if not vals:
         return max(0.0, x1 - x0)
     vals.sort()
