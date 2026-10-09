@@ -65,25 +65,37 @@ PALETTE_SWATCHES: dict[str, tuple[int, int, int]] = {
 
 # Hand-lettered field-notebook lettering: sizes/leads per face. Caveat is
 # narrow with a tall script x-height, so it takes the biggest point sizes.
-# Lead tuned 2026-10-06; inter-SECTION spacing is enforced at 1.5 line
-# heights by text_panels.SECTION_GAP_LINES (owner spec 2026-10-06), applied
-# on top of these leads.
+# Inter-SECTION spacing is enforced at 1.5 line heights by
+# text_panels.SECTION_GAP_LINES (owner spec 2026-10-06), on top of these.
+#
+# LEADS ARE METRIC-DERIVED (wave-6.5 defect fix, 2026-10-09): the old
+# values (50/47/45) were TUNED BELOW EACH FACE'S FULL LINE HEIGHT, so
+# every line's descenders reached into the next line's territory — and
+# the wave-6.2 paper backing (which starts 6px above each new line) then
+# scraped the line above's descenders: at 100% zoom every line except
+# the last looked "faded out" (owner-reported, habitat crop). Leads must
+# clear the worst consecutive-line transition, measured from the real
+# font files (ascent+descent; +2px AA buffer):
+#   caveat: val48->val48 = 62, head52(desc)->val48 = 63  -> 65
+#   kalam : val40->val40 = 65, head42(desc)->val40 = 66  -> 68
+#   serif : val40->val40 = 45, head44(desc)->val40 = 46  -> 48
+# tests/test_style_leads.py guards the invariant.
 STYLES: dict[str, dict] = {
     "caveat": dict(
         paths={"reg": CAVEAT, "bold": CAVEAT, "it": CAVEAT}, var=True,
         sizes=dict(title=118, sub=62, fam=44, head=52, lab=48, val=48,
                    tick=38, cap=38, dock=36),
-        lead=50, gap=28),
+        lead=65, gap=28),
     "kalam": dict(
         paths={"reg": KALAM_R, "bold": KALAM_B, "it": KALAM_R}, var=False,
         sizes=dict(title=104, sub=58, fam=42, head=42, lab=40, val=40,
                    tick=36, cap=36, dock=34),
-        lead=47, gap=28),
+        lead=68, gap=28),
     "serif": dict(
         paths={"reg": SERIF, "bold": SERIF_B, "it": SERIF_I}, var=False,
         sizes=dict(title=96, sub=54, fam=40, head=44, lab=40, val=40,
                    tick=34, cap=34, dock=32),
-        lead=45, gap=30),
+        lead=48, gap=30),
 }
 
 STYLE_CHOICES = sorted(STYLES)

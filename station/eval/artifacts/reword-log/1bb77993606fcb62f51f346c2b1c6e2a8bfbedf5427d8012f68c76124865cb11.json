@@ -1,0 +1,13 @@
+{
+ "key": "1bb77993606fcb62f51f346c2b1c6e2a8bfbedf5427d8012f68c76124865cb11",
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": true,
+   "errors": [],
+   "draft": "Short stubby black bill far below head length; Hairy Woodpecker's is longer",
+   "raw_tail": "{\n\"text\": \"Short stubby black bill far below head length; Hairy Woodpecker's is longer\"\n}",
+   "oracle": "dry-run-sim"
+  }
+ ]
+}

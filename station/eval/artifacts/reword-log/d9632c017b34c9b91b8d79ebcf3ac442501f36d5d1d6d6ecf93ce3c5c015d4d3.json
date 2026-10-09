@@ -1,0 +1,46 @@
+{
+ "key": "d9632c017b34c9b91b8d79ebcf3ac442501f36d5d1d6d6ecf93ce3c5c015d4d3",
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": false,
+   "errors": [
+    "still over the line budget (dry-run sim: the draft, at 18 characters, physically does not flow inside the corridor — trim it further and re-derive, do not merely rephrase)"
+   ],
+   "draft": "5.5–6 in ≈14–15 cm",
+   "raw_tail": "{\n    \"text\": \"5.5–6 in ≈14–15 cm\"\n}",
+   "oracle": "dry-run-sim"
+  },
+  {
+   "attempt": 2,
+   "ok": false,
+   "errors": [
+    "drops numeric/unit tokens: ['15 cm', '6 in']",
+    "still over the line budget (dry-run sim: the draft, at 17 characters, physically does not flow inside the corridor — trim it further and re-derive, do not merely rephrase)"
+   ],
+   "draft": "5.5–6in(≈14–15cm)",
+   "raw_tail": "{\n\"text\": \"5.5–6in(≈14–15cm)\"\n}",
+   "oracle": "dry-run-sim"
+  },
+  {
+   "attempt": 1,
+   "ok": false,
+   "errors": [
+    "still over the line budget (dry-run sim: the draft, at 18 characters, physically does not flow inside the corridor — trim it further and re-derive, do not merely rephrase)"
+   ],
+   "draft": "5.5–6 in ≈14–15 cm",
+   "raw_tail": "{\n  \"text\": \"5.5–6 in ≈14–15 cm\"\n}",
+   "oracle": "dry-run-sim"
+  },
+  {
+   "attempt": 2,
+   "ok": false,
+   "errors": [
+    "still over the line budget (dry-run sim: the draft, at 18 characters, physically does not flow inside the corridor — trim it further and re-derive, do not merely rephrase)"
+   ],
+   "draft": "5.5–6 in ≈14–15 cm",
+   "raw_tail": "{\n\"text\": \"5.5–6 in ≈14–15 cm\"\n}",
+   "oracle": "dry-run-sim"
+  }
+ ]
+}

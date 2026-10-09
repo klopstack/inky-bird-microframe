@@ -1,0 +1,38 @@
+{
+ "key": "bb5966a4a07294a3e78fd01c5a3a6dbe0993461499e857354cc0fc23ef4a1304",
+ "rounds": [
+  {
+   "round": 1,
+   "elapsed_s": 87.1,
+   "diag": "",
+   "raw": "{\n  \"boxes\": [\n    {\n      \"bbox\": [0.04, 0.13, 0.49, 0.78],\n      \"segments\": [\"measurements\", \"habitat\", \"behavior\"]\n    },\n    {\n      \"bbox\": [0.50, 0.14, 0.80, 0.78],\n      \"segments\": [\"field_marks\"]\n    }\n  ]\n}",
+   "boxes": [
+    {
+     "bbox": [
+      0.04,
+      0.13,
+      0.49,
+      0.78
+     ],
+     "segments": [
+      "measurements",
+      "habitat",
+      "behavior"
+     ]
+    },
+    {
+     "bbox": [
+      0.5,
+      0.14,
+      0.8,
+      0.78
+     ],
+     "segments": [
+      "field_marks"
+     ]
+    }
+   ],
+   "verdict": "ACCEPTED"
+  }
+ ]
+}

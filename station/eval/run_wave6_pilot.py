@@ -766,21 +766,36 @@ def main() -> None:
     fit_report: dict = {}
     changes = vector_pass(d_vec, base, prof, sp, "caveat", flow=True,
                           hero_alpha=fig.split()[3], backing=True,
-                          paper=bg_color(base), report=fit_report)
+                          paper=bg_color(base), report=fit_report,
+                          layout_mode="vision")
     fit_str = " | ".join(
         f"{z}: scale={r['scale']}, margin {r['margin_px']:.0f}px"
         + (f", SALVAGED (reworded {r['reworded']})" if r.get("salvaged")
            else "")
-        for z, r in fit_report.items())
+        for z, r in fit_report.items() if isinstance(r, dict)
+        and "scale" in r)
     print(f"text stage: flow(dry-run-sim fit, alpha-seeded) + backing;",
           flush=True)
+    lay = fit_report.get("layout")
+    if lay:
+        print("vision layout: " + " | ".join(
+            f"box{i}[{b['bbox'][0]:.2f},{b['bbox'][1]:.2f}-"
+            f"{b['bbox'][2]:.2f},{b['bbox'][3]:.2f}] "
+            f"{'+'.join(b['segments'])}"
+            for i, b in enumerate(lay["boxes"]))
+            + f"  ({lay['source']})", flush=True)
     print(f"flow fit: {fit_str}; "
           f"reworded={sorted(c['section'] for c in changes) or 'none'}",
           flush=True)
-    if changes:
-        (ART / "pilot-plate-artwork.reword.json").write_text(
-            json.dumps({"plate": "pilot-plate-artwork.png", "style": "caveat",
-                        "changes": changes}, indent=1, ensure_ascii=False))
+    (ART / "pilot-plate-artwork.reword.json").write_text(
+        json.dumps({"plate": "pilot-plate-artwork.png", "style": "caveat",
+                    "changes": changes,
+                    **({} if changes else {"note":
+                        "as-written: zero reword (wave-6.5 vision-layout "
+                        "plate; the pre-fix river fog had made the fixed "
+                        "zones under-capacious. Sealed-era audit with the "
+                        "behavior condensation preserved at git f870af6)"})},
+                    indent=1, ensure_ascii=False))
     audits = hero_only
     base.save(ART / "pilot-plate-artwork.png")
     prev = base.convert("RGB")

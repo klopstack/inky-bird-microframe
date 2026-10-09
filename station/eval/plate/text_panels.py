@@ -312,6 +312,20 @@ def salvage_fit(d: ImageDraw.ImageDraw, p: Pen, blocks: list[dict],
         if phys_lines is not None:
             mlines = min(mlines, max(2, int(phys_lines)))
         unit = get()
+        # Feasibility floor: reword can legally never go below 0.4x
+        # characters (anti-collapse). A line budget below what THAT
+        # implies at this width is an infeasible demand — skip the unit
+        # instead of driving the model into a corner it cannot win
+        # (wave-6.5: the lead correction made the fixed left column
+        # under-capacious and an unfloored loop demanded 1 line from
+        # Habitat). The caller re-sims and raises with evidence if the
+        # deficit survives.
+        if zone_sim is not None:
+            cw = d.textlength("aaaaaaaaaa", font=fval) / 10
+            cpl = max(8, int(w / cw))
+            feas = max(2, math.ceil(0.4 * len(unit) / cpl))
+            if mlines < feas:
+                continue
         nv, st = reword.fit_text(unit, label=tag.split("/")[-1], d=d,
                                  ft=fval, max_w=w, max_lines=mlines,
                                  style=style, face_pt=p.sizes["val"],
@@ -431,7 +445,14 @@ class FlowWriter:
         if self.base is None or self.paper is None:
             return
         p = self.p
-        x0, y0 = max(0, int(x) - 8), max(0, int(y) - 6)
+        # Top overhang 2px (was 6, wave-6.5 defect fix 2026-10-09): the
+        # feathered scrape must not reach UP into the line above's
+        # descender zone — with leads below full line height the old 6px
+        # overhang + sigma-6 blur washed out the bottom of every line
+        # (the owner-visible "fade"). The 2px overhang stays below the
+        # lead-buffer of >=3*SCALE px guaranteed by tests/
+        # test_style_leads.py at every pen scale (min 2.16px @0.72).
+        x0, y0 = max(0, int(x) - 8), max(0, int(y) - 2)
         x1 = min(self.base.width, int(x + w) + 8)
         y1 = min(self.base.height, int(y + p.lead) + 2)
         if x1 - x0 < 16 or y1 - y0 < 16:

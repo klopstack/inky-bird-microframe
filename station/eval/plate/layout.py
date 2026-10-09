@@ -24,16 +24,37 @@ class River:
         lum = img.convert("L")
         self.lum_soft = lum.filter(ImageFilter.GaussianBlur(30))
         dark = lum.point(lambda v: 255 if v < 150 else 0)
-        k = 2 * margin + 1
-        dark = dark.filter(ImageFilter.MaxFilter(k))
-        # wave-6: seed the river with the hero's EXACT cutout alpha (union
-        # with the luminance threshold). The washed mid-tones of a qwen
-        # hero defeat the <150 darkness test; the cutout ramp never lies
-        # about where the figure is.
+        # wave-6 (revised wave-6.5, 2026-10-09): seed the river with the
+        # hero's SOLID figure via the cutout alpha — but only where it is
+        # truly opaque. The original >8 union admitted the faint repaint
+        # WASH the model lays over the sheet: measured 6.5% of the
+        # "clean" left column carried alpha 9-160, and 100% of those
+        # pixels sit on BRIGHT paper (luma>195). They are paintable
+        # ground (the feathered line backing repaints them per line;
+        # cream inversion is gated separately by lum_soft) — treating
+        # them as occupied fragmented the corridor until no ~370px line
+        # could be placed in the top two thirds of a visually spotless
+        # column. Solid figure (body, branches, studies) sits at
+        # alpha>=160 (plate fraction ~5.8%, tightly the figure's
+        # footprint); faint wash does not. Washed MID-TONES (the
+        # original motivation, lum 150-195 over solid feather) still
+        # register: they ride the solid-alpha rim.
         if hero_alpha is not None:
             a = hero_alpha.convert("L").resize(img.size, Image.BILINEAR)
-            a = a.point(lambda v: 255 if v > 8 else 0)
-            dark = ImageChops.lighter(dark, a.filter(ImageFilter.MaxFilter(k)))
+            a = a.point(lambda v: 255 if v > 160 else 0)
+            dark = ImageChops.lighter(dark, a)
+        k = 2 * margin + 1
+        # MORPHOLOGICAL OPENING, then DILATION: the <150 test on a
+        # scanned sheet keeps paper-mottle specks (master S's grain has
+        # a luma tail into <150); each would, once dilated, poison an
+        # 18px-wide corridor column. Two 3x3 erosions kill specks
+        # <= ~5px while strokes, branches and bodies survive (then
+        # re-dilated by k: net outward gain — thin lines fatten, never
+        # thin). MaxFilter/MinFilter commute with the lighter()-union,
+        # so unioning first is pixel-identical to per-source morphology.
+        for _ in range(2):
+            dark = dark.filter(ImageFilter.MinFilter(3))
+        dark = dark.filter(ImageFilter.MaxFilter(k))
         s = 1 // self.scale
         self.mask = dark.resize((img.width // 2, img.height // 2), Image.BILINEAR)
         self.mask = self.mask.point(lambda v: 255 if v > 40 else 0)

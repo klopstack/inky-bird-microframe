@@ -1,12 +1,6 @@
 {
  "plate": "pilot-plate-artwork.png",
  "style": "caveat",
- "changes": [
-  {
-   "section": "behavior/Behavior",
-   "before": "Climbs vertically on trunks and branches to drum and excavate insect prey; also forages in crevices and under bark. Pairs form and feed together year-round. Nests in self-excavated cavities in dead or living trees.",
-   "after": "Climbs trunks to drum and excavate insects; forages in crevices, under bark. Pairs feed year-round. Nests in self-dug tree cavities.",
-   "status": "cache:b8120604d3fa"
-  }
- ]
+ "changes": [],
+ "note": "as-written: zero reword (wave-6.5 vision-layout plate; the pre-fix river fog had made the fixed zones under-capacious. Sealed-era audit with the behavior condensation preserved at git f870af6)"
 }

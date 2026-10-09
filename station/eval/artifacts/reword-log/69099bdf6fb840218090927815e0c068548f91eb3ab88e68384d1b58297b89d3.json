@@ -1,0 +1,25 @@
+{
+ "key": "69099bdf6fb840218090927815e0c068548f91eb3ab88e68384d1b58297b89d3",
+ "attempts": [
+  {
+   "attempt": 1,
+   "ok": false,
+   "errors": [
+    "still over the line budget (dry-run sim: the draft, at 118 characters, physically does not flow inside the corridor — trim it further and re-derive, do not merely rephrase)"
+   ],
+   "draft": "Hardwood, mixed, conifer forests; most eastern, central, western US and southern Canada; not in desert, boreal tundra.",
+   "raw_tail": "{\n  \"text\": \"Hardwood, mixed, conifer forests; most eastern, central, western US and southern Canada; not in desert, boreal tundra.\"\n}",
+   "oracle": "dry-run-sim"
+  },
+  {
+   "attempt": 2,
+   "ok": false,
+   "errors": [
+    "call failed: RuntimeError: empty model content (finish='length', completion_tokens=8000, reasoning_tokens=8000 — the thinking phase likely ate the budget; raise MAX_TOKENS)"
+   ],
+   "draft": null,
+   "raw_tail": "",
+   "oracle": "dry-run-sim"
+  }
+ ]
+}

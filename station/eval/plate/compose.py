@@ -37,6 +37,8 @@ from .constants import (BEHAVIOR_BOX, COL_X0, COL_X1, COL_Y0, COL_Y1,
 from .fonts import Pen
 from .imaging import (audit_zone_ink, bg_color, flatten_rgba, paint_stamps,
                       paste_study, wipe)
+from . import reword
+from . import vision_layout
 from .layout import build_river, corridor_samples
 from .text_panels import (FIT_MIN_SCALE, FIT_STEP, FlowWriter, Overflow,
                           behavior_block, draw_behavior_flow,
@@ -123,6 +125,7 @@ def _flow_fit(d, base_pen, river, blocks, x0: float, x1: float, y0: float,
         river.mask.tobytes()).hexdigest()[:12]
     work_blocks, changes = blocks, []
     cursor, ok = 0.0, False
+    rw_note = None
     for rnd in (1, 2):
         trace: list = []
         cursor, ok = _sim_flow(river, pen, work_blocks, x0, x1, y0, y1,
@@ -132,10 +135,17 @@ def _flow_fit(d, base_pen, river, blocks, x0: float, x1: float, y0: float,
         last_y = max([cursor] + [t[2] for t in trace])
         deficit = (math.ceil(max(last_y - floor, 0.0) / pen.lead)
                    + (0 if ok else 2 * rnd))
-        work_blocks, ch = salvage_fit(d, pen, work_blocks, med_w, deficit,
-                                      style, zone, zone_sim=zone_sim,
-                                      salt=salt,
-                                      phys_lines=(y1 - y0) / pen.lead - 2)
+        try:
+            work_blocks, ch = salvage_fit(d, pen, work_blocks, med_w,
+                                          deficit, style, zone,
+                                          zone_sim=zone_sim, salt=salt,
+                                          phys_lines=(y1 - y0) / pen.lead - 2)
+        except reword.RewordError as e:
+            # Units have hit their legal compression bounds (0.4x
+            # floor) — no further progress is possible this round;
+            # the final re-sim below delivers the loud verdict.
+            rw_note = f"reword at legal limits ({str(e)[:160]})"
+            break
         changes.extend(ch)
     # FINAL certification on the post-salvage blocks (the in-loop sims
     # feed deficit math; this one is the claim):
@@ -147,7 +157,8 @@ def _flow_fit(d, base_pen, river, blocks, x0: float, x1: float, y0: float,
             f"{zone}: dry-run flow exhausts the corridor even at scale "
             f"{FIT_MIN_SCALE} after {len(changes)} reword round(s) "
             f"(cursor {cursor:.0f} vs floor {floor:.0f}; last deficit "
-            f"{deficit} line(s); reworded: {secs or 'none'})")
+            f"{deficit} line(s); reworded: {secs or 'none'}"
+            + (f"; {rw_note}" if rw_note else "") + ")")
     if report is not None:
         report[zone] = {"scale": FIT_MIN_SCALE,
                         "margin_px": round(y1 - cursor, 1),
@@ -176,12 +187,22 @@ def _title_backing(img: Image.Image, p: Pen, common: str, scientific: str,
     img.paste(Image.new("RGB", m.size, paper), (x0, y0), m)
 
 
+def _seg_key(blk: dict) -> str:
+    """Canonical vision-layout segment name for a panel block."""
+    if blk["kind"] == "measurements":
+        return "measurements"
+    return {"Habitat": "habitat", "Field marks": "field_marks",
+            "Behavior": "behavior"}.get(blk.get("label"),
+                                        blk.get("label", "?").lower())
+
+
 def vector_pass(d: ImageDraw.ImageDraw, img: Image.Image, profile: dict,
                 species, style: str, *, flow: bool = False,
                 hero_alpha: Image.Image | None = None,
                 backing: bool = False,
                 paper: tuple[int, int, int] | None = None,
                 report: dict | None = None,
+                layout_mode: str = "fixed",
                 ) -> list[dict]:
     """Vector phase of a plate (wave-6.2, 2026-10-07): title, left
     column, Behavior, dual scale — SHARED by compose() and the wave-6
@@ -229,7 +250,31 @@ def vector_pass(d: ImageDraw.ImageDraw, img: Image.Image, profile: dict,
     b_blk = behavior_block(profile)
     pc = pb = None
     col_prep, b_prep = col_blocks, None
-    if flow:
+    vision = flow and layout_mode == "vision"
+    v_boxes: list[dict] = []
+    v_pens: dict = {}
+    v_prepped: dict = {}
+    if vision:
+        # wave-6.5 (owner ruling 2026-10-09): zone boxes come from the
+        # VISION LAYOUT pass — propose on the pre-text composite,
+        # validate, certify per box by the dry-run sim; NO fixed-layout
+        # fallback (Overflow on exhaustion). The fixed zones below are
+        # untouched for layout_mode="fixed".
+        river = build_river(img, lead=p.lead, hero_alpha=hero_alpha)
+        river.occupy_rect(WING_BOX)
+        river.occupy_rect(HEAD_BOX)
+        vm = img.copy()  # title already on img; dual scale lands later
+        draw_dual_scale(ImageDraw.Draw(vm), p, profile)
+        blocks_by_seg: dict[str, dict] = {}
+        for blk in col_blocks:
+            blocks_by_seg[_seg_key(blk)] = blk
+        if b_blk is not None:
+            blocks_by_seg["behavior"] = b_blk
+        v_boxes, v_pens, v_prepped, ch, _v_meta = vision_layout.decide_layout(
+            d, river, blocks_by_seg, style, vm, p, _flow_fit,
+            report=report)
+        changes.extend(ch)
+    elif flow:
         river = build_river(img, lead=p.lead, hero_alpha=hero_alpha)
         river.occupy_rect(WING_BOX)
         river.occupy_rect(HEAD_BOX)
@@ -255,7 +300,20 @@ def vector_pass(d: ImageDraw.ImageDraw, img: Image.Image, profile: dict,
                                  style, "behavior")
             changes.extend(ch)
 
-    if flow:
+    if vision:
+        assert river is not None
+        wk_base = img if (backing and paper is not None) else None
+        wk_paper = paper if (backing and paper is not None) else None
+        # Deterministic emission order (top-to-bottom, left-to-right);
+        # boxes are disjoint so order cannot affect pixels.
+        for bi in sorted(v_pens, key=lambda i: (v_boxes[i]["bbox"][1],
+                                                v_boxes[i]["bbox"][0])):
+            x0n, y0n, x1n, y1n = v_boxes[bi]["bbox"]
+            river.lead_ref = v_pens[bi].lead
+            wl = FlowWriter(d, river, v_pens[bi], x0n * W, x1n * W,
+                            y0n * H, y1n * H, base=wk_base, paper=wk_paper)
+            draw_left_flow(wl, v_prepped[bi])
+    elif flow:
         assert river is not None
         wk_base = img if (backing and paper is not None) else None
         wk_paper = paper if (backing and paper is not None) else None

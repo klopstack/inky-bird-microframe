@@ -1187,3 +1187,144 @@ Next: owner verdict on the plate (look + behavior-condensation ruling),
 then run_review_local.py (production seam reviewer) on this plate,
 golden re-record (tests still encode wave-5.4f/pre-6.3 geometry),
 phase-3 promotion, gap-quantification suite.
+
+## 2026-10-09, wave-6.5 — vision-model-guided text-zone layout (owner pivot; sealed pending look verdict)
+
+Context: owner reported (a) a visible line-lead defect — at 100% zoom the
+bottom of every text line "fades out" — and (b) requested the hero-gen
+prompt for review. The defect triage and the ensuing lead correction
+surfaced two deeper river/backing bugs; meanwhile the layout question
+(the wave-6.4 "choppy behavior / column crowd" flag) became a hard
+owner ruling instead of a tuning item.
+
+OWNER RULINGS (override my recommendations; 2026-10-09):
+  1. PURE OPEN proposal stance — no canon anchor; the model picks
+     wherever it judges best each roll.
+  2. STACKING allowed — one box may hold multiple segments (stack in
+     grammar order: measurements, habitat, field_marks, behavior).
+  3. On 3-round exhaustion, RAISE Overflow — NO fallback to the fixed
+     layout. The vision pass is a HARD DEPENDENCY of the plate.
+
+DEFECT 1 — line lead below full line height (owner-visible fade).
+  Root cause: STYLES leads (50/47/45) were TUNED BELOW each face's
+  measured full line height (Caveat asc+desc = 62px @48pt; Kalam 65@40;
+  Serif 45@40). Every line's descenders reached into the next line's
+  territory, and the wave-6 paper backing (rect starting 6px ABOVE each
+  new line, sigma-6 blur) then washed out the line above's descenders —
+  the "faded bottom of each line, last line intact" signature.
+  Fix (metric-derived, guarded by tests/test_style_leads.py):
+  caveat 50->65 (val->val 62, head52-desc->val 63, +2 buffer),
+  kalam 47->68, serif 45->48. SECOND ORDER: backing top overhang 6px ->
+  2px (text_panels.FlowWriter._back) so the scrape can never reach up
+  into the line above's descender zone (buffer >= 3*scale px >= 2.16px
+  at min scale 0.72). Verified 100%/3x: descender tails crisp, no fade.
+  Ripple: the fixed left column (1492px span) is now UNDER-capacious
+  for this profile's as-written content at >= 0.72 pen (needs ~1872px
+  at 0.72) — the lead fix bought real typography at the price of the
+  old box. That price is exactly what the vision pass exists to pay:
+  bigger/taller/differently-placed boxes where the paper allows.
+
+DEFECT 2 — river mask "wash fog" (discovered chasing vision cert
+failures; the bigger fish).
+  Symptoms: proposed boxes on VISUALLY SPOTLESS paper failed the dry-run
+  sim; the canonical column itself could not place a ~370px line
+  ANYWHERE in its top two thirds (placements only succeeded at y>1600).
+  Forensics: the sealed-era reword salt (river-mask sha f836ff4c8e12,
+  from the 01:11-01:26 rehearsal caches) is NOT reproducible from
+  current artifacts (today's full-fidelity mask = 424a18ffa914) — the
+  sealed river differed from the current one on byte-identical inputs;
+  and the sealed plate itself shows the fog's fingerprint: column text
+  shoved into the bottom two thirds, the top-left quadrant blank,
+  behavior wrap choppy (the very look that triggered this pivot).
+  Cause: River unions the hero cutout alpha with lum<150 at threshold
+  >8. The native hero REPAINTS the paper: its mottle tail rides the
+  cutout ramp, so ~9-11% of the sheet (100% of the fogged left-column
+  pixels measured to sit on BRIGHT paper, lum>195 — pure wash, not
+  ink) earned occupancy. Dilated, each such pixel poisons an 18px
+  corridor column; at that density the free-run landscape fragments
+  until no readable line fits.
+  Fix (plate/layout.py River.__init__):
+    * solid-figure union only: alpha > 160 (measured: plate fraction
+      ~5.8%, tightly the figure footprint; solid figure rides the
+      ramp >= 160, faint wash does not). Washed mid-tones (the
+      original motivation) still register via the solid-alpha rim.
+    * morphological opening (2x MinFilter-3 erosion) before the
+      MaxFilter dilation: kills paper-mottle specks <= ~5px that the
+      <150 test keeps on a scanned sheet; strokes/branches/wash fields
+      survive (dilate restores, net outward gain). Filters commute
+      with the lighter()-union, so union-then-open is pixel-identical
+      to per-source morphology.
+  Verification: left column free-run 644px (full width) top to bottom;
+  hero center still blocked (132px pocket — bright-plumage residual,
+  see below); column as-written certifies at 0.80 (192px margin) and
+  0.72 (322px); behavior as-written certifies 0.72-0.80.
+  RESIDUAL (watch item): bright plumage (white underparts: lum bright,
+  alpha ramp < 160) is river-free — text COULD theoretically route onto
+  white breast patches. Backstops: vision prompt warns against
+  solid-ink areas, reserved-chrome rects, and the QC artifact_probe on
+  the finished plate. No incident observed on this roll.
+  Consequence for the reword cache: river salt changed -> all
+  rehearsal-era caches miss (designed behaviour; cache hits re-validate
+  against the current zone-sim). No action needed.
+
+DESIGN (plate/vision_layout.py; propose/validate/certify):
+  * PROPOSE: one locked-schema vision call on the pre-text composite
+    (hero+studies+title+dual-scale+stamps; title/scale drawn on a copy).
+    Pure-open per ruling 1; stacking per ruling 2.
+  * VALIDATE (deterministic, measured errors): segment partition,
+    bounds/page-margin, min sizes, mutual disjointness (2% kiss tol),
+    ZERO overlap with reserved chrome (title band, dual scale+ruler,
+    both studies, stamp grid), and the INK-DOMINANCE gate: box ink
+    share (darkness>60) capped at 0.35 — calibrated on this canvas
+    (clean column 0.00, grazing behavior box 0.23 proven carryable,
+    hero mass 0.30-0.59). Rejections carry the measured share.
+  * CERTIFY: per box, compose._flow_fit (dry-run sim on the real river,
+    largest pen clearing the box floor; escalating reword salvage).
+    The model cannot claim a box the corridor cannot carry.
+  * Exhastion -> Overflow with the last measured evidence; NO fallback
+    (ruling 3). Accepted proposals cached at
+    artifacts/layout-cache/<sha256(canvas-256px-gray + segment set)>
+    .json — cache hits re-validate + re-certify offline (double-run
+    byte-identity; commit the cache as the golden fixture). Rounds
+    journaled to artifacts/layout-log/ (D-022). Env hatch
+    PLATE_LAYOUT_OFFLINE=1 refuses model calls (miss => raise).
+  CRITIQUE-LOOP EVOLUTION (3 dead teachable failures -> 1 clean
+  acceptance): (a) ink gate + per-box ink-share evidence taught the
+  model away from hero-mass boxes to clean paper; (b) cert-fail
+  evidence translated from sim internals to plate language (box coords,
+  ink %, lines fit vs owed, REQUIRED height in plate-normalized units);
+  (c) CONTENT BULK MEASURED, not impressed: drawer-exact line counts
+  per segment at 600px (text_panels._block_lines, Pen@1.0 — species-
+  neutral, recomputed per plate: meas 3 / habitat 7 / field_marks 18 /
+  behavior 8) plus the ~600/W wrap rule. The model had sized
+  field_marks at ~40% of required height on vibes; with measured
+  counts it proposed a correct layout on ROUND 1 of the first
+  post-fix run. Ops scar: vision max_tokens 4000 starved on 'low'
+  thinking (3x finish='length', 0 content) — 8000 per wave-6.4.
+
+RESULT (pilot, Downy Woodpecker, style caveat):
+  * Layout ACCEPTED round 1 (model:1, 17.6s call), then cache-served:
+    box0 [0.04,0.13-0.49,0.78] measurements+habitat+behavior stacked;
+    box1 [0.50,0.14-0.80,0.78] field_marks alone (grazing the branch —
+    lines route around the bird, on feathered paper).
+  * Fit: box0 scale 1.0 margin 369px; box1 scale 0.8 margin 60px.
+    AS-WRITTEN, zero reword (the sealed roll's behavior condensation
+    is obsolete — 189-char original now fits; fixed-layout look/
+    condensation ruling SUPERSEDED by this plate's look verdict).
+  * Gates: artifact_probe CLEAN conf 0.98 (text present, zero
+    structural artifacts), hero-only intrusion none (<3%), dash
+    survival 0.26% excl. hero (noise-tier, identical to sealed),
+    studies ground/border all pass.
+  * DOUBLE-RUN BYTE-IDENTITY: sha b5b8bdf8f965d7cb == b5b8bdf8f965d7cb
+    (second run: cache hit, 7s, fully offline-capable).
+  * Old sealed plate preserved at git f870af6 (A/B reference).
+
+Costs this session: 9 vision calls (17-35s each, small payload) +
+3 small reword probes; zero image payments.
+
+Next: OWNER LOOK VERDICT on the vision-layout plate (sits on the
+table with 100% A/B crops). On green: run_review_local.py (production
+seam reviewer), golden re-record (tests encode pre-6.5 geometry AND the
+lead/mask semantics changed — expected churn), phase-3 promotion
+(vision_layout + reword join the production composer; needs LLM
+endpoint injection), gap-quantification suite.
