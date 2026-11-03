@@ -334,10 +334,22 @@ mapping time, the 16-side half at KiCad net build, 2026-11-03, owner
 ruled G26). GPIO26 (module pad 26) is free, non-strap, and sits beside
 the SD cluster. Firmware carrier map is thus 1,2,5,6,7,8,9 + 11,12,13,
 **14** (zero diff vs SuperMini/XIAO except the prev-button define);
-SD = 10, **26**, 17, 18, 21. Carrier spares: 4, 38-42, 45, 46
-(19/20 = USB D∓; 15/16 = 32 kHz crystal; 33-37 on-module flash;
-45/46 strap-adjacent, use carefully; 22/49/50 not breakout pins on
-the MINI-1). SuperMini demoted to interim bench unit; XIAO remains the M1
+SD = 10, **26**, 17, 18, 21. **Panel status LED → G4** (added
+2026-11-03: PIM774 header pin 13 — the pin==BCM rule, extended beyond
+the seven SPI signals, is independently re-confirmed on this board's
+four nav buttons at 5/6/25/24 by pimoroni/inky main@a426485
+`examples/spectra6/buttons.py`, which shares `examples/spectra6/led.py`'s
+LED_PIN=13, push-pull OUT HIGH = on, no pull bias; receipt also
+`docs/hardware/el133-concordance.md` §1.1). Caveats: (i) G4 = JPWDN —
+sampled at reset, LOW idles the JTAG domain; UART0 (TP8/TP9) and
+USB-Serial-JTAG debug are unaffected, and firmware restores JTAG by
+driving G4 high early in init; (ii) on the XIAO M1 unit G4 is BTN_NEXT,
+so this allocation is carrier-era only; (iii) whether the panel
+carries the LED series resistor is unconfirmed — verify against the
+28/04/2025 sheet, add a 100–220 Ω 0402 in-net if absent. Carrier
+spares: 38-42, 45, 46 (19/20 = USB D∓; 15/16 = 32 kHz crystal;
+33-37 on-module flash; 38-42 JTAG cluster; 45/46 strap-adjacent, use
+carefully; 22/49/50 not breakout pins on the MINI-1). SuperMini demoted to interim bench unit; XIAO remains the M1
 bring-up unit (owned). Risks ranked: LDO thermal (M2, 0.51 W worst
 case), streaming throughput (M1), first-spin sequencing, 200 mA-class
 alternative rejected for the stated headroom reasons. Cost ≈ $12/unit

@@ -55,6 +55,14 @@ smaller Impression variant and do **not** describe PIM774. Header
 power: 3 V3 = pin 1, 5 V = pin 2 (pass-through peripheral rail only —
 panel is 3 V3-powered end-to-end, see D-020 reversal), GND = pin 38.
 Silkscreen spot-check outstanding (M1 receipt).
+Non-display signals, same rule (2026-11-03, receipt: pimoroni/inky
+main@a426485): `examples/spectra6/buttons.py` places the 13.3" nav
+buttons at BCM 5/6/25/24 (header pins 5/6/25/24 — matching the frozen
+carrier map) and `examples/spectra6/led.py` drives the **panel status
+LED on BCM 13 = header pin 13** (push-pull OUT, HIGH = on, no pull
+bias). Together with the seven SPI signals, the pin==BCM rule now has
+eleven confirmations; D-023 routes J1:13 → carrier G4 (panel LED),
+noting G4=JPWDN and the unconfirmed panel-side series resistor.
 
 ### 1.2 Pins — fw side (FROZEN 2026-11-03, silkscreen check pending)
 
