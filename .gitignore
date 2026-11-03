@@ -21,3 +21,11 @@ station/**/.venv/
 station/eval/secrets.env
 station/eval/.ml_cookies.jar.json
 station/eval/ml_last_shot.png
+
+# kicad / mcp ephemeral sheet backups
+*.bak
+**/.kicad-mcp/
+
+# kicad lock files + server output dir
+~*.lck
+output/

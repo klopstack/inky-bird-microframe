@@ -28,8 +28,8 @@ on top (hence the bulk cap). The WiFi leg is ≈ 1.6 mWh; deep sleep
 ≈ 0.2 mWh per hour.
 
 > ⚠️ Estimates until M2/M5 bench data replaces them. Our board (XIAO + PIM774
-> + 5 V boost + button bar) will leak more than Soldered's integrated board;
-> budget **25–40 µA** board-level deep sleep until measured.
+> + button bar) will leak more than Soldered's integrated board; budget
+> **25–40 µA** board-level deep sleep until measured.
 
 ## Per-cycle cost (strict hourly, every cycle repaints)
 
@@ -63,19 +63,16 @@ Cylindrical cells beat pouches by mass here: ~45–50 g per 2500 mAh 18650
 (≈45 mAh/g... i.e. 4×2500 mAh ≈ 200 g) vs ~90 g/Ah for a comparable pouch.
 26650 (longer; check frame-back depth at M6) is the alternative.
 
-## Power trains (resolve from the D-020 bench result)
+## Power trains (settled 2026-11-03 by the PIM774 schematic, D-020 reversal)
 
-- **Train A — ADOPTED (design closed by the D-020 evidence update)**:
-  true input is 5 V; the onboard buck serves the panel load, host 3 V3
-  stays light-duty. LiPo → 5 V sync boost (3 A) → 5 V pin + XIAO 5 VIN;
-  3 V3 pin unconnected.
-- **Train B — DROPPED (2026-10-04; formerly owner-steered, presumed).**
-  Proposed: LiPo →
+- **Train B — ADOPTED (2026-11-03; reinstated after dropping it on
+  2026-10-04)**: LiPo →
   **XIAO BAT pin** (onboard charger + power path); **XIAO 3V3 → display
   3 V3 pin**. **Zero discrete regulators** — the XIAO carries all
-  regulation and battery circuitry. This is valid because the display
+  regulation and battery circuitry. Valid because the display
   takes its feed from the XIAO's *regulated* 3.3 V output (not the raw
-  cell). Three disciplines made it safe (record — kept as good habits):
+  cell) — and the schematic proves the PIM774 is a 3 V3 board end-to-end.
+  Three disciplines make it safe (record — kept as good habits):
   1. **Firmware sequencing rule**: the radio sleeps *before* DTM/refresh
      begins — WiFi and panel refresh never overlap on the shared LDO
      (droop mid-refresh is the classic panel-fault setup).
@@ -90,43 +87,35 @@ Cylindrical cells beat pouches by mass here: ~45–50 g per 2500 mAh 18650
   Side effects: USB-C top-up charging is nearly free (XIAO's ~1 A
   charger ⇒ top-up time ∝ bank size — feeds the M5 sizing); master
   disconnect + fuse still protect the service path.
+- **Train A — VOID (2026-11-03; was adopted 2026-10-04)**: 5 V-primary
+  with an external sync boost. The premise dissolved with the schematic:
+  there is no onboard buck on a 5 V input path — the inductor network on
+  sheet 2 is the E Ink charge-pump (3 V3 → ±HV). Keeping a 5 V chain for a
+  3 V3 board adds parts, a quiescent-leak contributor, and nothing else.
 
 ## Electrical notes (bench-verify at M1/M2)
 
-1. **PIM774 power input — 5 V-primary design, M1 bench adjudicates (D-020)**.
-   The 40-pin header carries both 5 V and 3 V3, and no public Pimoroni
-   schematic confirms which the 13.3" board consumes. Family evidence:
-   Impression 4" runs on 3 V3 alone (Pimoroni support, forum thread 20768);
-   the 5.7" schematic taps the 5 V pin; Waveshare's sibling 13.3" Spectra
-   6 HAT+ lists operating voltage **3.3 V/5 V** with onboard translators.
-   **Evidence update (owner, 2026-10-04):** the 3 V3-alone story was
-   *inferred*, never measured — and on inspection the board appears to
-   carry a **buck converter on its 5 V path**, i.e. 5 V in, board-derived
-   3 V3 out — per owner, deliberately: the buck exists so the panel's
-   refresh load draws on 5 V and **cannot overload the host's 3 V3 rail**
-   (Pi — by analogy the XIAO) that carries housekeeping signals. With
-   that reading **Train A closes the design and Train B is dropped** (a
-   host-style ~500 mA 3.3 V supply was never a credible feed for 13.3"
-   refresh peaks). The battery boost feeds the **5 V pin** (XIAO rides
-   the same 5 V rail); the 3 V3 pin stays permanently unpopulated — and
-   in testing it is **never fed concurrently with 5 V** (if the pin is a
-   *source* off the onboard buck, driving a second 3.3 V into it invites
-   cross-feeding).
-   Bench procedure (M1, before the full chain is trusted):
-   (a) continuity-map the PIM774's 40-pin — identify which net the buck
-       sits on; note any 5 V→3 V3 diodes;
-   (b) 5 V only, current-limited 2 A: log idle current, run one full
-       refresh, log the peak/average (expect ≤ ~100 mA avg, < 0.5 W);
-   (c) 3 V3 only (5 V pin unconnected), limited 1.5 A: does it function at
-       all? Separately: measure which way the 3 V3 pin drives unloaded —
-       sink or source? A sourcing pin kills Train B without further risk;
-   (d) record the board's true input rail → wire the chain to match;
-       log everything here.
-2. **Rails and headroom**: refresh (< 0.5 W total ⇒ ≤ ~150 mA average
-   at 3.3 V) plus charge-pump transients. Train A: 2–3 A boost, headroom
-   trivial. (The former Train B headroom case — everything on the
-   XIAO's 3.3 V regulator — is moot; the sequencing, cap, and
-   protected-cell disciplines stand as good habits.)
+1. **PIM774 power input — 3 V3-primary, settled by schematic (2026-11-03,
+   D-020 reversal)**. Receipt: Pimoroni schematic, Inky Impression 13.3"
+   (2025 Edition) PIM774, dated 28/04/2025 (local copy in user bench
+   notes). Sheet 2: VGH/VGL charge-pump networks, VDDP/VDDN and TFT_VCOM
+   all derive from 3 V3; the panel's spec is printed beside FPC1
+   (`Vdd_3.3v (2.4–3.6) · Avdd_3.3v (2.4–~4.6) · VDcio 3.3v`); the 5 V
+   header pin is a pass-through peripheral rail (10-way GPIO header,
+   Qw-ST UCC). Earlier family-evidence ladder and the "onboard buck on
+   the 5 V path" reading are superseded — that inductor is the
+   charge pump. Wiring consequence: **3 V3 pin fed (from the XIAO's
+   regulated 3V3); 5 V pin never populated, never connected.** M1 bench
+   obligation reduced to *logging*: idle current, then one full refresh —
+   peak/average from 3.3 V (anchor: < 0.5 W total ⇒ ≤ ~150 mA average;
+   charge-pump transients on top). XIAO 3V3 part (~500 mA) vs ~150 mA
+   average is the headroom claim this log verifies.
+2. **Rails and headroom**: everything on the XIAO's 3.3 V regulator.
+   Refresh < 0.5 W total ⇒ ≤ ~150 mA average at 3.3 V plus charge-pump
+   transients, against a ~500 mA part. Disciplines retained: radio
+   sleeps before DTM/refresh (no overlapping loads on the LDO), ≥ 100 µF
+   bulk cap near the display's 3 V3 pin, protected cells + master
+   disconnect.
 3. **Deep-sleep leaks**: XIAO USB-C ESD/USB PHY, boost quiescent, unregulated
    LDO on the 5 V rail — prefer switching rails; measure with DMM at battery
    terminals with panel disconnected from 5 V? (panel holds image unpowered;
@@ -142,8 +131,9 @@ Cylindrical cells beat pouches by mass here: ~45–50 g per 2500 mAh 18650
 
 ## Measurement plan
 
-- M1: bench shunt meter: log full-cycle current curve (expect refresh plateau
-  ~0.3–1 A on 5 V); fill in the table above with real numbers.
+- M1: bench shunt meter: log full-cycle current curve on the 3.3 V feed
+  (anchor: ≤ ~150 mA average, < 0.5 W, refresh plateau 19–25 s); fill in
+  the table above with real numbers.
 - M2: deep-sleep current with panel attached, buttons idle; identify top 3
   contributors if >40 µA.
 - M5: 72 h soak of the assembled frame: predicted vs actual discharge,

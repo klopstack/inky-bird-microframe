@@ -276,6 +276,96 @@ now *verification, not adjudication* — confirm the mapping, log idle +
 refresh currents; the 3 V3-only run stands for the record. Neither rail is
 ever fed concurrently (cross-feed risk into a buck-sourced 3 V3 pin).
 Procedures per `power-budget.md`.
+Owner reversal (2026-11-03, M1 bench week): the PIM774 schematic (Pimoroni,
+dated 28/04/2025; local copy in the user's bench notes — the receipt this
+entry lacked is now in hand) **settles the question: the board is
+3 V3-primary.** Sheet 2 shows the entire HV generation (VGH ≤ +28 V,
+VGL ≤ −21 V charge-pump networks, VDDP/VDDN, TFT_VCOM) sourced from 3 V3
+rails, and beside FPC1 the panel's own spec is printed:
+`Vdd_3.3v (2.4–3.6) · Avdd_3.3v (2.4–~4.6) · VDcio 3.3v`. The 5 V header
+pin is a **pass-through peripheral rail** (10-way GPIO header, Qw-ST UCC),
+not panel input. The "buck converter on the 5 V path" cited above was a
+misidentification of the charge-pump inductor network. **Consequences:
+Train B is reinstated and Train A void** — LiPo → XIAO BAT pin → XIAO
+3V3 → PIM774 3 V3 pin; the 5 V pin is never populated; the 5 V sync boost
+converter leaves the BOM. Headroom on the XIAO's 3 V3 (refresh ~150 mA
+average at 3.3 V per the < 0.5 W anchor vs a ~500 mA part) is verified by
+the M1 current log, as originally intended.
+
+### D-023 · Carrier PCB in-house: N8 module + charge + PIM774 plug-in (proposed 2026-11-03)
+
+Owner initiative: replace the off-the-shelf MCU (XIAO, then the
+SuperMini candidate) with a first-party carrier PCB built around the
+**ESP32-S3-MINI-1-N8** (8 MB flash, no PSRAM — flash restores the
+~4-plate ring; the no-PSRAM consequence activates the already-designed
+LittleFS row-streaming DTM path, bandwidth-verified by M1 measurement),
+**TP4056** (LCSC C16581, ESOP-8, supersedes BQ25101 — JLC library has
+TP4056, not BQ25101; owner-approved swap 2026-11-03) 1 S linear
+charge: ICHG set by RPROG = 1100/IBAT (formula + 4 kΩ→300 mA table
+verified 2026-11-03 against the LCSC/TopPower C16581 datasheet) →
+**RPROG = 3.6 kΩ ≈ 306 mA**; TEMP→GND disables the NTC function;
+shutdown < 2 µA battery drain at VCC = 0, so the charger is powered
+ONLY from VBUS and contributes nothing to the sleep path; VCC/BAT each
+bypassed ≥ 10 µF; CE floating = enabled; STDBY#/CHRG# to test points.
+**LDO: AMS1117 3.3 V / 1 A** (C6186, SOT-223) USB→3V3 — chosen for
+the ~300 mA 3 V3 refresh headroom and cell-less bench bring-up, NOT
+for quiescent current: its ~5 mA Iq is USB-paid (LDO sits on the VBUS
+path only, unpowered when the cable is out) and is irrelevant to the
+25–40 µA battery sleep budget (owner reasoning, 2026-11-03; JLC
+alternatives screened: XC6206 0.2 A — over-rated at refresh peak;
+LM317 — ancient/high-Iq; rejected). Layout: GND/thermal copper pour
+under the SOT-223 tab (worst case 0.51 W at 300 mA / 1.7 V drop).
+Schottky-OR battery power path (SS14, C2480: D1 polarity guard,
+D2 OR diode — no 5 V distribution rail; PIM774 is 3 V3-primary, D-020),
+2×20 header plugging directly into the PIM774 40-pin socket
+(jumper-bundle retirement), 5-signal SD slot usable in SPI mode now
+(CS=G10, CMD=G26, CLK=G17, D0=G18, D3=G21) and 1-bit SDMMC later
+(IO-mux — transport chosen in firmware), USB-C 16P (C2927039) +
+5.1 k CC pulldowns + **SMBJ3.3CA** (C19077557) bidirectional clamp on
+DPDN (USBLC6-2SC6 ideal but absent from the JLC library — note for
+later spins), UART0 debug pads (GPIO43/44), en/boot buttons, status LED
+(GPIO48). **Pin map from the SuperMini candidate with TWO corrections:
+SWD (prev) moves 15 → 14** — IO15 is XTAL_32K_P and is taken by the
+32.768 k crystal (below), which collided with SWD on 15; GPIO14 is
+non-strap and in the spare pool, so the move is costless — and
+**SD CMD moves G16 → G26** — IO16 is XTAL_32K_N, also consumed by that
+same crystal (datasheet v1.2 pads 19/20; the 15-side half was caught at
+mapping time, the 16-side half at KiCad net build, 2026-11-03, owner
+ruled G26). GPIO26 (module pad 26) is free, non-strap, and sits beside
+the SD cluster. Firmware carrier map is thus 1,2,5,6,7,8,9 + 11,12,13,
+**14** (zero diff vs SuperMini/XIAO except the prev-button define);
+SD = 10, **26**, 17, 18, 21. Carrier spares: 4, 38-42, 45, 46
+(19/20 = USB D∓; 15/16 = 32 kHz crystal; 33-37 on-module flash;
+45/46 strap-adjacent, use carefully; 22/49/50 not breakout pins on
+the MINI-1). SuperMini demoted to interim bench unit; XIAO remains the M1
+bring-up unit (owned). Risks ranked: LDO thermal (M2, 0.51 W worst
+case), streaming throughput (M1), first-spin sequencing, 200 mA-class
+alternative rejected for the stated headroom reasons. Cost ≈ $12/unit
+all-in vs $5 SuperMini — the premium buys charge-circuit conformance,
+mechanical integration, and SD optionality. Supersedes (by
+absorption): the deferred charging-circuit and carrier-PCB items, the
+SD-expansion lever (BOM), and the N16R8 "future board generation"
+path. **Component sourcing policy (owner steer): JLCPCB CDFER library
+first** (loaded in KiCad) so assembly is JLC-native; standard KiCad
+libs permitted where the JLC pack lacks a part (passives, headers,
+USB-C alternatives, microSD slot). **Module integration per the
+ESP32-S3-MINI-1 spec v1.2** (Chinese; local copy
+`docs/hardware/C2913206.pdf`; English v1.7 exists — re-check at order
+time): no 32.768 kHz crystal on the module (fig 7: X1 32.768KHz NC,
+load caps C4/C7 NC — verified 2026-11-03) → carrier adds a
+**32.768 kHz crystal** (JLC C32346, FC-135R) on IO15/IO16 + 12 pF
+load caps (ULP timing; RC-only fallback tolerated per power-budget
+note 5); EN RC 10 kΩ/1 µF power-on delay; **module EPAD stitched to
+GND** (official Espressif footprint: the 9-center pad cluster
++ corner pads). **Official Espressif KiCad library adopted**
+(github.com/espressif/kicad-libraries): ESP32-S3-MINI-1 65-pad
+footprint (1–45 functional per datasheet Table 2, 46–60 GND, 61 =
+EPAD ×9, 62–65 corners) vendored into `pcb/microframe-carrier/` — no
+hand-rolled castellations. Battery connector: **dual option** —
+JST-PH 2P (C318884-style 2P; std-lib B2B-PH-K footprint) plus 2×1
+2.54 mm header (18650-holder wire), same BAT+/GND nets, both on the
+connector side of the polarity-guard Schottky (XT30 rejected,
+2026-11-03).
 
 ### D-021 · Detection component: BirdNET-Go, not AvianVisitors (owner steer, 2026-10-04)
 The detection engine is **BirdNET-Go** — standalone binary, web UI, HTTP API

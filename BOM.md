@@ -7,14 +7,15 @@ Prices/availability unchecked. **⚠ verify** items block M1.
 | Qty | Part                                | Notes                                              |
 | --- | ----------------------------------- | -------------------------------------------------- |
 | 1   | Pimoroni Inky Impression 13.3" PIM774 | the panel board (EL133UF1, Spectra 6)            |
-| 1   | Seeed XIAO ESP32-S3 (8 MB OPI PSRAM) | any PSRAM variant works; 8 MB preferred          |
+| 1   | Seeed XIAO ESP32-S3 (8 MB OPI PSRAM) | M1 bring-up unit (owned, bench-only)          |
+| 1   | Carrier PCB (first-party, D-023)     | ESP32-S3-MINI-1-N8 + BQ25101 charge + PIM774 plug-in + SD 4-signal; ~$12/unit all-in |
 | 3–4 | 18650/26650 protected, 2500 mAh+    | bank size frozen at M5; 4×2500 working assumption |
-| 1   | 5 V ≥ 3 A boost converter (sync)    | feeds the 5 V pin + XIAO 5 VIN (Train A, design closed D-020) |
-| 1   | Bulk cap near the 5 V pin           | ride-through for refresh peaks (the onboard buck does 5 V→3 V3) |
-| 3   | 6 mm tactile switches               | prev / next / menu (bottom edge)                  |
-| 1   | Button carrier: perfboard or small PCB | with 10 kΩ pulldowns (or internal pulldowns)   |
+| —   | ~~5 V ≥ 3 A boost converter~~       | dropped 2026-11-03 — PIM774 is 3 V3-primary per schematic (D-020 reversal); 5 V pin is a pass-through peripheral rail, never populated |
+| 1   | ≥ 100 µF cap near the 3 V3 pin      | ride-through for charge-pump refresh transients (Train B discipline 2, power-budget.md) |
+| 3   | ~~6 mm tactile switches~~           | superseded 2026-11-03: PIM774 carries 4 onboard buttons (SWA–SWD, press→GND, header pins 5/6/25/24, MT1-4 test pts) — prev/next/menu map to SWA/SWB/SWC; enclosure provides finger access (M6). Kept as spare option. |
+| 1   | ~~Button carrier~~                  | superseded — internal pull-ups on XIAO GPIOs suffice (buttons are GND-switched) |
 | 1   | Master disconnect (switch + fuse)   | battery maintenance path                           |
-| n   | JST-PH (cells) / XT30 (bank out)    |                                                    |
+| n   | JST-PH 2.0 (cells)                 | carrier offers **dual battery-out**: JST-PH 2P (pouch) + 2×1 2.54 mm header (18650-holder wire), same BAT+/GND nets, both connector-side of the polarity guard. XT30 rejected 2026-11-03 — oversize for ~1 A |
 | 1   | 12 × 16" portrait frame + panel-cut mat | dims per upstream `docs/hardware.md`         |
 
 ## Station (outdoor, mains) — Pi 4B + component
@@ -42,3 +43,8 @@ Battery charging circuit (top-up USB-C port), PCF85063 RTC backup,
 solar trickle, 16 MB-flash XIAO or SD expansion for a deeper image ring,
 speaker/playback of detection clips (component can do it; weatherbox keeps
 it silent in v1).
+
+- **SD expansion**: now tracked as the ring-depth lever (2026-11-03) —
+  SPI-mode SD on spare SuperMini pins is the no-PCB path; SDIO slot is
+  the carrier-PCB path (bundles board-mount + future board generation).
+  Card: SDHC ≤ 32 GB, small/class-10 preferred (3.3 V, no translation).

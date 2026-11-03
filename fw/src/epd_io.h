@@ -23,15 +23,20 @@ extern "C" {
 #endif
 
 /* ---------------------------------------------------------------------
- * Tentative XIAO ESP32-S3 pin map — FROZEN at M1 against the silkscreen
- * (fw/README.md "Pin map"). Constraints honoured: no strapping/boot pins
- * (G19/G20 USB D-/D+; G0 boot strap — never a low-held input), no octal
- * flash/PSRAM pins (G35-G42), G8 avoided (RGB LED), G35+ analog-only.
- * The electrical contract on the PIM774 40-pin side is unchanged from the
- * reference builds — only the ESP GPIOs differ (D-005).
+ * XIAO ESP32-S3 pin map — FROZEN 2026-11-03 (M1 stage 2).
+ * Panel side: PIM774 40-pin header (local schematic copy, user-supplied;
+ * each signal occupies the header position matching its BCM number —
+ * confirmed for all seven signals; the inky source's "# PINxx" comments
+ * do NOT apply to PIM774). Silkscreen spot-check pending (receipt).
+ * XIAO side: the board breaks out eleven pads, D0..D10 =
+ * GPIO 1,0,2,3,4,5,6,7,8,9,10 — G11 and up are NOT broken out (module
+ * flash/PSRAM occupy 12-17), which voids the earlier tentative
+ * SCLK=G12 / MOSI=G11. Constraints honoured: no strapping/boot pins
+ * (G0, G3, G19/G20 USB), G8 avoided (RGB LED). Result: SCLK=D2, MOSI=D0;
+ * GPSPI3 is pin-matrixed so the bus is unaffected.
  * ------------------------------------------------------------------- */
-#define EPD_PIN_SCLK   12   /* SPI clock                              */
-#define EPD_PIN_MOSI   11   /* SPI data (MISO unused)                 */
+#define EPD_PIN_SCLK   2    /* D2 — SPI clock                        */
+#define EPD_PIN_MOSI   1    /* D0 — SPI data (MISO unused)           */
 #define EPD_PIN_CS0    10   /* left half,  portrait cols 0..599      */
                             /*   (PIM774 CS0_PIN = 26: inky L45)     */
 #define EPD_PIN_CS1    9    /* right half, portrait cols 600..1199   */

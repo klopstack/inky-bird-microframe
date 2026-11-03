@@ -45,23 +45,36 @@ RST=27 · BUSY=17 · DC=22 · MOSI=10 · SCLK=11 · CS0=26 (left half) ·
 CS1=16 (right half). The base text runs it from a Pico wired GP26/GP16
 (`el133.c` L14-16); fw drives the **same panel pins** from XIAO GPIOs.
 
-### 1.2 Pins — fw side (TENTATIVE, freeze at M1 silkscreen)
+Header finding (2026-11-03, receipt: Pimoroni PIM774 schematic,
+dated 28/04/2025, local copy in user bench notes): on the 13.3" board the
+BCM number of each signal **equals its physical 40-pin header position**
+(pin 10 = MOSI … pin 27 = RST; all seven confirmed on the sheet; nets
+named `MOSI/SCLK/INKY_CS/INKY_CS_B_S_/INKY_BUSY/INKY_D-C/INKY_RESET`).
+The `# PIN13/PIN11/PIN15` comments inside the inky source belong to a
+smaller Impression variant and do **not** describe PIM774. Header
+power: 3 V3 = pin 1, 5 V = pin 2 (pass-through peripheral rail only —
+panel is 3 V3-powered end-to-end, see D-020 reversal), GND = pin 38.
+Silkscreen spot-check outstanding (M1 receipt).
 
-`fw/src/epd_io.h` (constraints: no strapping/boot pins, no octal
-flash/PSRAM pins, G8=RGB LED avoided, G0 never a low-held input):
+### 1.2 Pins — fw side (FROZEN 2026-11-03, silkscreen check pending)
 
-| Signal | XIAO GPIO | Panel pin (inky) |
+`fw/src/epd_io.h` (constraints: no strapping/boot pins G0/G3/G19/G20,
+no flash/PSRAM pins — **G12–G17 are module-internal on every XIAO S3
+variant**, which voided the earlier tentative SCLK=G12, G8=RGB LED
+avoided, G0 never a low-held input):
+
+| Signal | XIAO pad (GPIO) | Panel pin (PIM774 hdr) |
 |---|---|---|
-| SCLK | 12 | SCLK 11 |
-| MOSI | 11 | MOSI 10 |
-| CS0 (left) | 10 | CS0 26 |
-| CS1 (right) | 9 | CS1 16 |
-| DC | 7 | DC 22 |
-| RST | 6 | RST 27 |
-| BUSY | 5 | BUSY 17 |
+| SCLK | D2 (2) | SCLK 11 |
+| MOSI | D0 (1) | MOSI 10 |
+| CS0 (left) | D10 (10) | CS0 26 |
+| CS1 (right) | D9 (9) | CS1 16 |
+| DC | D7 (7) | DC 22 |
+| RST | D6 (6) | RST 27 |
+| BUSY | D5 (5) | BUSY 17 |
 
-**Not frozen** — the XIAO silkscreen rules on arrival (M1 exit criterion;
-D-019 rule 6 permits exactly this adaptation).
+**Frozen** 2026-11-03 against the PIM774 schematic (§1.1 header finding);
+the XIAO silkscreen spot-check remains the M1 receipt (OF-2).
 
 ## 2. Reset + settle
 
@@ -168,8 +181,9 @@ removal — inky `_refresh_wait` docstring L282-290; D-005 quirk list.
   Method: mock-SPI capture of inky `_update` on the Pi vs the same stream
   from fw (or golden files generated from inky); run in the XIAO week. Until
   then §4's consistency argument stands on the pre-flight photo only.
-- **OF-2** — XIAO pin map (§1.2) is tentative; freezes against the
-  silkscreen at M1.
+- **OF-2** — XIAO pin map (§1.2) frozen 2026-11-03 against the PIM774
+  schematic (local copy); residual: XIAO silkscreen spot-check at the
+  bench (photo into `scripts/preflight/`).
 - **OF-3** — Stripes pattern omits the baseline's band numerals
   (bitmap font out of scope for bring-up); parity target is band geometry +
   colours (see `fw/src/test_patterns.h` provenance note).

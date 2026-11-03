@@ -1,0 +1,81 @@
+{
+  "libraries": {
+    "pinned_footprint_libs": [
+      {
+        "name": "TestPoint",
+        "type": "footprint",
+        "uri": "/usr/share/kicad/footprints/TestPoint.pretty",
+        "options": "",
+        "description": "Standard KiCad footprint library"
+      },
+      {
+        "name": "Resistor_SMD",
+        "type": "footprint",
+        "uri": "/usr/share/kicad/footprints/Resistor_SMD.pretty",
+        "options": "",
+        "description": "Standard KiCad footprint library"
+      },
+      {
+        "name": "Capacitor_SMD",
+        "type": "footprint",
+        "uri": "/usr/share/kicad/footprints/Capacitor_SMD.pretty",
+        "options": "",
+        "description": "Standard KiCad footprint library"
+      },
+      {
+        "name": "Connector_JST",
+        "type": "footprint",
+        "uri": "/usr/share/kicad/footprints/Connector_JST.pretty",
+        "options": "",
+        "description": "Standard KiCad footprint library"
+      },
+      {
+        "name": "Connector_PinHeader_2.54mm",
+        "type": "footprint",
+        "uri": "/usr/share/kicad/footprints/Connector_PinHeader_2.54mm.pretty",
+        "options": "",
+        "description": "Standard KiCad footprint library"
+      },
+      {
+        "name": "Connector_Card",
+        "type": "footprint",
+        "uri": "/usr/share/kicad/footprints/Connector_Card.pretty",
+        "options": "",
+        "description": "Standard KiCad footprint library"
+      },
+      {
+        "name": "PCM_JLCPCB",
+        "type": "footprint",
+        "uri": "/home/benklop/.local/share/kicad/10.0/3rdparty/footprints/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.pretty",
+        "options": "",
+        "description": "JLCPCB CDFER footprint library"
+      },
+      {
+        "name": "Espressif",
+        "type": "footprint",
+        "uri": "/home/benklop/projects/inky-bird-microframe/pcb/microframe-carrier/footprints/Espressif.pretty",
+        "options": "",
+        "description": "Official Espressif module footprints (vendored)"
+      }
+    ],
+    "pinned_symbol_libs": [
+      {
+        "name": "Local",
+        "type": "symbol",
+        "uri": "/home/benklop/projects/inky-bird-microframe/pcb/microframe-carrier/symbols/local.kicad_sym",
+        "options": "",
+        "description": "Project symbols: ESP32-S3-MINI-1 (official Espressif) + test points + local connectors"
+      }
+    ]
+  },
+  "meta": {
+    "filename": "d1_mini_shield.kicad_pro",
+    "version": 1
+  },
+  "sheets": [
+    [
+      "0cc165da-8073-4482-936f-de2b32d4b304",
+      ""
+    ]
+  ]
+}

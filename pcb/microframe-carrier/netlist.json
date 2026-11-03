@@ -1,0 +1,5582 @@
+(export
+	(version "E")
+	(design
+		(source "/home/benklop/projects/inky-bird-microframe/pcb/microframe-carrier/microframe-carrier.kicad_sch")
+		(date "2026-11-03T17:36:27")
+		(tool "Eeschema 10.0.5-1.fc44")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title)
+				(company)
+				(rev)
+				(date)
+				(source "microframe-carrier.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "1u")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "70943a23-32f4-4bd6-ba99-55a2337b8d33")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "10u")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5899d7a9-46f6-413f-8fd5-c0a69b309716")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "10u")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fbc64c9c-1123-4848-a880-aafe97b02a7c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "10u")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c23197de-f316-4d2c-8df1-a14014b86c2c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "10u")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9510a726-1830-46dc-95ad-c8fdf7c9ce63")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "22u")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2fb3faa2-0d16-4be1-a97a-e8d9e5c735fe")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "10u")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e5f900e9-f6db-4f1a-8751-d03d36b5073f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "CXT1")
+			(value "12p")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bfde4f68-3dda-43a5-acbc-bc67ccf729d2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "CXT2")
+			(value "12p")
+			(footprint "Capacitor_SMD:C_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "91805b8b-d352-4ab9-ad54-5d299e96ee57")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "SS14 polarity guard")
+			(footprint "PCM_JLCPCB:D_SMA")
+			(fields
+				(field
+					(name "LCSC") "C2480")
+				(field
+					(name "Footprint") "PCM_JLCPCB:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PCM_JLCPCB-Diodes")
+				(part "Schottky,SS14")
+				(description "-55°C~+150°C 1A 25A 300uA@40V 40V 550mV@1A Independent SMA(DO-214AC) Schottky Diodes ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C2480")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c06d6082-1519-4a8c-b89d-93d344c3173c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "SS14 OR diode")
+			(footprint "PCM_JLCPCB:D_SMA")
+			(fields
+				(field
+					(name "LCSC") "C2480")
+				(field
+					(name "Footprint") "PCM_JLCPCB:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PCM_JLCPCB-Diodes")
+				(part "Schottky,SS14")
+				(description "-55°C~+150°C 1A 25A 300uA@40V 40V 550mV@1A Independent SMA(DO-214AC) Schottky Diodes ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C2480")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "acf40f2e-b071-43b3-8d1d-72d0a2e18f59")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "SMBJ3.3CA USB DP clamp")
+			(footprint "PCM_JLCPCB:D_DO-214AA(SMB)")
+			(fields
+				(field
+					(name "LCSC") "C1907557")
+				(field
+					(name "Footprint") "PCM_JLCPCB:D_DO-214AA(SMB)")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PCM_JLCPCB-Diodes")
+				(part "TVS-Bi,SMBJ3.3CA")
+				(description "-55°C~+150°C 3.3V 6.5V 600W@10/1000us 600uA 75A@10/1000us 8V Bidirectional IEC 61000-4-2 TVS DO-214AA(SMB) ESD and Surge Protection (TVS/ESD) ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C1907557")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "01e9c0f1-5b67-4d9b-9b78-d9148cb514a8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D4")
+			(value "SMBJ3.3CA USB DM clamp")
+			(footprint "PCM_JLCPCB:D_DO-214AA(SMB)")
+			(fields
+				(field
+					(name "LCSC") "C1907557")
+				(field
+					(name "Footprint") "PCM_JLCPCB:D_DO-214AA(SMB)")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PCM_JLCPCB-Diodes")
+				(part "TVS-Bi,SMBJ3.3CA")
+				(description "-55°C~+150°C 3.3V 6.5V 600W@10/1000us 600uA 75A@10/1000us 8V Bidirectional IEC 61000-4-2 TVS DO-214AA(SMB) ESD and Surge Protection (TVS/ESD) ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C1907557")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c8bd23f1-be97-42e6-806e-379e71315eae")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D5")
+			(value "LED 0603 RED status")
+			(fields
+				(field
+					(name "LCSC") "C2286")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PCM_JLCPCB-Diodes")
+				(part "LED,0603,Red")
+				(description "-40°C~+85°C 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C2286")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b81c1832-a1c0-42ad-93df-e9beb99e827c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "2x20 header PIM774")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_2x20_P2.54mm_Vertical")
+			(fields
+				(field
+					(name "Note") "Panel-integrated nav buttons reach the carrier via header pins 5/6/25/24 (BOM 2026-11-03)")
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_2x20_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Local")
+				(part "HDR_2x20_P2.54")
+				(description "2x20 right-angle header for PIM774 40-pin socket (zigzag: odd pins left column, even right)")
+			)
+			(property
+				(name "Note")
+				(value "Panel-integrated nav buttons reach the carrier via header pins 5/6/25/24 (BOM 2026-11-03)")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "31ae8c3f-c032-4fc2-ae14-a57715736c93")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "JST-PH 2P battery (pouch)")
+			(footprint "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical")
+			(fields
+				(field
+					(name "Footprint") "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Local")
+				(part "JST_PH_B2B-PH-K_1x02")
+				(description "")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0fc72fd2-e335-4f4b-9f9f-16d58fd72e0f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "2x1 header battery (18650)")
+			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+			(fields
+				(field
+					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fd69b735-9cb5-4cfe-8e60-eb482195a1c4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J4")
+			(value "USB-C 16P")
+			(footprint "PCM_JLCPCB:TYPE-C-SMD_HX-TYPE-C-16PIN")
+			(fields
+				(field
+					(name "LCSC") "C2927039")
+				(field
+					(name "Footprint") "PCM_JLCPCB:TYPE-C-SMD_HX-TYPE-C-16PIN")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PCM_JLCPCB-Extended")
+				(part "Connector, USB-TYPE-C-16P")
+				(description "3A 1 Horizontal attachment 16P Female -25℃~+85℃ Type-C SMD USB Connectors ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C2927039")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C2927039")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "74b0d076-ed94-46c4-a558-6bdd3382024d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "S1")
+						)
+						(pin
+							(num "A12B1")
+						)
+						(pin
+							(num "B12A1")
+						)
+						(pin
+							(num "A9B4")
+						)
+						(pin
+							(num "B9A4")
+						)
+						(pin
+							(num "A5")
+						)
+						(pin
+							(num "B5")
+						)
+						(pin
+							(num "A7")
+						)
+						(pin
+							(num "B7")
+						)
+						(pin
+							(num "A6")
+						)
+						(pin
+							(num "B6")
+						)
+						(pin
+							(num "A8")
+						)
+						(pin
+							(num "B8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J5")
+			(value "microSD slot")
+			(footprint "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5")
+			(fields
+				(field
+					(name "Footprint") "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Local")
+				(part "MICRO_SD_8P")
+				(description "microSD 8-pin slot, 2x4 (DAT0,CMD,VSS,VDD,CLK,DAT1,DAT2,DAT3)")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "42b9ce0e-7e30-4119-ab2b-383f8c79fdf4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "5.1k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1d7f02ba-466e-4639-8c82-5b6eda93e094")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "5.1k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "666d4402-97a8-49fa-81d5-5d0317b3b636")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f4fbaae4-2338-4520-b4a2-b9a463cd6f70")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fead3a17-a775-4158-927e-835598c657ee")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "07815da1-d2e3-4061-af7b-2c3ab29039a3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "100")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "36f6bd52-6ba5-420c-8891-26850b3a4a3e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "3.6k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "30355cf8-0423-458d-9555-0c22e109a17c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "1.5k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "59213d4f-1f6f-41dc-8652-308955a6cbbd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW_BOOT")
+			(value "BOOT (GPIO0 to GND)")
+			(fields
+				(field
+					(name "LCSC") "C318884")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PCM_JLCPCB-Connectors_Buttons")
+				(part "Tactile Button, 160gf, 12V, 50mA, 5.1mm")
+				(description "-30°C~+85°C 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C318884")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C318884")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "895f40f8-da5c-493d-a766-b6c481d761e9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW_EN")
+			(value "RESET (EN to GND)")
+			(fields
+				(field
+					(name "LCSC") "C318884")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PCM_JLCPCB-Connectors_Buttons")
+				(part "Tactile Button, 160gf, 12V, 50mA, 5.1mm")
+				(description "-30°C~+85°C 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C318884")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C318884")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "70c3f84d-4ff9-46a0-8057-5c6407981cfb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP1")
+			(value "TP CHRG#")
+			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Local")
+				(part "Test_Point")
+				(description "Test point (local)")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bd5f069d-7900-4d72-9c13-4974ee32778c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP2")
+			(value "TP STBY#")
+			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Local")
+				(part "Test_Point")
+				(description "Test point (local)")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4e39315d-abb7-4167-81a2-065a371e7acd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP3")
+			(value "TP 3V3")
+			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Local")
+				(part "Test_Point")
+				(description "Test point (local)")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f932cdf8-9afb-4cca-a04b-448222394e80")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP4")
+			(value "TP VBUS")
+			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Local")
+				(part "Test_Point")
+				(description "Test point (local)")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cc804f92-91cb-4f5c-b265-c2fb3bf581bc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP5")
+			(value "TP BATT")
+			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Local")
+				(part "Test_Point")
+				(description "Test point (local)")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a73d47dd-b990-4342-a876-b070ff89d62c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP6")
+			(value "TP BATT_RAW")
+			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Local")
+				(part "Test_Point")
+				(description "Test point (local)")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "bdb10e08-db75-4989-b58e-bf505cd66fb3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP8")
+			(value "TP U0TXD")
+			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Local")
+				(part "Test_Point")
+				(description "Test point (local)")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c91c9090-f282-4105-af26-1eabeb43ee1a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP9")
+			(value "TP U0RXD")
+			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
+			(fields
+				(field
+					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Local")
+				(part "Test_Point")
+				(description "Test point (local)")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c1753cc9-d0c6-47c6-b166-c1a55d8932fb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "ESP32-S3-MINI-1-N8")
+			(footprint "Espressif:ESP32-S3-MINI-1")
+			(fields
+				(field
+					(name "PN") "ESP32-S3-MINI-1-N8")
+				(field
+					(name "Source") "docs/hardware/C2913206.pdf (v1.2)")
+				(field
+					(name "Footprint") "Espressif:ESP32-S3-MINI-1")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Local")
+				(part "ESP32-S3-MINI-1")
+				(description "Smallsized module supporting 2.4 GHz WiFi (802.11 b/g/n) and Bluetooth ® 5 (LE) Built around ESP32S3 series of SoCs, Xtensa ® dualcore 32bit LX7 microprocessor Flash up to 8 MB, optional 2 MB PSRAM in chip package 39 GPIOs, rich set of peripherals Onboard PCB antenna or external antenna connector")
+			)
+			(property
+				(name "PN")
+				(value "ESP32-S3-MINI-1-N8")
+			)
+			(property
+				(name "Source")
+				(value "docs/hardware/C2913206.pdf (v1.2)")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "27b35a83-6b63-4a0d-b231-89402482ab2c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "45")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "48")
+						)
+						(pin
+							(num "65")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "42")
+						)
+						(pin
+							(num "43")
+						)
+						(pin
+							(num "64")
+						)
+						(pin
+							(num "46")
+						)
+						(pin
+							(num "47")
+						)
+						(pin
+							(num "61")
+						)
+						(pin
+							(num "49")
+						)
+						(pin
+							(num "63")
+						)
+						(pin
+							(num "62")
+						)
+						(pin
+							(num "50")
+						)
+						(pin
+							(num "51")
+						)
+						(pin
+							(num "52")
+						)
+						(pin
+							(num "53")
+						)
+						(pin
+							(num "54")
+						)
+						(pin
+							(num "55")
+						)
+						(pin
+							(num "56")
+						)
+						(pin
+							(num "57")
+						)
+						(pin
+							(num "58")
+						)
+						(pin
+							(num "59")
+						)
+						(pin
+							(num "60")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "41")
+						)
+						(pin
+							(num "44")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "30")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "AMS1117 3V3 1A")
+			(footprint "PCM_JLCPCB:SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR")
+			(fields
+				(field
+					(name "LCSC") "C6186")
+				(field
+					(name "Note") "300mA refresh headroom; Iq USB-paid")
+				(field
+					(name "Footprint") "PCM_JLCPCB:SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PCM_JLCPCB-Power")
+				(part "LDO, 3.3V, 1A")
+				(description "-40°C~+125°C 0.003%Vout 1 1.1V@(800mA) 15V 1A 3.3V 5mA 72dB@(120Hz) Fixed Over Current Protection、Thermal Shutdown Positive SOT-223 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C6186")
+			)
+			(property
+				(name "Note")
+				(value "300mA refresh headroom; Iq USB-paid")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C6186")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c21658a8-138c-4dd3-8be1-fd576bb20121")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "TP4056")
+			(footprint "PCM_JLCPCB:ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP")
+			(fields
+				(field
+					(name "LCSC") "C16581")
+				(field
+					(name "Footprint") "PCM_JLCPCB:ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PCM_JLCPCB-Power")
+				(part "Battery, Li-Ion, 1.0A, TP4056")
+				(description "-40°C~+85°C 1 1A 2uA 4.2V 4V~8V Charging IC Lithium Battery Support ESOP-8 Battery Management ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C16581")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C16581")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f1e1660f-3a6f-4fa3-9c7c-2beb6fcb0dad")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "X1")
+			(value "32.768kHz 13pF")
+			(footprint "PCM_JLCPCB:FC-135R_L3.2-W1.5")
+			(fields
+				(field
+					(name "LCSC") "C32346")
+				(field
+					(name "Footprint") "PCM_JLCPCB:FC-135R_L3.2-W1.5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "PCM_JLCPCB-Crystals")
+				(part "Crystal, 32.768kHz, 13pF")
+				(description "-40°C~+85°C 12.5pF 32.768kHz 70kΩ Crystal Oscillator ±20ppm SMD3215-2P Crystals ROHS")
+			)
+			(property
+				(name "LCSC")
+				(value "C32346")
+			)
+			(property
+				(name "Sheetname")
+				(value "microframe-carrier")
+			)
+			(property
+				(name "Sheetfile")
+				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "C32346")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5dc9c3a8-6ec2-495b-a041-110caba28a99")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x02")
+			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x02")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Local")
+			(part "ESP32-S3-MINI-1")
+			(description "Smallsized module supporting 2.4 GHz WiFi (802.11 b/g/n) and Bluetooth ® 5 (LE) Built around ESP32S3 series of SoCs, Xtensa ® dualcore 32bit LX7 microprocessor Flash up to 8 MB, optional 2 MB PSRAM in chip package 39 GPIOs, rich set of peripherals Onboard PCB antenna or external antenna connector")
+			(docs "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ESP32-S3-MINI-1")
+				(field
+					(name "Footprint") "PCM_Espressif:ESP32-S3-MINI-1")
+				(field
+					(name "Datasheet") "https://www.espressif.com/sites/default/files/documentation/esp32-s3-mini-1_mini-1u_datasheet_en.pdf")
+				(field
+					(name "Description") "Smallsized module supporting 2.4 GHz WiFi (802.11 b/g/n) and Bluetooth ® 5 (LE) Built around ESP32S3 series of SoCs, Xtensa ® dualcore 32bit LX7 microprocessor Flash up to 8 MB, optional 2 MB PSRAM in chip package 39 GPIOs, rich set of peripherals Onboard PCB antenna or external antenna connector")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "3V3")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "GPIO0/BOOT")
+					(type "bidirectional")
+				)
+				(pin
+					(num "5")
+					(name "GPIO1/TOUCH1/ADC1_CH0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "6")
+					(name "GPIO2/TOUCH2/ADC1_CH1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "GPIO3/TOUCH3/ADC1_CH2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "GPIO4/TOUCH4/ADC1_CH3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "9")
+					(name "GPIO5/TOUCH5/ADC1_CH4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "10")
+					(name "GPIO6/TOUCH6/ADC1_CH5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "11")
+					(name "GPIO7/TOUCH7/ADC1_CH6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "12")
+					(name "GPIO8/TOUCH8/ADC1_CH7/SUBSPICS1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "13")
+					(name "GPIO9/TOUCH9/ADC1_CH8/FSPIHD/SUBSPIHD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "14")
+					(name "GPIO10/TOUCH10/ADC1_CH9/FSPICS0/FSPIIO4/SUBSPICS0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "15")
+					(name "GPIO11/TOUCH11/ADC2_CH0/FSPID/FSPIIO5/SUBSPID")
+					(type "bidirectional")
+				)
+				(pin
+					(num "16")
+					(name "GPIO12/TOUCH12/ADC2_CH1/FSPICLK/FSPIIO6/SUBSPICLK")
+					(type "bidirectional")
+				)
+				(pin
+					(num "17")
+					(name "GPIO13/TOUCH13/ADC2_CH2/FSPIQ/FSPIIO7/SUBSPIQ")
+					(type "bidirectional")
+				)
+				(pin
+					(num "18")
+					(name "GPIO14/TOUCH14/ADC2_CH3/FSPIWP/FSPIDQS/SUBSPIWP")
+					(type "bidirectional")
+				)
+				(pin
+					(num "19")
+					(name "GPIO15/U0RTS/ADC2_CH4/XTAL_32K_P")
+					(type "bidirectional")
+				)
+				(pin
+					(num "20")
+					(name "GPIO16/U0CTS/ADC2_CH5/XTAL_32K_N")
+					(type "bidirectional")
+				)
+				(pin
+					(num "21")
+					(name "GPIO17/U1TXD/ADC2_CH6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "22")
+					(name "GPIO18/U1RXD/ADC2_CH7/CLK_OUT3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "23")
+					(name "GPIO19/U1RTS/ADC2_CH8/CLK_OUT2/USB_D-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "24")
+					(name "GPIO20/U1CTS/ADC2_CH9/CLK_OUT1/USB_D+")
+					(type "bidirectional")
+				)
+				(pin
+					(num "25")
+					(name "GPIO21")
+					(type "bidirectional")
+				)
+				(pin
+					(num "26")
+					(name "GPIO26")
+					(type "bidirectional")
+				)
+				(pin
+					(num "27")
+					(name "GPIO47/SPICLK_P/SUBSPICLK_P_DIFF")
+					(type "bidirectional")
+				)
+				(pin
+					(num "28")
+					(name "SPIIO4/GPIO33/FSPIHD/SUBSPIHD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "29")
+					(name "SPIIO5/GPIO34/FSPICS0/SUBSPICS0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "30")
+					(name "GPIO48/SPICLK_N/SUBSPICLK_N_DIFF")
+					(type "bidirectional")
+				)
+				(pin
+					(num "31")
+					(name "SPIIO6/GPIO35/FSPID/SUBSPID")
+					(type "bidirectional")
+				)
+				(pin
+					(num "32")
+					(name "SPIIO7/GPIO36/FSPICLK/SUBSPICLK")
+					(type "bidirectional")
+				)
+				(pin
+					(num "33")
+					(name "SPIDQS/GPIO37/FSPIQ/SUBSPIQ")
+					(type "bidirectional")
+				)
+				(pin
+					(num "34")
+					(name "GPIO38/FSPIWP/SUBSPIWP")
+					(type "bidirectional")
+				)
+				(pin
+					(num "35")
+					(name "MTCK/GPIO39/CLK_OUT3/SUBSPICS1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "36")
+					(name "MTDO/GPIO40/CLK_OUT2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "37")
+					(name "MTDI/GPIO41/CLK_OUT1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "38")
+					(name "MTMS/GPIO42")
+					(type "bidirectional")
+				)
+				(pin
+					(num "39")
+					(name "U0TXD/GPIO43/CLK_OUT1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "40")
+					(name "U0RXD/GPIO44/CLK_OUT2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "41")
+					(name "GPIO45")
+					(type "bidirectional")
+				)
+				(pin
+					(num "42")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "43")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "44")
+					(name "GPIO46")
+					(type "bidirectional")
+				)
+				(pin
+					(num "45")
+					(name "EN")
+					(type "input")
+				)
+				(pin
+					(num "46")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "47")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "48")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "49")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "50")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "51")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "52")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "53")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "54")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "55")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "56")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "57")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "58")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "59")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "60")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "61")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "62")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "63")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "64")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "65")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Local")
+			(part "HDR_2x20_P2.54")
+			(description "2x20 right-angle header for PIM774 40-pin socket (zigzag: odd pins left column, even right)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "HDR_2x20_P2.54")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "2x20 right-angle header for PIM774 40-pin socket (zigzag: odd pins left column, even right)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "unspecified")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "unspecified")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "unspecified")
+				)
+				(pin
+					(num "4")
+					(name "4")
+					(type "unspecified")
+				)
+				(pin
+					(num "5")
+					(name "5")
+					(type "unspecified")
+				)
+				(pin
+					(num "6")
+					(name "6")
+					(type "unspecified")
+				)
+				(pin
+					(num "7")
+					(name "7")
+					(type "unspecified")
+				)
+				(pin
+					(num "8")
+					(name "8")
+					(type "unspecified")
+				)
+				(pin
+					(num "9")
+					(name "9")
+					(type "unspecified")
+				)
+				(pin
+					(num "10")
+					(name "10")
+					(type "unspecified")
+				)
+				(pin
+					(num "11")
+					(name "11")
+					(type "unspecified")
+				)
+				(pin
+					(num "12")
+					(name "12")
+					(type "unspecified")
+				)
+				(pin
+					(num "13")
+					(name "13")
+					(type "unspecified")
+				)
+				(pin
+					(num "14")
+					(name "14")
+					(type "unspecified")
+				)
+				(pin
+					(num "15")
+					(name "15")
+					(type "unspecified")
+				)
+				(pin
+					(num "16")
+					(name "16")
+					(type "unspecified")
+				)
+				(pin
+					(num "17")
+					(name "17")
+					(type "unspecified")
+				)
+				(pin
+					(num "18")
+					(name "18")
+					(type "unspecified")
+				)
+				(pin
+					(num "19")
+					(name "19")
+					(type "unspecified")
+				)
+				(pin
+					(num "20")
+					(name "20")
+					(type "unspecified")
+				)
+				(pin
+					(num "21")
+					(name "21")
+					(type "unspecified")
+				)
+				(pin
+					(num "22")
+					(name "22")
+					(type "unspecified")
+				)
+				(pin
+					(num "23")
+					(name "23")
+					(type "unspecified")
+				)
+				(pin
+					(num "24")
+					(name "24")
+					(type "unspecified")
+				)
+				(pin
+					(num "25")
+					(name "25")
+					(type "unspecified")
+				)
+				(pin
+					(num "26")
+					(name "26")
+					(type "unspecified")
+				)
+				(pin
+					(num "27")
+					(name "27")
+					(type "unspecified")
+				)
+				(pin
+					(num "28")
+					(name "28")
+					(type "unspecified")
+				)
+				(pin
+					(num "29")
+					(name "29")
+					(type "unspecified")
+				)
+				(pin
+					(num "30")
+					(name "30")
+					(type "unspecified")
+				)
+				(pin
+					(num "31")
+					(name "31")
+					(type "unspecified")
+				)
+				(pin
+					(num "32")
+					(name "32")
+					(type "unspecified")
+				)
+				(pin
+					(num "33")
+					(name "33")
+					(type "unspecified")
+				)
+				(pin
+					(num "34")
+					(name "34")
+					(type "unspecified")
+				)
+				(pin
+					(num "35")
+					(name "35")
+					(type "unspecified")
+				)
+				(pin
+					(num "36")
+					(name "36")
+					(type "unspecified")
+				)
+				(pin
+					(num "37")
+					(name "37")
+					(type "unspecified")
+				)
+				(pin
+					(num "38")
+					(name "38")
+					(type "unspecified")
+				)
+				(pin
+					(num "39")
+					(name "39")
+					(type "unspecified")
+				)
+				(pin
+					(num "40")
+					(name "40")
+					(type "unspecified")
+				)
+			)
+		)
+		(libpart
+			(lib "Local")
+			(part "JST_PH_B2B-PH-K_1x02")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "JST_PH_B2B-PH-K_1x02")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "unspecified")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "unspecified")
+				)
+			)
+		)
+		(libpart
+			(lib "Local")
+			(part "MICRO_SD_8P")
+			(description "microSD 8-pin slot, 2x4 (DAT0,CMD,VSS,VDD,CLK,DAT1,DAT2,DAT3)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "MICRO_SD_8P")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "microSD 8-pin slot, 2x4 (DAT0,CMD,VSS,VDD,CLK,DAT1,DAT2,DAT3)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "unspecified")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "unspecified")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "unspecified")
+				)
+				(pin
+					(num "4")
+					(name "4")
+					(type "unspecified")
+				)
+				(pin
+					(num "5")
+					(name "5")
+					(type "unspecified")
+				)
+				(pin
+					(num "6")
+					(name "6")
+					(type "unspecified")
+				)
+				(pin
+					(num "7")
+					(name "7")
+					(type "unspecified")
+				)
+				(pin
+					(num "8")
+					(name "8")
+					(type "unspecified")
+				)
+			)
+		)
+		(libpart
+			(lib "Local")
+			(part "Test_Point")
+			(description "Test point (local)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Test_Point")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Test point (local)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "unspecified")
+				)
+			)
+		)
+		(libpart
+			(lib "PCM_JLCPCB-Connectors_Buttons")
+			(part "Tactile Button, 160gf, 12V, 50mA, 5.1mm")
+			(description "-30°C~+85°C 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf")
+			(fields
+				(field
+					(name "Reference") "S")
+				(field
+					(name "Value") "Tactile Button, 160gf")
+				(field
+					(name "Footprint") "PCM_JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf")
+				(field
+					(name "Description") "-30°C~+85°C 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS")
+				(field
+					(name "LCSC") "C318884")
+				(field
+					(name "Stock") "1580676")
+				(field
+					(name "Price") "0.025USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "5")
+				(field
+					(name "Attrition Qty") "5")
+				(field
+					(name "Class") "Basic Component")
+				(field
+					(name "Category") "Switches,Tactile Switches")
+				(field
+					(name "Manufacturer") "XKB Connectivity")
+				(field
+					(name "Part") "TS-1187A-B-A-B")
+				(field
+					(name "Switch Length") "5.1mm")
+				(field
+					(name "Voltage Rating (Dc)") "12V")
+				(field
+					(name "With Lamp") "No")
+				(field
+					(name "Operating Force") "160gf")
+				(field
+					(name "Actuator/Cap Color") "Golden")
+				(field
+					(name "Mechanical Life") "100000 Times")
+				(field
+					(name "Strike Gundam") "NO")
+				(field
+					(name "Circuit") "SPST")
+				(field
+					(name "Switch Height") "1.5mm")
+				(field
+					(name "Actuator Style") "Round Button")
+				(field
+					(name "Switch Width") "5.1mm")
+				(field
+					(name "Contact Current") "50mA")
+				(field
+					(name "Operating Temperature") "-30°C~+85°C")
+				(field
+					(name "Mounting Style") "Brick nogging")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "unspecified")
+				)
+				(pin
+					(num "2")
+					(name "B")
+					(type "unspecified")
+				)
+				(pin
+					(num "3")
+					(name "C")
+					(type "unspecified")
+				)
+				(pin
+					(num "4")
+					(name "D")
+					(type "unspecified")
+				)
+			)
+		)
+		(libpart
+			(lib "PCM_JLCPCB-Crystals")
+			(part "Crystal, 32.768kHz, 13pF")
+			(description "-40°C~+85°C 12.5pF 32.768kHz 70kΩ Crystal Oscillator ±20ppm SMD3215-2P Crystals ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2404180925_Seiko-Epson-Q13FC13500004_C32346.pdf")
+			(fields
+				(field
+					(name "Reference") "X")
+				(field
+					(name "Value") "Q13FC1350000400")
+				(field
+					(name "Footprint") "PCM_JLCPCB:FC-135R_L3.2-W1.5")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2404180925_Seiko-Epson-Q13FC13500004_C32346.pdf")
+				(field
+					(name "Description") "-40°C~+85°C 12.5pF 32.768kHz 70kΩ Crystal Oscillator ±20ppm SMD3215-2P Crystals ROHS")
+				(field
+					(name "LCSC") "C32346")
+				(field
+					(name "Stock") "614447")
+				(field
+					(name "Price") "0.168USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "5")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Basic Component")
+				(field
+					(name "Category") "Crystals/Oscillators/Resonators,Crystals")
+				(field
+					(name "Manufacturer") "Seiko Epson")
+				(field
+					(name "Part") "Q13FC13500004")
+				(field
+					(name "Frequency") "32.768kHz")
+				(field
+					(name "Equivalent Series Resistance (Esr)") "70kΩ")
+				(field
+					(name "Operating Temperature") "-40°C~+85°C")
+				(field
+					(name "Frequency Tolerance") "±20ppm")
+				(field
+					(name "Crystal Type") "SMD Crystal Resonator")
+				(field
+					(name "Load Capacitance") "12.5pF")
+				(field
+					(name "Normal Temperature Frequency Tolerance") "±20ppm")
+				(field
+					(name "Equivalent Series Resistance(Esr)") "70kΩ")
+				(field
+					(name "Type") "Surface Mount Crystal")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "unspecified")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "unspecified")
+				)
+			)
+		)
+		(libpart
+			(lib "PCM_JLCPCB-Diodes")
+			(part "LED,0603,Red")
+			(description "-40°C~+85°C 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_1810231112_Hubei-KENTO-Elec-KT-0603R_C2286.pdf")
+			(footprints
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "Red")
+				(field
+					(name "Footprint") "PCM_JLCPCB:D_0603")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_1810231112_Hubei-KENTO-Elec-KT-0603R_C2286.pdf")
+				(field
+					(name "Description") "-40°C~+85°C 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS")
+				(field
+					(name "LCSC") "C2286")
+				(field
+					(name "Stock") "6077899")
+				(field
+					(name "Price") "0.009USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "20")
+				(field
+					(name "Attrition Qty") "10")
+				(field
+					(name "Class") "Basic Component")
+				(field
+					(name "Category") "Optocouplers & LEDs & Infrared,Light Emitting Diodes (LED)")
+				(field
+					(name "Manufacturer") "Hubei KENTO Elec")
+				(field
+					(name "Part") "KT-0603R")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "PCM_JLCPCB-Diodes")
+			(part "Schottky,SS14")
+			(description "-55°C~+150°C 1A 25A 300uA@40V 40V 550mV@1A Independent SMA(DO-214AC) Schottky Diodes ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101109_MDD-Microdiode-Semiconductor-SS14_C2480.pdf")
+			(footprints
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "SS14")
+				(field
+					(name "Footprint") "PCM_JLCPCB:D_SMA")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101109_MDD-Microdiode-Semiconductor-SS14_C2480.pdf")
+				(field
+					(name "Description") "-55°C~+150°C 1A 25A 300uA@40V 40V 550mV@1A Independent SMA(DO-214AC) Schottky Diodes ROHS")
+				(field
+					(name "LCSC") "C2480")
+				(field
+					(name "Stock") "1664025")
+				(field
+					(name "Price") "0.019USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "5")
+				(field
+					(name "Attrition Qty") "10")
+				(field
+					(name "Class") "Basic Component")
+				(field
+					(name "Category") "Diodes,Schottky Barrier Diodes (SBD)")
+				(field
+					(name "Manufacturer") "MDD（Microdiode Electronics）")
+				(field
+					(name "Part") "SS14")
+				(field
+					(name "Rectified Current") "1A")
+				(field
+					(name "Forward Voltage (Vf@If)") "550mV@1A")
+				(field
+					(name "Reverse Voltage (Vr)") "40V")
+				(field
+					(name "Diode Configuration") "Independent Type")
+				(field
+					(name "Reverse Leakage Current (Ir)") "300uA@40V")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "PCM_JLCPCB-Diodes")
+			(part "TVS-Bi,SMBJ3.3CA")
+			(description "-55°C~+150°C 3.3V 6.5V 600W@10/1000us 600uA 75A@10/1000us 8V Bidirectional IEC 61000-4-2 TVS DO-214AA(SMB) ESD and Surge Protection (TVS/ESD) ROHS")
+			(docs "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312280935_hongjiacheng-SMBJ3-3CA_C19077557.pdf")
+			(footprints
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "SMBJ3.3CA")
+				(field
+					(name "Footprint") "PCM_JLCPCB:D_DO-214AA(SMB)")
+				(field
+					(name "Datasheet") "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312280935_hongjiacheng-SMBJ3-3CA_C19077557.pdf")
+				(field
+					(name "Description") "-55°C~+150°C 3.3V 6.5V 600W@10/1000us 600uA 75A@10/1000us 8V Bidirectional IEC 61000-4-2 TVS DO-214AA(SMB) ESD and Surge Protection (TVS/ESD) ROHS")
+				(field
+					(name "LCSC") "C19077557")
+				(field
+					(name "Stock") "112058")
+				(field
+					(name "Price") "0.128USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "5")
+				(field
+					(name "Attrition Qty") "2")
+				(field
+					(name "Class") "Preferred Component")
+				(field
+					(name "Category") "TVS/Fuse/Board Level Protection,Electrostatic And Surge Protection (TVS/ESD)")
+				(field
+					(name "Manufacturer") "hongjiacheng")
+				(field
+					(name "Part") "SMBJ3.3CA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "PCM_JLCPCB-Extended")
+			(part "Connector, USB-TYPE-C-16P")
+			(description "3A 1 Horizontal attachment 16P Female -25℃~+85℃ Type-C SMD USB Connectors ROHS")
+			(docs "https://atta.szlcsc.com/upload/public/pdf/source/20220920/0EF8F885FCCEA71F60E9E85152155021.pdf")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Connector, USB-TYPE-C-16P")
+				(field
+					(name "Footprint") "PCM_JLCPCB:TYPE-C-SMD_HX-TYPE-C-16PIN")
+				(field
+					(name "Datasheet") "https://atta.szlcsc.com/upload/public/pdf/source/20220920/0EF8F885FCCEA71F60E9E85152155021.pdf")
+				(field
+					(name "Description") "3A 1 Horizontal attachment 16P Female -25℃~+85℃ Type-C SMD USB Connectors ROHS")
+				(field
+					(name "LCSC") "C2927039")
+			)
+			(pins
+				(pin
+					(num "A5")
+					(name "CC1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A6")
+					(name "D+")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A7")
+					(name "D-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A8")
+					(name "SBU1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A9B4")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "A12B1")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "B5")
+					(name "CC2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B6")
+					(name "D+")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B7")
+					(name "D-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B8")
+					(name "SBU2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B9A4")
+					(name "VBUS")
+					(type "passive")
+				)
+				(pin
+					(num "B12A1")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "S1")
+					(name "SHIELD")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "PCM_JLCPCB-Power")
+			(part "Battery, Li-Ion, 1.0A, TP4056")
+			(description "-40°C~+85°C 1 1A 2uA 4.2V 4V~8V Charging IC Lithium Battery Support ESOP-8 Battery Management ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_1809261820_TOPPOWER-Nanjing-Extension-Microelectronics-TP4056-42-ESOP8_C16581.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TP4056")
+				(field
+					(name "Footprint") "PCM_JLCPCB:ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_1809261820_TOPPOWER-Nanjing-Extension-Microelectronics-TP4056-42-ESOP8_C16581.pdf")
+				(field
+					(name "Description") "-40°C~+85°C 1 1A 2uA 4.2V 4V~8V Charging IC Lithium Battery Support ESOP-8 Battery Management ROHS")
+				(field
+					(name "LCSC") "C16581")
+				(field
+					(name "Stock") "131182")
+				(field
+					(name "Price") "0.186USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "1")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Preferred Component")
+				(field
+					(name "Category") "Power Management ICs,Battery Management ICs")
+				(field
+					(name "Manufacturer") "TOPPOWER(Nanjing Extension Microelectronics)")
+				(field
+					(name "Part") "TP4056-42-ESOP8")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "TEMP")
+					(type "unspecified")
+				)
+				(pin
+					(num "2")
+					(name "PROG")
+					(type "unspecified")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "unspecified")
+				)
+				(pin
+					(num "4")
+					(name "VCC")
+					(type "unspecified")
+				)
+				(pin
+					(num "5")
+					(name "BAT")
+					(type "unspecified")
+				)
+				(pin
+					(num "6")
+					(name "STDBY#")
+					(type "unspecified")
+				)
+				(pin
+					(num "7")
+					(name "CHRG#")
+					(type "unspecified")
+				)
+				(pin
+					(num "8")
+					(name "CE")
+					(type "unspecified")
+				)
+				(pin
+					(num "9")
+					(name "EP")
+					(type "unspecified")
+				)
+			)
+		)
+		(libpart
+			(lib "PCM_JLCPCB-Power")
+			(part "LDO, 3.3V, 1A")
+			(description "-40°C~+125°C 0.003%Vout 1 1.1V@(800mA) 15V 1A 3.3V 5mA 72dB@(120Hz) Fixed Over Current Protection、Thermal Shutdown Positive SOT-223 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS")
+			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121508_Advanced-Monolithic-Systems-AMS1117-3-3_C6186.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "AMS1117")
+				(field
+					(name "Footprint") "PCM_JLCPCB:SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121508_Advanced-Monolithic-Systems-AMS1117-3-3_C6186.pdf")
+				(field
+					(name "Description") "-40°C~+125°C 0.003%Vout 1 1.1V@(800mA) 15V 1A 3.3V 5mA 72dB@(120Hz) Fixed Over Current Protection、Thermal Shutdown Positive SOT-223 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS")
+				(field
+					(name "LCSC") "C6186")
+				(field
+					(name "Stock") "949581")
+				(field
+					(name "Price") "0.216USD")
+				(field
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "2")
+				(field
+					(name "Attrition Qty") "0")
+				(field
+					(name "Class") "Basic Component")
+				(field
+					(name "Category") "Power Management ICs,Linear Voltage Regulators (LDO)")
+				(field
+					(name "Manufacturer") "Advanced Monolithic Systems")
+				(field
+					(name "Part") "AMS1117-3.3")
+				(field
+					(name "Number Of Outputs") "1")
+				(field
+					(name "Output Voltage") "3.3V")
+				(field
+					(name "Dropout Voltage") "1.3V@(800mA)")
+				(field
+					(name "Output Current") "1A")
+				(field
+					(name "Output Type") "Fixed")
+				(field
+					(name "Output Polarity") "Positive electrode")
+				(field
+					(name "Power Supply Rejection Ratio (Psrr)") "72dB@(120Hz)")
+				(field
+					(name "Feature") "Overcurrent Protection(OCP);Thermal Protection(TSD)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "unspecified")
+				)
+				(pin
+					(num "2")
+					(name "VOUT")
+					(type "unspecified")
+				)
+				(pin
+					(num "3")
+					(name "VIN")
+					(type "unspecified")
+				)
+				(pin
+					(num "4")
+					(name "VOUT")
+					(type "unspecified")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD9_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD9_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "PCM_JLCPCB-Connectors_Buttons")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB-Connectors_Buttons.kicad_sym")
+		)
+		(library
+			(logical "PCM_JLCPCB-Crystals")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB-Crystals.kicad_sym")
+		)
+		(library
+			(logical "PCM_JLCPCB-Diodes")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB-Diodes.kicad_sym")
+		)
+		(library
+			(logical "PCM_JLCPCB-Extended")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB-Extended.kicad_sym")
+		)
+		(library
+			(logical "PCM_JLCPCB-Power")
+			(uri "${KICAD10_3RD_PARTY}/symbols/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB-Power.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "3V3")
+			(class "Default")
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "J5")
+				(pin "4")
+				(pinfunction "4_4")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "3V3_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "VOUT_2")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "VOUT_4")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "2")
+			(name "BATT")
+			(class "Default")
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "BAT_5")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "3")
+			(name "BATT_RAW")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "4")
+			(name "BTN_BACK")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "25")
+				(pinfunction "25_25")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "17")
+				(pinfunction "GPIO13/TOUCH13/ADC2_CH2/FSPIQ/FSPIIO7/SUBSPIQ_17")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "5")
+			(name "BTN_MENU")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "6")
+				(pinfunction "6_6")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "16")
+				(pinfunction "GPIO12/TOUCH12/ADC2_CH1/FSPICLK/FSPIIO6/SUBSPICLK_16")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "6")
+			(name "BTN_NEXT")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "5")
+				(pinfunction "5_5")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "15")
+				(pinfunction "GPIO11/TOUCH11/ADC2_CH0/FSPID/FSPIIO5/SUBSPID_15")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "7")
+			(name "BTN_PREV")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "24")
+				(pinfunction "24_24")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "18")
+				(pinfunction "GPIO14/TOUCH14/ADC2_CH3/FSPIWP/FSPIDQS/SUBSPIWP_18")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "8")
+			(name "CC1")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "A5")
+				(pinfunction "CC1_A5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "CC2")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "B5")
+				(pinfunction "CC2_B5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "CHRG_N")
+			(class "Default")
+			(node
+				(ref "TP1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "CHRG#_7")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "11")
+			(name "DISP_BUSY")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "17")
+				(pinfunction "17_17")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "13")
+				(pinfunction "GPIO9/TOUCH9/ADC1_CH8/FSPIHD/SUBSPIHD_13")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "12")
+			(name "DISP_CS0")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "26")
+				(pinfunction "26_26")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "GPIO2/TOUCH2/ADC1_CH1_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "13")
+			(name "DISP_CS1")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "16")
+				(pinfunction "16_16")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "10")
+				(pinfunction "GPIO6/TOUCH6/ADC1_CH5_10")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "14")
+			(name "DISP_DC")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "22")
+				(pinfunction "22_22")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "11")
+				(pinfunction "GPIO7/TOUCH7/ADC1_CH6_11")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "15")
+			(name "DISP_MOSI")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "10")
+				(pinfunction "10_10")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "GPIO1/TOUCH1/ADC1_CH0_5")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "16")
+			(name "DISP_RST")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "27")
+				(pinfunction "27_27")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "12")
+				(pinfunction "GPIO8/TOUCH8/ADC1_CH7/SUBSPICS1_12")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "17")
+			(name "DISP_SCLK")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "11")
+				(pinfunction "11_11")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "GPIO5/TOUCH5/ADC1_CH4_9")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "18")
+			(name "EN")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW_EN")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "SW_EN")
+				(pin "3")
+				(pinfunction "C_3")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "45")
+				(pinfunction "EN_45")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "19")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "CXT1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "CXT2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "38")
+				(pinfunction "38_38")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "A12B1")
+				(pinfunction "GND_A12B1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "B12A1")
+				(pinfunction "GND_B12A1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "S1")
+				(pinfunction "SHIELD_S1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW_BOOT")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "SW_BOOT")
+				(pin "4")
+				(pinfunction "D_4")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "SW_EN")
+				(pin "2")
+				(pinfunction "B_2")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "SW_EN")
+				(pin "4")
+				(pinfunction "D_4")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "42")
+				(pinfunction "GND_42")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "43")
+				(pinfunction "GND_43")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "46")
+				(pinfunction "GND_46")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "47")
+				(pinfunction "GND_47")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "48")
+				(pinfunction "GND_48")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "49")
+				(pinfunction "GND_49")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "50")
+				(pinfunction "GND_50")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "51")
+				(pinfunction "GND_51")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "52")
+				(pinfunction "GND_52")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "53")
+				(pinfunction "GND_53")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "54")
+				(pinfunction "GND_54")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "55")
+				(pinfunction "GND_55")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "56")
+				(pinfunction "GND_56")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "57")
+				(pinfunction "GND_57")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "58")
+				(pinfunction "GND_58")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "59")
+				(pinfunction "GND_59")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "60")
+				(pinfunction "GND_60")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "61")
+				(pinfunction "GND_61")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "62")
+				(pinfunction "GND_62")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "63")
+				(pinfunction "GND_63")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "64")
+				(pinfunction "GND_64")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "65")
+				(pinfunction "GND_65")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "TEMP_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U3")
+				(pin "9")
+				(pinfunction "EP_9")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "20")
+			(name "GPIO0_BOOT")
+			(class "Default")
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW_BOOT")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "SW_BOOT")
+				(pin "3")
+				(pinfunction "C_3")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "GPIO0/BOOT_4")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "21")
+			(name "GPIO3_STRAP")
+			(class "Default")
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "GPIO3/TOUCH3/ADC1_CH2_7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "22")
+			(name "PROG")
+			(class "Default")
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "PROG_2")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "23")
+			(name "SD_CLK")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "5")
+				(pinfunction "5_5")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "21")
+				(pinfunction "GPIO17/U1TXD/ADC2_CH6_21")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "24")
+			(name "SD_CMD")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "26")
+				(pinfunction "GPIO26_26")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "25")
+			(name "SD_CS")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "14")
+				(pinfunction "GPIO10/TOUCH10/ADC1_CH9/FSPICS0/FSPIIO4/SUBSPICS0_14")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "26")
+			(name "SD_D0")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "22")
+				(pinfunction "GPIO18/U1RXD/ADC2_CH7/CLK_OUT3_22")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "27")
+			(name "SD_D3")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "8")
+				(pinfunction "8_8")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "25")
+				(pinfunction "GPIO21_25")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "28")
+			(name "STAT_LED")
+			(class "Default")
+			(node
+				(ref "D5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "30")
+				(pinfunction "GPIO48/SPICLK_N/SUBSPICLK_N_DIFF_30")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "29")
+			(name "STBY_N")
+			(class "Default")
+			(node
+				(ref "TP2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "STDBY#_6")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "30")
+			(name "U0RXD")
+			(class "Default")
+			(node
+				(ref "TP9")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "40")
+				(pinfunction "U0RXD/GPIO44/CLK_OUT2_40")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "31")
+			(name "U0TXD")
+			(class "Default")
+			(node
+				(ref "TP8")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "39")
+				(pinfunction "U0TXD/GPIO43/CLK_OUT1_39")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "32")
+			(name "USB_DM")
+			(class "Default")
+			(node
+				(ref "D4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "A7")
+				(pinfunction "D-_A7")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J4")
+				(pin "B7")
+				(pinfunction "D-_B7")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "23")
+				(pinfunction "GPIO19/U1RTS/ADC2_CH8/CLK_OUT2/USB_D-_23")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "33")
+			(name "USB_DP")
+			(class "Default")
+			(node
+				(ref "D3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "A6")
+				(pinfunction "D+_A6")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J4")
+				(pin "B6")
+				(pinfunction "D+_B6")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "24")
+				(pinfunction "GPIO20/U1CTS/ADC2_CH9/CLK_OUT1/USB_D+_24")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "34")
+			(name "VBUS")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "A9B4")
+				(pinfunction "VBUS_A9B4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "B9A4")
+				(pinfunction "VBUS_B9A4")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "VIN_3")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "VCC_4")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "35")
+			(name "XTAL_N")
+			(class "Default")
+			(node
+				(ref "CXT2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "20")
+				(pinfunction "GPIO16/U0CTS/ADC2_CH5/XTAL_32K_N_20")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "X1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "36")
+			(name "XTAL_P")
+			(class "Default")
+			(node
+				(ref "CXT1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "19")
+				(pinfunction "GPIO15/U0RTS/ADC2_CH4/XTAL_32K_P_19")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "X1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "37")
+			(name "unconnected-(J1-Pad2)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "38")
+			(name "unconnected-(J1-Pad3)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "39")
+			(name "unconnected-(J1-Pad4)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "4_4")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "40")
+			(name "unconnected-(J1-Pad7)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "7")
+				(pinfunction "7_7")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "41")
+			(name "unconnected-(J1-Pad8)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "8")
+				(pinfunction "8_8")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "42")
+			(name "unconnected-(J1-Pad9)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "9")
+				(pinfunction "9_9")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "43")
+			(name "unconnected-(J1-Pad12)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "12")
+				(pinfunction "12_12")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "44")
+			(name "unconnected-(J1-Pad13)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "13")
+				(pinfunction "13_13")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "45")
+			(name "unconnected-(J1-Pad14)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "14")
+				(pinfunction "14_14")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "46")
+			(name "unconnected-(J1-Pad15)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "15")
+				(pinfunction "15_15")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "47")
+			(name "unconnected-(J1-Pad18)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "18")
+				(pinfunction "18_18")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "48")
+			(name "unconnected-(J1-Pad19)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "19")
+				(pinfunction "19_19")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "49")
+			(name "unconnected-(J1-Pad20)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "20")
+				(pinfunction "20_20")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "50")
+			(name "unconnected-(J1-Pad21)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "21")
+				(pinfunction "21_21")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "51")
+			(name "unconnected-(J1-Pad23)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "23")
+				(pinfunction "23_23")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "52")
+			(name "unconnected-(J1-Pad28)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "28")
+				(pinfunction "28_28")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "53")
+			(name "unconnected-(J1-Pad29)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "29")
+				(pinfunction "29_29")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "54")
+			(name "unconnected-(J1-Pad30)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "30")
+				(pinfunction "30_30")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "55")
+			(name "unconnected-(J1-Pad31)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "31")
+				(pinfunction "31_31")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "56")
+			(name "unconnected-(J1-Pad32)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "32")
+				(pinfunction "32_32")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "57")
+			(name "unconnected-(J1-Pad33)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "33")
+				(pinfunction "33_33")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "58")
+			(name "unconnected-(J1-Pad34)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "34")
+				(pinfunction "34_34")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "59")
+			(name "unconnected-(J1-Pad35)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "35")
+				(pinfunction "35_35")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "60")
+			(name "unconnected-(J1-Pad36)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "36")
+				(pinfunction "36_36")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "61")
+			(name "unconnected-(J1-Pad37)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "37")
+				(pinfunction "37_37")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "62")
+			(name "unconnected-(J1-Pad39)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "39")
+				(pinfunction "39_39")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "63")
+			(name "unconnected-(J1-Pad40)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "40")
+				(pinfunction "40_40")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "64")
+			(name "unconnected-(J4-SBU1-PadA8)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "A8")
+				(pinfunction "SBU1_A8")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "65")
+			(name "unconnected-(J4-SBU2-PadB8)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "B8")
+				(pinfunction "SBU2_B8")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "66")
+			(name "unconnected-(J5-Pad6)")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "6")
+				(pinfunction "6_6")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "67")
+			(name "unconnected-(J5-Pad7)")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "7")
+				(pinfunction "7_7")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "68")
+			(name "unconnected-(U1-GPIO4{slash}TOUCH4{slash}ADC1_CH3-Pad8)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "GPIO4/TOUCH4/ADC1_CH3_8")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "69")
+			(name "unconnected-(U1-GPIO38{slash}FSPIWP{slash}SUBSPIWP-Pad34)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "34")
+				(pinfunction "GPIO38/FSPIWP/SUBSPIWP_34")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "70")
+			(name "unconnected-(U1-GPIO45-Pad41)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "41")
+				(pinfunction "GPIO45_41")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "71")
+			(name "unconnected-(U1-GPIO46-Pad44)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "44")
+				(pinfunction "GPIO46_44")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "72")
+			(name "unconnected-(U1-GPIO47{slash}SPICLK_P{slash}SUBSPICLK_P_DIFF-Pad27)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "27")
+				(pinfunction "GPIO47/SPICLK_P/SUBSPICLK_P_DIFF_27")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "73")
+			(name "unconnected-(U1-MTCK{slash}GPIO39{slash}CLK_OUT3{slash}SUBSPICS1-Pad35)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "35")
+				(pinfunction "MTCK/GPIO39/CLK_OUT3/SUBSPICS1_35")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "74")
+			(name "unconnected-(U1-MTDI{slash}GPIO41{slash}CLK_OUT1-Pad37)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "37")
+				(pinfunction "MTDI/GPIO41/CLK_OUT1_37")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "75")
+			(name "unconnected-(U1-MTDO{slash}GPIO40{slash}CLK_OUT2-Pad36)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "36")
+				(pinfunction "MTDO/GPIO40/CLK_OUT2_36")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "76")
+			(name "unconnected-(U1-MTMS{slash}GPIO42-Pad38)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "38")
+				(pinfunction "MTMS/GPIO42_38")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "77")
+			(name "unconnected-(U1-SPIDQS{slash}GPIO37{slash}FSPIQ{slash}SUBSPIQ-Pad33)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "33")
+				(pinfunction "SPIDQS/GPIO37/FSPIQ/SUBSPIQ_33")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "78")
+			(name "unconnected-(U1-SPIIO4{slash}GPIO33{slash}FSPIHD{slash}SUBSPIHD-Pad28)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "28")
+				(pinfunction "SPIIO4/GPIO33/FSPIHD/SUBSPIHD_28")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "79")
+			(name "unconnected-(U1-SPIIO5{slash}GPIO34{slash}FSPICS0{slash}SUBSPICS0-Pad29)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "29")
+				(pinfunction "SPIIO5/GPIO34/FSPICS0/SUBSPICS0_29")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "80")
+			(name "unconnected-(U1-SPIIO6{slash}GPIO35{slash}FSPID{slash}SUBSPID-Pad31)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "31")
+				(pinfunction "SPIIO6/GPIO35/FSPID/SUBSPID_31")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "81")
+			(name "unconnected-(U1-SPIIO7{slash}GPIO36{slash}FSPICLK{slash}SUBSPICLK-Pad32)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "32")
+				(pinfunction "SPIIO7/GPIO36/FSPICLK/SUBSPICLK_32")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "82")
+			(name "unconnected-(U3-CE-Pad8)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "8")
+				(pinfunction "CE_8")
+				(pintype "unspecified")
+			)
+		)
+	)
+)
