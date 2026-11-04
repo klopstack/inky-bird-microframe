@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/benklop/projects/inky-bird-microframe/pcb/microframe-carrier/microframe-carrier.kicad_sch")
-		(date "2026-11-03T17:36:27")
+		(date "2026-11-04T02:12:28")
 		(tool "Eeschema 10.0.5-1.fc44")
 		(sheet
 			(number "1")
@@ -93,7 +93,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "70943a23-32f4-4bd6-ba99-55a2337b8d33")
+			(tstamps "b3393a49-78dd-4921-ae00-1734bd2e7bcf")
 			(units
 				(unit
 					(name "A")
@@ -147,7 +147,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5899d7a9-46f6-413f-8fd5-c0a69b309716")
+			(tstamps "9a49a9cf-5dcf-4d11-9f3b-f43c06337938")
 			(units
 				(unit
 					(name "A")
@@ -201,7 +201,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fbc64c9c-1123-4848-a880-aafe97b02a7c")
+			(tstamps "3f5d903a-a088-4f62-854b-e280405a5ef5")
 			(units
 				(unit
 					(name "A")
@@ -255,7 +255,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c23197de-f316-4d2c-8df1-a14014b86c2c")
+			(tstamps "40d9545c-a78c-455f-93dd-8c2f53b99cbb")
 			(units
 				(unit
 					(name "A")
@@ -309,7 +309,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9510a726-1830-46dc-95ad-c8fdf7c9ce63")
+			(tstamps "3a081fae-c9e0-43ca-85f9-b44679b3342c")
 			(units
 				(unit
 					(name "A")
@@ -363,7 +363,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2fb3faa2-0d16-4be1-a97a-e8d9e5c735fe")
+			(tstamps "7ccb9823-f77d-4283-9e45-aeee8967d39d")
 			(units
 				(unit
 					(name "A")
@@ -417,7 +417,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e5f900e9-f6db-4f1a-8751-d03d36b5073f")
+			(tstamps "bb2bf49b-c0c3-4be8-94be-aa78ed559199")
 			(units
 				(unit
 					(name "A")
@@ -581,7 +581,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c06d6082-1519-4a8c-b89d-93d344c3173c")
+			(tstamps "02377e76-6f28-43d4-bfef-9263c687f19a")
 			(units
 				(unit
 					(name "A")
@@ -637,7 +637,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "acf40f2e-b071-43b3-8d1d-72d0a2e18f59")
+			(tstamps "cdb3d1d8-4625-4e15-8721-420b8fce3697")
 			(units
 				(unit
 					(name "A")
@@ -693,7 +693,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "01e9c0f1-5b67-4d9b-9b78-d9148cb514a8")
+			(tstamps "0418b498-3e68-422d-9860-dec801514e3f")
 			(units
 				(unit
 					(name "A")
@@ -749,63 +749,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c8bd23f1-be97-42e6-806e-379e71315eae")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D5")
-			(value "LED 0603 RED status")
-			(fields
-				(field
-					(name "LCSC") "C2286")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "PCM_JLCPCB-Diodes")
-				(part "LED,0603,Red")
-				(description "-40°C~+85°C 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS")
-			)
-			(property
-				(name "LCSC")
-				(value "C2286")
-			)
-			(property
-				(name "Sheetname")
-				(value "microframe-carrier")
-			)
-			(property
-				(name "Sheetfile")
-				(value "microframe-carrier.kicad_sch")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "D_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "b81c1832-a1c0-42ad-93df-e9beb99e827c")
+			(tstamps "652108ac-b553-4c31-b6d1-8eb401b0307a")
 			(units
 				(unit
 					(name "A")
@@ -1177,22 +1121,22 @@
 		)
 		(comp
 			(ref "J5")
-			(value "microSD slot")
+			(value "Micro_SD_Card_Det1")
 			(footprint "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5")
+			(datasheet "https://datasheet.lcsc.com/lcsc/2110151630_XKB-Connectivity-XKTF-015-N_C381082.pdf")
+			(description "Micro SD Card Socket with one card detection pin")
 			(fields
 				(field
 					(name "Footprint") "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5")
 				(field
-					(name "Datasheet")
-				)
+					(name "Datasheet") "https://datasheet.lcsc.com/lcsc/2110151630_XKB-Connectivity-XKTF-015-N_C381082.pdf")
 				(field
-					(name "Description")
-				)
+					(name "Description") "Micro SD Card Socket with one card detection pin")
 			)
 			(libsource
-				(lib "Local")
-				(part "MICRO_SD_8P")
-				(description "microSD 8-pin slot, 2x4 (DAT0,CMD,VSS,VDD,CLK,DAT1,DAT2,DAT3)")
+				(lib "Connector")
+				(part "Micro_SD_Card_Det1")
+				(description "Micro SD Card Socket with one card detection pin")
 			)
 			(property
 				(name "Sheetname")
@@ -1201,6 +1145,14 @@
 			(property
 				(name "Sheetfile")
 				(value "microframe-carrier.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector SD microsd")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "microSD*")
 			)
 			(sheetpath
 				(names "/")
@@ -1215,25 +1167,31 @@
 							(num "1")
 						)
 						(pin
-							(num "3")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
 							(num "2")
+						)
+						(pin
+							(num "3")
 						)
 						(pin
 							(num "4")
 						)
 						(pin
+							(num "5")
+						)
+						(pin
 							(num "6")
 						)
 						(pin
+							(num "7")
+						)
+						(pin
 							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "SH")
 						)
 					)
 				)
@@ -1278,7 +1236,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1d7f02ba-466e-4639-8c82-5b6eda93e094")
+			(tstamps "83ca674a-bf1a-449e-918f-a20558e01cc6")
 			(units
 				(unit
 					(name "A")
@@ -1332,7 +1290,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "666d4402-97a8-49fa-81d5-5d0317b3b636")
+			(tstamps "e53f9997-510d-4dbe-9710-70591142a3c9")
 			(units
 				(unit
 					(name "A")
@@ -1386,7 +1344,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f4fbaae4-2338-4520-b4a2-b9a463cd6f70")
+			(tstamps "da1e3ec1-073d-481c-a051-aec5542ba4ae")
 			(units
 				(unit
 					(name "A")
@@ -1440,7 +1398,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fead3a17-a775-4158-927e-835598c657ee")
+			(tstamps "dd7a7abe-7081-4d7e-bac8-6841bf1737c4")
 			(units
 				(unit
 					(name "A")
@@ -1494,61 +1452,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "07815da1-d2e3-4061-af7b-2c3ab29039a3")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R6")
-			(value "100")
-			(footprint "Resistor_SMD:R_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "microframe-carrier")
-			)
-			(property
-				(name "Sheetfile")
-				(value "microframe-carrier.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "36f6bd52-6ba5-420c-8891-26850b3a4a3e")
+			(tstamps "8d2ae179-cadd-416f-aa96-23352af7a39a")
 			(units
 				(unit
 					(name "A")
@@ -1602,7 +1506,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "30355cf8-0423-458d-9555-0c22e109a17c")
+			(tstamps "dfc171ba-ed77-4596-a7da-eede7bab56af")
 			(units
 				(unit
 					(name "A")
@@ -1656,7 +1560,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "59213d4f-1f6f-41dc-8652-308955a6cbbd")
+			(tstamps "fc65a7bd-3d71-4f25-944f-3a6043d0f0e4")
 			(units
 				(unit
 					(name "A")
@@ -1912,7 +1816,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f932cdf8-9afb-4cca-a04b-448222394e80")
+			(tstamps "7b9ba744-8716-4520-8c43-9e7b5495bbfb")
 			(units
 				(unit
 					(name "A")
@@ -1955,7 +1859,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cc804f92-91cb-4f5c-b265-c2fb3bf581bc")
+			(tstamps "959add4e-6a16-4da4-b00c-c41b7a283a4b")
 			(units
 				(unit
 					(name "A")
@@ -1998,7 +1902,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a73d47dd-b990-4342-a876-b070ff89d62c")
+			(tstamps "25ed54fc-9bd2-4412-97e9-e6065bc259be")
 			(units
 				(unit
 					(name "A")
@@ -2591,6 +2495,80 @@
 	(groups)
 	(variants)
 	(libparts
+		(libpart
+			(lib "Connector")
+			(part "Micro_SD_Card_Det1")
+			(description "Micro SD Card Socket with one card detection pin")
+			(docs "https://datasheet.lcsc.com/lcsc/2110151630_XKB-Connectivity-XKTF-015-N_C381082.pdf")
+			(footprints
+				(fp "microSD*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Micro_SD_Card_Det1")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "https://datasheet.lcsc.com/lcsc/2110151630_XKB-Connectivity-XKTF-015-N_C381082.pdf")
+				(field
+					(name "Description") "Micro SD Card Socket with one card detection pin")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "DAT2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "2")
+					(name "DAT3/CD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "CMD")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "CLK")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "VSS")
+					(type "power_in")
+				)
+				(pin
+					(num "7")
+					(name "DAT0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "DAT1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "9")
+					(name "DET")
+					(type "passive")
+				)
+				(pin
+					(num "SH")
+					(name "SHIELD")
+					(type "passive")
+				)
+			)
+		)
 		(libpart
 			(lib "Connector_Generic")
 			(part "Conn_01x02")
@@ -3292,67 +3270,6 @@
 		)
 		(libpart
 			(lib "Local")
-			(part "MICRO_SD_8P")
-			(description "microSD 8-pin slot, 2x4 (DAT0,CMD,VSS,VDD,CLK,DAT1,DAT2,DAT3)")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "MICRO_SD_8P")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "microSD 8-pin slot, 2x4 (DAT0,CMD,VSS,VDD,CLK,DAT1,DAT2,DAT3)")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "1")
-					(type "unspecified")
-				)
-				(pin
-					(num "2")
-					(name "2")
-					(type "unspecified")
-				)
-				(pin
-					(num "3")
-					(name "3")
-					(type "unspecified")
-				)
-				(pin
-					(num "4")
-					(name "4")
-					(type "unspecified")
-				)
-				(pin
-					(num "5")
-					(name "5")
-					(type "unspecified")
-				)
-				(pin
-					(num "6")
-					(name "6")
-					(type "unspecified")
-				)
-				(pin
-					(num "7")
-					(name "7")
-					(type "unspecified")
-				)
-				(pin
-					(num "8")
-					(name "8")
-					(type "unspecified")
-				)
-			)
-		)
-		(libpart
-			(lib "Local")
 			(part "Test_Point")
 			(description "Test point (local)")
 			(fields
@@ -3530,59 +3447,6 @@
 					(num "2")
 					(name "2")
 					(type "unspecified")
-				)
-			)
-		)
-		(libpart
-			(lib "PCM_JLCPCB-Diodes")
-			(part "LED,0603,Red")
-			(description "-40°C~+85°C 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS")
-			(docs "https://www.lcsc.com/datasheet/lcsc_datasheet_1810231112_Hubei-KENTO-Elec-KT-0603R_C2286.pdf")
-			(footprints
-				(fp "D_*")
-			)
-			(fields
-				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "Red")
-				(field
-					(name "Footprint") "PCM_JLCPCB:D_0603")
-				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_1810231112_Hubei-KENTO-Elec-KT-0603R_C2286.pdf")
-				(field
-					(name "Description") "-40°C~+85°C 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS")
-				(field
-					(name "LCSC") "C2286")
-				(field
-					(name "Stock") "6077899")
-				(field
-					(name "Price") "0.009USD")
-				(field
-					(name "Process") "SMT")
-				(field
-					(name "Minimum Qty") "20")
-				(field
-					(name "Attrition Qty") "10")
-				(field
-					(name "Class") "Basic Component")
-				(field
-					(name "Category") "Optocouplers & LEDs & Infrared,Light Emitting Diodes (LED)")
-				(field
-					(name "Manufacturer") "Hubei KENTO Elec")
-				(field
-					(name "Part") "KT-0603R")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
 				)
 			)
 		)
@@ -3953,6 +3817,10 @@
 	)
 	(libraries
 		(library
+			(logical "Connector")
+			(uri "${KICAD9_SYMBOL_DIR}/Connector.kicad_sym")
+		)
+		(library
 			(logical "Connector_Generic")
 			(uri "${KICAD9_SYMBOL_DIR}/Connector_Generic.kicad_sym")
 		)
@@ -4010,8 +3878,8 @@
 			(node
 				(ref "J5")
 				(pin "4")
-				(pinfunction "4_4")
-				(pintype "unspecified")
+				(pinfunction "VDD_4")
+				(pintype "power_in")
 			)
 			(node
 				(ref "R3")
@@ -4025,17 +3893,12 @@
 			)
 			(node
 				(ref "R5")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R6")
-				(pin "1")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
 				(ref "R8")
-				(pin "2")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
@@ -4069,7 +3932,7 @@
 			(class "Default")
 			(node
 				(ref "C4")
-				(pin "1")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
@@ -4097,34 +3960,6 @@
 		)
 		(net
 			(code "3")
-			(name "BATT_RAW")
-			(class "Default")
-			(node
-				(ref "D1")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J2")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "J3")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "TP6")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
-			)
-		)
-		(net
-			(code "4")
 			(name "BTN_BACK")
 			(class "Default")
 			(node
@@ -4141,7 +3976,7 @@
 			)
 		)
 		(net
-			(code "5")
+			(code "4")
 			(name "BTN_MENU")
 			(class "Default")
 			(node
@@ -4158,7 +3993,7 @@
 			)
 		)
 		(net
-			(code "6")
+			(code "5")
 			(name "BTN_NEXT")
 			(class "Default")
 			(node
@@ -4175,7 +4010,7 @@
 			)
 		)
 		(net
-			(code "7")
+			(code "6")
 			(name "BTN_PREV")
 			(class "Default")
 			(node
@@ -4192,56 +4027,7 @@
 			)
 		)
 		(net
-			(code "8")
-			(name "CC1")
-			(class "Default")
-			(node
-				(ref "J4")
-				(pin "A5")
-				(pinfunction "CC1_A5")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "R1")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "9")
-			(name "CC2")
-			(class "Default")
-			(node
-				(ref "J4")
-				(pin "B5")
-				(pinfunction "CC2_B5")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "R2")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "10")
-			(name "CHRG_N")
-			(class "Default")
-			(node
-				(ref "TP1")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U3")
-				(pin "7")
-				(pinfunction "CHRG#_7")
-				(pintype "unspecified")
-			)
-		)
-		(net
-			(code "11")
+			(code "7")
 			(name "DISP_BUSY")
 			(class "Default")
 			(node
@@ -4258,7 +4044,7 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "8")
 			(name "DISP_CS0")
 			(class "Default")
 			(node
@@ -4275,7 +4061,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "9")
 			(name "DISP_CS1")
 			(class "Default")
 			(node
@@ -4292,7 +4078,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "10")
 			(name "DISP_DC")
 			(class "Default")
 			(node
@@ -4309,7 +4095,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "11")
 			(name "DISP_MOSI")
 			(class "Default")
 			(node
@@ -4326,7 +4112,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "12")
 			(name "DISP_RST")
 			(class "Default")
 			(node
@@ -4343,7 +4129,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "13")
 			(name "DISP_SCLK")
 			(class "Default")
 			(node
@@ -4360,7 +4146,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "14")
 			(name "EN")
 			(class "Default")
 			(node
@@ -4393,7 +4179,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "15")
 			(name "GND")
 			(class "Default")
 			(node
@@ -4413,7 +4199,7 @@
 			)
 			(node
 				(ref "C4")
-				(pin "2")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
@@ -4448,12 +4234,7 @@
 			)
 			(node
 				(ref "D4")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D5")
-				(pin "2")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
@@ -4494,9 +4275,15 @@
 			)
 			(node
 				(ref "J5")
-				(pin "3")
-				(pinfunction "3_3")
-				(pintype "unspecified")
+				(pin "6")
+				(pinfunction "VSS_6")
+				(pintype "power_in")
+			)
+			(node
+				(ref "J5")
+				(pin "SH")
+				(pinfunction "SHIELD_SH")
+				(pintype "passive")
 			)
 			(node
 				(ref "R1")
@@ -4707,7 +4494,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "16")
 			(name "GPIO0_BOOT")
 			(class "Default")
 			(node
@@ -4735,12 +4522,72 @@
 			)
 		)
 		(net
-			(code "21")
-			(name "GPIO3_STRAP")
+			(code "17")
+			(name "Net-(J3-Pin_1)")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "18")
+			(name "Net-(J4-CC1)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "A5")
+				(pinfunction "CC1_A5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "Net-(J4-CC2)")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "B5")
+				(pinfunction "CC2_B5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "Net-(U1-GPIO3{slash}TOUCH3{slash}ADC1_CH2)")
 			(class "Default")
 			(node
 				(ref "R5")
-				(pin "2")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
@@ -4751,141 +4598,52 @@
 			)
 		)
 		(net
-			(code "22")
-			(name "PROG")
+			(code "21")
+			(name "Net-(U1-GPIO15{slash}U0RTS{slash}ADC2_CH4{slash}XTAL_32K_P)")
 			(class "Default")
 			(node
-				(ref "R7")
+				(ref "CXT1")
 				(pin "1")
 				(pintype "passive")
 			)
 			(node
-				(ref "U3")
+				(ref "U1")
+				(pin "19")
+				(pinfunction "GPIO15/U0RTS/ADC2_CH4/XTAL_32K_P_19")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "X1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "22")
+			(name "Net-(U1-GPIO16{slash}U0CTS{slash}ADC2_CH5{slash}XTAL_32K_N)")
+			(class "Default")
+			(node
+				(ref "CXT2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "20")
+				(pinfunction "GPIO16/U0CTS/ADC2_CH5/XTAL_32K_N_20")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "X1")
 				(pin "2")
-				(pinfunction "PROG_2")
+				(pinfunction "2_2")
 				(pintype "unspecified")
 			)
 		)
 		(net
 			(code "23")
-			(name "SD_CLK")
-			(class "Default")
-			(node
-				(ref "J5")
-				(pin "5")
-				(pinfunction "5_5")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U1")
-				(pin "21")
-				(pinfunction "GPIO17/U1TXD/ADC2_CH6_21")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "24")
-			(name "SD_CMD")
-			(class "Default")
-			(node
-				(ref "J5")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U1")
-				(pin "26")
-				(pinfunction "GPIO26_26")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "25")
-			(name "SD_CS")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "14")
-				(pinfunction "GPIO10/TOUCH10/ADC1_CH9/FSPICS0/FSPIIO4/SUBSPICS0_14")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "26")
-			(name "SD_D0")
-			(class "Default")
-			(node
-				(ref "J5")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U1")
-				(pin "22")
-				(pinfunction "GPIO18/U1RXD/ADC2_CH7/CLK_OUT3_22")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "27")
-			(name "SD_D3")
-			(class "Default")
-			(node
-				(ref "J5")
-				(pin "8")
-				(pinfunction "8_8")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U1")
-				(pin "25")
-				(pinfunction "GPIO21_25")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "28")
-			(name "STAT_LED")
-			(class "Default")
-			(node
-				(ref "D5")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R6")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "30")
-				(pinfunction "GPIO48/SPICLK_N/SUBSPICLK_N_DIFF_30")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "29")
-			(name "STBY_N")
-			(class "Default")
-			(node
-				(ref "TP2")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U3")
-				(pin "6")
-				(pinfunction "STDBY#_6")
-				(pintype "unspecified")
-			)
-		)
-		(net
-			(code "30")
-			(name "U0RXD")
+			(name "Net-(U1-U0RXD{slash}GPIO44{slash}CLK_OUT2)")
 			(class "Default")
 			(node
 				(ref "TP9")
@@ -4901,8 +4659,8 @@
 			)
 		)
 		(net
-			(code "31")
-			(name "U0TXD")
+			(code "24")
+			(name "Net-(U1-U0TXD{slash}GPIO43{slash}CLK_OUT1)")
 			(class "Default")
 			(node
 				(ref "TP8")
@@ -4918,11 +4676,190 @@
 			)
 		)
 		(net
+			(code "25")
+			(name "Net-(U2-VIN)")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "VIN_3")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "VCC_4")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "26")
+			(name "Net-(U3-CHRG#)")
+			(class "Default")
+			(node
+				(ref "TP1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "CHRG#_7")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "27")
+			(name "Net-(U3-PROG)")
+			(class "Default")
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "PROG_2")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "28")
+			(name "Net-(U3-STDBY#)")
+			(class "Default")
+			(node
+				(ref "TP2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "STDBY#_6")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "29")
+			(name "SD_CLK")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "5")
+				(pinfunction "CLK_5")
+				(pintype "input")
+			)
+			(node
+				(ref "U1")
+				(pin "21")
+				(pinfunction "GPIO17/U1TXD/ADC2_CH6_21")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "30")
+			(name "SD_CMD")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "3")
+				(pinfunction "CMD_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U1")
+				(pin "26")
+				(pinfunction "GPIO26_26")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "31")
+			(name "SD_CS")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "14")
+				(pinfunction "GPIO10/TOUCH10/ADC1_CH9/FSPICS0/FSPIIO4/SUBSPICS0_14")
+				(pintype "bidirectional")
+			)
+		)
+		(net
 			(code "32")
+			(name "SD_D0")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "7")
+				(pinfunction "DAT0_7")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "22")
+				(pinfunction "GPIO18/U1RXD/ADC2_CH7/CLK_OUT3_22")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "33")
+			(name "SD_D3")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "DAT3/CD_2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "25")
+				(pinfunction "GPIO21_25")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "34")
+			(name "STAT_LED")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "13")
+				(pinfunction "13_13")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "30")
+				(pinfunction "GPIO48/SPICLK_N/SUBSPICLK_N_DIFF_30")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "35")
 			(name "USB_DM")
 			(class "Default")
 			(node
-				(ref "D4")
+				(ref "D3")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -4946,12 +4883,12 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "36")
 			(name "USB_DP")
 			(class "Default")
 			(node
-				(ref "D3")
-				(pin "1")
+				(ref "D4")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
@@ -4968,7 +4905,7 @@
 			)
 			(node
 				(ref "R8")
-				(pin "1")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
@@ -4979,21 +4916,11 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "37")
 			(name "VBUS")
 			(class "Default")
 			(node
-				(ref "C2")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
 				(ref "C3")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C5")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -5009,155 +4936,82 @@
 				(pinfunction "VBUS_B9A4")
 				(pintype "passive")
 			)
-			(node
-				(ref "TP4")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U2")
-				(pin "3")
-				(pinfunction "VIN_3")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U3")
-				(pin "4")
-				(pinfunction "VCC_4")
-				(pintype "unspecified")
-			)
 		)
 		(net
-			(code "35")
-			(name "XTAL_N")
-			(class "Default")
-			(node
-				(ref "CXT2")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "20")
-				(pinfunction "GPIO16/U0CTS/ADC2_CH5/XTAL_32K_N_20")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "X1")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "unspecified")
-			)
-		)
-		(net
-			(code "36")
-			(name "XTAL_P")
-			(class "Default")
-			(node
-				(ref "CXT1")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "19")
-				(pinfunction "GPIO15/U0RTS/ADC2_CH4/XTAL_32K_P_19")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "X1")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
-			)
-		)
-		(net
-			(code "37")
+			(code "38")
 			(name "unconnected-(J1-Pad2)")
 			(class "Default")
 			(node
 				(ref "J1")
 				(pin "2")
 				(pinfunction "2_2")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
-			(code "38")
+			(code "39")
 			(name "unconnected-(J1-Pad3)")
 			(class "Default")
 			(node
 				(ref "J1")
 				(pin "3")
 				(pinfunction "3_3")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
-			(code "39")
+			(code "40")
 			(name "unconnected-(J1-Pad4)")
 			(class "Default")
 			(node
 				(ref "J1")
 				(pin "4")
 				(pinfunction "4_4")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
-			(code "40")
+			(code "41")
 			(name "unconnected-(J1-Pad7)")
 			(class "Default")
 			(node
 				(ref "J1")
 				(pin "7")
 				(pinfunction "7_7")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
-			(code "41")
+			(code "42")
 			(name "unconnected-(J1-Pad8)")
 			(class "Default")
 			(node
 				(ref "J1")
 				(pin "8")
 				(pinfunction "8_8")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
-			(code "42")
+			(code "43")
 			(name "unconnected-(J1-Pad9)")
 			(class "Default")
 			(node
 				(ref "J1")
 				(pin "9")
 				(pinfunction "9_9")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
-			(code "43")
+			(code "44")
 			(name "unconnected-(J1-Pad12)")
 			(class "Default")
 			(node
 				(ref "J1")
 				(pin "12")
 				(pinfunction "12_12")
-				(pintype "unspecified")
-			)
-		)
-		(net
-			(code "44")
-			(name "unconnected-(J1-Pad13)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "13")
-				(pinfunction "13_13")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5168,7 +5022,7 @@
 				(ref "J1")
 				(pin "14")
 				(pinfunction "14_14")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5179,7 +5033,7 @@
 				(ref "J1")
 				(pin "15")
 				(pinfunction "15_15")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5190,7 +5044,7 @@
 				(ref "J1")
 				(pin "18")
 				(pinfunction "18_18")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5201,7 +5055,7 @@
 				(ref "J1")
 				(pin "19")
 				(pinfunction "19_19")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5212,7 +5066,7 @@
 				(ref "J1")
 				(pin "20")
 				(pinfunction "20_20")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5223,7 +5077,7 @@
 				(ref "J1")
 				(pin "21")
 				(pinfunction "21_21")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5234,7 +5088,7 @@
 				(ref "J1")
 				(pin "23")
 				(pinfunction "23_23")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5245,7 +5099,7 @@
 				(ref "J1")
 				(pin "28")
 				(pinfunction "28_28")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5256,7 +5110,7 @@
 				(ref "J1")
 				(pin "29")
 				(pinfunction "29_29")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5267,7 +5121,7 @@
 				(ref "J1")
 				(pin "30")
 				(pinfunction "30_30")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5278,7 +5132,7 @@
 				(ref "J1")
 				(pin "31")
 				(pinfunction "31_31")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5289,7 +5143,7 @@
 				(ref "J1")
 				(pin "32")
 				(pinfunction "32_32")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5300,7 +5154,7 @@
 				(ref "J1")
 				(pin "33")
 				(pinfunction "33_33")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5311,7 +5165,7 @@
 				(ref "J1")
 				(pin "34")
 				(pinfunction "34_34")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5322,7 +5176,7 @@
 				(ref "J1")
 				(pin "35")
 				(pinfunction "35_35")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5333,7 +5187,7 @@
 				(ref "J1")
 				(pin "36")
 				(pinfunction "36_36")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5344,7 +5198,7 @@
 				(ref "J1")
 				(pin "37")
 				(pinfunction "37_37")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5355,7 +5209,7 @@
 				(ref "J1")
 				(pin "39")
 				(pinfunction "39_39")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5366,7 +5220,7 @@
 				(ref "J1")
 				(pin "40")
 				(pinfunction "40_40")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 		(net
@@ -5377,7 +5231,7 @@
 				(ref "J4")
 				(pin "A8")
 				(pinfunction "SBU1_A8")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
@@ -5388,194 +5242,205 @@
 				(ref "J4")
 				(pin "B8")
 				(pinfunction "SBU2_B8")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "66")
-			(name "unconnected-(J5-Pad6)")
+			(name "unconnected-(J5-DAT1-Pad8)")
 			(class "Default")
 			(node
 				(ref "J5")
-				(pin "6")
-				(pinfunction "6_6")
-				(pintype "unspecified")
+				(pin "8")
+				(pinfunction "DAT1_8")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "67")
-			(name "unconnected-(J5-Pad7)")
+			(name "unconnected-(J5-DAT2-Pad1)")
 			(class "Default")
 			(node
 				(ref "J5")
-				(pin "7")
-				(pinfunction "7_7")
-				(pintype "unspecified")
+				(pin "1")
+				(pinfunction "DAT2_1")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "68")
+			(name "unconnected-(J5-DET-Pad9)")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "9")
+				(pinfunction "DET_9")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "69")
 			(name "unconnected-(U1-GPIO4{slash}TOUCH4{slash}ADC1_CH3-Pad8)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "8")
 				(pinfunction "GPIO4/TOUCH4/ADC1_CH3_8")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
-			(code "69")
+			(code "70")
 			(name "unconnected-(U1-GPIO38{slash}FSPIWP{slash}SUBSPIWP-Pad34)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "34")
 				(pinfunction "GPIO38/FSPIWP/SUBSPIWP_34")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
-			(code "70")
+			(code "71")
 			(name "unconnected-(U1-GPIO45-Pad41)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "41")
 				(pinfunction "GPIO45_41")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
-			(code "71")
+			(code "72")
 			(name "unconnected-(U1-GPIO46-Pad44)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "44")
 				(pinfunction "GPIO46_44")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
-			(code "72")
+			(code "73")
 			(name "unconnected-(U1-GPIO47{slash}SPICLK_P{slash}SUBSPICLK_P_DIFF-Pad27)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "27")
 				(pinfunction "GPIO47/SPICLK_P/SUBSPICLK_P_DIFF_27")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
-			(code "73")
+			(code "74")
 			(name "unconnected-(U1-MTCK{slash}GPIO39{slash}CLK_OUT3{slash}SUBSPICS1-Pad35)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "35")
 				(pinfunction "MTCK/GPIO39/CLK_OUT3/SUBSPICS1_35")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
-			(code "74")
+			(code "75")
 			(name "unconnected-(U1-MTDI{slash}GPIO41{slash}CLK_OUT1-Pad37)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "37")
 				(pinfunction "MTDI/GPIO41/CLK_OUT1_37")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
-			(code "75")
+			(code "76")
 			(name "unconnected-(U1-MTDO{slash}GPIO40{slash}CLK_OUT2-Pad36)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "36")
 				(pinfunction "MTDO/GPIO40/CLK_OUT2_36")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
-			(code "76")
+			(code "77")
 			(name "unconnected-(U1-MTMS{slash}GPIO42-Pad38)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "38")
 				(pinfunction "MTMS/GPIO42_38")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
-			(code "77")
+			(code "78")
 			(name "unconnected-(U1-SPIDQS{slash}GPIO37{slash}FSPIQ{slash}SUBSPIQ-Pad33)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "33")
 				(pinfunction "SPIDQS/GPIO37/FSPIQ/SUBSPIQ_33")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
-			(code "78")
+			(code "79")
 			(name "unconnected-(U1-SPIIO4{slash}GPIO33{slash}FSPIHD{slash}SUBSPIHD-Pad28)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "28")
 				(pinfunction "SPIIO4/GPIO33/FSPIHD/SUBSPIHD_28")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
-			(code "79")
+			(code "80")
 			(name "unconnected-(U1-SPIIO5{slash}GPIO34{slash}FSPICS0{slash}SUBSPICS0-Pad29)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "29")
 				(pinfunction "SPIIO5/GPIO34/FSPICS0/SUBSPICS0_29")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
-			(code "80")
+			(code "81")
 			(name "unconnected-(U1-SPIIO6{slash}GPIO35{slash}FSPID{slash}SUBSPID-Pad31)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "31")
 				(pinfunction "SPIIO6/GPIO35/FSPID/SUBSPID_31")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
-			(code "81")
+			(code "82")
 			(name "unconnected-(U1-SPIIO7{slash}GPIO36{slash}FSPICLK{slash}SUBSPICLK-Pad32)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "32")
 				(pinfunction "SPIIO7/GPIO36/FSPICLK/SUBSPICLK_32")
-				(pintype "bidirectional")
+				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
-			(code "82")
+			(code "83")
 			(name "unconnected-(U3-CE-Pad8)")
 			(class "Default")
 			(node
 				(ref "U3")
 				(pin "8")
 				(pinfunction "CE_8")
-				(pintype "unspecified")
+				(pintype "unspecified+no_connect")
 			)
 		)
 	)

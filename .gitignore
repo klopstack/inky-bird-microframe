@@ -29,3 +29,4 @@ station/eval/ml_last_shot.png
 # kicad lock files + server output dir
 ~*.lck
 output/
+*-backups/
