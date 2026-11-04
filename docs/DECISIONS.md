@@ -344,9 +344,9 @@ LED_PIN=13, push-pull OUT HIGH = on, no pull bias; receipt also
 sampled at reset, LOW idles the JTAG domain; UART0 (TP8/TP9) and
 USB-Serial-JTAG debug are unaffected, and firmware restores JTAG by
 driving G4 high early in init; (ii) on the XIAO M1 unit G4 is BTN_NEXT,
-so this allocation is carrier-era only; (iii) whether the panel
-carries the LED series resistor is unconfirmed — verify against the
-28/04/2025 sheet, add a 100–220 Ω 0402 in-net if absent. Carrier
+so this allocation is carrier-era only; (iii) the panel carries a
+**1.5 kΩ** LED series resistor (28/04/2025 sheet, owner-confirmed
+2026-11-03) — no carrier resistor needed (~2 mA from G4). Carrier
 spares: 38-42, 45, 46 (19/20 = USB D∓; 15/16 = 32 kHz crystal;
 33-37 on-module flash; 38-42 JTAG cluster; 45/46 strap-adjacent, use
 carefully; 22/49/50 not breakout pins on the MINI-1). SuperMini demoted to interim bench unit; XIAO remains the M1

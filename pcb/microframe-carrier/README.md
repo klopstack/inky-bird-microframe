@@ -26,7 +26,7 @@ Frozen firmware-facing pin map: [`fw/README.md`](../../fw/README.md),
 | GND | GND ×24 | 38 | |
 | DISP_MOSI / CS0 / SCLK / CS1 / DC / RST / BUSY | 1/2/5/6/7/8/9 (5,6,9,10,11,12,13) | 10/26/11/16/22/27/17 | panel SPI (dual-CS, busy polled) |
 | BTN_NEXT / MENU / BACK / PREV | 11/12/13/14 (15,16,17,18) | 5/6/25/24 | **panel-integrated** buttons (SWA–SWD, press→GND, internal pull-ups; MT1–4 on panel) — carrier forwards only |
-| PANEL_LED | 4 (4) | 13 | **panel-integrated** status LED, push-pull OUT HIGH = on (inky `examples/spectra6/led.py`); G4=JPWDN — LOW idles JTAG domain (UART/USB debug unaffected); LED series-R location unconfirmed — verify vs 28/04/2025 sheet |
+| PANEL_LED | 4 (4) | 13 | **panel-integrated** status LED, push-pull OUT HIGH = on (inky `examples/spectra6/led.py`); panel carries 1.5 kΩ series R (sheet-confirmed) — no carrier R needed (~2 mA); G4=JPWDN — LOW idles JTAG domain (UART/USB debug unaffected) |
 | XTAL_P / XTAL_N | 15/16 (19/20) | — | 32.768 kHz RTC crystal X1 (C32346) + CXT1/2 12 pF |
 | SD_CS / CMD / CLK / D0 / D3 | 10/26/17/18/21 (14,26,21,22,25) | — | SPI-SD now, 1-bit SDMMC later (J5, DAT1/DAT2 unpopulated spin-1) |
 | USB_DP / DM | 19/20 (23/24) | — | J4, R8 1.5 kΩ DP pull-up, D3/D4 SMBJ3.3CA clamps |

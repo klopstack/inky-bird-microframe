@@ -61,8 +61,8 @@ buttons at BCM 5/6/25/24 (header pins 5/6/25/24 — matching the frozen
 carrier map) and `examples/spectra6/led.py` drives the **panel status
 LED on BCM 13 = header pin 13** (push-pull OUT, HIGH = on, no pull
 bias). Together with the seven SPI signals, the pin==BCM rule now has
-eleven confirmations; D-023 routes J1:13 → carrier G4 (panel LED),
-noting G4=JPWDN and the unconfirmed panel-side series resistor.
+eleven confirmations; D-023 routes J1:13 → carrier G4 (panel LED,
+panel-side series R = 1.5 kΩ per the 28/04/2025 sheet).
 
 ### 1.2 Pins — fw side (FROZEN 2026-11-03, silkscreen check pending)
 
