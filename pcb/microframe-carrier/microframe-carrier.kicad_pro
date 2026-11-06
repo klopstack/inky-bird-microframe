@@ -76,7 +76,24 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "hole_clearance|143300000|101200000|96425f1f-d538-4b26-aa9f-a15ca89552e5|98bd8e90-9234-4bc6-aa3d-fb129bd4d35a",
+          ""
+        ],
+        [
+          "hole_clearance|149200000|101200000|a0c26739-d046-4e12-b6a8-d8b3e4ec2ce3|b005761e-accf-4607-97d3-6605c4f6d676",
+          ""
+        ],
+        [
+          "silk_edge_clearance|219000000|101450000|6abca36d-2ea2-4a29-ba10-9d7fb0d0d139|c684f219-08f5-4108-ad48-dfae39fcf011",
+          ""
+        ],
+        [
+          "silk_edge_clearance|219000000|85850000|6abca36d-2ea2-4a29-ba10-9d7fb0d0d139|b232d6e2-8c7f-4d19-a5f2-de3eec0f720b",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },

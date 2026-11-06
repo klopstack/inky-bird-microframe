@@ -21,7 +21,7 @@ electrical contract receipts in
 | `footprints/Espressif.pretty/ESP32-S3-MINI-1.kicad_mod` | Official 73-pad footprint (1–45 functional, 46–60 GND, 61 = EPAD×9, 62–65 corners) |
 | `EasyEDA_Lib/` + `fp-lib-table` | JLCPCB (CDFER) footprint pack index, project-pinned; loader config in `jlc-kicad-lib-loader.ini`; STEP samples in `EASYEDA_MODELS/` |
 | `bom.csv`, `netlist.json`, `microframe-carrier-erc.json`, `microframe-carrier-drc.rpt` | Exports of record (`kicad-cli sch/pcb export`) |
-| `microframe-carrier.kicad_pro` | Project file; pins `Local` (symbol) + Espressif/PCM_JLCPCB/EasyEDA_Lib fp libs |
+| `microframe-carrier.kicad_pro` | Project file; pins `Local` (symbol) + Espressif/PCM_JLCPCB/EasyEDA_Lib fp libs; holds the 4 DRC exclusions (KiCad 10 stores them here, not in the board) |
 
 ## Frozen pin map (carrier ↔ PIM774 header pin) — FINAL 2026-11-05
 Extracted pad-by-pad from the routed PCB (source of truth), then
@@ -81,13 +81,15 @@ DAT1/DAT2/DET, J4 ×2 SBU, U3 ×2 STDBY#/CE) — PNC class zero by design.
 Test points: owner removed from board and swept from sheet 2026-11-05
 (probe-on-headers policy; CHRG# now has a GPIO anyway).
 
-*Board — `pcb drc --severity-all`:*
-
-| Class | Count | Disposition |
-|---|---|---|
-| hole_clearance (error) | 2 | J4 `TYPE-C-SMD_HX-TYPE-C-16PIN` (genuine JLC lib footprint): shield-tab GND pad vs NPTH positioning hole, 0.20 mm < 0.25 mm — vendor geometry, **carried as documented exclusions** |
-| track_dangling (warning) | ≤2 | residuals cleaned iteratively; re-run before order |
-| silk (warning) | ~8 | ref-field collisions + U1 fab-outline edge clips — cosmetic, ship-safe |
+*Board — `pcb drc --severity-all` (final 2026-11-05): **0 violations.***
+Four exclusions live in `.kicad_pro` (`board.design_settings.
+drc_exclusions`, UUID-keyed — KiCad 10 keeps them in the PROJECT file,
+not the board): 2× hole_clearance on the genuine JLC
+`TYPE-C-SMD_HX-TYPE-C-16PIN` footprint (shield-tab GND pad vs NPTH
+positioning hole, 0.20 mm < 0.25 mm — vendor geometry) and 2×
+silk_edge (U1 fab-outline edge clips). Every other finding from the
+routing pass was genuinely fixed (CC-pad clearances, Edge.Cuts
+dimensions, thermal spokes, duplicate vias, dangling stubs, silk).
 
 ## How it was built (repeatable)
 First pass built through **kicad-mcp-pro** (expert profile)
