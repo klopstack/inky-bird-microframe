@@ -1,1 +1,44 @@
-The FIRST image is the sheet of paper you must paint directly on. The OTHER images are reference photographs of the real subject - match its anatomy and pattern faithfully; do NOT copy their backgrounds, lighting or viewpoints. Detailed field-guide specimen illustration of a Downy Woodpecker (Dryobates pubescens), adult MALE, perched on a slim bare BRANCH, three-quarter FRONT pose facing slightly left, upright posture, feet gripping the branch. Anatomy: SMALL compact body; jet-black crown and nape with a small CRIMSON-RED nape patch; clean WHITE face with a thin black malar stripe through the eye; a very short STUBBY black bill (noticeably shorter than the head - the key mark against the Hairy Woodpecker); boldly SCALLOPED black-and-white barred back and wings with neat ROUNDED white spots (no elongated streaks); pure white unstreaked underparts; black belly band; long black tail angled down toward the LOWER-RIGHT CORNER. Its perch is a slim bare branch rising vertically just beside the bird's RIGHT flank: it starts at the TOP of the frame and ends just ABOVE the lower reserved areas (it must not cross into them); the tail tip crosses naturally toward the LOWER-RIGHT CORNER (a deliberate relaxed overlap - do not avoid the corner). Delicate pencil-and-watercolor field-notebook register: fine confident linework, restrained washes, quiet palette (jet black, warm cream, muted brown, one small crimson accent). No text, no letters, no digits, no labels, no rulers, no borders, no frames, no captions. Three areas of the sheet are RESERVED and must stay completely BLANK - the bird, its branch and its tail must not paint inside or cross them: a wide band across the TOP CENTRE of the sheet (reserved for the printed title - the branch may meet the top edge only from the far top-left or top-right corner), and two square areas at the BOTTOM (reserved for detail plates). Only the very tip of the tail may graze the outer corner of a bottom reserved area, and even that sparingly. SUBSTRATE CONTRACT: you are painting DIRECTLY ON THE PAPER SHOWN IN THE FIRST IMAGE - keep its exact tone, texture, fibre mottling and gentle vignette UNCHANGED everywhere; the painting must look as if it belonged to this very page from the start. Paint nothing other than the described subject. Do not add any extra objects, scenery, shadows, frames or markings. 
+Use case: scientific-educational
+Asset type: reusable full-figure specimen illustration for a 13.3-inch color e-paper frame (the plate's lettering, scale, and detail studies are composed in a later deterministic stage)
+Primary request: Create the full-figure specimen illustration for the species below, painted directly onto the paper sheet shown in Image 1. The painted image must contain NO lettering, no digits, and no textual elements of any kind: the plate's lettering is composed over this image in a later deterministic stage, and any lettering painted into it will be overwritten and destroy the plate.
+
+Species identity:
+- Common name, verbatim: "Downy Woodpecker"
+- Scientific name, verbatim: "Dryobates pubescens"
+- Family: "Picidae"
+
+Species-specific field notes (accuracy data only - they govern the painted figure and must never be rendered as text in the image):
+- Length: "5.5–6 in (≈14–15 cm)"
+- Wingspan: "7.5–8.5 in (≈19–22 cm)"
+- Weight: "0.7–1.2 oz (≈20–34 g)"
+- Habitat: "Forested areas (hardwood, mixed, and coniferous) throughout most of the eastern, central, and western regions of the United States and southern Canada; absent from true desert and boreal tundra."
+- Behavior: "Climbs vertically on trunks and branches to drum and excavate insect prey; also forages in crevices and under bark. Pairs form and feed together year-round. Nests in self-excavated cavities in dead or living trees."
+- Field marks:
+  - Smallest North American woodpecker; overall compact build
+  - Short, stubby black bill noticeably shorter than the head—key distinction from the larger-billed Hairy Woodpecker
+  - Boldly scalloped black-and-white barred upperparts; white bars appear shorter and rounder than on Hairy Woodpecker
+  - Clean pure-white underparts with no streaking
+  - Male bears a small crimson-red patch on the nape (rear of crown); female lacks this mark
+  - White outer rectrices conspicuous in flight
+- Plumage palette: Jet black, Pure white, Crimson red (males), Slate grey (tarsal skin and feet)
+
+Reference images, in attachment order:
+- Image 2: species-accuracy reference photograph (licensed, private collection)
+- Image 3: species-accuracy reference photograph (licensed, private collection)
+
+Images 2 onward are licensed species-accuracy references. Synthesize the consistent anatomy, proportions, posture, plumage pattern, and colors across the reference photographs. Do not reproduce any photograph's background, pose, crop, or composition.
+
+Style and composition:
+- The page is the provided sheet from Image 1 - warm aged cream naturalist-notebook paper - painted on directly; keep its exact tone, texture, fibre mottling, and gentle vignette unchanged everywhere, so the painting looks as if it had belonged to this very page from the start.
+- Fine graphite and confident ink linework with restrained transparent watercolor.
+- One full-body bird, large and centered-right, in a natural perched posture.
+- The bird remains the dominant page element and confidently uses the available space.
+- It should look like a carefully scanned scientific field-journal page, not Audubon, not a decorative poster, not a collage, and not photorealistic.
+- Quiet margins. No scenery, map, location, ZIP code, coordinates, date, logo, or watermark.
+- Exactly one complete primary bird specimen, with one head, one beak, one anatomically complete pair of wings, one anatomically complete pair of legs, and one tail. In a natural side-on or overlapping pose, the far-side wing or leg may be partly or fully occluded when the visible body geometry clearly supports its natural attachment; do not add a duplicated limb merely to make the count visible. Every visible limb, joint, foot, wing, eye, and tail must remain complete and plausible. Do not depict a second complete bird.
+- Render the primary bird's tail as a distinct anatomical structure matching the supplied field mark; do not let folded wing tips obscure or impersonate it.
+- When a supplied field mark calls an eye dark and inconspicuous while specifying its pupil shape, keep the iris dark enough to blend into the surrounding plumage while making the pupil readable, and render the supplied pupil shape precisely in every depicted head. When the supplied shape is vertical, use a thin black vertical slit rather than a round or oval pupil. Never invent a vertical slit for a species whose supplied facts specify another shape, and do not substitute a conspicuous amber, gold, or yellow iris ring.
+- Render only the described specimen: no lettering, no digits, no rulers, no borders, no frames, no captions, and no added objects, scenery, shadows, or markings of any kind - the plate's lettering and detail studies are composed after this stage.
+
+Generate exactly one image: the completed sheet, painted, covering the entire canvas. Do not merely describe the image.
+

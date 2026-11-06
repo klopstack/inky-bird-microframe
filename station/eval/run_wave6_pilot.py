@@ -90,6 +90,98 @@ REF_PREFIX = (
     "backgrounds, lighting or viewpoints. "
 )
 
+# ---------------------------------------------------------------------------
+# HERO PROMPT -- PRODUCTION-SHAPE (owner ruling 2026-10-09)
+# ---------------------------------------------------------------------------
+# Owner: "we must use production-shaped prompts - there is no point in
+# inventing our own we do not intend to ship. The masks will enforce
+# keepout zones ... let's get RID of the keepout mentions and keep the
+# masking."
+#
+# Built from the vendored plate_prompt() skeleton (prompts.py,
+# "field-journal-v6"): identity -> profile field notes -> references in
+# attachment order -> reference-role + synthesize clause -> style &
+# composition. Clauses ride VERBATIM from production where they apply.
+# The only deltas are forced by our plate-only architecture (D-016):
+#   * the paper is PROVIDED (Image 1) and must survive - production
+#     generates its own page;
+#   * no chrome clauses (left-margin text / bottom studies / right ruler)
+#     - lettering, scale and studies composite deterministically later;
+#   * ZERO keepout prose - the mask (study silhouette footprints + title
+#     band) enforces keepouts; prose reserves space twice.
+# Deleted vs the ad-hoc pilot string: handwritten anatomy/pose/register
+# prose (production delegates to field notes + reference photos), perch
+# specification (branch/stump), tail choreography, sex statements
+# (references set it). Omitted deliberately: the $imagegen tool marker
+# and the final path-copy ops (transport differs: our bridge is an image
+# edit on Image 1 with the mask).
+#
+# ITERATION 2 (roll 1 failure, 2026-10-09): roll 1 typeset the plate's
+# text apparatus itself (misspelled genus, decaying scribble down the
+# column) exactly where our deterministic lettering flows, and the bird
+# came out rotated at an odd angle (owner's reading: the tilt is the
+# price paid to reconcile the requested size WITH the grid the field-
+# notes dump invited - production dumps the notes BECAUSE it renders
+# them and char-verifies; the dump is a layout invitation for us).
+# Owner anatomy corrections recorded: the feet are NOT floating
+# (underparts feathering reads white) and there is no shearing line -
+# the real structural complaint is the rotation. Fix, in production's
+# own consequence-register: (a) no-text stake FRONTPLOADED into the
+# primary request, (b) field-notes header annotated as accuracy-data-
+# only. A generic perch-completeness clause was PROPOSED and REJECTED
+# (owner): perching is classification-dependent - waterfowl do not
+# perch - species-general means species-general (same doctrine as not
+# inheriting production's skimmer clause).
+# KNOWN PRODUCTION TEMPLATE DEBT (observed, not inherited): the template
+# hardcodes a skimmer-specific mandible clause UNCONDITIONALLY into the
+# generic species loop - filed as an upstream observation, not mirrored.
+# PHASE-3 PROMOTION DEBT: when the hero stage ships, this builder moves
+# INTO the vendored prompts.py so the shipping path uses it verbatim.
+def hero_prompt_production_shape(common_name: str, scientific_name: str,
+                                 profile: dict) -> str:
+    m = profile["measurements"]
+    field_marks = "\n".join(f"  - {mark}" for mark in profile["field_marks"])
+    palette = ", ".join(profile["palette"])
+    return f"""Use case: scientific-educational
+Asset type: reusable full-figure specimen illustration for a 13.3-inch color e-paper frame (the plate's lettering, scale, and detail studies are composed in a later deterministic stage)
+Primary request: Create the full-figure specimen illustration for the species below, painted directly onto the paper sheet shown in Image 1. The painted image must contain NO lettering, no digits, and no textual elements of any kind: the plate's lettering is composed over this image in a later deterministic stage, and any lettering painted into it will be overwritten and destroy the plate.
+
+Species identity:
+- Common name, verbatim: "{common_name}"
+- Scientific name, verbatim: "{scientific_name}"
+- Family: "{profile["family"]}"
+
+Species-specific field notes (accuracy data only - they govern the painted figure and must never be rendered as text in the image):
+- Length: "{m["length"]}"
+- Wingspan: "{m["wingspan"]}"
+- Weight: "{m["weight"]}"
+- Habitat: "{profile["habitat"]}"
+- Behavior: "{profile["behavior"]}"
+- Field marks:
+{field_marks}
+- Plumage palette: {palette}
+
+Reference images, in attachment order:
+- Image 2: species-accuracy reference photograph (licensed, private collection)
+- Image 3: species-accuracy reference photograph (licensed, private collection)
+
+Images 2 onward are licensed species-accuracy references. Synthesize the consistent anatomy, proportions, posture, plumage pattern, and colors across the reference photographs. Do not reproduce any photograph's background, pose, crop, or composition.
+
+Style and composition:
+- The page is the provided sheet from Image 1 - warm aged cream naturalist-notebook paper - painted on directly; keep its exact tone, texture, fibre mottling, and gentle vignette unchanged everywhere, so the painting looks as if it had belonged to this very page from the start.
+- Fine graphite and confident ink linework with restrained transparent watercolor.
+- One full-body bird, large and centered-right, in a natural perched posture.
+- The bird remains the dominant page element and confidently uses the available space.
+- It should look like a carefully scanned scientific field-journal page, not Audubon, not a decorative poster, not a collage, and not photorealistic.
+- Quiet margins. No scenery, map, location, ZIP code, coordinates, date, logo, or watermark.
+- Exactly one complete primary bird specimen, with one head, one beak, one anatomically complete pair of wings, one anatomically complete pair of legs, and one tail. In a natural side-on or overlapping pose, the far-side wing or leg may be partly or fully occluded when the visible body geometry clearly supports its natural attachment; do not add a duplicated limb merely to make the count visible. Every visible limb, joint, foot, wing, eye, and tail must remain complete and plausible. Do not depict a second complete bird.
+- Render the primary bird's tail as a distinct anatomical structure matching the supplied field mark; do not let folded wing tips obscure or impersonate it.
+- When a supplied field mark calls an eye dark and inconspicuous while specifying its pupil shape, keep the iris dark enough to blend into the surrounding plumage while making the pupil readable, and render the supplied pupil shape precisely in every depicted head. When the supplied shape is vertical, use a thin black vertical slit rather than a round or oval pupil. Never invent a vertical slit for a species whose supplied facts specify another shape, and do not substitute a conspicuous amber, gold, or yellow iris ring.
+- Render only the described specimen: no lettering, no digits, no rulers, no borders, no frames, no captions, and no added objects, scenery, shadows, or markings of any kind - the plate's lettering and detail studies are composed after this stage.
+
+Generate exactly one image: the completed sheet, painted, covering the entire canvas. Do not merely describe the image.
+"""
+
 # --- female head: frozen HEAD_BODY, sex-parameterized, INSET purged ----
 HEAD_FEMALE_BODY = HEAD_BODY.replace(
     "Detailed field-guide plate INSET: CLOSE-UP NEAR-PROFILE STUDY of an "
@@ -643,7 +735,14 @@ def main() -> None:
     # 1:1 with it; `size` is omitted (adapter: canvas follows image 1).
     her = S.copy()
     her.save(ART / "pilot-hero-scrop.png")
-    p_hero = REF_PREFIX + HERO_W6_BODY + MASK_CLAUSE + W6_SUBSTRATE
+    # wave-6.6 (owner ruling 2026-10-09): production-shape hero prompt -
+    # built from the vendored plate_prompt() skeleton, zero keepout prose
+    # (the mask alone enforces keepouts). See the builder's docstring.
+    import fixtures as _fxh  # noqa: E402
+    _sph, _profh = _fxh.species(), _fxh.profile()
+    p_hero = hero_prompt_production_shape(_sph.common_name,
+                                          _sph.scientific_name,
+                                          _profh)
     journal("hero-mask", p_hero)
     hr_path = ART / "pilot-hero.png"
     if hr_path.exists():
@@ -678,9 +777,10 @@ def main() -> None:
             raise SystemExit("hero edit failed")
         hr_path.write_bytes(hr_png)
         log_entry(stage="hero",
-                  kind="edit(clean-S+silhouette-keepout+2refs)",
+                  kind=("edit(prodshape-prompt+clean-S+"
+                        "silhouette-keepout+2refs)"),
                   size="native(1760x2368)",
-                  mask="sil(2 studies)+title band",
+                  mask="sil(2 studies)+title band (no keepout prose)",
 
                   elapsed_s=round(time.time() - t3, 1),
                   bytes=len(hr_png), prompt="prompt-pilot-hero-mask.txt")

@@ -352,5 +352,18 @@
   "width": 1080,
   "height": 1350,
   "sha256": "b93fdc88c30dc8ef43c9241e5706ee7d67b46a5830bbf0c4009195a473722dd1"
+ },
+ {
+  "source": "aab",
+  "file": "references/full/aab-vertical-cavity.jpg",
+  "url": "https://www.allaboutbirds.org/guide/assets/photo/60397881-1280px.jpg",
+  "gallery_alt": "Downy Woodpecker (Eastern) - AAB gallery harvest",
+  "caption": "Triaged from /tmp/opencode/aab pool (2026-10-09): male, dead-vertical on trunk at nest cavity, 3/4 back-left view; natural substrate vertical-perch reinforcement reference.",
+  "credit": "Cornell Lab of Ornithology (All About Birds photo gallery)",
+  "lic": "all-rights-reserved-internal-ref",
+  "role": "hero",
+  "width": 1280,
+  "height": 960,
+  "sha256": "b4e3a68f0a824fec88192488c24ff38088bcba2d2322b1070f943a491f280159"
  }
 ]

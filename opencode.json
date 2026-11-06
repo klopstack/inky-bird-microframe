@@ -1,0 +1,18 @@
+{
+  "mcp": {
+    "servers": {
+      "kicad": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "kicad-mcp-pro"
+        ],
+        "environment": {
+          "KICAD_MCP_PROJECT_DIR": "/absolute/path/to/your/kicad-project",
+          "KICAD_MCP_PROFILE": "expert",
+          "KICAD_MCP_OPERATING_MODE": "write"
+        }
+      }
+    }
+  }
+}
