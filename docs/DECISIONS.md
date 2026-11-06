@@ -379,6 +379,39 @@ JST-PH 2P (C318884-style 2P; std-lib B2B-PH-K footprint) plus 2×1
 connector side of the polarity-guard Schottky (XT30 rejected,
 2026-11-03).
 
+**FINAL carrier pin map — frozen 2026-11-05 from the routed PCB**
+(layout-driven re-map by owner during layout; supersedes the
+SuperMini-derived provisional map above and the 2026-11-04 G48 LED
+allocation). Source of truth: `pcb/microframe-carrier/
+microframe-carrier.kicad_pcb` nets (verified pad-by-pad).
+
+| Signal | GPIO (mod pad) | J1/J5/J4 pin |
+|---|---|---|
+| DISP CS0 / RST / DC / CS1 / BUSY / MOSI / SCLK | 1 / 2 / 4 / 5 / 6 / 7 / 8 (5/6/8/9/10/11/12) | 26 / 27 / 22 / 16 / 17 / 10 / 11 |
+| BTN BACK / PREV / NEXT / MENU | 9 / 10 / 12 / 13 (13/14/16/17) | 25 / 24 / 5 / 6 |
+| PANEL_LED | **11** (15) | 13 (panel 1.5 kΩ series R, sheet-confirmed) |
+| I2C SDA / SCL (Qwiic ×2 + JP2 + socket 2/3) | **17 / 14** (21/18) | J1:2 / J1:3 |
+| BCM4 / GP18 | **18 / 38** (22/34) | J1:4 / **J1:18** (panel sheet-confirmed 2026-11-05) |
+| EEPROM_WP (J1:12) | 3V3 constant (factory-ID EEPROM write-protect) | J1:12 |
+| panel UART RX / TX → console fan-out | 44 / 43 (40/39) | J1:14 / J1:15 |
+| SD CS / CMD / CLK / D0 | **47 / 48 / 26 / 21** (27/30/26/25) | J5 2 / 3 / 5 / 7 |
+| **CHRG# (charge status)** | **45** (41) | U3:7 → G45 input (added 2026-11-05: firmware mirrors charger state to the panel LED) |
+| USB D−/D+, XTAL32K P/N, EN, G0_BOOT, G3 | 19/20, 15/16, 45(mod pad 45), 0, 3 | J4 A6/B6+A7/B7, X1, SW_EN/SW_BOOT |
+| 3V3 / GND | rails | J1:1 / J1:38, J5:4/6, J4 A9/B9 |
+
+Spares after final map: **G39, G40, G41, G42, G46** (JTAG-cluster + G46
+strap-adjacent; CHRG# consumes G45 under the strap-pin caution).
+Layout incidents folded into this map (gate-verified 2026-11-05):
+**(a)** VBUS → AMS1117 VIN junction was missing on sheet *and* board
+(discovered by netlist audit, ERC-green; fixed same day) — power tree
+restored: VBUS = {J4 A9/B9, C2, C3, U2:3, U3:4}; **(b)** SD_CMD landed
+on G33 and GP18 on G34 — N8 octal-flash bond (module pads 28/29,
+datasheet Table 2 footnote) → dead signals; re-homed to G48/G38;
+**(c)** GP18 socket pin corrected to 18 per the panel sheet (was 40);
+**(d)** test points removed by owner (probe-on-header policy) — sheet
+swept, parity back to zero; J4 vendor-footprint hole-clearance
+violations ×2 carried as documented exclusions.
+
 ### D-021 · Detection component: BirdNET-Go, not AvianVisitors (owner steer, 2026-10-04)
 The detection engine is **BirdNET-Go** — standalone binary, web UI, HTTP API
 — installed **as-is** per its own docs, replacing the BirdNET-Pi/AvianVisitors

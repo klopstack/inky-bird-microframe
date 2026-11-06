@@ -152,8 +152,8 @@ SDIO/SDMMC slot (PCB era) displaces the four button pins to spares
 (10/14/17/18/21). With SD, the 2-plate ring is interim, not
 structural; flash stays 4 MB (app/NVS budget unchanged). The carrier
 PCB, when it comes, bundles: SD slot + board-mount (M6) + the panel's
-status LED forwarded to G48 (PIM774 pin 13; carrier-era only —
-XIAO does not break out G48; D-023) + future board-generation (N16R8
+status LED forwarded to G11 (PIM774 pin 13; carrier-era only —
+XIAO does not break out G11; D-023 final map) + future board-generation (N16R8
 SuperMini, if procurable — pin map already module-agnostic). **Kill-points: M2** — deep-sleep
 measurement and station RSSI (PCB-antenna QC reputation); failure →
 retain the XIAO (owned, zero migration cost). Stock-partition note:

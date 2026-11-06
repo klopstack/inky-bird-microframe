@@ -8,7 +8,7 @@ Prices/availability unchecked. **⚠ verify** items block M1.
 | --- | ----------------------------------- | -------------------------------------------------- |
 | 1   | Pimoroni Inky Impression 13.3" PIM774 | the panel board (EL133UF1, Spectra 6)            |
 | 1   | Seeed XIAO ESP32-S3 (8 MB OPI PSRAM) | M1 bring-up unit (owned, bench-only)          |
-| 1   | Carrier PCB (first-party, D-023)     | ESP32-S3-MINI-1-N8 + BQ25101 charge + PIM774 plug-in + SD 4-signal; ~$12/unit all-in |
+| 1   | Carrier PCB (first-party, D-023)     | ESP32-S3-MINI-1-N8 + TP4056 charge + PIM774 plug-in + SD 4-signal; ~$12/unit all-in |
 | 3–4 | 18650/26650 protected, 2500 mAh+    | bank size frozen at M5; 4×2500 working assumption |
 | —   | ~~5 V ≥ 3 A boost converter~~       | dropped 2026-11-03 — PIM774 is 3 V3-primary per schematic (D-020 reversal); 5 V pin is a pass-through peripheral rail, never populated |
 | 1   | ≥ 100 µF cap near the 3 V3 pin      | ride-through for charge-pump refresh transients (Train B discipline 2, power-budget.md) |

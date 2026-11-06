@@ -30,3 +30,5 @@ station/eval/ml_last_shot.png
 ~*.lck
 output/
 *-backups/
+# kicad autosave
+_autosave-*

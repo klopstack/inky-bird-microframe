@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-04T02:11:08",
+    "date": "2026-11-05T20:06:54",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -31,218 +31,6 @@
             "uuid_path": "/8d787d3b-6c5a-4eda-826b-9944c76552bc",
             "violations": [
                 {
-                    "description": "Footprint 'TestPoint_Pad_D1.27mm' not found in library 'TestPoint'",
-                    "items": [
-                        {
-                            "description": "Symbol TP1 [Test_Point]",
-                            "pos": {
-                                "x": 0.7239,
-                                "y": 0.5715
-                            },
-                            "uuid": "bd5f069d-7900-4d72-9c13-4974ee32778c"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "The current configuration does not include the symbol library 'Local'",
-                    "items": [
-                        {
-                            "description": "Symbol TP1 [Test_Point]",
-                            "pos": {
-                                "x": 0.7239,
-                                "y": 0.5715
-                            },
-                            "uuid": "bd5f069d-7900-4d72-9c13-4974ee32778c"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "Pins of type Unspecified and Unspecified are connected",
-                    "items": [
-                        {
-                            "description": "Symbol TP1 Pin 1 [1, Unspecified, Line]",
-                            "pos": {
-                                "x": 0.7239,
-                                "y": 0.5715
-                            },
-                            "uuid": "1a62770d-4aee-482b-9643-61d12a521561"
-                        },
-                        {
-                            "description": "Symbol U3 Pin 7 [CHRG#, Unspecified, Line]",
-                            "pos": {
-                                "x": 1.0033,
-                                "y": 0.6223
-                            },
-                            "uuid": "d29d3280-8239-490c-b83a-c1f52c1d7c06"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "description": "Footprint 'TestPoint_Pad_D1.27mm' not found in library 'TestPoint'",
-                    "items": [
-                        {
-                            "description": "Symbol TP2 [Test_Point]",
-                            "pos": {
-                                "x": 0.7239,
-                                "y": 0.6858
-                            },
-                            "uuid": "4e39315d-abb7-4167-81a2-065a371e7acd"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "The current configuration does not include the symbol library 'Local'",
-                    "items": [
-                        {
-                            "description": "Symbol TP2 [Test_Point]",
-                            "pos": {
-                                "x": 0.7239,
-                                "y": 0.6858
-                            },
-                            "uuid": "4e39315d-abb7-4167-81a2-065a371e7acd"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "Pins of type Unspecified and Unspecified are connected",
-                    "items": [
-                        {
-                            "description": "Symbol TP2 Pin 1 [1, Unspecified, Line]",
-                            "pos": {
-                                "x": 0.7239,
-                                "y": 0.6858
-                            },
-                            "uuid": "30f82644-4907-467a-ac7b-28cfaa3a6def"
-                        },
-                        {
-                            "description": "Symbol U3 Pin 6 [STDBY#, Unspecified, Line]",
-                            "pos": {
-                                "x": 1.0033,
-                                "y": 0.6477
-                            },
-                            "uuid": "fc1238ff-f455-4c28-b0f6-79370e91b2da"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "description": "Footprint 'TestPoint_Pad_D1.27mm' not found in library 'TestPoint'",
-                    "items": [
-                        {
-                            "description": "Symbol TP6 [Test_Point]",
-                            "pos": {
-                                "x": 0.8128,
-                                "y": 0.8509
-                            },
-                            "uuid": "bdb10e08-db75-4989-b58e-bf505cd66fb3"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "The current configuration does not include the symbol library 'Local'",
-                    "items": [
-                        {
-                            "description": "Symbol TP6 [Test_Point]",
-                            "pos": {
-                                "x": 0.8128,
-                                "y": 0.8509
-                            },
-                            "uuid": "bdb10e08-db75-4989-b58e-bf505cd66fb3"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "Pins of type Unspecified and Passive are connected",
-                    "items": [
-                        {
-                            "description": "Symbol TP6 Pin 1 [1, Unspecified, Line]",
-                            "pos": {
-                                "x": 0.8128,
-                                "y": 0.8509
-                            },
-                            "uuid": "9d63a62b-f55f-4d2f-951c-1db491578566"
-                        },
-                        {
-                            "description": "Symbol D1 Pin 1 [Passive, Line]",
-                            "pos": {
-                                "x": 0.8509,
-                                "y": 0.9779
-                            },
-                            "uuid": "45749610-f7aa-453d-87d8-a7e908df15b1"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "description": "Footprint 'TestPoint_Pad_D1.27mm' not found in library 'TestPoint'",
-                    "items": [
-                        {
-                            "description": "Symbol TP4 [Test_Point]",
-                            "pos": {
-                                "x": 0.9398,
-                                "y": 0.4572
-                            },
-                            "uuid": "959add4e-6a16-4da4-b00c-c41b7a283a4b"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "The current configuration does not include the symbol library 'Local'",
-                    "items": [
-                        {
-                            "description": "Symbol TP4 [Test_Point]",
-                            "pos": {
-                                "x": 0.9398,
-                                "y": 0.4572
-                            },
-                            "uuid": "959add4e-6a16-4da4-b00c-c41b7a283a4b"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "Pins of type Unspecified and Passive are connected",
-                    "items": [
-                        {
-                            "description": "Symbol TP4 Pin 1 [1, Unspecified, Line]",
-                            "pos": {
-                                "x": 0.9398,
-                                "y": 0.4572
-                            },
-                            "uuid": "c678931e-a79f-49b4-a73d-b46d98fe39d0"
-                        },
-                        {
-                            "description": "Symbol C5 Pin 1 [Passive, Line]",
-                            "pos": {
-                                "x": 1.0033,
-                                "y": 0.5334
-                            },
-                            "uuid": "6d62f3be-7b73-48b2-8e76-4bb24e3b7d01"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
                     "description": "Pins of type Unspecified and Passive are connected",
                     "items": [
                         {
@@ -254,12 +42,35 @@
                             "uuid": "423ab306-2595-4da2-ac16-3cc43cfd4379"
                         },
                         {
-                            "description": "Symbol C5 Pin 1 [Passive, Line]",
+                            "description": "Symbol C2 Pin 1 [Passive, Line]",
+                            "pos": {
+                                "x": 1.0668,
+                                "y": 0.4445
+                            },
+                            "uuid": "c90557d7-b1a9-4296-8b0c-ea6b92685d77"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Bidirectional are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U3 Pin 7 [CHRG#, Unspecified, Line]",
                             "pos": {
                                 "x": 1.0033,
-                                "y": 0.5334
+                                "y": 0.6223
                             },
-                            "uuid": "6d62f3be-7b73-48b2-8e76-4bb24e3b7d01"
+                            "uuid": "d29d3280-8239-490c-b83a-c1f52c1d7c06"
+                        },
+                        {
+                            "description": "Symbol U1 Pin 41 [GPIO45, Bidirectional, Line]",
+                            "pos": {
+                                "x": 2.6797,
+                                "y": 1.2573
+                            },
+                            "uuid": "115fe885-7209-425d-82fd-0426813f6891"
                         }
                     ],
                     "severity": "warning",
@@ -534,59 +345,6 @@
                     "type": "pin_to_pin"
                 },
                 {
-                    "description": "Footprint 'TestPoint_Pad_D1.27mm' not found in library 'TestPoint'",
-                    "items": [
-                        {
-                            "description": "Symbol TP5 [Test_Point]",
-                            "pos": {
-                                "x": 1.4351,
-                                "y": 0.5461
-                            },
-                            "uuid": "25ed54fc-9bd2-4412-97e9-e6065bc259be"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "The current configuration does not include the symbol library 'Local'",
-                    "items": [
-                        {
-                            "description": "Symbol TP5 [Test_Point]",
-                            "pos": {
-                                "x": 1.4351,
-                                "y": 0.5461
-                            },
-                            "uuid": "25ed54fc-9bd2-4412-97e9-e6065bc259be"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "Pins of type Unspecified and Passive are connected",
-                    "items": [
-                        {
-                            "description": "Symbol TP5 Pin 1 [1, Unspecified, Line]",
-                            "pos": {
-                                "x": 1.4351,
-                                "y": 0.5461
-                            },
-                            "uuid": "799bb64c-f404-4dc6-8fa1-b40b582e5d92"
-                        },
-                        {
-                            "description": "Symbol D2 Pin 1 [Passive, Line]",
-                            "pos": {
-                                "x": 1.3843,
-                                "y": 0.5461
-                            },
-                            "uuid": "77276103-9e77-49b5-9e99-68f25c9f57f8"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
                     "description": "Pins of type Unspecified and Passive are connected",
                     "items": [
                         {
@@ -633,30 +391,61 @@
                     "type": "pin_to_pin"
                 },
                 {
-                    "description": "Footprint 'TestPoint_Pad_D1.27mm' not found in library 'TestPoint'",
+                    "description": "Pins of type Unspecified and Passive are connected",
                     "items": [
                         {
-                            "description": "Symbol TP3 [Test_Point]",
+                            "description": "Symbol S1 Pin 2 [B, Unspecified, Line]",
                             "pos": {
-                                "x": 1.8669,
-                                "y": 0.5207
+                                "x": 2.1844,
+                                "y": 1.6891
                             },
-                            "uuid": "7b9ba744-8716-4520-8c43-9e7b5495bbfb"
+                            "uuid": "c9aa5fde-a476-4882-9c34-e6325919f612"
+                        },
+                        {
+                            "description": "Symbol R4 Pin 2 [Passive, Line]",
+                            "pos": {
+                                "x": 2.1336,
+                                "y": 1.6891
+                            },
+                            "uuid": "2a6471f8-0369-416e-a210-87188c2b0d18"
                         }
                     ],
                     "severity": "warning",
-                    "type": "footprint_link_issues"
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "items": [
+                        {
+                            "description": "Symbol S1 Pin 1 [A, Unspecified, Line]",
+                            "pos": {
+                                "x": 2.1844,
+                                "y": 1.7907
+                            },
+                            "uuid": "ddd699df-8a74-4d5e-b8ce-62d5b1329cba"
+                        },
+                        {
+                            "description": "Symbol S1 Pin 2 [B, Unspecified, Line]",
+                            "pos": {
+                                "x": 2.1844,
+                                "y": 1.6891
+                            },
+                            "uuid": "c9aa5fde-a476-4882-9c34-e6325919f612"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
                 },
                 {
                     "description": "The current configuration does not include the symbol library 'Local'",
                     "items": [
                         {
-                            "description": "Symbol TP3 [Test_Point]",
+                            "description": "Symbol U1 [ESP32-S3-MINI-1]",
                             "pos": {
-                                "x": 1.8669,
-                                "y": 0.5207
+                                "x": 2.2225,
+                                "y": 0.9779
                             },
-                            "uuid": "7b9ba744-8716-4520-8c43-9e7b5495bbfb"
+                            "uuid": "27b35a83-6b63-4a0d-b231-89402482ab2c"
                         }
                     ],
                     "severity": "warning",
@@ -666,188 +455,43 @@
                     "description": "Pins of type Unspecified and Power input are connected",
                     "items": [
                         {
-                            "description": "Symbol TP3 Pin 1 [1, Unspecified, Line]",
+                            "description": "Symbol S1 Pin 4 [D, Unspecified, Line]",
                             "pos": {
-                                "x": 1.8669,
-                                "y": 0.5207
+                                "x": 2.2606,
+                                "y": 1.6891
                             },
-                            "uuid": "e3f2cc3b-149b-4789-aa6b-96b54af142b5"
+                            "uuid": "6ae6af29-15fb-44ed-b5d6-cd7fa7881945"
                         },
                         {
-                            "description": "Symbol U1 Pin 3 [3V3, Power input, Line]",
+                            "description": "Symbol #PWR052 Pin 1 [Power input, Line]",
                             "pos": {
-                                "x": 2.2225,
-                                "y": 0.5715
+                                "x": 2.3114,
+                                "y": 1.7907
                             },
-                            "uuid": "8590c3e9-7e9d-4341-9b41-15bd2fd1243f"
+                            "uuid": "150688a8-015b-46c2-973c-db2770c166d7"
                         }
                     ],
                     "severity": "warning",
                     "type": "pin_to_pin"
                 },
                 {
-                    "description": "The current configuration does not include the footprint library 'Espressif'",
+                    "description": "Pins of type Unspecified and Power input are connected",
                     "items": [
                         {
-                            "description": "Symbol U1 [ESP32-S3-MINI-1]",
+                            "description": "Symbol S1 Pin 3 [C, Unspecified, Line]",
                             "pos": {
-                                "x": 2.2225,
-                                "y": 0.9779
+                                "x": 2.2606,
+                                "y": 1.7907
                             },
-                            "uuid": "27b35a83-6b63-4a0d-b231-89402482ab2c"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "The current configuration does not include the symbol library 'Local'",
-                    "items": [
-                        {
-                            "description": "Symbol U1 [ESP32-S3-MINI-1]",
-                            "pos": {
-                                "x": 2.2225,
-                                "y": 0.9779
-                            },
-                            "uuid": "27b35a83-6b63-4a0d-b231-89402482ab2c"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "Pins of type Unspecified and Bidirectional are connected",
-                    "items": [
-                        {
-                            "description": "Symbol J1 Pin 27 [27, Unspecified, Line]",
-                            "pos": {
-                                "x": 2.5146,
-                                "y": 1.7526
-                            },
-                            "uuid": "b4fdba71-25c9-4394-b371-fe94fba5ae99"
+                            "uuid": "34b90c53-ca38-41b6-a64d-0359325364d0"
                         },
                         {
-                            "description": "Symbol U1 Pin 12 [GPIO8/TOUCH8/ADC1_CH7/SUBSPICS1, Bidirectional, Line]",
+                            "description": "Symbol #PWR052 Pin 1 [Power input, Line]",
                             "pos": {
-                                "x": 2.6797,
-                                "y": 0.9779
+                                "x": 2.3114,
+                                "y": 1.7907
                             },
-                            "uuid": "8c5b5f0a-36b1-414c-908d-06e1b31cf819"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "description": "Pins of type Unspecified and Bidirectional are connected",
-                    "items": [
-                        {
-                            "description": "Symbol J1 Pin 25 [25, Unspecified, Line]",
-                            "pos": {
-                                "x": 2.5146,
-                                "y": 1.778
-                            },
-                            "uuid": "5e8ae597-a920-4a3b-8d7e-152955e70bd1"
-                        },
-                        {
-                            "description": "Symbol U1 Pin 17 [GPIO13/TOUCH13/ADC2_CH2/FSPIQ/FSPIIO7/SUBSPIQ, Bidirectional, Line]",
-                            "pos": {
-                                "x": 2.6797,
-                                "y": 1.1049
-                            },
-                            "uuid": "09329720-1eac-43db-9272-6f8df77a81dd"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "description": "Pins of type Unspecified and Bidirectional are connected",
-                    "items": [
-                        {
-                            "description": "Symbol J1 Pin 17 [17, Unspecified, Line]",
-                            "pos": {
-                                "x": 2.5146,
-                                "y": 1.8796
-                            },
-                            "uuid": "e9b9fd14-441a-410f-ae6d-f055b7abd923"
-                        },
-                        {
-                            "description": "Symbol U1 Pin 13 [GPIO9/TOUCH9/ADC1_CH8/FSPIHD/SUBSPIHD, Bidirectional, Line]",
-                            "pos": {
-                                "x": 2.6797,
-                                "y": 1.0033
-                            },
-                            "uuid": "ee9616fa-4ba1-4d43-aab2-880fe430f126"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "description": "Pins of type Unspecified and Bidirectional are connected",
-                    "items": [
-                        {
-                            "description": "Symbol J1 Pin 13 [13, Unspecified, Line]",
-                            "pos": {
-                                "x": 2.5146,
-                                "y": 1.9304
-                            },
-                            "uuid": "484704ba-c4ec-4158-80ab-68e02f49211d"
-                        },
-                        {
-                            "description": "Symbol U1 Pin 30 [GPIO48/SPICLK_N/SUBSPICLK_N_DIFF, Bidirectional, Line]",
-                            "pos": {
-                                "x": 2.6797,
-                                "y": 1.3335
-                            },
-                            "uuid": "8ebb600c-495d-4373-89ab-0422376eaa71"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "description": "Pins of type Unspecified and Bidirectional are connected",
-                    "items": [
-                        {
-                            "description": "Symbol J1 Pin 11 [11, Unspecified, Line]",
-                            "pos": {
-                                "x": 2.5146,
-                                "y": 1.9558
-                            },
-                            "uuid": "a0047c61-0e97-4afc-a1b6-01ed6d53d0d0"
-                        },
-                        {
-                            "description": "Symbol U1 Pin 9 [GPIO5/TOUCH5/ADC1_CH4, Bidirectional, Line]",
-                            "pos": {
-                                "x": 2.6797,
-                                "y": 0.9017
-                            },
-                            "uuid": "195f7d70-da73-49b3-9443-ab84740f60c2"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "description": "Pins of type Unspecified and Bidirectional are connected",
-                    "items": [
-                        {
-                            "description": "Symbol J1 Pin 5 [5, Unspecified, Line]",
-                            "pos": {
-                                "x": 2.5146,
-                                "y": 2.032
-                            },
-                            "uuid": "d69fa43d-0d6e-4794-b590-a3bf145fb324"
-                        },
-                        {
-                            "description": "Symbol U1 Pin 15 [GPIO11/TOUCH11/ADC2_CH0/FSPID/FSPIIO5/SUBSPID, Bidirectional, Line]",
-                            "pos": {
-                                "x": 2.6797,
-                                "y": 1.0541
-                            },
-                            "uuid": "6d31e95f-b692-4d27-91f2-ed0a9b5affaf"
+                            "uuid": "150688a8-015b-46c2-973c-db2770c166d7"
                         }
                     ],
                     "severity": "warning",
@@ -857,58 +501,89 @@
                     "description": "Pins of type Unspecified and Passive are connected",
                     "items": [
                         {
-                            "description": "Symbol J1 Pin 1 [1, Unspecified, Line]",
+                            "description": "Symbol S2 Pin 2 [B, Unspecified, Line]",
                             "pos": {
-                                "x": 2.5146,
-                                "y": 2.0828
+                                "x": 2.54,
+                                "y": 1.6891
                             },
-                            "uuid": "39863cd0-f905-4ba3-a745-9a08344242ec"
+                            "uuid": "d57c61f7-e633-4842-ab91-61f89eea4de8"
                         },
                         {
-                            "description": "Symbol C7 Pin 1 [Passive, Line]",
+                            "description": "Symbol R3 Pin 2 [Passive, Line]",
                             "pos": {
-                                "x": 2.4638,
-                                "y": 2.0701
+                                "x": 2.4892,
+                                "y": 1.6891
                             },
-                            "uuid": "713fc7f5-b6be-44ec-8163-6c407730f31f"
+                            "uuid": "db46b857-71e1-4c4c-b44b-54bbab3bdf6f"
                         }
                     ],
                     "severity": "warning",
                     "type": "pin_to_pin"
                 },
                 {
-                    "description": "The current configuration does not include the symbol library 'Local'",
+                    "description": "Pins of type Unspecified and Unspecified are connected",
                     "items": [
                         {
-                            "description": "Symbol J1 [HDR_2x20_P2.54]",
+                            "description": "Symbol S2 Pin 1 [A, Unspecified, Line]",
                             "pos": {
-                                "x": 2.5273,
-                                "y": 1.8415
+                                "x": 2.54,
+                                "y": 1.7907
                             },
-                            "uuid": "31ae8c3f-c032-4fc2-ae14-a57715736c93"
+                            "uuid": "5eb32549-76d4-4c3d-91e9-eb83c715c0c0"
+                        },
+                        {
+                            "description": "Symbol S2 Pin 2 [B, Unspecified, Line]",
+                            "pos": {
+                                "x": 2.54,
+                                "y": 1.6891
+                            },
+                            "uuid": "d57c61f7-e633-4842-ab91-61f89eea4de8"
                         }
                     ],
                     "severity": "warning",
-                    "type": "lib_symbol_issues"
+                    "type": "pin_to_pin"
                 },
                 {
                     "description": "Pins of type Unspecified and Power input are connected",
                     "items": [
                         {
-                            "description": "Symbol J1 Pin 38 [38, Unspecified, Line]",
+                            "description": "Symbol S2 Pin 4 [D, Unspecified, Line]",
                             "pos": {
-                                "x": 2.54,
-                                "y": 1.6256
+                                "x": 2.6162,
+                                "y": 1.6891
                             },
-                            "uuid": "17bbd0f9-e6b9-4cb2-84e3-3e937f14d18b"
+                            "uuid": "cc3e32ad-9fc9-45f6-9a26-9cf79f34c5b0"
                         },
                         {
-                            "description": "Symbol #PWR053 Pin 1 [Power input, Line]",
+                            "description": "Symbol #PWR050 Pin 1 [Power input, Line]",
                             "pos": {
-                                "x": 2.6289,
-                                "y": 1.6256
+                                "x": 2.667,
+                                "y": 1.7907
                             },
-                            "uuid": "87d2164c-ee96-44b0-888e-be24930cb341"
+                            "uuid": "e2957717-d818-4007-912c-1a71992fc786"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Power input are connected",
+                    "items": [
+                        {
+                            "description": "Symbol S2 Pin 3 [C, Unspecified, Line]",
+                            "pos": {
+                                "x": 2.6162,
+                                "y": 1.7907
+                            },
+                            "uuid": "b9229c4d-7fac-4914-9cb6-4b074f309688"
+                        },
+                        {
+                            "description": "Symbol #PWR050 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 2.667,
+                                "y": 1.7907
+                            },
+                            "uuid": "e2957717-d818-4007-912c-1a71992fc786"
                         }
                     ],
                     "severity": "warning",
@@ -918,12 +593,12 @@
                     "description": "Pins of type Unspecified and Bidirectional are connected",
                     "items": [
                         {
-                            "description": "Symbol J1 Pin 26 [26, Unspecified, Line]",
+                            "description": "Symbol J1 Pin 27 [27, Unspecified, Line]",
                             "pos": {
-                                "x": 2.54,
-                                "y": 1.778
+                                "x": 3.4798,
+                                "y": 1.3843
                             },
-                            "uuid": "65f472fa-f2b0-4bb8-844a-7b77162f5652"
+                            "uuid": "b4fdba71-25c9-4394-b371-fe94fba5ae99"
                         },
                         {
                             "description": "Symbol U1 Pin 6 [GPIO2/TOUCH2/ADC1_CH1, Bidirectional, Line]",
@@ -941,20 +616,20 @@
                     "description": "Pins of type Unspecified and Bidirectional are connected",
                     "items": [
                         {
-                            "description": "Symbol J1 Pin 24 [24, Unspecified, Line]",
+                            "description": "Symbol J1 Pin 25 [25, Unspecified, Line]",
                             "pos": {
-                                "x": 2.54,
-                                "y": 1.8034
+                                "x": 3.4798,
+                                "y": 1.4097
                             },
-                            "uuid": "20ff7ade-a85c-49e4-b43b-24d388f32f69"
+                            "uuid": "5e8ae597-a920-4a3b-8d7e-152955e70bd1"
                         },
                         {
-                            "description": "Symbol U1 Pin 18 [GPIO14/TOUCH14/ADC2_CH3/FSPIWP/FSPIDQS/SUBSPIWP, Bidirectional, Line]",
+                            "description": "Symbol U1 Pin 13 [GPIO9/TOUCH9/ADC1_CH8/FSPIHD/SUBSPIHD, Bidirectional, Line]",
                             "pos": {
                                 "x": 2.6797,
-                                "y": 1.1303
+                                "y": 1.0033
                             },
-                            "uuid": "f16de1f6-3163-4416-b06d-84b50e370019"
+                            "uuid": "ee9616fa-4ba1-4d43-aab2-880fe430f126"
                         }
                     ],
                     "severity": "warning",
@@ -964,35 +639,12 @@
                     "description": "Pins of type Unspecified and Bidirectional are connected",
                     "items": [
                         {
-                            "description": "Symbol J1 Pin 22 [22, Unspecified, Line]",
+                            "description": "Symbol J1 Pin 17 [17, Unspecified, Line]",
                             "pos": {
-                                "x": 2.54,
-                                "y": 1.8288
+                                "x": 3.4798,
+                                "y": 1.5113
                             },
-                            "uuid": "eff2506d-00f6-497c-bd25-b9c64e5f8fff"
-                        },
-                        {
-                            "description": "Symbol U1 Pin 11 [GPIO7/TOUCH7/ADC1_CH6, Bidirectional, Line]",
-                            "pos": {
-                                "x": 2.6797,
-                                "y": 0.9525
-                            },
-                            "uuid": "f2fcfcb0-12e9-4364-a937-c99cd58de011"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "description": "Pins of type Unspecified and Bidirectional are connected",
-                    "items": [
-                        {
-                            "description": "Symbol J1 Pin 16 [16, Unspecified, Line]",
-                            "pos": {
-                                "x": 2.54,
-                                "y": 1.905
-                            },
-                            "uuid": "8e234eba-a9c8-4bfb-b2c7-74bb918ca2d8"
+                            "uuid": "e9b9fd14-441a-410f-ae6d-f055b7abd923"
                         },
                         {
                             "description": "Symbol U1 Pin 10 [GPIO6/TOUCH6/ADC1_CH5, Bidirectional, Line]",
@@ -1010,12 +662,188 @@
                     "description": "Pins of type Unspecified and Bidirectional are connected",
                     "items": [
                         {
-                            "description": "Symbol J1 Pin 10 [10, Unspecified, Line]",
+                            "description": "Symbol J1 Pin 15 [15, Unspecified, Line]",
                             "pos": {
-                                "x": 2.54,
-                                "y": 1.9812
+                                "x": 3.4798,
+                                "y": 1.5367
                             },
-                            "uuid": "3f13ffcc-d5f7-44f7-bbae-3c2cd7082091"
+                            "uuid": "6d7a2e5c-2e6a-4b93-8f78-7ad99fa61647"
+                        },
+                        {
+                            "description": "Symbol U1 Pin 39 [U0TXD/GPIO43/CLK_OUT1, Bidirectional, Line]",
+                            "pos": {
+                                "x": 2.6797,
+                                "y": 0.6223
+                            },
+                            "uuid": "90229478-0341-421e-9253-1e83c13d17f3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Bidirectional are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 13 [13, Unspecified, Line]",
+                            "pos": {
+                                "x": 3.4798,
+                                "y": 1.5621
+                            },
+                            "uuid": "484704ba-c4ec-4158-80ab-68e02f49211d"
+                        },
+                        {
+                            "description": "Symbol U1 Pin 15 [GPIO11/TOUCH11/ADC2_CH0/FSPID/FSPIIO5/SUBSPID, Bidirectional, Line]",
+                            "pos": {
+                                "x": 2.6797,
+                                "y": 1.0541
+                            },
+                            "uuid": "6d31e95f-b692-4d27-91f2-ed0a9b5affaf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Bidirectional are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 11 [11, Unspecified, Line]",
+                            "pos": {
+                                "x": 3.4798,
+                                "y": 1.5875
+                            },
+                            "uuid": "a0047c61-0e97-4afc-a1b6-01ed6d53d0d0"
+                        },
+                        {
+                            "description": "Symbol U1 Pin 12 [GPIO8/TOUCH8/ADC1_CH7/SUBSPICS1, Bidirectional, Line]",
+                            "pos": {
+                                "x": 2.6797,
+                                "y": 0.9779
+                            },
+                            "uuid": "8c5b5f0a-36b1-414c-908d-06e1b31cf819"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Bidirectional are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 5 [5, Unspecified, Line]",
+                            "pos": {
+                                "x": 3.4798,
+                                "y": 1.6637
+                            },
+                            "uuid": "d69fa43d-0d6e-4794-b590-a3bf145fb324"
+                        },
+                        {
+                            "description": "Symbol U1 Pin 16 [GPIO12/TOUCH12/ADC2_CH1/FSPICLK/FSPIIO6/SUBSPICLK, Bidirectional, Line]",
+                            "pos": {
+                                "x": 2.6797,
+                                "y": 1.0795
+                            },
+                            "uuid": "f0881f61-5925-4898-bd85-9ad99727d4e3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Bidirectional are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 3 [3, Unspecified, Line]",
+                            "pos": {
+                                "x": 3.4798,
+                                "y": 1.6891
+                            },
+                            "uuid": "494afb44-592c-44fc-ac37-470dc589bbe8"
+                        },
+                        {
+                            "description": "Symbol U1 Pin 18 [GPIO14/TOUCH14/ADC2_CH3/FSPIWP/FSPIDQS/SUBSPIWP, Bidirectional, Line]",
+                            "pos": {
+                                "x": 2.6797,
+                                "y": 1.1303
+                            },
+                            "uuid": "f16de1f6-3163-4416-b06d-84b50e370019"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Passive are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 1 [1, Unspecified, Line]",
+                            "pos": {
+                                "x": 3.4798,
+                                "y": 1.7145
+                            },
+                            "uuid": "39863cd0-f905-4ba3-a745-9a08344242ec"
+                        },
+                        {
+                            "description": "Symbol C7 Pin 1 [Passive, Line]",
+                            "pos": {
+                                "x": 3.429,
+                                "y": 1.7018
+                            },
+                            "uuid": "713fc7f5-b6be-44ec-8163-6c407730f31f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "The current configuration does not include the symbol library 'Local'",
+                    "items": [
+                        {
+                            "description": "Symbol J1 [HDR_2x20_P2.54]",
+                            "pos": {
+                                "x": 3.4925,
+                                "y": 1.4732
+                            },
+                            "uuid": "31ae8c3f-c032-4fc2-ae14-a57715736c93"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "lib_symbol_issues"
+                },
+                {
+                    "description": "Pins of type Unspecified and Power input are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 38 [38, Unspecified, Line]",
+                            "pos": {
+                                "x": 3.5052,
+                                "y": 1.2573
+                            },
+                            "uuid": "17bbd0f9-e6b9-4cb2-84e3-3e937f14d18b"
+                        },
+                        {
+                            "description": "Symbol #PWR053 Pin 1 [Power input, Line]",
+                            "pos": {
+                                "x": 3.6449,
+                                "y": 1.27
+                            },
+                            "uuid": "87d2164c-ee96-44b0-888e-be24930cb341"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Bidirectional are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 26 [26, Unspecified, Line]",
+                            "pos": {
+                                "x": 3.5052,
+                                "y": 1.4097
+                            },
+                            "uuid": "65f472fa-f2b0-4bb8-844a-7b77162f5652"
                         },
                         {
                             "description": "Symbol U1 Pin 5 [GPIO1/TOUCH1/ADC1_CH0, Bidirectional, Line]",
@@ -1033,133 +861,104 @@
                     "description": "Pins of type Unspecified and Bidirectional are connected",
                     "items": [
                         {
-                            "description": "Symbol J1 Pin 6 [6, Unspecified, Line]",
+                            "description": "Symbol J1 Pin 24 [24, Unspecified, Line]",
                             "pos": {
-                                "x": 2.54,
-                                "y": 2.032
+                                "x": 3.5052,
+                                "y": 1.4351
                             },
-                            "uuid": "89efeaeb-8fc2-42b3-87d3-ee1f9ca34790"
+                            "uuid": "20ff7ade-a85c-49e4-b43b-24d388f32f69"
                         },
                         {
-                            "description": "Symbol U1 Pin 16 [GPIO12/TOUCH12/ADC2_CH1/FSPICLK/FSPIIO6/SUBSPICLK, Bidirectional, Line]",
+                            "description": "Symbol U1 Pin 14 [GPIO10/TOUCH10/ADC1_CH9/FSPICS0/FSPIIO4/SUBSPICS0, Bidirectional, Line]",
                             "pos": {
                                 "x": 2.6797,
-                                "y": 1.0795
-                            },
-                            "uuid": "f0881f61-5925-4898-bd85-9ad99727d4e3"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
-                            "description": "Global Label 'SD_CS'",
-                            "pos": {
-                                "x": 2.9083,
                                 "y": 1.0287
                             },
-                            "uuid": "ec13f777-38e6-494a-86e3-1c0c9bd9d008"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Footprint 'TestPoint_Pad_D1.27mm' not found in library 'TestPoint'",
-                    "items": [
-                        {
-                            "description": "Symbol TP8 [Test_Point]",
-                            "pos": {
-                                "x": 2.9591,
-                                "y": 0.6223
-                            },
-                            "uuid": "c91c9090-f282-4105-af26-1eabeb43ee1a"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "The current configuration does not include the symbol library 'Local'",
-                    "items": [
-                        {
-                            "description": "Symbol TP8 [Test_Point]",
-                            "pos": {
-                                "x": 2.9591,
-                                "y": 0.6223
-                            },
-                            "uuid": "c91c9090-f282-4105-af26-1eabeb43ee1a"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
-                },
-                {
-                    "description": "Pins of type Unspecified and Bidirectional are connected",
-                    "items": [
-                        {
-                            "description": "Symbol TP8 Pin 1 [1, Unspecified, Line]",
-                            "pos": {
-                                "x": 2.9591,
-                                "y": 0.6223
-                            },
-                            "uuid": "a90f93c6-0d2d-45e7-93b3-2782888edaa8"
-                        },
-                        {
-                            "description": "Symbol U1 Pin 39 [U0TXD/GPIO43/CLK_OUT1, Bidirectional, Line]",
-                            "pos": {
-                                "x": 2.6797,
-                                "y": 0.6223
-                            },
-                            "uuid": "90229478-0341-421e-9253-1e83c13d17f3"
+                            "uuid": "d1cbbfc9-e997-4160-9830-b5189f3caa67"
                         }
                     ],
                     "severity": "warning",
                     "type": "pin_to_pin"
                 },
                 {
-                    "description": "Footprint 'TestPoint_Pad_D1.27mm' not found in library 'TestPoint'",
+                    "description": "Pins of type Unspecified and Bidirectional are connected",
                     "items": [
                         {
-                            "description": "Symbol TP9 [Test_Point]",
+                            "description": "Symbol J1 Pin 22 [22, Unspecified, Line]",
                             "pos": {
-                                "x": 2.9591,
-                                "y": 0.6477
+                                "x": 3.5052,
+                                "y": 1.4605
                             },
-                            "uuid": "c1753cc9-d0c6-47c6-b166-c1a55d8932fb"
+                            "uuid": "eff2506d-00f6-497c-bd25-b9c64e5f8fff"
+                        },
+                        {
+                            "description": "Symbol U1 Pin 8 [GPIO4/TOUCH4/ADC1_CH3, Bidirectional, Line]",
+                            "pos": {
+                                "x": 2.6797,
+                                "y": 0.8763
+                            },
+                            "uuid": "c0706d10-72d2-4213-818e-42af0942f3ae"
                         }
                     ],
                     "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "The current configuration does not include the symbol library 'Local'",
-                    "items": [
-                        {
-                            "description": "Symbol TP9 [Test_Point]",
-                            "pos": {
-                                "x": 2.9591,
-                                "y": 0.6477
-                            },
-                            "uuid": "c1753cc9-d0c6-47c6-b166-c1a55d8932fb"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "lib_symbol_issues"
+                    "type": "pin_to_pin"
                 },
                 {
                     "description": "Pins of type Unspecified and Bidirectional are connected",
                     "items": [
                         {
-                            "description": "Symbol TP9 Pin 1 [1, Unspecified, Line]",
+                            "description": "Symbol J1 Pin 18 [18, Unspecified, Line]",
                             "pos": {
-                                "x": 2.9591,
-                                "y": 0.6477
+                                "x": 3.5052,
+                                "y": 1.5113
                             },
-                            "uuid": "5a1d22b9-d333-4103-9661-cb1261618042"
+                            "uuid": "ed0f6b90-2233-4018-9bc8-a294d6869150"
+                        },
+                        {
+                            "description": "Symbol U1 Pin 34 [GPIO38/FSPIWP/SUBSPIWP, Bidirectional, Line]",
+                            "pos": {
+                                "x": 2.6797,
+                                "y": 1.2319
+                            },
+                            "uuid": "7b626a4b-6bdb-4669-b55e-a578119481b7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Bidirectional are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 16 [16, Unspecified, Line]",
+                            "pos": {
+                                "x": 3.5052,
+                                "y": 1.5367
+                            },
+                            "uuid": "8e234eba-a9c8-4bfb-b2c7-74bb918ca2d8"
+                        },
+                        {
+                            "description": "Symbol U1 Pin 9 [GPIO5/TOUCH5/ADC1_CH4, Bidirectional, Line]",
+                            "pos": {
+                                "x": 2.6797,
+                                "y": 0.9017
+                            },
+                            "uuid": "195f7d70-da73-49b3-9443-ab84740f60c2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Unspecified and Bidirectional are connected",
+                    "items": [
+                        {
+                            "description": "Symbol J1 Pin 14 [14, Unspecified, Line]",
+                            "pos": {
+                                "x": 3.5052,
+                                "y": 1.5621
+                            },
+                            "uuid": "8d47086b-b241-4d3f-8fcb-b3abfec790b5"
                         },
                         {
                             "description": "Symbol U1 Pin 40 [U0RXD/GPIO44/CLK_OUT2, Bidirectional, Line]",
@@ -1177,211 +976,112 @@
                     "description": "Pins of type Unspecified and Passive are connected",
                     "items": [
                         {
-                            "description": "Symbol SW_BOOT Pin 1 [A, Unspecified, Line]",
+                            "description": "Symbol J1 Pin 12 [12, Unspecified, Line]",
                             "pos": {
-                                "x": 3.556,
-                                "y": 1.27
+                                "x": 3.5052,
+                                "y": 1.5875
                             },
-                            "uuid": "ddd699df-8a74-4d5e-b8ce-62d5b1329cba"
+                            "uuid": "c77ede58-b4c1-4a1b-9ef5-2ae613d30971"
                         },
                         {
-                            "description": "Symbol R4 Pin 2 [Passive, Line]",
+                            "description": "Symbol C7 Pin 1 [Passive, Line]",
                             "pos": {
-                                "x": 3.5179,
-                                "y": 1.27
+                                "x": 3.429,
+                                "y": 1.7018
                             },
-                            "uuid": "2a6471f8-0369-416e-a210-87188c2b0d18"
+                            "uuid": "713fc7f5-b6be-44ec-8163-6c407730f31f"
                         }
                     ],
                     "severity": "warning",
                     "type": "pin_to_pin"
                 },
                 {
-                    "description": "Pins of type Unspecified and Passive are connected",
+                    "description": "Pins of type Unspecified and Bidirectional are connected",
                     "items": [
                         {
-                            "description": "Symbol SW_BOOT Pin 3 [C, Unspecified, Line]",
+                            "description": "Symbol J1 Pin 10 [10, Unspecified, Line]",
                             "pos": {
-                                "x": 3.556,
-                                "y": 1.3462
+                                "x": 3.5052,
+                                "y": 1.6129
                             },
-                            "uuid": "34b90c53-ca38-41b6-a64d-0359325364d0"
+                            "uuid": "3f13ffcc-d5f7-44f7-bbae-3c2cd7082091"
                         },
                         {
-                            "description": "Symbol R4 Pin 2 [Passive, Line]",
+                            "description": "Symbol U1 Pin 11 [GPIO7/TOUCH7/ADC1_CH6, Bidirectional, Line]",
                             "pos": {
-                                "x": 3.5179,
-                                "y": 1.27
+                                "x": 2.6797,
+                                "y": 0.9525
                             },
-                            "uuid": "2a6471f8-0369-416e-a210-87188c2b0d18"
+                            "uuid": "f2fcfcb0-12e9-4364-a937-c99cd58de011"
                         }
                     ],
                     "severity": "warning",
                     "type": "pin_to_pin"
                 },
                 {
-                    "description": "Pins of type Unspecified and Unspecified are connected",
+                    "description": "Pins of type Unspecified and Bidirectional are connected",
                     "items": [
                         {
-                            "description": "Symbol SW_BOOT Pin 2 [B, Unspecified, Line]",
+                            "description": "Symbol J1 Pin 6 [6, Unspecified, Line]",
                             "pos": {
-                                "x": 3.6576,
-                                "y": 1.27
+                                "x": 3.5052,
+                                "y": 1.6637
                             },
-                            "uuid": "c9aa5fde-a476-4882-9c34-e6325919f612"
+                            "uuid": "89efeaeb-8fc2-42b3-87d3-ee1f9ca34790"
                         },
                         {
-                            "description": "Symbol SW_BOOT Pin 4 [D, Unspecified, Line]",
+                            "description": "Symbol U1 Pin 17 [GPIO13/TOUCH13/ADC2_CH2/FSPIQ/FSPIIO7/SUBSPIQ, Bidirectional, Line]",
                             "pos": {
-                                "x": 3.6576,
-                                "y": 1.3462
+                                "x": 2.6797,
+                                "y": 1.1049
                             },
-                            "uuid": "6ae6af29-15fb-44ed-b5d6-cd7fa7881945"
+                            "uuid": "09329720-1eac-43db-9272-6f8df77a81dd"
                         }
                     ],
                     "severity": "warning",
                     "type": "pin_to_pin"
                 },
                 {
-                    "description": "Pins of type Unspecified and Power input are connected",
+                    "description": "Pins of type Unspecified and Bidirectional are connected",
                     "items": [
                         {
-                            "description": "Symbol SW_BOOT Pin 4 [D, Unspecified, Line]",
+                            "description": "Symbol J1 Pin 4 [4, Unspecified, Line]",
                             "pos": {
-                                "x": 3.6576,
-                                "y": 1.3462
+                                "x": 3.5052,
+                                "y": 1.6891
                             },
-                            "uuid": "6ae6af29-15fb-44ed-b5d6-cd7fa7881945"
+                            "uuid": "f9a92670-ce76-4f64-975f-0679866bfaf1"
                         },
                         {
-                            "description": "Symbol #PWR052 Pin 1 [Power input, Line]",
+                            "description": "Symbol U1 Pin 22 [GPIO18/U1RXD/ADC2_CH7/CLK_OUT3, Bidirectional, Line]",
                             "pos": {
-                                "x": 3.7084,
-                                "y": 1.3462
+                                "x": 2.6797,
+                                "y": 1.1811
                             },
-                            "uuid": "150688a8-015b-46c2-973c-db2770c166d7"
+                            "uuid": "88f4c887-7df9-4082-a67c-411059d1d77d"
                         }
                     ],
                     "severity": "warning",
                     "type": "pin_to_pin"
                 },
                 {
-                    "description": "Footprint 'D_DO-214AA(SMB)' not found in library 'PCM_JLCPCB'",
+                    "description": "Pins of type Unspecified and Bidirectional are connected",
                     "items": [
                         {
-                            "description": "Symbol D3 [TVS-Bi,SMBJ3.3CA]",
+                            "description": "Symbol J1 Pin 2 [2, Unspecified, Line]",
                             "pos": {
-                                "x": 3.8227,
-                                "y": 0.6731
+                                "x": 3.5052,
+                                "y": 1.7145
                             },
-                            "uuid": "0418b498-3e68-422d-9860-dec801514e3f"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "Footprint 'D_DO-214AA(SMB)' not found in library 'PCM_JLCPCB'",
-                    "items": [
-                        {
-                            "description": "Symbol D4 [TVS-Bi,SMBJ3.3CA]",
-                            "pos": {
-                                "x": 3.8227,
-                                "y": 0.8001
-                            },
-                            "uuid": "652108ac-b553-4c31-b6d1-8eb401b0307a"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "footprint_link_issues"
-                },
-                {
-                    "description": "Pins of type Unspecified and Passive are connected",
-                    "items": [
-                        {
-                            "description": "Symbol SW_EN Pin 1 [A, Unspecified, Line]",
-                            "pos": {
-                                "x": 3.8989,
-                                "y": 1.27
-                            },
-                            "uuid": "5eb32549-76d4-4c3d-91e9-eb83c715c0c0"
+                            "uuid": "832d1b77-6d3d-4d78-a5f1-97b27e6a6202"
                         },
                         {
-                            "description": "Symbol R3 Pin 2 [Passive, Line]",
+                            "description": "Symbol U1 Pin 21 [GPIO17/U1TXD/ADC2_CH6, Bidirectional, Line]",
                             "pos": {
-                                "x": 3.8735,
-                                "y": 1.27
+                                "x": 2.6797,
+                                "y": 1.1557
                             },
-                            "uuid": "db46b857-71e1-4c4c-b44b-54bbab3bdf6f"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "description": "Pins of type Unspecified and Passive are connected",
-                    "items": [
-                        {
-                            "description": "Symbol SW_EN Pin 3 [C, Unspecified, Line]",
-                            "pos": {
-                                "x": 3.8989,
-                                "y": 1.3462
-                            },
-                            "uuid": "b9229c4d-7fac-4914-9cb6-4b074f309688"
-                        },
-                        {
-                            "description": "Symbol R3 Pin 2 [Passive, Line]",
-                            "pos": {
-                                "x": 3.8735,
-                                "y": 1.27
-                            },
-                            "uuid": "db46b857-71e1-4c4c-b44b-54bbab3bdf6f"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "description": "Pins of type Unspecified and Unspecified are connected",
-                    "items": [
-                        {
-                            "description": "Symbol SW_EN Pin 2 [B, Unspecified, Line]",
-                            "pos": {
-                                "x": 4.0005,
-                                "y": 1.27
-                            },
-                            "uuid": "d57c61f7-e633-4842-ab91-61f89eea4de8"
-                        },
-                        {
-                            "description": "Symbol SW_EN Pin 4 [D, Unspecified, Line]",
-                            "pos": {
-                                "x": 4.0005,
-                                "y": 1.3462
-                            },
-                            "uuid": "cc3e32ad-9fc9-45f6-9a26-9cf79f34c5b0"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "pin_to_pin"
-                },
-                {
-                    "description": "Pins of type Unspecified and Power input are connected",
-                    "items": [
-                        {
-                            "description": "Symbol SW_EN Pin 4 [D, Unspecified, Line]",
-                            "pos": {
-                                "x": 4.0005,
-                                "y": 1.3462
-                            },
-                            "uuid": "cc3e32ad-9fc9-45f6-9a26-9cf79f34c5b0"
-                        },
-                        {
-                            "description": "Symbol #PWR050 Pin 1 [Power input, Line]",
-                            "pos": {
-                                "x": 4.0513,
-                                "y": 1.3462
-                            },
-                            "uuid": "e2957717-d818-4007-912c-1a71992fc786"
+                            "uuid": "05eedcd7-5a2a-4486-a401-9554a11b4ae1"
                         }
                     ],
                     "severity": "warning",

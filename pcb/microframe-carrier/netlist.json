@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/benklop/projects/inky-bird-microframe/pcb/microframe-carrier/microframe-carrier.kicad_sch")
-		(date "2026-11-04T02:12:28")
+		(date "2026-11-05T20:09:03")
 		(tool "Eeschema 10.0.5-1.fc44")
 		(sheet
 			(number "1")
@@ -256,60 +256,6 @@
 				(tstamps "/")
 			)
 			(tstamps "40d9545c-a78c-455f-93dd-8c2f53b99cbb")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C5")
-			(value "10u")
-			(footprint "Capacitor_SMD:C_0402_1005Metric")
-			(fields
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "C")
-				(description "Unpolarized capacitor")
-			)
-			(property
-				(name "Sheetname")
-				(value "microframe-carrier")
-			)
-			(property
-				(name "Sheetfile")
-				(value "microframe-carrier.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "3a081fae-c9e0-43ca-85f9-b44679b3342c")
 			(units
 				(unit
 					(name "A")
@@ -654,19 +600,37 @@
 		)
 		(comp
 			(ref "D3")
-			(value "SMBJ3.3CA USB DP clamp")
-			(footprint "PCM_JLCPCB:D_DO-214AA(SMB)")
+			(value "SMBJ3.3CA")
+			(footprint "PCM_JLCPCB:D_SMB")
+			(datasheet "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312280935_hongjiacheng-SMBJ3-3CA_C19077557.pdf")
+			(description "-55°C~+150°C 3.3V 6.5V 600W@10/1000us 600uA 75A@10/1000us 8V Bidirectional IEC 61000-4-2 TVS DO-214AA(SMB) ESD and Surge Protection (TVS/ESD) ROHS")
 			(fields
 				(field
-					(name "LCSC") "C1907557")
+					(name "LCSC") "C19077557")
 				(field
-					(name "Footprint") "PCM_JLCPCB:D_DO-214AA(SMB)")
+					(name "Stock") "112058")
 				(field
-					(name "Datasheet")
-				)
+					(name "Price") "0.128USD")
 				(field
-					(name "Description")
-				)
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "5")
+				(field
+					(name "Attrition Qty") "2")
+				(field
+					(name "Class") "Preferred Component")
+				(field
+					(name "Category") "TVS/Fuse/Board Level Protection,Electrostatic And Surge Protection (TVS/ESD)")
+				(field
+					(name "Manufacturer") "hongjiacheng")
+				(field
+					(name "Part") "SMBJ3.3CA")
+				(field
+					(name "Footprint") "PCM_JLCPCB:D_SMB")
+				(field
+					(name "Datasheet") "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312280935_hongjiacheng-SMBJ3-3CA_C19077557.pdf")
+				(field
+					(name "Description") "-55°C~+150°C 3.3V 6.5V 600W@10/1000us 600uA 75A@10/1000us 8V Bidirectional IEC 61000-4-2 TVS DO-214AA(SMB) ESD and Surge Protection (TVS/ESD) ROHS")
 			)
 			(libsource
 				(lib "PCM_JLCPCB-Diodes")
@@ -675,7 +639,43 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C1907557")
+				(value "C19077557")
+			)
+			(property
+				(name "Stock")
+				(value "112058")
+			)
+			(property
+				(name "Price")
+				(value "0.128USD")
+			)
+			(property
+				(name "Process")
+				(value "SMT")
+			)
+			(property
+				(name "Minimum Qty")
+				(value "5")
+			)
+			(property
+				(name "Attrition Qty")
+				(value "2")
+			)
+			(property
+				(name "Class")
+				(value "Preferred Component")
+			)
+			(property
+				(name "Category")
+				(value "TVS/Fuse/Board Level Protection,Electrostatic And Surge Protection (TVS/ESD)")
+			)
+			(property
+				(name "Manufacturer")
+				(value "hongjiacheng")
+			)
+			(property
+				(name "Part")
+				(value "SMBJ3.3CA")
 			)
 			(property
 				(name "Sheetname")
@@ -710,19 +710,37 @@
 		)
 		(comp
 			(ref "D4")
-			(value "SMBJ3.3CA USB DM clamp")
-			(footprint "PCM_JLCPCB:D_DO-214AA(SMB)")
+			(value "SMBJ3.3CA")
+			(footprint "PCM_JLCPCB:D_SMB")
+			(datasheet "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312280935_hongjiacheng-SMBJ3-3CA_C19077557.pdf")
+			(description "-55°C~+150°C 3.3V 6.5V 600W@10/1000us 600uA 75A@10/1000us 8V Bidirectional IEC 61000-4-2 TVS DO-214AA(SMB) ESD and Surge Protection (TVS/ESD) ROHS")
 			(fields
 				(field
-					(name "LCSC") "C1907557")
+					(name "LCSC") "C19077557")
 				(field
-					(name "Footprint") "PCM_JLCPCB:D_DO-214AA(SMB)")
+					(name "Stock") "112058")
 				(field
-					(name "Datasheet")
-				)
+					(name "Price") "0.128USD")
 				(field
-					(name "Description")
-				)
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "5")
+				(field
+					(name "Attrition Qty") "2")
+				(field
+					(name "Class") "Preferred Component")
+				(field
+					(name "Category") "TVS/Fuse/Board Level Protection,Electrostatic And Surge Protection (TVS/ESD)")
+				(field
+					(name "Manufacturer") "hongjiacheng")
+				(field
+					(name "Part") "SMBJ3.3CA")
+				(field
+					(name "Footprint") "PCM_JLCPCB:D_SMB")
+				(field
+					(name "Datasheet") "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2312280935_hongjiacheng-SMBJ3-3CA_C19077557.pdf")
+				(field
+					(name "Description") "-55°C~+150°C 3.3V 6.5V 600W@10/1000us 600uA 75A@10/1000us 8V Bidirectional IEC 61000-4-2 TVS DO-214AA(SMB) ESD and Surge Protection (TVS/ESD) ROHS")
 			)
 			(libsource
 				(lib "PCM_JLCPCB-Diodes")
@@ -731,7 +749,43 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C1907557")
+				(value "C19077557")
+			)
+			(property
+				(name "Stock")
+				(value "112058")
+			)
+			(property
+				(name "Price")
+				(value "0.128USD")
+			)
+			(property
+				(name "Process")
+				(value "SMT")
+			)
+			(property
+				(name "Minimum Qty")
+				(value "5")
+			)
+			(property
+				(name "Attrition Qty")
+				(value "2")
+			)
+			(property
+				(name "Class")
+				(value "Preferred Component")
+			)
+			(property
+				(name "Category")
+				(value "TVS/Fuse/Board Level Protection,Electrostatic And Surge Protection (TVS/ESD)")
+			)
+			(property
+				(name "Manufacturer")
+				(value "hongjiacheng")
+			)
+			(property
+				(name "Part")
+				(value "SMBJ3.3CA")
 			)
 			(property
 				(name "Sheetname")
@@ -1576,20 +1630,66 @@
 			)
 		)
 		(comp
-			(ref "SW_BOOT")
-			(value "BOOT (GPIO0 to GND)")
+			(ref "S1")
+			(value "Tactile Button, 160gf")
+			(footprint "PCM_JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf")
+			(description "-30°C~+85°C 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS")
 			(fields
 				(field
 					(name "LCSC") "C318884")
 				(field
-					(name "Footprint")
-				)
+					(name "Stock") "1580676")
 				(field
-					(name "Datasheet")
-				)
+					(name "Price") "0.025USD")
 				(field
-					(name "Description")
-				)
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "5")
+				(field
+					(name "Attrition Qty") "5")
+				(field
+					(name "Class") "Basic Component")
+				(field
+					(name "Category") "Switches,Tactile Switches")
+				(field
+					(name "Manufacturer") "XKB Connectivity")
+				(field
+					(name "Part") "TS-1187A-B-A-B")
+				(field
+					(name "Switch Length") "5.1mm")
+				(field
+					(name "Voltage Rating (Dc)") "12V")
+				(field
+					(name "With Lamp") "No")
+				(field
+					(name "Operating Force") "160gf")
+				(field
+					(name "Actuator/Cap Color") "Golden")
+				(field
+					(name "Mechanical Life") "100000 Times")
+				(field
+					(name "Strike Gundam") "NO")
+				(field
+					(name "Circuit") "SPST")
+				(field
+					(name "Switch Height") "1.5mm")
+				(field
+					(name "Actuator Style") "Round Button")
+				(field
+					(name "Switch Width") "5.1mm")
+				(field
+					(name "Contact Current") "50mA")
+				(field
+					(name "Operating Temperature") "-30°C~+85°C")
+				(field
+					(name "Mounting Style") "Brick nogging")
+				(field
+					(name "Footprint") "PCM_JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf")
+				(field
+					(name "Description") "-30°C~+85°C 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS")
 			)
 			(libsource
 				(lib "PCM_JLCPCB-Connectors_Buttons")
@@ -1599,6 +1699,98 @@
 			(property
 				(name "LCSC")
 				(value "C318884")
+			)
+			(property
+				(name "Stock")
+				(value "1580676")
+			)
+			(property
+				(name "Price")
+				(value "0.025USD")
+			)
+			(property
+				(name "Process")
+				(value "SMT")
+			)
+			(property
+				(name "Minimum Qty")
+				(value "5")
+			)
+			(property
+				(name "Attrition Qty")
+				(value "5")
+			)
+			(property
+				(name "Class")
+				(value "Basic Component")
+			)
+			(property
+				(name "Category")
+				(value "Switches,Tactile Switches")
+			)
+			(property
+				(name "Manufacturer")
+				(value "XKB Connectivity")
+			)
+			(property
+				(name "Part")
+				(value "TS-1187A-B-A-B")
+			)
+			(property
+				(name "Switch Length")
+				(value "5.1mm")
+			)
+			(property
+				(name "Voltage Rating (Dc)")
+				(value "12V")
+			)
+			(property
+				(name "With Lamp")
+				(value "No")
+			)
+			(property
+				(name "Operating Force")
+				(value "160gf")
+			)
+			(property
+				(name "Actuator/Cap Color")
+				(value "Golden")
+			)
+			(property
+				(name "Mechanical Life")
+				(value "100000 Times")
+			)
+			(property
+				(name "Strike Gundam")
+				(value "NO")
+			)
+			(property
+				(name "Circuit")
+				(value "SPST")
+			)
+			(property
+				(name "Switch Height")
+				(value "1.5mm")
+			)
+			(property
+				(name "Actuator Style")
+				(value "Round Button")
+			)
+			(property
+				(name "Switch Width")
+				(value "5.1mm")
+			)
+			(property
+				(name "Contact Current")
+				(value "50mA")
+			)
+			(property
+				(name "Operating Temperature")
+				(value "-30°C~+85°C")
+			)
+			(property
+				(name "Mounting Style")
+				(value "Brick nogging")
 			)
 			(property
 				(name "Sheetname")
@@ -1638,20 +1830,66 @@
 			)
 		)
 		(comp
-			(ref "SW_EN")
-			(value "RESET (EN to GND)")
+			(ref "S2")
+			(value "Tactile Button, 160gf")
+			(footprint "PCM_JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2")
+			(datasheet "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf")
+			(description "-30°C~+85°C 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS")
 			(fields
 				(field
 					(name "LCSC") "C318884")
 				(field
-					(name "Footprint")
-				)
+					(name "Stock") "1580676")
 				(field
-					(name "Datasheet")
-				)
+					(name "Price") "0.025USD")
 				(field
-					(name "Description")
-				)
+					(name "Process") "SMT")
+				(field
+					(name "Minimum Qty") "5")
+				(field
+					(name "Attrition Qty") "5")
+				(field
+					(name "Class") "Basic Component")
+				(field
+					(name "Category") "Switches,Tactile Switches")
+				(field
+					(name "Manufacturer") "XKB Connectivity")
+				(field
+					(name "Part") "TS-1187A-B-A-B")
+				(field
+					(name "Switch Length") "5.1mm")
+				(field
+					(name "Voltage Rating (Dc)") "12V")
+				(field
+					(name "With Lamp") "No")
+				(field
+					(name "Operating Force") "160gf")
+				(field
+					(name "Actuator/Cap Color") "Golden")
+				(field
+					(name "Mechanical Life") "100000 Times")
+				(field
+					(name "Strike Gundam") "NO")
+				(field
+					(name "Circuit") "SPST")
+				(field
+					(name "Switch Height") "1.5mm")
+				(field
+					(name "Actuator Style") "Round Button")
+				(field
+					(name "Switch Width") "5.1mm")
+				(field
+					(name "Contact Current") "50mA")
+				(field
+					(name "Operating Temperature") "-30°C~+85°C")
+				(field
+					(name "Mounting Style") "Brick nogging")
+				(field
+					(name "Footprint") "PCM_JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf")
+				(field
+					(name "Description") "-30°C~+85°C 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS")
 			)
 			(libsource
 				(lib "PCM_JLCPCB-Connectors_Buttons")
@@ -1661,6 +1899,98 @@
 			(property
 				(name "LCSC")
 				(value "C318884")
+			)
+			(property
+				(name "Stock")
+				(value "1580676")
+			)
+			(property
+				(name "Price")
+				(value "0.025USD")
+			)
+			(property
+				(name "Process")
+				(value "SMT")
+			)
+			(property
+				(name "Minimum Qty")
+				(value "5")
+			)
+			(property
+				(name "Attrition Qty")
+				(value "5")
+			)
+			(property
+				(name "Class")
+				(value "Basic Component")
+			)
+			(property
+				(name "Category")
+				(value "Switches,Tactile Switches")
+			)
+			(property
+				(name "Manufacturer")
+				(value "XKB Connectivity")
+			)
+			(property
+				(name "Part")
+				(value "TS-1187A-B-A-B")
+			)
+			(property
+				(name "Switch Length")
+				(value "5.1mm")
+			)
+			(property
+				(name "Voltage Rating (Dc)")
+				(value "12V")
+			)
+			(property
+				(name "With Lamp")
+				(value "No")
+			)
+			(property
+				(name "Operating Force")
+				(value "160gf")
+			)
+			(property
+				(name "Actuator/Cap Color")
+				(value "Golden")
+			)
+			(property
+				(name "Mechanical Life")
+				(value "100000 Times")
+			)
+			(property
+				(name "Strike Gundam")
+				(value "NO")
+			)
+			(property
+				(name "Circuit")
+				(value "SPST")
+			)
+			(property
+				(name "Switch Height")
+				(value "1.5mm")
+			)
+			(property
+				(name "Actuator Style")
+				(value "Round Button")
+			)
+			(property
+				(name "Switch Width")
+				(value "5.1mm")
+			)
+			(property
+				(name "Contact Current")
+				(value "50mA")
+			)
+			(property
+				(name "Operating Temperature")
+				(value "-30°C~+85°C")
+			)
+			(property
+				(name "Mounting Style")
+				(value "Brick nogging")
 			)
 			(property
 				(name "Sheetname")
@@ -1700,360 +2030,16 @@
 			)
 		)
 		(comp
-			(ref "TP1")
-			(value "TP CHRG#")
-			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
-			(fields
-				(field
-					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Local")
-				(part "Test_Point")
-				(description "Test point (local)")
-			)
-			(property
-				(name "Sheetname")
-				(value "microframe-carrier")
-			)
-			(property
-				(name "Sheetfile")
-				(value "microframe-carrier.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "bd5f069d-7900-4d72-9c13-4974ee32778c")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "TP2")
-			(value "TP STBY#")
-			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
-			(fields
-				(field
-					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Local")
-				(part "Test_Point")
-				(description "Test point (local)")
-			)
-			(property
-				(name "Sheetname")
-				(value "microframe-carrier")
-			)
-			(property
-				(name "Sheetfile")
-				(value "microframe-carrier.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "4e39315d-abb7-4167-81a2-065a371e7acd")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "TP3")
-			(value "TP 3V3")
-			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
-			(fields
-				(field
-					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Local")
-				(part "Test_Point")
-				(description "Test point (local)")
-			)
-			(property
-				(name "Sheetname")
-				(value "microframe-carrier")
-			)
-			(property
-				(name "Sheetfile")
-				(value "microframe-carrier.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "7b9ba744-8716-4520-8c43-9e7b5495bbfb")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "TP4")
-			(value "TP VBUS")
-			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
-			(fields
-				(field
-					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Local")
-				(part "Test_Point")
-				(description "Test point (local)")
-			)
-			(property
-				(name "Sheetname")
-				(value "microframe-carrier")
-			)
-			(property
-				(name "Sheetfile")
-				(value "microframe-carrier.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "959add4e-6a16-4da4-b00c-c41b7a283a4b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "TP5")
-			(value "TP BATT")
-			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
-			(fields
-				(field
-					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Local")
-				(part "Test_Point")
-				(description "Test point (local)")
-			)
-			(property
-				(name "Sheetname")
-				(value "microframe-carrier")
-			)
-			(property
-				(name "Sheetfile")
-				(value "microframe-carrier.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "25ed54fc-9bd2-4412-97e9-e6065bc259be")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "TP6")
-			(value "TP BATT_RAW")
-			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
-			(fields
-				(field
-					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Local")
-				(part "Test_Point")
-				(description "Test point (local)")
-			)
-			(property
-				(name "Sheetname")
-				(value "microframe-carrier")
-			)
-			(property
-				(name "Sheetfile")
-				(value "microframe-carrier.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "bdb10e08-db75-4989-b58e-bf505cd66fb3")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "TP8")
-			(value "TP U0TXD")
-			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
-			(fields
-				(field
-					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Local")
-				(part "Test_Point")
-				(description "Test point (local)")
-			)
-			(property
-				(name "Sheetname")
-				(value "microframe-carrier")
-			)
-			(property
-				(name "Sheetfile")
-				(value "microframe-carrier.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "c91c9090-f282-4105-af26-1eabeb43ee1a")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "TP9")
-			(value "TP U0RXD")
-			(footprint "TestPoint:TestPoint_Pad_D1.27mm")
-			(fields
-				(field
-					(name "Footprint") "TestPoint:TestPoint_Pad_D1.27mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Local")
-				(part "Test_Point")
-				(description "Test point (local)")
-			)
-			(property
-				(name "Sheetname")
-				(value "microframe-carrier")
-			)
-			(property
-				(name "Sheetfile")
-				(value "microframe-carrier.kicad_sch")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "c1753cc9-d0c6-47c6-b166-c1a55d8932fb")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "U1")
 			(value "ESP32-S3-MINI-1-N8")
-			(footprint "Espressif:ESP32-S3-MINI-1")
+			(footprint "RF_Module:ESP32-S2-MINI-1")
 			(fields
 				(field
 					(name "PN") "ESP32-S3-MINI-1-N8")
 				(field
 					(name "Source") "docs/hardware/C2913206.pdf (v1.2)")
 				(field
-					(name "Footprint") "Espressif:ESP32-S3-MINI-1")
+					(name "Footprint") "RF_Module:ESP32-S2-MINI-1")
 				(field
 					(name "Datasheet")
 				)
@@ -3269,32 +3255,6 @@
 			)
 		)
 		(libpart
-			(lib "Local")
-			(part "Test_Point")
-			(description "Test point (local)")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "Test_Point")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Test point (local)")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "1")
-					(type "unspecified")
-				)
-			)
-		)
-		(libpart
 			(lib "PCM_JLCPCB-Connectors_Buttons")
 			(part "Tactile Button, 160gf, 12V, 50mA, 5.1mm")
 			(description "-30°C~+85°C 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS")
@@ -3876,6 +3836,12 @@
 				(pintype "unspecified")
 			)
 			(node
+				(ref "J1")
+				(pin "12")
+				(pinfunction "12_12")
+				(pintype "unspecified")
+			)
+			(node
 				(ref "J5")
 				(pin "4")
 				(pinfunction "VDD_4")
@@ -3900,12 +3866,6 @@
 				(ref "R8")
 				(pin "1")
 				(pintype "passive")
-			)
-			(node
-				(ref "TP3")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
 			)
 			(node
 				(ref "U1")
@@ -3946,12 +3906,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "TP5")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
-			)
-			(node
 				(ref "U3")
 				(pin "5")
 				(pinfunction "BAT_5")
@@ -3960,6 +3914,23 @@
 		)
 		(net
 			(code "3")
+			(name "BCM4")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "4")
+				(pinfunction "4_4")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "22")
+				(pinfunction "GPIO18/U1RXD/ADC2_CH7/CLK_OUT3_22")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "4")
 			(name "BTN_BACK")
 			(class "Default")
 			(node
@@ -3970,13 +3941,13 @@
 			)
 			(node
 				(ref "U1")
-				(pin "17")
-				(pinfunction "GPIO13/TOUCH13/ADC2_CH2/FSPIQ/FSPIIO7/SUBSPIQ_17")
+				(pin "13")
+				(pinfunction "GPIO9/TOUCH9/ADC1_CH8/FSPIHD/SUBSPIHD_13")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "4")
+			(code "5")
 			(name "BTN_MENU")
 			(class "Default")
 			(node
@@ -3987,13 +3958,13 @@
 			)
 			(node
 				(ref "U1")
-				(pin "16")
-				(pinfunction "GPIO12/TOUCH12/ADC2_CH1/FSPICLK/FSPIIO6/SUBSPICLK_16")
+				(pin "17")
+				(pinfunction "GPIO13/TOUCH13/ADC2_CH2/FSPIQ/FSPIIO7/SUBSPIQ_17")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "5")
+			(code "6")
 			(name "BTN_NEXT")
 			(class "Default")
 			(node
@@ -4004,13 +3975,13 @@
 			)
 			(node
 				(ref "U1")
-				(pin "15")
-				(pinfunction "GPIO11/TOUCH11/ADC2_CH0/FSPID/FSPIIO5/SUBSPID_15")
+				(pin "16")
+				(pinfunction "GPIO12/TOUCH12/ADC2_CH1/FSPICLK/FSPIIO6/SUBSPICLK_16")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "6")
+			(code "7")
 			(name "BTN_PREV")
 			(class "Default")
 			(node
@@ -4021,53 +3992,36 @@
 			)
 			(node
 				(ref "U1")
-				(pin "18")
-				(pinfunction "GPIO14/TOUCH14/ADC2_CH3/FSPIWP/FSPIDQS/SUBSPIWP_18")
+				(pin "14")
+				(pinfunction "GPIO10/TOUCH10/ADC1_CH9/FSPICS0/FSPIIO4/SUBSPICS0_14")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "7")
+			(code "8")
+			(name "CHRG")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "41")
+				(pinfunction "GPIO45_41")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "CHRG#_7")
+				(pintype "unspecified")
+			)
+		)
+		(net
+			(code "9")
 			(name "DISP_BUSY")
 			(class "Default")
 			(node
 				(ref "J1")
 				(pin "17")
 				(pinfunction "17_17")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U1")
-				(pin "13")
-				(pinfunction "GPIO9/TOUCH9/ADC1_CH8/FSPIHD/SUBSPIHD_13")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "8")
-			(name "DISP_CS0")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "26")
-				(pinfunction "26_26")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U1")
-				(pin "6")
-				(pinfunction "GPIO2/TOUCH2/ADC1_CH1_6")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "9")
-			(name "DISP_CS1")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "16")
-				(pinfunction "16_16")
 				(pintype "unspecified")
 			)
 			(node
@@ -4079,29 +4033,12 @@
 		)
 		(net
 			(code "10")
-			(name "DISP_DC")
+			(name "DISP_CS0")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "22")
-				(pinfunction "22_22")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U1")
-				(pin "11")
-				(pinfunction "GPIO7/TOUCH7/ADC1_CH6_11")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "11")
-			(name "DISP_MOSI")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "10")
-				(pinfunction "10_10")
+				(pin "26")
+				(pinfunction "26_26")
 				(pintype "unspecified")
 			)
 			(node
@@ -4112,30 +4049,13 @@
 			)
 		)
 		(net
-			(code "12")
-			(name "DISP_RST")
+			(code "11")
+			(name "DISP_CS1")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "27")
-				(pinfunction "27_27")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U1")
-				(pin "12")
-				(pinfunction "GPIO8/TOUCH8/ADC1_CH7/SUBSPICS1_12")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "13")
-			(name "DISP_SCLK")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "11")
-				(pinfunction "11_11")
+				(pin "16")
+				(pinfunction "16_16")
 				(pintype "unspecified")
 			)
 			(node
@@ -4146,7 +4066,75 @@
 			)
 		)
 		(net
+			(code "12")
+			(name "DISP_DC")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "22")
+				(pinfunction "22_22")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "GPIO4/TOUCH4/ADC1_CH3_8")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "13")
+			(name "DISP_MOSI")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "10")
+				(pinfunction "10_10")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "11")
+				(pinfunction "GPIO7/TOUCH7/ADC1_CH6_11")
+				(pintype "bidirectional")
+			)
+		)
+		(net
 			(code "14")
+			(name "DISP_RST")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "27")
+				(pinfunction "27_27")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "GPIO2/TOUCH2/ADC1_CH1_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "15")
+			(name "DISP_SCLK")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "11")
+				(pinfunction "11_11")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "12")
+				(pinfunction "GPIO8/TOUCH8/ADC1_CH7/SUBSPICS1_12")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "16")
 			(name "EN")
 			(class "Default")
 			(node
@@ -4160,15 +4148,15 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "SW_EN")
+				(ref "S2")
 				(pin "1")
 				(pinfunction "A_1")
 				(pintype "unspecified")
 			)
 			(node
-				(ref "SW_EN")
-				(pin "3")
-				(pinfunction "C_3")
+				(ref "S2")
+				(pin "2")
+				(pinfunction "B_2")
 				(pintype "unspecified")
 			)
 			(node
@@ -4179,7 +4167,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "17")
 			(name "GND")
 			(class "Default")
 			(node
@@ -4200,11 +4188,6 @@
 			(node
 				(ref "C4")
 				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C5")
-				(pin "2")
 				(pintype "passive")
 			)
 			(node
@@ -4301,25 +4284,25 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "SW_BOOT")
-				(pin "2")
-				(pinfunction "B_2")
+				(ref "S1")
+				(pin "3")
+				(pinfunction "C_3")
 				(pintype "unspecified")
 			)
 			(node
-				(ref "SW_BOOT")
+				(ref "S1")
 				(pin "4")
 				(pinfunction "D_4")
 				(pintype "unspecified")
 			)
 			(node
-				(ref "SW_EN")
-				(pin "2")
-				(pinfunction "B_2")
+				(ref "S2")
+				(pin "3")
+				(pinfunction "C_3")
 				(pintype "unspecified")
 			)
 			(node
-				(ref "SW_EN")
+				(ref "S2")
 				(pin "4")
 				(pinfunction "D_4")
 				(pintype "unspecified")
@@ -4494,7 +4477,24 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "18")
+			(name "GP18")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "18")
+				(pinfunction "18_18")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "34")
+				(pinfunction "GPIO38/FSPIWP/SUBSPIWP_34")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "19")
 			(name "GPIO0_BOOT")
 			(class "Default")
 			(node
@@ -4503,15 +4503,15 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "SW_BOOT")
+				(ref "S1")
 				(pin "1")
 				(pinfunction "A_1")
 				(pintype "unspecified")
 			)
 			(node
-				(ref "SW_BOOT")
-				(pin "3")
-				(pinfunction "C_3")
+				(ref "S1")
+				(pin "2")
+				(pinfunction "B_2")
 				(pintype "unspecified")
 			)
 			(node
@@ -4522,7 +4522,41 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "20")
+			(name "I2C_SCL")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "18")
+				(pinfunction "GPIO14/TOUCH14/ADC2_CH3/FSPIWP/FSPIDQS/SUBSPIWP_18")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "21")
+			(name "I2C_SDA")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "21")
+				(pinfunction "GPIO17/U1TXD/ADC2_CH6_21")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "22")
 			(name "Net-(J3-Pin_1)")
 			(class "Default")
 			(node
@@ -4542,15 +4576,9 @@
 				(pinfunction "Pin_1_1")
 				(pintype "passive")
 			)
-			(node
-				(ref "TP6")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
-			)
 		)
 		(net
-			(code "18")
+			(code "23")
 			(name "Net-(J4-CC1)")
 			(class "Default")
 			(node
@@ -4566,7 +4594,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "24")
 			(name "Net-(J4-CC2)")
 			(class "Default")
 			(node
@@ -4582,7 +4610,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "25")
 			(name "Net-(U1-GPIO3{slash}TOUCH3{slash}ADC1_CH2)")
 			(class "Default")
 			(node
@@ -4598,7 +4626,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "26")
 			(name "Net-(U1-GPIO15{slash}U0RTS{slash}ADC2_CH4{slash}XTAL_32K_P)")
 			(class "Default")
 			(node
@@ -4620,7 +4648,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "27")
 			(name "Net-(U1-GPIO16{slash}U0CTS{slash}ADC2_CH5{slash}XTAL_32K_N)")
 			(class "Default")
 			(node
@@ -4642,91 +4670,7 @@
 			)
 		)
 		(net
-			(code "23")
-			(name "Net-(U1-U0RXD{slash}GPIO44{slash}CLK_OUT2)")
-			(class "Default")
-			(node
-				(ref "TP9")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U1")
-				(pin "40")
-				(pinfunction "U0RXD/GPIO44/CLK_OUT2_40")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "24")
-			(name "Net-(U1-U0TXD{slash}GPIO43{slash}CLK_OUT1)")
-			(class "Default")
-			(node
-				(ref "TP8")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U1")
-				(pin "39")
-				(pinfunction "U0TXD/GPIO43/CLK_OUT1_39")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "25")
-			(name "Net-(U2-VIN)")
-			(class "Default")
-			(node
-				(ref "C2")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C5")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "TP4")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U2")
-				(pin "3")
-				(pinfunction "VIN_3")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U3")
-				(pin "4")
-				(pinfunction "VCC_4")
-				(pintype "unspecified")
-			)
-		)
-		(net
-			(code "26")
-			(name "Net-(U3-CHRG#)")
-			(class "Default")
-			(node
-				(ref "TP1")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U3")
-				(pin "7")
-				(pinfunction "CHRG#_7")
-				(pintype "unspecified")
-			)
-		)
-		(net
-			(code "27")
+			(code "28")
 			(name "Net-(U3-PROG)")
 			(class "Default")
 			(node
@@ -4742,23 +4686,6 @@
 			)
 		)
 		(net
-			(code "28")
-			(name "Net-(U3-STDBY#)")
-			(class "Default")
-			(node
-				(ref "TP2")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "unspecified")
-			)
-			(node
-				(ref "U3")
-				(pin "6")
-				(pinfunction "STDBY#_6")
-				(pintype "unspecified")
-			)
-		)
-		(net
 			(code "29")
 			(name "SD_CLK")
 			(class "Default")
@@ -4770,8 +4697,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "21")
-				(pinfunction "GPIO17/U1TXD/ADC2_CH6_21")
+				(pin "26")
+				(pinfunction "GPIO26_26")
 				(pintype "bidirectional")
 			)
 		)
@@ -4787,8 +4714,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "26")
-				(pinfunction "GPIO26_26")
+				(pin "30")
+				(pinfunction "GPIO48/SPICLK_N/SUBSPICLK_N_DIFF_30")
 				(pintype "bidirectional")
 			)
 		)
@@ -4797,9 +4724,15 @@
 			(name "SD_CS")
 			(class "Default")
 			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "DAT3/CD_2")
+				(pintype "bidirectional")
+			)
+			(node
 				(ref "U1")
-				(pin "14")
-				(pinfunction "GPIO10/TOUCH10/ADC1_CH9/FSPICS0/FSPIIO4/SUBSPICS0_14")
+				(pin "27")
+				(pinfunction "GPIO47/SPICLK_P/SUBSPICLK_P_DIFF_27")
 				(pintype "bidirectional")
 			)
 		)
@@ -4815,30 +4748,13 @@
 			)
 			(node
 				(ref "U1")
-				(pin "22")
-				(pinfunction "GPIO18/U1RXD/ADC2_CH7/CLK_OUT3_22")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "33")
-			(name "SD_D3")
-			(class "Default")
-			(node
-				(ref "J5")
-				(pin "2")
-				(pinfunction "DAT3/CD_2")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U1")
 				(pin "25")
 				(pinfunction "GPIO21_25")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "34")
+			(code "33")
 			(name "STAT_LED")
 			(class "Default")
 			(node
@@ -4849,43 +4765,49 @@
 			)
 			(node
 				(ref "U1")
-				(pin "30")
-				(pinfunction "GPIO48/SPICLK_N/SUBSPICLK_N_DIFF_30")
+				(pin "15")
+				(pinfunction "GPIO11/TOUCH11/ADC2_CH0/FSPID/FSPIIO5/SUBSPID_15")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "34")
+			(name "UART_RX")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "14")
+				(pinfunction "14_14")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U1")
+				(pin "40")
+				(pinfunction "U0RXD/GPIO44/CLK_OUT2_40")
 				(pintype "bidirectional")
 			)
 		)
 		(net
 			(code "35")
-			(name "USB_DM")
+			(name "UART_TX")
 			(class "Default")
 			(node
-				(ref "D3")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J4")
-				(pin "A7")
-				(pinfunction "D-_A7")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "J4")
-				(pin "B7")
-				(pinfunction "D-_B7")
-				(pintype "bidirectional")
+				(ref "J1")
+				(pin "15")
+				(pinfunction "15_15")
+				(pintype "unspecified")
 			)
 			(node
 				(ref "U1")
-				(pin "23")
-				(pinfunction "GPIO19/U1RTS/ADC2_CH8/CLK_OUT2/USB_D-_23")
+				(pin "39")
+				(pinfunction "U0TXD/GPIO43/CLK_OUT1_39")
 				(pintype "bidirectional")
 			)
 		)
 		(net
 			(code "36")
-			(name "USB_DP")
-			(class "Default")
+			(name "USB_D+")
+			(class "USB,Default")
 			(node
 				(ref "D4")
 				(pin "2")
@@ -4917,8 +4839,41 @@
 		)
 		(net
 			(code "37")
+			(name "USB_D-")
+			(class "USB,Default")
+			(node
+				(ref "D3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "A7")
+				(pinfunction "D-_A7")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "J4")
+				(pin "B7")
+				(pinfunction "D-_B7")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "23")
+				(pinfunction "GPIO19/U1RTS/ADC2_CH8/CLK_OUT2/USB_D-_23")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "38")
 			(name "VBUS")
 			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
 			(node
 				(ref "C3")
 				(pin "1")
@@ -4936,42 +4891,21 @@
 				(pinfunction "VBUS_B9A4")
 				(pintype "passive")
 			)
-		)
-		(net
-			(code "38")
-			(name "unconnected-(J1-Pad2)")
-			(class "Default")
 			(node
-				(ref "J1")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "unspecified+no_connect")
+				(ref "U2")
+				(pin "3")
+				(pinfunction "VIN_3")
+				(pintype "unspecified")
+			)
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "VCC_4")
+				(pintype "unspecified")
 			)
 		)
 		(net
 			(code "39")
-			(name "unconnected-(J1-Pad3)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "3")
-				(pinfunction "3_3")
-				(pintype "unspecified+no_connect")
-			)
-		)
-		(net
-			(code "40")
-			(name "unconnected-(J1-Pad4)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "4")
-				(pinfunction "4_4")
-				(pintype "unspecified+no_connect")
-			)
-		)
-		(net
-			(code "41")
 			(name "unconnected-(J1-Pad7)")
 			(class "Default")
 			(node
@@ -4982,7 +4916,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "40")
 			(name "unconnected-(J1-Pad8)")
 			(class "Default")
 			(node
@@ -4993,7 +4927,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "41")
 			(name "unconnected-(J1-Pad9)")
 			(class "Default")
 			(node
@@ -5004,51 +4938,7 @@
 			)
 		)
 		(net
-			(code "44")
-			(name "unconnected-(J1-Pad12)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "12")
-				(pinfunction "12_12")
-				(pintype "unspecified+no_connect")
-			)
-		)
-		(net
-			(code "45")
-			(name "unconnected-(J1-Pad14)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "14")
-				(pinfunction "14_14")
-				(pintype "unspecified+no_connect")
-			)
-		)
-		(net
-			(code "46")
-			(name "unconnected-(J1-Pad15)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "15")
-				(pinfunction "15_15")
-				(pintype "unspecified+no_connect")
-			)
-		)
-		(net
-			(code "47")
-			(name "unconnected-(J1-Pad18)")
-			(class "Default")
-			(node
-				(ref "J1")
-				(pin "18")
-				(pinfunction "18_18")
-				(pintype "unspecified+no_connect")
-			)
-		)
-		(net
-			(code "48")
+			(code "42")
 			(name "unconnected-(J1-Pad19)")
 			(class "Default")
 			(node
@@ -5059,7 +4949,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "43")
 			(name "unconnected-(J1-Pad20)")
 			(class "Default")
 			(node
@@ -5070,7 +4960,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "44")
 			(name "unconnected-(J1-Pad21)")
 			(class "Default")
 			(node
@@ -5081,7 +4971,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "45")
 			(name "unconnected-(J1-Pad23)")
 			(class "Default")
 			(node
@@ -5092,7 +4982,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "46")
 			(name "unconnected-(J1-Pad28)")
 			(class "Default")
 			(node
@@ -5103,7 +4993,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "47")
 			(name "unconnected-(J1-Pad29)")
 			(class "Default")
 			(node
@@ -5114,7 +5004,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "48")
 			(name "unconnected-(J1-Pad30)")
 			(class "Default")
 			(node
@@ -5125,7 +5015,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "49")
 			(name "unconnected-(J1-Pad31)")
 			(class "Default")
 			(node
@@ -5136,7 +5026,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "50")
 			(name "unconnected-(J1-Pad32)")
 			(class "Default")
 			(node
@@ -5147,7 +5037,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "51")
 			(name "unconnected-(J1-Pad33)")
 			(class "Default")
 			(node
@@ -5158,7 +5048,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "52")
 			(name "unconnected-(J1-Pad34)")
 			(class "Default")
 			(node
@@ -5169,7 +5059,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "53")
 			(name "unconnected-(J1-Pad35)")
 			(class "Default")
 			(node
@@ -5180,7 +5070,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "54")
 			(name "unconnected-(J1-Pad36)")
 			(class "Default")
 			(node
@@ -5191,7 +5081,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "55")
 			(name "unconnected-(J1-Pad37)")
 			(class "Default")
 			(node
@@ -5202,7 +5092,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "56")
 			(name "unconnected-(J1-Pad39)")
 			(class "Default")
 			(node
@@ -5213,7 +5103,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "57")
 			(name "unconnected-(J1-Pad40)")
 			(class "Default")
 			(node
@@ -5224,7 +5114,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "58")
 			(name "unconnected-(J4-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -5235,7 +5125,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "59")
 			(name "unconnected-(J4-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -5246,7 +5136,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "60")
 			(name "unconnected-(J5-DAT1-Pad8)")
 			(class "Default")
 			(node
@@ -5257,7 +5147,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "61")
 			(name "unconnected-(J5-DAT2-Pad1)")
 			(class "Default")
 			(node
@@ -5268,7 +5158,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "62")
 			(name "unconnected-(J5-DET-Pad9)")
 			(class "Default")
 			(node
@@ -5279,40 +5169,7 @@
 			)
 		)
 		(net
-			(code "69")
-			(name "unconnected-(U1-GPIO4{slash}TOUCH4{slash}ADC1_CH3-Pad8)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "8")
-				(pinfunction "GPIO4/TOUCH4/ADC1_CH3_8")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "70")
-			(name "unconnected-(U1-GPIO38{slash}FSPIWP{slash}SUBSPIWP-Pad34)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "34")
-				(pinfunction "GPIO38/FSPIWP/SUBSPIWP_34")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "71")
-			(name "unconnected-(U1-GPIO45-Pad41)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "41")
-				(pinfunction "GPIO45_41")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "72")
+			(code "63")
 			(name "unconnected-(U1-GPIO46-Pad44)")
 			(class "Default")
 			(node
@@ -5323,18 +5180,7 @@
 			)
 		)
 		(net
-			(code "73")
-			(name "unconnected-(U1-GPIO47{slash}SPICLK_P{slash}SUBSPICLK_P_DIFF-Pad27)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "27")
-				(pinfunction "GPIO47/SPICLK_P/SUBSPICLK_P_DIFF_27")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "74")
+			(code "64")
 			(name "unconnected-(U1-MTCK{slash}GPIO39{slash}CLK_OUT3{slash}SUBSPICS1-Pad35)")
 			(class "Default")
 			(node
@@ -5345,7 +5191,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "65")
 			(name "unconnected-(U1-MTDI{slash}GPIO41{slash}CLK_OUT1-Pad37)")
 			(class "Default")
 			(node
@@ -5356,7 +5202,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "66")
 			(name "unconnected-(U1-MTDO{slash}GPIO40{slash}CLK_OUT2-Pad36)")
 			(class "Default")
 			(node
@@ -5367,7 +5213,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "67")
 			(name "unconnected-(U1-MTMS{slash}GPIO42-Pad38)")
 			(class "Default")
 			(node
@@ -5378,7 +5224,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "68")
 			(name "unconnected-(U1-SPIDQS{slash}GPIO37{slash}FSPIQ{slash}SUBSPIQ-Pad33)")
 			(class "Default")
 			(node
@@ -5389,7 +5235,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "69")
 			(name "unconnected-(U1-SPIIO4{slash}GPIO33{slash}FSPIHD{slash}SUBSPIHD-Pad28)")
 			(class "Default")
 			(node
@@ -5400,7 +5246,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "70")
 			(name "unconnected-(U1-SPIIO5{slash}GPIO34{slash}FSPICS0{slash}SUBSPICS0-Pad29)")
 			(class "Default")
 			(node
@@ -5411,7 +5257,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "71")
 			(name "unconnected-(U1-SPIIO6{slash}GPIO35{slash}FSPID{slash}SUBSPID-Pad31)")
 			(class "Default")
 			(node
@@ -5422,7 +5268,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "72")
 			(name "unconnected-(U1-SPIIO7{slash}GPIO36{slash}FSPICLK{slash}SUBSPICLK-Pad32)")
 			(class "Default")
 			(node
@@ -5433,13 +5279,24 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "73")
 			(name "unconnected-(U3-CE-Pad8)")
 			(class "Default")
 			(node
 				(ref "U3")
 				(pin "8")
 				(pinfunction "CE_8")
+				(pintype "unspecified+no_connect")
+			)
+		)
+		(net
+			(code "74")
+			(name "unconnected-(U3-STDBY#-Pad6)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "STDBY#_6")
 				(pintype "unspecified+no_connect")
 			)
 		)
