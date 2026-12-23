@@ -36,3 +36,7 @@ _autosave-*
 # esphome
 .esphome/
 secrets.yaml
+
+# third-party reference photos: never publish
+station/eval/references/*.jpg
+station/eval/references/full/

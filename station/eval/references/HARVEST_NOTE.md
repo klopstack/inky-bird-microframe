@@ -1,5 +1,9 @@
 # Reference harvest — procedure + Downy instance (2026-10-06)
 
+> The photos themselves are not in this repository: several are
+> all-rights-reserved or have no recorded licence. `manifest.json` and
+> `manifest-full.json` list their sources.
+
 Per D-024 this is a *procedure*; the Downy selection below is its first
 instance. Future: automate as `ref_harvest.py` (vision-scored suitability via
 the Qwen3.8 channel, JSON schema per element; degraded mode when unsuitable).
