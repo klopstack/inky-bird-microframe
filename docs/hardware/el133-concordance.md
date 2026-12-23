@@ -7,7 +7,7 @@ Three texts, one contract:
 |------|------|----------|
 | **inky** | **ARBITER** — Pimoroni `inky`, `inky/inky_el133uf1.py`, MIT, commit `29e1af8` (`reference/SNAPSHOT.md`) | `reference/inky/inky/inky_el133uf1.py` |
 | **base** | **PORT BASE** — dmellok `el133-pico-driver`, AGPL-3.0, commit `8a1691c` (vendor+adapt, D-019) | `reference/el133-pico-driver/{src,include}/` |
-| **fw** | **THIS PORT** — ESP32-S3 (XIAO), AGPL-3.0-or-later | `fw/src/{el133,epd_io}.{c,h}`, `fw/src/test_patterns.cpp` |
+| **fw** | **THIS PORT** — ESP32-S3 (XIAO), AGPL-3.0-or-later | `components/microframe/{el133,epd_io}.{c,h}`, `test_patterns.cpp` |
 
 Where base and inky disagree on a *value*, inky wins (D-019 rule 2); each
 such case is flagged below as **arbiter-over-base**. Structure/logic follows
@@ -45,44 +45,21 @@ RST=27 · BUSY=17 · DC=22 · MOSI=10 · SCLK=11 · CS0=26 (left half) ·
 CS1=16 (right half). The base text runs it from a Pico wired GP26/GP16
 (`el133.c` L14-16); fw drives the **same panel pins** from XIAO GPIOs.
 
-Header finding (2026-11-03, receipt: Pimoroni PIM774 schematic,
-dated 28/04/2025, local copy in user bench notes): on the 13.3" board the
-BCM number of each signal **equals its physical 40-pin header position**
-(pin 10 = MOSI … pin 27 = RST; all seven confirmed on the sheet; nets
-named `MOSI/SCLK/INKY_CS/INKY_CS_B_S_/INKY_BUSY/INKY_D-C/INKY_RESET`).
-The `# PIN13/PIN11/PIN15` comments inside the inky source belong to a
-smaller Impression variant and do **not** describe PIM774. Header
-power: 3 V3 = pin 1, 5 V = pin 2 (pass-through peripheral rail only —
-panel is 3 V3-powered end-to-end, see D-020 reversal), GND = pin 38.
-Silkscreen spot-check outstanding (M1 receipt).
-Non-display signals, same rule (2026-11-03, receipt: pimoroni/inky
-main@a426485): `examples/spectra6/buttons.py` places the 13.3" nav
-buttons at BCM 5/6/25/24 (header pins 5/6/25/24 — matching the frozen
-carrier map) and `examples/spectra6/led.py` drives the **panel status
-LED on BCM 13 = header pin 13** (push-pull OUT, HIGH = on, no pull
-bias). Together with the seven SPI signals, the pin==BCM rule now has
-eleven confirmations; D-023 routes J1:13 → carrier **G11** (final
-2026-11-05 map; panel-side series R = 1.5 kΩ per the 28/04/2025 sheet).
+**Header correction (2026-12-23, D-029).** The 2026-11-03 finding that each
+signal's BCM number equals its physical header position was wrong. PIM774 uses
+the standard Raspberry Pi 40-pin layout: MOSI=19, SCLK=23, CS0=37, CS1=36,
+DC=15, RST=13, BUSY=11, buttons A/B/C/D=29/31/22/18, LED=33, 3V3=1/17,
+5V=2/4, GND=6/9/14/20/25/30/34/39. Evidence: the inky source annotates
+BCM27/17/22 as PIN13/11/15 (L39-41); `examples/spectra6/buttons.py` says
+"PIN29, PIN31 ... correspond to GPIO05, GPIO06 ... not the header pin
+numbers"; and the 2026-10-04 pre-flight rendered with the panel on a Pi's
+40-pin header using those BCM numbers, which only works with this layout.
 
-### 1.2 Pins — fw side (FROZEN 2026-11-03, silkscreen check pending)
+### 1.2 Pins — fw side (corrected 2026-12-23, D-029)
 
-`fw/src/epd_io.h` (constraints: no strapping/boot pins G0/G3/G19/G20,
-no flash/PSRAM pins — **G12–G17 are module-internal on every XIAO S3
-variant**, which voided the earlier tentative SCLK=G12, G8=RGB LED
-avoided, G0 never a low-held input):
-
-| Signal | XIAO pad (GPIO) | Panel pin (PIM774 hdr) |
-|---|---|---|
-| SCLK | D2 (2) | SCLK 11 |
-| MOSI | D0 (1) | MOSI 10 |
-| CS0 (left) | D10 (10) | CS0 26 |
-| CS1 (right) | D9 (9) | CS1 16 |
-| DC | D7 (7) | DC 22 |
-| RST | D6 (6) | RST 27 |
-| BUSY | D5 (5) | BUSY 17 |
-
-**Frozen** 2026-11-03 against the PIM774 schematic (§1.1 header finding);
-the XIAO silkscreen spot-check remains the M1 receipt (OF-2).
+See `components/microframe/epd_io.h` and the wiring table in `fw/README.md`. The 2026-11-03
+frozen map assumed XIAO D0..D10 = GPIO 1,0,2,3,..,10; the real order is
+1,2,3,4,5,6,43,44,7,8,9 (arduino-esp32 `variants/XIAO_ESP32S3`).
 
 ## 2. Reset + settle
 
@@ -189,12 +166,13 @@ removal — inky `_refresh_wait` docstring L282-290; D-005 quirk list.
   Method: mock-SPI capture of inky `_update` on the Pi vs the same stream
   from fw (or golden files generated from inky); run in the XIAO week. Until
   then §4's consistency argument stands on the pre-flight photo only.
-- **OF-2** — XIAO pin map (§1.2) frozen 2026-11-03 against the PIM774
-  schematic (local copy); residual: XIAO silkscreen spot-check at the
-  bench (photo into `scripts/preflight/`).
+- **OF-2** — Closed 2026-12-23: the map frozen 2026-11-03 was wrong and is
+  replaced (D-029). Verified on hardware 2026-12-23: stripes
+  cover the whole panel (BUSY released after 29.2 s) and all four buttons report
+  on their assigned pads.
 - **OF-3** — Stripes pattern omits the baseline's band numerals
   (bitmap font out of scope for bring-up); parity target is band geometry +
-  colours (see `fw/src/test_patterns.h` provenance note).
+  colours (see `components/microframe/test_patterns.h` provenance note).
 - **OF-4** — inky never sets SPI mode explicitly (spidev default mode 0);
   base sets mode 0 explicitly. Treated as equivalent; a mock-capture test
   would make this moot.

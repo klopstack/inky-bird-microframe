@@ -7,7 +7,7 @@ D-022: claimed identities are machine-checked, not eyeballed. Parses the
 
   1. the ARBITER — reference/inky/inky/inky_el133uf1.py setup() L238-262;
   2. the base text — reference/el133-pico-driver/src/el133.c L50-70;
-  3. the port      — fw/src/el133.c el133_init_panel().
+  3. the port      — components/microframe/el133.c el133_init_panel().
 
 Exit 0 iff all 21 match. Re-run after ANY edit to the init sequence.
 Stdlib only; run from the repo root:  python3 scripts/conformance/check_init_conform.py
@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 INKY = ROOT / "reference/inky/inky/inky_el133uf1.py"
 BASE = ROOT / "reference/el133-pico-driver/src/el133.c"
-FW = ROOT / "fw/src/el133.c"
+FW = ROOT / "components/microframe/el133.c"
 
 CONSTS = {}
 for line in INKY.read_text().splitlines():

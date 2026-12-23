@@ -1,5 +1,12 @@
 # Architecture
 
+> **As built (D-030 and D-031, 2026-12-23)** where this differs from the text below: there
+> is no `/v1/micro/event`; the manifest's `last` and `drawn` parameters acknowledge the
+> plate. The ring is four raw flash slots, not LittleFS. Buttons are
+> newer/older/newest/poll now; there is no on-panel menu, quiet hours or NTP. The
+> firmware is an ESPHome component; settings and updates come from ESPHome, and the
+> flash holds two app slots.
+
 ```
  ┌─ OUTDOOR, mains power ────────────────────────────────────────────┐
  │  Pi 4B (hostname birdnet)                                         │

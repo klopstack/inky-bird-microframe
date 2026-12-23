@@ -12,7 +12,7 @@ Prices/availability unchecked. **⚠ verify** items block M1.
 | 3–4 | 18650/26650 protected, 2500 mAh+    | bank size frozen at M5; 4×2500 working assumption |
 | —   | ~~5 V ≥ 3 A boost converter~~       | dropped 2026-11-03 — PIM774 is 3 V3-primary per schematic (D-020 reversal); 5 V pin is a pass-through peripheral rail, never populated |
 | 1   | ≥ 100 µF cap near the 3 V3 pin      | ride-through for charge-pump refresh transients (Train B discipline 2, power-budget.md) |
-| 3   | ~~6 mm tactile switches~~           | superseded 2026-11-03: PIM774 carries 4 onboard buttons (SWA–SWD, press→GND, header pins 5/6/25/24, MT1-4 test pts) — prev/next/menu map to SWA/SWB/SWC; enclosure provides finger access (M6). Kept as spare option. |
+| 3   | ~~6 mm tactile switches~~           | superseded 2026-11-03: PIM774 carries 4 onboard buttons (SWA–SWD, press→GND, physical header pins 29/31/22/18 (BCM 5/6/25/24), MT1-4 test pts) — prev/next/menu map to SWA/SWB/SWC; enclosure provides finger access (M6). Kept as spare option. |
 | 1   | ~~Button carrier~~                  | superseded — internal pull-ups on XIAO GPIOs suffice (buttons are GND-switched) |
 | 1   | Master disconnect (switch + fuse)   | battery maintenance path                           |
 | n   | JST-PH 2.0 (cells)                 | carrier offers **dual battery-out**: JST-PH 2P (pouch) + 2×1 2.54 mm header (18650-holder wire), same BAT+/GND nets, both connector-side of the polarity guard. XT30 rejected 2026-11-03 — oversize for ~1 A |

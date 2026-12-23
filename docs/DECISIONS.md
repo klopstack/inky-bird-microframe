@@ -759,3 +759,52 @@ regression test, empirically verified to collapse under the old lo=22)
   runner is contract-aware (`paper` vs `flat` per job) with a per-subject
   filter; hero jobs re-run under the paper contract (the mid-grid flat
   versions are preserved in git history).
+
+### D-029 · Pin maps corrected; carrier spin-1 must not be ordered (2026-12-23)
+Two errors in the 2026-11-03 "frozen" map, found before first wiring:
+- **Panel side**: BCM numbers were taken as physical header positions. PIM774
+  is a standard Raspberry Pi 40-pin header (evidence: concordance §1.1).
+- **XIAO side**: D0..D10 are GPIO 1,2,3,4,5,6,43,44,7,8,9, not 1,0,2,..,10.
+Corrected map: `components/microframe/epd_io.h`, wiring table in `fw/README.md`.
+Consequence for the carrier PCB (D-023): J1 carries the same numbering error
+(for example MOSI on pin 10, panel GND only on pin 38, which is BCM20), so
+the panel cannot work with it. The battery path is also broken: series diode
+D1 sits between the cell and the charger/load node, so charge and discharge
+cannot both flow. D2 (BATT to 3V3) also appears reversed: SS14 pad 1 is the
+cathode and sits on BATT. All three need a respin.
+
+### D-030 · Microframe pipeline as built (2026-12-23)
+- **Acknowledge by poll, no event route.** The frame sends the checksum of the
+  plate on its panel (`last`) and the sequence number of the last offer it drew (`drawn`)
+  in the manifest request. The controller commits rotation state only when one
+  matches the current offer, otherwise it offers the same plate again. This replaces `POST /v1/micro/event`, which would need
+  a second Wi-Fi connection after every refresh. Cost: the display-success
+  heartbeat arrives one poll late.
+- **Raw flash slots instead of LittleFS.** Four 940 KiB slots with an index in
+  NVS. A plate is memory-mapped and streamed straight to the panel.
+- **USB console for settings.** No on-panel menu: each menu step would cost a
+  ~30 s refresh. Quiet hours and NTP are not built.
+- **Staleness alert:** `rotation_minutes` in `station/deploy/config.toml` must
+  equal the frame's poll interval (alert after three times that value).
+
+### D-031 · Frame firmware becomes an ESPHome component (2026-12-23)
+- **Decision (owner):** ESPHome provides Wi-Fi credentials, fallback hotspot,
+  wireless updates, logs and Home Assistant entities. `components/microframe`
+  keeps the panel driver, controller protocol, plate ring and cycle. The Arduino
+  firmware and its USB console (D-030) are removed.
+- **Own panel driver, not ESPHome's `t133a01`:** it differs from inky:
+  `PSR` second byte 0x69 (inky 0x6B), `DRF` 0x01 (inky 0x00), and it does not send
+  0x30, 0x03 or 0xA4 (ESPHome 2026.12.2, `epaper_spi_t133a01.cpp`). Inky is the
+  arbiter (D-019).
+- **ESPHome's `deep_sleep` does the sleeping**, so Home Assistant treats an absent
+  frame as asleep. The component sets the duration, pin holds and button wake.
+- **Stay awake is a Home Assistant helper**, read at each poll: a switch on the
+  frame could not be changed while it sleeps.
+- **Cost:** up to 10 s more radio time per poll waiting for Home Assistant, the
+  full 10 s when Home Assistant or the helper is missing. Not yet measured.
+- **Flash:** two 1.9 MB app slots, NVS, and the same four 940 KiB plate slots.
+- **On a computer's USB port (owner):** the frame never sleeps and keeps Wi-Fi on
+  during redraws, an exception to the D-020 radio rule. Average load fits the
+  ~500 mA regulator (`power-budget.md`); refresh peaks are unmeasured, but a
+  redraw with the setup hotspot running completed normally (2026-12-23). A plain USB
+  charger is not detected and counts as battery.

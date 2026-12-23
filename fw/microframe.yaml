@@ -1,0 +1,113 @@
+# Bird frame (XIAO ESP32-S3 + Inky Impression 13.3"). See README.md.
+# Needs in secrets.yaml: wifi_ssid, wifi_password, microframe_api_key
+# and microframe_ap_password.
+substitutions:
+  controller_host: birdie.local
+
+esphome:
+  name: microframe
+  friendly_name: Bird Frame
+  min_version: 2026.12.0
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/klopstack/inky-bird-microframe
+      ref: main
+    components: [microframe]
+
+esp32:
+  variant: esp32s3
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+logger:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # The frame gives up and sleeps by itself; it must not reboot instead.
+  reboot_timeout: 0s
+  # Fallback hotspot, for 10 min after RESET when Wi-Fi cannot connect.
+  ap:
+    ssid: Bird Frame Setup
+    password: !secret microframe_ap_password
+
+captive_portal:
+
+api:
+  reboot_timeout: 0s
+  encryption:
+    key: !secret microframe_api_key
+
+ota:
+  - platform: esphome
+    encryption:       # uses the api key above
+
+# No durations here: the microframe component decides when to sleep.
+deep_sleep:
+
+microframe:
+  id: frame
+  host: ${controller_host}
+  interval_number: poll_interval
+  stay_awake: stay_awake
+  plate:
+    name: Plate
+  status:
+    name: Status
+
+number:
+  # Must match rotation_minutes in the controller's config.toml.
+  - platform: template
+    id: poll_interval
+    name: Poll interval
+    icon: mdi:timer-outline
+    unit_of_measurement: min
+    entity_category: config
+    min_value: 15
+    max_value: 1440
+    step: 5
+    initial_value: 60
+    restore_value: true
+    optimistic: true
+    mode: box
+
+binary_sensor:
+  # A Home Assistant toggle helper: the frame reads it at every poll, so it can
+  # be switched while the frame sleeps.
+  - platform: homeassistant
+    id: stay_awake
+    entity_id: input_boolean.bird_frame_stay_awake
+
+sensor:
+  - platform: wifi_signal
+    name: Wi-Fi signal
+    entity_category: diagnostic
+    update_interval: 5s
+
+button:
+  - platform: template
+    name: Check now
+    icon: mdi:refresh
+    on_press:
+      - lambda: id(frame).poll_now();
+  - platform: template
+    name: Newer plate
+    icon: mdi:chevron-right
+    on_press:
+      - lambda: id(frame).show_newer();
+  - platform: template
+    name: Older plate
+    icon: mdi:chevron-left
+    on_press:
+      - lambda: id(frame).show_older();
+  - platform: template
+    name: Test pattern
+    icon: mdi:palette
+    entity_category: diagnostic
+    on_press:
+      - lambda: id(frame).show_test_pattern();
+  - platform: restart
+    name: Restart

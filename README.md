@@ -57,7 +57,8 @@ anywhere. See `docs/DECISIONS.md`.
 
 | Path         | What it is                                                                      |
 | ------------ | --------------------------------------------------------------------------------- |
-| `fw/`        | Microframe firmware (PlatformIO): drives the panel, reads the controller. Started M1. |
+| `components/` | The frame's ESPHome component (`microframe`). |
+| `fw/`        | Microframe firmware (ESPHome component): drives the panel, reads the controller. Started M1. |
 | `station/`   | Owned server side: `controller/` (vendored IBF + pinned patches ②③ — ① withdrawn, D-021 — incl. the folded-in display node + packer) and `deploy/`. BirdNET-Go = external component, absent by design. |
 | `enclosures/` | Print models (OpenSCAD) for frame back + Pi weatherbox. Started in M6.        |
 | `docs/`      | Decisions, architecture, power budget, milestones.                              |

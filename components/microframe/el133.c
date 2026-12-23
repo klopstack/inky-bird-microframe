@@ -21,7 +21,8 @@
 #include "el133.h"
 #include "epd_io.h"
 
-#include "esp32-hal.h"   /* C-linkage core HAL: delay, ets_printf (see epd_io.c) */
+#include "idf_hal.h"     /* delay, ets_printf (see epd_io.c) */
+#define delay hal_delay
 #include <string.h>
 
 static const uint8_t cs_m      = EPD_PIN_CS0;   /* left half,  columns 0..599    */
@@ -94,7 +95,8 @@ static void el133_init_panel(void)
 /* Power on, trigger the display refresh, wait for BUSY to release, power off.
  * Arbiter: inky `_update` L306-324 (PON no-data L320, DRF [0x00] L323,
  * POF [0x00] L326); base el133.c L75-82. */
-static void el133_refresh(void)
+/* Returns 1 when BUSY confirmed the refresh, 0 on timeout. */
+static int el133_refresh(void)
 {
     static const uint8_t z = 0x00;
     epd_command(cs_both, 2, S, 0x04, NULL, 0);   /* PON (no data) — inky L315 */
@@ -102,7 +104,8 @@ static void el133_refresh(void)
                                                    * base sleeps 300 ms (kept:
                                                    * >= inky 200 ms) */
     epd_command(cs_both, 2, S, 0x12, &z, 1);     /* DRF [0x00] — inky L318 */
-    if (!epd_wait_ready(65000)) {                /* inky _refresh_wait(65.0)
+    int ok = epd_wait_ready(65000);
+    if (!ok) {                /* inky _refresh_wait(65.0)
                                                    * L319 / L280-306 (base 60 s) */
         ets_printf("el133: WARNING refresh wait timed out (65 s)\n");
     }
@@ -110,12 +113,13 @@ static void el133_refresh(void)
                                                    * no-POF-before-rise guard is
                                                    * the two-phase wait itself */
     delay(300);                                  /* inky _busy_wait(0.2) L322 */
-    ets_printf("el133: refresh done\n");
+    ets_printf("el133: refresh %s\n", ok ? "done" : "FAILED");
+    return ok;
 }
 
 /* Power on -> stream both controllers -> refresh, for a procedural pattern.
  * (base L84-99; DTM cmd 0x10 = inky EL133UF1_DTM, constants block L59) */
-void el133_show_pattern(el133_row_fn fn, void *ctx)
+int el133_show_pattern(el133_row_fn fn, void *ctx)
 {
     el133_init_panel();
     uint8_t row[EL133_ROW_BYTES];
@@ -129,7 +133,7 @@ void el133_show_pattern(el133_row_fn fn, void *ctx)
     epd_dtm_end();
 
     ets_printf("el133: streamed, refreshing (panel repaint ~20 s)...\n");
-    el133_refresh();
+    return el133_refresh();
 }
 
 /* Row generator that rotates a landscape 1600x1200 frame 90 deg CW into
@@ -162,7 +166,7 @@ void el133_show_frame(const uint8_t *frame)
  * docs/architecture.md "Frame buffer format"). Left -> CS0, right -> CS1,
  * matching inky `_update` (buf_a -> CS0_SEL, buf_b -> CS1_SEL, L312-313)
  * and the base text's half order (el133.c L89-95). */
-void el133_show_halves(const uint8_t *left, const uint8_t *right)
+int el133_show_halves(const uint8_t *left, const uint8_t *right)
 {
     el133_init_panel();
 
@@ -177,5 +181,5 @@ void el133_show_halves(const uint8_t *left, const uint8_t *right)
     epd_dtm_end();
 
     ets_printf("el133: streamed halves, refreshing (panel repaint ~20 s)...\n");
-    el133_refresh();
+    return el133_refresh();
 }

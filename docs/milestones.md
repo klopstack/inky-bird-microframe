@@ -16,10 +16,16 @@ Each milestone has a hard exit criterion. No milestone blends "build" and
 - [x] Content mode resolved: **IBF plates only** (D-016)
 
 ## M1 — Panel bring-up on the bench (the port)
+
+> **Do not do the 5 V-only runs listed below.** Superseded by the D-020
+> reversal: feed PIM774 from 3V3 only and leave pins 2/4 unconnected.
+
 Adapt dmellok's Pico C driver to the XIAO S3 per D-019 (base text +
 inky-python arbiter); PlatformIO project. Deliverables: PIO project, ported
 `el133.c`/`epd_io.c` with dual-citation comments, 5 V power chain for PIM774,
 fixed pin map, test-pattern program.
+
+> Since D-031 the firmware is an ESPHome component; see `fw/README.md`.
 
 **Firmware is buildable without the XIAO — `pio run -e xiao` succeeds
 (headless, 2026-10-04): 295 KiB image in the 4 MiB slot. First flash +

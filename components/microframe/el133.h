@@ -51,8 +51,9 @@ typedef void (*el133_row_fn)(int prow, int half, uint8_t out[EL133_ROW_BYTES], v
 
 /* Reset + init the panel, stream a procedural pattern via the row
  * generator, and refresh. Blocks for the full refresh (panel repaint
- * ~20 s; total wall time incl. settles). (base L43-45) */
-void el133_show_pattern(el133_row_fn fn, void *ctx);
+ * ~20 s; total wall time incl. settles). (base L43-45)
+ * Returns 1 when BUSY confirmed the refresh, 0 on timeout. */
+int el133_show_pattern(el133_row_fn fn, void *ctx);
 
 /* Rotate + split a landscape 1600x1200 packed-4bpp frame (960,000 B) and
  * refresh. (base L47-49; mapping per base el133.c `frame_row` L101-117,
@@ -67,8 +68,8 @@ void el133_show_frame(const uint8_t *frame);
  * left -> CS0, right -> CS1, exactly as inky `_update` (buf_a->CS0,
  * buf_b->CS1, inky L306-322) and as the base text streams them
  * (el133.c L89-95). This is the path the production image loop uses;
- * no on-device rotation is needed. */
-void el133_show_halves(const uint8_t *left, const uint8_t *right);
+ * no on-device rotation is needed. Returns as el133_show_pattern. */
+int el133_show_halves(const uint8_t *left, const uint8_t *right);
 
 #ifdef __cplusplus
 }

@@ -3,8 +3,8 @@
  *
  * ESP32-S3 port of reference/el133-pico-driver/include/epd_io.h (dmellok,
  * AGPL-3.0, commit 8a1691c — see NOTICE.md). API names/signatures kept from
- * the base text so the port stays 1:1 diffable (D-019). Substrate: the
- * arduino-esp32 core's C-linkage HALs (pure C; see epd_io.c header).
+ * the base text so the port stays 1:1 diffable (D-019). Substrate: ESP-IDF
+ * (pure C; see epd_io.c header).
  * The BUSY-wait
  * structure follows the ARBITER — Pimoroni inky, inky_el133uf1.py
  * `_refresh_wait` L280-306 (BUSY is active-LOW during a refresh; never send
@@ -23,27 +23,32 @@ extern "C" {
 #endif
 
 /* ---------------------------------------------------------------------
- * XIAO ESP32-S3 pin map — FROZEN 2026-11-03 (M1 stage 2).
- * Panel side: PIM774 40-pin header (local schematic copy, user-supplied;
- * each signal occupies the header position matching its BCM number —
- * confirmed for all seven signals; the inky source's "# PINxx" comments
- * do NOT apply to PIM774). Silkscreen spot-check pending (receipt).
- * XIAO side: the board breaks out eleven pads, D0..D10 =
- * GPIO 1,0,2,3,4,5,6,7,8,9,10 — G11 and up are NOT broken out (module
- * flash/PSRAM occupy 12-17), which voids the earlier tentative
- * SCLK=G12 / MOSI=G11. Constraints honoured: no strapping/boot pins
- * (G0, G3, G19/G20 USB), G8 avoided (RGB LED). Result: SCLK=D2, MOSI=D0;
- * GPSPI3 is pin-matrixed so the bus is unaffected.
- * ------------------------------------------------------------------- */
-#define EPD_PIN_SCLK   2    /* D2 — SPI clock                        */
-#define EPD_PIN_MOSI   1    /* D0 — SPI data (MISO unused)           */
-#define EPD_PIN_CS0    10   /* left half,  portrait cols 0..599      */
-                            /*   (PIM774 CS0_PIN = 26: inky L45)     */
-#define EPD_PIN_CS1    9    /* right half, portrait cols 600..1199   */
-                            /*   (PIM774 CS1_PIN = 16: inky L46)     */
-#define EPD_PIN_DC     7    /* command/data    (PIM774 DC_PIN  = 22) */
-#define EPD_PIN_RST    6    /* reset           (PIM774 RST_PIN = 27) */
-#define EPD_PIN_BUSY   5    /* input, pull-up  (PIM774 BUSY_PIN= 17) */
+ * XIAO ESP32-S3 pin map — CORRECTED 2026-12-23 (D-029).
+ * Supersedes the 2026-11-03 map, which was wrong on both sides:
+ *  - XIAO pads are D0..D10 = GPIO 1,2,3,4,5,6,43,44,7,8,9 (arduino-esp32
+ *    variants/XIAO_ESP32S3/pins_arduino.h). GPIO0 and GPIO10 are not on
+ *    header pads, so the old CS0=G10 could not be wired at all.
+ *  - PIM774 is a standard Raspberry Pi 40-pin header. The numbers in the
+ *    inky source are BCM GPIO numbers, NOT physical pin numbers (BCM10 =
+ *    physical 19, ...; inky L39-41 "# PINxx" comments and
+ *    examples/spectra6/buttons.py both give the physical pins).
+ * GPIO43/44 are not RTC GPIOs and cannot wake the chip from deep sleep, so
+ * they carry DC/RST; all four buttons sit on RTC-capable GPIO1-4. GPIO43
+ * emits ROM boot chatter, harmless on DC (no clock edges accompany it).
+ *                               XIAO pad   panel BCM  physical header pin */
+#define EPD_PIN_SCLK   7    /* D8         BCM11      23                  */
+#define EPD_PIN_MOSI   9    /* D10        BCM10      19                  */
+#define EPD_PIN_CS0    5    /* D4         BCM26      37   left half      */
+#define EPD_PIN_CS1    6    /* D5         BCM16      36   right half     */
+#define EPD_PIN_DC     43   /* D6         BCM22      15                  */
+#define EPD_PIN_RST    44   /* D7         BCM27      13                  */
+#define EPD_PIN_BUSY   8    /* D9         BCM17      11   input, pull-up */
+
+/* Panel buttons SWA-SWD: press shorts to GND, internal pull-ups. */
+#define BTN_PIN_NEXT   1    /* D0  SWA    BCM5       29                  */
+#define BTN_PIN_MENU   2    /* D1  SWB    BCM6       31                  */
+#define BTN_PIN_BACK   3    /* D2  SWC    BCM25      22                  */
+#define BTN_PIN_PREV   4    /* D3  SWD    BCM24      18                  */
 
 /* Initialise SPI (blocking, `spi_hz`, mode 0, MSB first — base epd_io.c
  * L16-19; the clock value is set by the caller: el133.c uses 10 MHz per

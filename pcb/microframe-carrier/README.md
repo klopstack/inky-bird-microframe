@@ -1,5 +1,10 @@
 # microframe-carrier — carrier PCB for the PIM774 (Inky Impression 13.3")
 
+> **DO NOT ORDER OR PLUG IN SPIN-1 (2026-12-23, D-029).** J1 is wired by BCM
+> number instead of physical pin number, and series diode D1 blocks either
+> charging or discharging, and D2 appears reversed. ERC/DRC cannot see these faults. The "PASS" gate
+> below predates this finding.
+
 Spin-1 carrier: **ESP32-S3-MINI-1-N8** + 1S Li-ion charge (TP4056) + USB-C +
 microSD + dual battery-out (JST-PH 2P **and** 2×1 2.54 mm header) + 2×20 header
 plugging the PIM774's 40-pin socket. The panel's 5 V header pin is
