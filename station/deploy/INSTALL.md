@@ -11,7 +11,10 @@ machinery pointed at the vendored tree ([`../controller/PROVENANCE.md`](../contr
 - Linux with systemd (Pi 4B, `birdie.local`)
 - `uv` on PATH (the installer exits if it cannot find one)
 - `sudo` (installs system services + timers)
-- the repository clone on the station (e.g. `~/inky-bird-microframe`)
+- the vendored tree (`station/controller/`) copied to `~/inky-bird-controller`,
+  with a non-empty `catalog/` in it: the frame has nothing to show until at least
+  one plate is approved. A seed `catalog/` needs `species/<taxon>-<name>/` folders
+  and an `index.json` (`rebuild_catalog_index`)
 
 ## Steps
 
@@ -19,12 +22,10 @@ machinery pointed at the vendored tree ([`../controller/PROVENANCE.md`](../contr
 
    ```sh
    install -d -m 700 ~/.config/inky-bird-frame
-   cp ~/inky-bird-microframe/station/deploy/config.toml \
-      ~/.config/inky-bird-frame/config.toml
-   cp ~/inky-bird-microframe/station/deploy/config.env.example \
-      ~/.config/inky-bird-frame/controller.env
-   chmod 600 ~/.config/inky-bird-frame/controller.env
+   install -m 600 config.toml ~/.config/inky-bird-frame/config.toml
    ```
+
+   There is no `controller.env`: the generated units do not read one.
 
    Site-specific edits before first run: review `[discovery]`
    (the BirdNET-Go URL is already set; adding `inaturalist` as an extra
@@ -34,9 +35,8 @@ machinery pointed at the vendored tree ([`../controller/PROVENANCE.md`](../contr
 2. **Run the upstream installer, unmodified**, from the vendored tree:
 
    ```sh
-   cd ~/inky-bird-microframe/station/controller
-   INKY_BIRD_APP_DIR="${HOME}/Services/inky-bird-frame" \
-     ./deploy/install-controller-systemd.sh
+   cd ~/inky-bird-controller
+   UV_BIN="${HOME}/.local/bin/uv" ./deploy/install-controller-systemd.sh
    ```
 
    Contract (deploy/install-controller-systemd.sh): copies the tree to
@@ -60,7 +60,8 @@ machinery pointed at the vendored tree ([`../controller/PROVENANCE.md`](../contr
    Expect the observation-refresh cycle to hit
    `http://birdie.local/api/v2/analytics/species/summary` (verified
    endpoint shape, STATION.md) and the catalog to begin populating under
-   the app dir's `catalog/`.
+   `~/.config/inky-bird-frame/catalog/` (relative paths in `config.toml` resolve
+   there; the app dir's `catalog/` is only a seed copy).
 
 ## Never run
 
@@ -69,17 +70,18 @@ upstream `docs/installation.md` §2–3): the display node is folded into the
 controller (D-018); the panel's job belongs to the microframe firmware
 (`fw/`, M1–M3).
 
-## Known limbo until patch ② lands (D-023)
+## Generation
 
-The vendored tree @ `15eefcc2` generates via the Codex CLI subprocess, and
-no `codex` binary exists on the station: generation cycles will log failures
-until the `GenerationBackend` seam + local-stack backend land in the vendored
-tree. The controller itself (discovery, catalog, display-node duties) is
-functional in the meantime. Optional until then:
+`inky-bird-frame-generate.timer` runs at start-up and every
+`generation_minutes`, using the local AI stack in `[local_stack]`. To run on the
+seeded plates only:
 
 ```sh
-systemctl stop inky-bird-frame-generate.timer  # silence the failures
+sudo systemctl disable --now inky-bird-frame-generate.timer
 ```
+
+The installer turns this timer back on every time, so repeat the command after each
+update.
 
 Updates: re-copy the vendored tree (re-export at the new SHA, diff review,
 PROVENANCE bump) and re-run the same installer — the upstream update flow.

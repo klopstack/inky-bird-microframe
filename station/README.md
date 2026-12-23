@@ -70,8 +70,8 @@ New owned code for this patch:
   PNGs + expected 960,000-B binaries produced by real `inky` in a venv;
   same input must be byte-identical in CI;
 - routes on the existing controller server:
-  `GET /v1/micro/manifest` · `GET /v1/micro/frame/{seq}` ·
-  `POST /v1/micro/event` (spec in `../docs/architecture.md`).
+  `GET /v1/micro/manifest` · `GET /v1/micro/frame/{seq}`
+  (spec in `../docs/architecture.md`; no event route, D-030).
 
 Cycle trigger: the frame's manifest poll. The frame's menu (interval, quiet
 hours, refresh-now) is the sole cadence authority; the controller's own

@@ -1085,7 +1085,8 @@ def status_command(args: argparse.Namespace) -> int:
 
 
 def serve_command(args: argparse.Namespace) -> int:
-    serve_catalog(_config(args, load_secrets=False).controller)
+    config = _config(args, load_secrets=False)
+    serve_catalog(config.controller, config.display_node)
     return 0
 
 

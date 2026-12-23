@@ -13,7 +13,7 @@ Vendored by copy (not submodule), per `station/README.md`.
 
 ```
 intentional exclusion: catalog/ (879 files, 1.1 GB upstream demo plates)
-patches applied:       patch ② (AI backend seam, D-023) — see below
+patches applied:       patches ② (D-023) and ③ (D-018) — see below
 everything else:       byte-identical (verified with `diff -rq`
                        --exclude=.git --exclude=catalog --exclude=PROVENANCE.md)
 ```
@@ -71,12 +71,14 @@ chosen upstream SHA, `diff -ruN` review, bump the table above.
    comfyui-flux) is pending the `station/eval/` plate matrix + owner
    visual review; `[local_stack].edit_capable` stays false until the
    stack's image-edit route is verified live.
-3. **Microframe display node (planned, D-018)** — fold the display node
-   into the controller per `station/README.md` disposition table; new
-   owned modules `micro_node.py` / `micro_pack.py` with golden-pack tests;
-   `detect_inky_display()` stubbed (fixed 1600×1200), `show_on_inky()`
-   replaced by the 960,000-B content-addressed packer, event reporting
-   collapsed in-process with identical heartbeat records.
+3. **Microframe display node (IMPLEMENTED 2026-12-23, D-018, D-030)** — hunks:
+   - new: `micro_node.py` (request-driven cycle), `micro_pack.py` (packer),
+     `tests/test_micro_node.py`, `tests/test_micro_pack.py`, `tests/golden/`
+     (checksum produced by the real inky driver);
+   - `display_node.py`: selection block of `run_display_cycle` extracted into
+     `select_display_entry()`, behaviour unchanged;
+   - `server.py`: `/v1/micro/manifest` and `/v1/micro/frame/{seq}`;
+   - `cli.py` (+ its test): `serve_catalog()` also receives `display_node`.
 
 Current state: upstream @ `15eefcc2` minus the demo catalog, plus the marked
-patch ② hunks above. Patch ③ is pending.
+patch ② and ③ hunks above.

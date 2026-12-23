@@ -664,11 +664,12 @@ class CliTests(unittest.TestCase):
 
     def test_serve_loads_config_without_resolving_private_environment(self) -> None:
         controller = SimpleNamespace()
+        display_node = SimpleNamespace()
         args = Namespace(config=Path("instance.toml"))
         with (
             patch(
                 "inky_bird_frame.cli.load_config",
-                return_value=SimpleNamespace(controller=controller),
+                return_value=SimpleNamespace(controller=controller, display_node=display_node),
             ) as load,
             patch("inky_bird_frame.cli.serve_catalog") as serve,
         ):
@@ -676,7 +677,7 @@ class CliTests(unittest.TestCase):
 
         self.assertEqual(result, 0)
         load.assert_called_once_with(Path("instance.toml"), load_secrets=False)
-        serve.assert_called_once_with(controller)
+        serve.assert_called_once_with(controller, display_node)
 
     def test_seed_supports_year_window_and_overrides(self) -> None:
         args = build_parser().parse_args(

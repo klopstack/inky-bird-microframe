@@ -15,10 +15,11 @@ from urllib.parse import parse_qs, quote, unquote, urlsplit
 
 from . import __version__
 from .catalog import read_json, rebuild_catalog_index, utc_now
-from .config import ControllerConfig
+from .config import ControllerConfig, DisplayNodeConfig
 from .errors import CatalogError
 from .http import write_json_atomic
 from .images import slugify
+from .micro_node import MicroNode
 from .timeutil import parse_utc_timestamp
 
 CATALOG_SCHEMA_VERSION = 1
@@ -242,6 +243,7 @@ class CatalogRequestHandler(BaseHTTPRequestHandler):
     state_dir: Path
     cors_allowed_origins: tuple[str, ...] = ()
     embed_allowed_origins: tuple[str, ...] = ()
+    micro_node: MicroNode | None = None  # patch 3 (D-018)
 
     def _has_origin(self) -> bool:
         return bool(self.headers.get_all("Origin", failobj=[]))
@@ -434,9 +436,70 @@ class CatalogRequestHandler(BaseHTTPRequestHandler):
             return False
         return True
 
+    # patch 3 (D-018): microframe routes.
+    def _send_micro(self, request_path: str, query: str) -> None:
+        if self.micro_node is None:
+            self._send_json(HTTPStatus.NOT_FOUND, {"ok": False, "error": "not found"})
+            return
+        if self._has_origin():
+            self._send_json(
+                HTTPStatus.FORBIDDEN,
+                {"ok": False, "error": "browser access is not accepted", "schema_version": 1},
+            )
+            return
+        if request_path == "/v1/micro/manifest":
+            parameters = parse_qs(query)
+            last = parameters.get("last", [""])
+            drawn = parameters.get("drawn", ["0"])
+            if (
+                len(last) != 1
+                or len(drawn) != 1
+                or (last[0] and _SHA256_PATTERN.fullmatch(last[0]) is None)
+                or re.fullmatch(r"[0-9]{1,9}", drawn[0]) is None
+            ):
+                self._send_json(
+                    HTTPStatus.BAD_REQUEST,
+                    {"ok": False, "error": "invalid plate report", "schema_version": 1},
+                )
+                return
+            try:
+                payload, _asset_hashes = self._load_active_catalog()
+                manifest = self.micro_node.manifest(
+                    payload, last[0], int(drawn[0]), self._record_display_event
+                )
+            except (CatalogError, OSError, ValueError) as exc:
+                print(json.dumps({"event": "micro_cycle_failed", "error": str(exc)}))
+                self._send_json(
+                    HTTPStatus.SERVICE_UNAVAILABLE,
+                    {"ok": False, "error": "no plate available", "schema_version": 1},
+                )
+                return
+            self._send_json(HTTPStatus.OK, manifest)
+            return
+        sequence = request_path.removeprefix("/v1/micro/frame/")
+        frame = (
+            self.micro_node.frame(int(sequence))
+            if re.fullmatch(r"[0-9]{1,10}", sequence) is not None
+            else None
+        )
+        if frame is None:
+            self._send_json(HTTPStatus.NOT_FOUND, {"ok": False, "error": "not found"})
+            return
+        body, digest = frame
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", "application/octet-stream")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Content-SHA256", digest)
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self) -> None:  # noqa: N802 - BaseHTTPRequestHandler API
         split = urlsplit(self.path)
         request_path = split.path
+        if request_path.startswith("/v1/micro/"):
+            self._send_micro(request_path, split.query)
+            return
         if request_path == "/health":
             self._send_json(
                 HTTPStatus.OK,
@@ -590,7 +653,10 @@ def rebuild_index_logging_failures(catalog_dir: Path) -> None:
         print(json.dumps({"event": "catalog_index_rebuild_failed", "error": str(exc)}))
 
 
-def serve_catalog(config: ControllerConfig) -> None:
+def serve_catalog(
+    config: ControllerConfig,
+    display_node: DisplayNodeConfig | None = None,
+) -> None:
     config.catalog_dir.mkdir(parents=True, exist_ok=True)
     rebuild_index_logging_failures(config.catalog_dir)
     handler = type(
@@ -602,6 +668,11 @@ def serve_catalog(config: ControllerConfig) -> None:
             "state_dir": config.state_dir,
             "cors_allowed_origins": config.cors_allowed_origins,
             "embed_allowed_origins": config.embed_allowed_origins,
+            "micro_node": (
+                MicroNode(display_node, config.catalog_dir, config.state_dir / "micro")
+                if display_node is not None
+                else None
+            ),
         },
     )
     server = ThreadingHTTPServer((config.bind_host, config.port), handler)

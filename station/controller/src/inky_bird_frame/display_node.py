@@ -316,6 +316,98 @@ def _report_display_event(controller_url: str, event: str) -> None:
         )
 
 
+@dataclass(frozen=True)
+class DisplaySelection:
+    """One rotation decision plus the state to persist once it is on the panel."""
+
+    selected: CatalogEntry
+    following_index: int
+    shuffle_remaining: list[int]
+    shuffle_bag_remaining: list[int]
+    shuffle_bag_seen: list[int]
+    prioritized_at: str | None
+    prioritized_taxa: list[int]
+    prioritized: bool
+
+
+# patch 3 (D-018): selection extracted verbatim from run_display_cycle so the
+# microframe node shares it instead of copying it.
+def select_display_entry(
+    state: DisplayState,
+    entries: list[CatalogEntry],
+    config: DisplayNodeConfig,
+    rng: random.Random | random.SystemRandom | None = None,
+) -> DisplaySelection:
+    shuffle_remaining = list(state.shuffle_remaining)
+    shuffle_bag_remaining = list(state.shuffle_bag_remaining)
+    shuffle_bag_seen = list(state.shuffle_bag_seen)
+    prioritized = (
+        _latest_unseen_detection(
+            entries,
+            state.last_prioritized_detection_at,
+            state.prioritized_detection_taxa,
+        )
+        if config.prioritize_latest_detection
+        else None
+    )
+    prioritized_at = state.last_prioritized_detection_at
+    prioritized_taxa = list(state.prioritized_detection_taxa)
+    if prioritized is not None:
+        selected = prioritized
+        prioritized_at, prioritized_taxa = _advanced_priority_state(state, selected)
+        following_index = state.next_index
+        if config.rotation_mode is RotationMode.SEQUENTIAL:
+            next_entry = entries[state.next_index % len(entries)]
+            if next_entry.taxon_id == selected.taxon_id:
+                following_index = (state.next_index + 1) % len(entries)
+        elif config.rotation_mode is RotationMode.SHUFFLE:
+            active_taxa = {entry.taxon_id for entry in entries}
+            shuffle_remaining = [
+                taxon_id
+                for taxon_id in shuffle_remaining
+                if taxon_id in active_taxa and taxon_id != selected.taxon_id
+            ]
+            if not shuffle_remaining:
+                shuffle_remaining = [
+                    entry.taxon_id for entry in entries if entry.taxon_id != selected.taxon_id
+                ]
+                (rng or random.SystemRandom()).shuffle(shuffle_remaining)
+        elif config.rotation_mode is RotationMode.SHUFFLE_BAG:
+            shuffle_bag_remaining = [
+                taxon_id for taxon_id in shuffle_bag_remaining if taxon_id != selected.taxon_id
+            ]
+            if selected.taxon_id not in shuffle_bag_seen:
+                shuffle_bag_seen.append(selected.taxon_id)
+    elif config.rotation_mode is RotationMode.SHUFFLE_BAG:
+        selected, shuffle_bag_remaining, shuffle_bag_seen = select_shuffle_bag_entry(
+            entries,
+            last_taxon_id=state.last_taxon_id,
+            shuffle_bag_remaining=shuffle_bag_remaining,
+            shuffle_bag_seen=shuffle_bag_seen,
+            rng=rng,
+        )
+        following_index = state.next_index
+    else:
+        selected, following_index, shuffle_remaining = select_catalog_entry(
+            entries,
+            config.rotation_mode,
+            next_index=state.next_index,
+            last_taxon_id=state.last_taxon_id,
+            shuffle_remaining=shuffle_remaining,
+            rng=rng,
+        )
+    return DisplaySelection(
+        selected=selected,
+        following_index=following_index,
+        shuffle_remaining=shuffle_remaining,
+        shuffle_bag_remaining=shuffle_bag_remaining,
+        shuffle_bag_seen=shuffle_bag_seen,
+        prioritized_at=prioritized_at,
+        prioritized_taxa=prioritized_taxa,
+        prioritized=prioritized is not None,
+    )
+
+
 def run_display_cycle(
     config: DisplayNodeConfig,
     *,
@@ -332,64 +424,14 @@ def run_display_cycle(
         catalog_payload = get_json(f"{config.controller_url}/v1/catalog", 20.0)
         entries = parse_catalog_entries(catalog_payload)
         _report_display_event(config.controller_url, "fetch")
-        shuffle_remaining = list(state.shuffle_remaining)
-        shuffle_bag_remaining = list(state.shuffle_bag_remaining)
-        shuffle_bag_seen = list(state.shuffle_bag_seen)
-        prioritized = (
-            _latest_unseen_detection(
-                entries,
-                state.last_prioritized_detection_at,
-                state.prioritized_detection_taxa,
-            )
-            if config.prioritize_latest_detection
-            else None
-        )
-        prioritized_at = state.last_prioritized_detection_at
-        prioritized_taxa = list(state.prioritized_detection_taxa)
-        if prioritized is not None:
-            selected = prioritized
-            prioritized_at, prioritized_taxa = _advanced_priority_state(state, selected)
-            following_index = state.next_index
-            if config.rotation_mode is RotationMode.SEQUENTIAL:
-                next_entry = entries[state.next_index % len(entries)]
-                if next_entry.taxon_id == selected.taxon_id:
-                    following_index = (state.next_index + 1) % len(entries)
-            elif config.rotation_mode is RotationMode.SHUFFLE:
-                active_taxa = {entry.taxon_id for entry in entries}
-                shuffle_remaining = [
-                    taxon_id
-                    for taxon_id in shuffle_remaining
-                    if taxon_id in active_taxa and taxon_id != selected.taxon_id
-                ]
-                if not shuffle_remaining:
-                    shuffle_remaining = [
-                        entry.taxon_id for entry in entries if entry.taxon_id != selected.taxon_id
-                    ]
-                    (rng or random.SystemRandom()).shuffle(shuffle_remaining)
-            elif config.rotation_mode is RotationMode.SHUFFLE_BAG:
-                shuffle_bag_remaining = [
-                    taxon_id for taxon_id in shuffle_bag_remaining if taxon_id != selected.taxon_id
-                ]
-                if selected.taxon_id not in shuffle_bag_seen:
-                    shuffle_bag_seen.append(selected.taxon_id)
-        elif config.rotation_mode is RotationMode.SHUFFLE_BAG:
-            selected, shuffle_bag_remaining, shuffle_bag_seen = select_shuffle_bag_entry(
-                entries,
-                last_taxon_id=state.last_taxon_id,
-                shuffle_bag_remaining=shuffle_bag_remaining,
-                shuffle_bag_seen=shuffle_bag_seen,
-                rng=rng,
-            )
-            following_index = state.next_index
-        else:
-            selected, following_index, shuffle_remaining = select_catalog_entry(
-                entries,
-                config.rotation_mode,
-                next_index=state.next_index,
-                last_taxon_id=state.last_taxon_id,
-                shuffle_remaining=shuffle_remaining,
-                rng=rng,
-            )
+        selection = select_display_entry(state, entries, config, rng)
+        selected = selection.selected
+        following_index = selection.following_index
+        shuffle_remaining = selection.shuffle_remaining
+        shuffle_bag_remaining = selection.shuffle_bag_remaining
+        shuffle_bag_seen = selection.shuffle_bag_seen
+        prioritized_at = selection.prioritized_at
+        prioritized_taxa = selection.prioritized_taxa
         if (
             selected.display_sha256 == state.last_sha256
             and display_size == state.last_display_size
@@ -416,7 +458,7 @@ def run_display_cycle(
                 "display_update": "unchanged",
                 "taxon_id": selected.taxon_id,
                 "common_name": selected.common_name,
-                "selection_reason": ("latest_detection" if prioritized is not None else "rotation"),
+                "selection_reason": "latest_detection" if selection.prioritized else "rotation",
             }
 
         encoded_path = quote(selected.display_path, safe="/")
@@ -452,5 +494,5 @@ def run_display_cycle(
             "common_name": selected.common_name,
             "display_size": display_size,
             "sha256": actual_hash,
-            "selection_reason": "latest_detection" if prioritized is not None else "rotation",
+            "selection_reason": "latest_detection" if selection.prioritized else "rotation",
         }

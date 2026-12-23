@@ -2,7 +2,8 @@
 #
 # Derived from the upstream config.example.toml (station/controller/config.example.toml
 # @ 15eefcc2). Values chosen for this station; every non-default carries a note.
-# Secrets never live here (repo policy) — sibling controller.env, mode 0600.
+# Never commit real secrets here; add them only to the copy on the station
+# (mode 0600). The generated units read no controller.env.
 #
 # The upstream systemd installer reads this file from
 #   ~/.config/inky-bird-frame/config.toml
@@ -33,10 +34,9 @@ state_dir = "var/controller"
 # Patch ② seam (D-023): generation backend selection. "local" speaks to the
 # owner's LLM stack on monster (llama-swap, OpenAI-compatible, LAN).
 backend = "local"
-# Upstream schema still requires the key to parse; unused (and never
-# executed) while backend = "local". Existence is only enforced by the
-# codex branch at generation time.
-codex_path = "codex"
+# Unused while backend = "local", but the systemd installer refuses anything
+# that is not an absolute path.
+codex_path = "/usr/bin/false"
 bind_host = "0.0.0.0"
 port = 8793
 references_per_species = 4
@@ -56,8 +56,9 @@ insufficient_references_retry_minutes = 10080
 # 192.168.3.96 = monster (measured reachable from the home LAN, 2026-10-06;
 # the stack's README names the host, the IP is the measured route).
 base_url = "http://192.168.3.96:8080"
-# Secret hygiene: token via env var, never here (repo policy).
-token_env = "LOCAL_STACK_TOKEN"
+# Not a secret: the stack accepts any non-empty token (D-023). It must be here,
+# not token_env: the generated systemd units pass no environment file.
+token = "sk-noop"
 chat_model = "Qwen3.8"
 image_model = "sensenova-u1"
 effort = "low"
@@ -87,7 +88,9 @@ allowed_domains = [
 ]
 
 [display_node]
-# Folded-in display node (patch ③, D-018): same-machine, so loopback.
+# Folded-in display node (patch ③, D-018). The microframe routes use only the
+# rotation settings; controller_url and state_dir are required by the upstream
+# schema but unused (state lives in [controller] state_dir/micro).
 controller_url = "http://127.0.0.1:8793"
 state_dir = "var/display-node"
 rotation_mode = "shuffle_bag"
@@ -107,13 +110,15 @@ refresh_minutes = 15
 # Conservative upstream default; hourly. Tighten deliberately once the local
 # backend (D-023) proves the generation cycle end-to-end.
 generation_minutes = 360
-rotation_minutes = 30
+# Only feeds the staleness alert here (alert after 3x this): keep it equal to
+# the frame's "Poll interval" in Home Assistant (default 60).
+rotation_minutes = 60
 rotation_jitter_seconds = 0
 display_startup_delay_seconds = 120
 catalog_publish_minutes = 5
 
 [notifications]
-# Wired later via controller.env (Apprise URL). Events: discovery,
+# Wired later with a direct Apprise URL in the station's copy. Events: discovery,
 # generation_approved, terminal_error, degraded, recovered,
 # publication_error, publication_recovered, display_stale, display_recovered.
 enabled = false
