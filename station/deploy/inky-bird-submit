@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Offer a plate this station drew to the public collection, one bird per pull
+# request, as the upstream CONTRIBUTING.md asks.
+#   inky-bird-submit                    list birds the public collection lacks
+#   inky-bird-submit <taxon-id>         prepare and validate only
+#   inky-bird-submit <taxon-id> --send  also push to your fork and open the PR
+set -euo pipefail
+
+upstream=veteranbv/inky-bird
+clone="${INKY_BIRD_PUBLIC_CLONE:-$HOME/inky-bird-public-catalog}"
+config_dir="${INKY_BIRD_CONFIG_DIR:-$HOME/.config/inky-bird-frame}"
+app="${INKY_BIRD_APP:-$HOME/Services/inky-bird-frame/.venv/bin/inky-bird-frame}"
+taxon="${1:-}"
+mode="${2:-}"
+[[ "$taxon" =~ ^[0-9]*$ && ( -z "$mode" || "$mode" == --send ) ]] || { sed -n '4,6s/^# *//p' "$0" >&2; exit 2; }
+
+"$(dirname "$(readlink -f "$0")")/inky-bird-catalog-update"
+exec 9>"${clone}.lock"
+flock -w 600 9
+
+ours() { find "$config_dir/catalog/species" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort; }
+public() { find "$clone/catalog/species" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort; }
+if [[ -z "$taxon" ]]; then
+  echo "Drawn here and not in the public collection:"
+  comm -23 <(ours) <(public) | sed 's/^/  /'
+  exit 0
+fi
+
+name="$(comm -23 <(ours) <(public) | grep -E "^${taxon}-" || true)"
+[[ -n "$name" ]] || { echo "Taxon $taxon is not a local bird missing from the public collection" >&2; exit 1; }
+bird="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["common_name"])' "$config_dir/catalog/species/$name/manifest.json")"
+echo "Picture: $config_dir/catalog/species/$name/portrait.png"
+
+cd "$clone"
+branch="plate-$name"
+trap 'git checkout -q -f main; git clean -fdq catalog; git branch -q -D "$branch"' EXIT
+git checkout -q -f -B "$branch" main
+run() { local out; out="$("$app" "$@")" || { echo "$out" >&2; exit 1; }; }
+run catalog prepare "$taxon" --source-catalog "$config_dir/catalog" --catalog catalog
+run catalog validate --catalog catalog
+git add catalog
+other="$(git diff --cached --name-only | grep -vE "^catalog/(index\.json|species/$name/)" || true)"
+[[ -z "$other" ]] || { echo "Unexpected changes, stopping: $other" >&2; exit 1; }
+git diff --cached --stat
+if [[ "$mode" != --send ]]; then
+  echo "$bird is valid. Look at the picture, then add --send to submit it."
+  exit 0
+fi
+
+login="$(gh api user --jq .login)"
+id="$(gh api user --jq .id)"
+who="$(gh api user --jq '.name // .login')"
+git -c user.name="$who" -c user.email="${id}+${login}@users.noreply.github.com" commit -q -m "Add $bird plate"
+gh repo fork "$upstream" --clone=false >/dev/null 2>&1 || true
+fork="$(gh api graphql -f query='{viewer{repositories(first:100,isFork:true,ownerAffiliations:OWNER){nodes{nameWithOwner parent{nameWithOwner}}}}}' \
+  --jq ".data.viewer.repositories.nodes[]|select(.parent.nameWithOwner==\"$upstream\").nameWithOwner")"
+[[ -n "$fork" ]] || { echo "No fork of $upstream found for $login" >&2; exit 1; }
+# A fork that lags behind upstream refuses a push from this shallow clone.
+gh repo sync "$fork" --source "$upstream" --branch main
+git -c credential.helper= -c credential.helper='!gh auth git-credential' \
+  push -q --force "https://github.com/${fork}.git" "HEAD:refs/heads/$branch"
+generator="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["generation"]["generator"])' "catalog/species/$name/manifest.json")"
+gh pr create -R "$upstream" --base main --head "${login}:$branch" --title "Add $bird plate" --body "Adds one new taxon: $bird ($taxon).
+
+- Generator: $generator (my own controller, not the Codex pipeline)
+- I looked at the plate before submitting it
+- \`catalog validate\` passes; no existing taxon is changed"

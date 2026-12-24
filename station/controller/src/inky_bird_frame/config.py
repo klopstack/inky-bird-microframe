@@ -117,6 +117,8 @@ class LocalStackConfig:
     image_steps: int = 8
     edit_capable: bool = False
     timeout_seconds: int = 1800
+    # paint only the bird and its studies; code sets the lettering (inky_bird_frame.plate)
+    composite: bool = False
 
 
 def _local_stack_section(
@@ -162,7 +164,11 @@ def _local_stack_section(
     timeout_seconds = _optional_integer(section, "timeout_seconds", default=1800)
     if timeout_seconds <= 0:
         raise ConfigurationError("local_stack.timeout_seconds must be greater than zero")
+    composite = _optional_boolean(section, "composite", default=False)
+    if composite and not _optional_boolean(section, "edit_capable", default=False):
+        raise ConfigurationError("local_stack.composite needs local_stack.edit_capable = true")
     return LocalStackConfig(
+        composite=composite,
         base_url=base_url,
         token=token,
         token_env=token_env,

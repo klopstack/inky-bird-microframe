@@ -61,16 +61,15 @@ chosen upstream SHA, `diff -ruN` review, bump the table above.
      delegation, `LocalStackBackend` over the owner's local LLM stack,
      factory; imports the upstream parsers `_parse_review` /
      `parse_species_profile` so both backends share the gate);
-   - new: `tests/test_backends.py` (21 tests, mocked transport);
+   - new: `tests/test_backends.py` (mocked transport);
    - `config.py`: `LocalStackConfig` + `backend` / `local_stack` on
      `ControllerConfig` + `[local_stack]` parsing (marked hunks);
    - `controller.py`: construction dispatch + two generator-description
      read sites (marked hunks, `getattr`-guarded so upstream-style test
      fakes keep working).
-   Engine adjudication (sensenova-u1 vs sensenova-infographic vs
-   comfyui-flux) is pending the `station/eval/` plate matrix + owner
-   visual review; `[local_stack].edit_capable` stays false until the
-   stack's image-edit route is verified live.
+   - new: `sources.py` (species pages, fact checks), `plate/` (compositor, fonts,
+     paper), `tests/test_sources.py` (D-032). The tests of `plate/` are in
+     `station/eval/tests/`.
 3. **Microframe display node (IMPLEMENTED 2026-12-23, D-018, D-030)** — hunks:
    - new: `micro_node.py` (request-driven cycle), `micro_pack.py` (packer),
      `tests/test_micro_node.py`, `tests/test_micro_pack.py`, `tests/golden/`

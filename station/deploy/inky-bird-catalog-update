@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Bring the public plate collection up to date and copy every plate this station
+# does not have yet into its catalog. Runs before each generation cycle
+# (public-catalog.conf); a failure here stops that cycle, so the station never
+# draws a bird without having checked the public collection first.
+set -euo pipefail
+
+url=https://github.com/veteranbv/inky-bird.git
+clone="${INKY_BIRD_PUBLIC_CLONE:-$HOME/inky-bird-public-catalog}"
+config_dir="${INKY_BIRD_CONFIG_DIR:-$HOME/.config/inky-bird-frame}"
+app="${INKY_BIRD_APP:-$HOME/Services/inky-bird-frame/.venv/bin/inky-bird-frame}"
+export GIT_TERMINAL_PROMPT=0
+
+exec 9>"${clone}.lock"
+flock -w 600 9
+
+if [[ ! -d "$clone/.git" ]]; then
+  # under a temporary name until complete, so that an interrupted run starts over
+  rm -rf "$clone.partial"
+  git clone -q --depth 1 --filter=blob:none --sparse "$url" "$clone.partial"
+  git -C "$clone.partial" sparse-checkout set catalog
+  mv -T "$clone.partial" "$clone"
+fi
+# Only this script uses the clone and it holds the lock above: anything left is stale.
+find "$clone/.git" -name "*.lock" -delete
+git -C "$clone" sparse-checkout set catalog
+git -C "$clone" remote set-url origin "$url"
+git -C "$clone" fetch -q --depth 1 origin main
+git -C "$clone" checkout -q -f -B main FETCH_HEAD
+git -C "$clone" clean -fdq catalog
+
+# Checking every plate takes minutes on a Pi: skip it when this version of the
+# collection has already been copied into this catalog.
+head="$(git -C "$clone" rev-parse HEAD)"
+stamp="$clone/.git/inky-bird-synced"
+missing="$(comm -23 <(ls "$clone/catalog/species") <(ls "$config_dir/catalog/species" 2>/dev/null))"
+if [[ -z "$missing" && "$(cat "$stamp" 2>/dev/null)" == "$head $config_dir" ]]; then
+  echo "Public collection unchanged (${head:0:7})"
+  exit 0
+fi
+
+out="$("$app" catalog sync --source-catalog "$clone/catalog" \
+  --catalog "$config_dir/catalog" --state-dir "$config_dir/var/controller" \
+  --apply-reviewed-migrations --retain-independent-approvals)" || { echo "$out" >&2; exit 1; }
+echo "$head $config_dir" > "$stamp"
+echo "Public collection at ${head:0:7}: $(find "$clone/catalog/species" -mindepth 1 -maxdepth 1 -type d | wc -l) birds"

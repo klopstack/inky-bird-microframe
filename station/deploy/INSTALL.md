@@ -83,5 +83,32 @@ sudo systemctl disable --now inky-bird-frame-generate.timer
 The installer turns this timer back on every time, so repeat the command after each
 update.
 
+The image model paints only the bird, a wing and a head; the controller sets the
+lettering, ruler and swatches (`composite = true`, `inky_bird_frame.plate`). Facts come
+from species pages the controller downloads: a measurement or statement that cannot be
+matched to a page is refused. A bird takes about 15-20 minutes, and one that passes the
+automatic review is published to the frame.
+
+Facts checked by an earlier version are not checked again. When upgrading, remove
+`var/controller/profiles/<taxon>` for any bird that has no approved plate yet.
+
+## The public collection
+
+[veteranbv/inky-bird](https://github.com/veteranbv/inky-bird) holds plates for most
+North American species. `inky-bird-catalog-update` copies in every plate the station
+lacks. Run it before each generation cycle, so that only birds nobody has drawn are
+drawn here; if it fails, that cycle is skipped.
+
+```sh
+install -m 755 deploy/inky-bird-catalog-update deploy/inky-bird-submit ~/.local/bin/
+sudo install -D -m 644 deploy/public-catalog.conf \
+  /etc/systemd/system/inky-bird-frame-generate.service.d/public-catalog.conf
+sudo systemctl daemon-reload
+```
+
+`inky-bird-submit` lists the birds drawn here that the collection lacks,
+`inky-bird-submit <taxon-id>` prepares and checks one, and adding `--send` opens a pull
+request from your GitHub account. Look at the picture first.
+
 Updates: re-copy the vendored tree (re-export at the new SHA, diff review,
 PROVENANCE bump) and re-run the same installer — the upstream update flow.

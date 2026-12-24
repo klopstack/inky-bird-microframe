@@ -10,7 +10,7 @@ import pytest
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
 
-from plate.chrome import scale_bounds, stamp_grid_plan, swatch_rgb  # noqa: E402
+from plate.chrome import major_step, scale_bounds, stamp_grid_plan, swatch_rgb  # noqa: E402
 from plate.constants import PALETTE_SWATCHES, STAMP_ZONE  # noqa: E402
 
 PROFILE = {
@@ -35,6 +35,21 @@ def test_scale_bounds_only_inches_converts():
 
 def test_scale_bounds_only_cm_converts():
     assert scale_bounds("28 cm") == (12, 30)
+
+
+def test_scale_bounds_big_bird_in_feet_and_metres():
+    assert scale_bounds("4 ft 6 in-5 ft 5 in (1.4-1.7 m)") == (65, 170)
+
+
+def test_scale_bounds_big_bird_labels_stay_apart():
+    in_hi, cm_hi = scale_bounds("138-165 cm")
+    assert in_hi / major_step(in_hi, 1) <= 20 and cm_hi / major_step(cm_hi, 5) <= 20
+
+
+def test_scale_bounds_other_ways_of_writing():
+    assert scale_bounds("5 1/2-6 1/2 in") == (7, 20)
+    assert scale_bounds("130-150 mm") == (6, 15)
+    assert scale_bounds("15 centimeters") == (6, 15)
 
 
 def test_scale_bounds_rejects_prose():

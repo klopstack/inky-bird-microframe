@@ -227,7 +227,9 @@ def vector_pass(d: ImageDraw.ImageDraw, img: Image.Image, profile: dict,
     The non-flow path performs byte-identical work to wave-5 (no river,
     no backing, static widths), keeping the wave-5 goldens meaningful."""
     p = Pen(STYLES[style])
-    if backing and paper is not None:
+    under_title = hero_alpha is None or hero_alpha.crop(
+        (int(W * 0.2), int(H * 0.012), int(W * 0.8), int(H * 0.122))).getextrema()[1] > 0
+    if backing and paper is not None and under_title:
         _title_backing(img, p, species.common_name,
                        species.scientific_name, profile["family"], paper)
     draw_title(d, p, species.common_name, species.scientific_name,

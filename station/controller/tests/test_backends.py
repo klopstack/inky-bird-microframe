@@ -12,7 +12,10 @@ import base64
 import json
 import struct
 import unittest
+from unittest import mock
 import zlib
+from email import message_from_bytes
+from email.message import Message
 from os import environ
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -25,6 +28,7 @@ from inky_bird_frame.backends import (
     make_generation_runner,
 )
 from inky_bird_frame.birds import BirdSpecies, TaxonContext
+from inky_bird_frame.sources import SourcePage
 from inky_bird_frame.codex_runner import parse_species_profile
 from inky_bird_frame.config import load_config
 from inky_bird_frame.errors import ConfigurationError, GenerationError
@@ -81,7 +85,7 @@ PROFILE_OBJ = {
         "wingspan": "20 cm",
         "weight": "20 g",
     },
-    "field_marks": ["mark one", "mark two", "mark three", "mark four"],
+    "field_marks": ["Mark one", "Mark two", "Mark three", "Mark four"],
     "habitat": "woodland edges",
     "behavior": "solitary forager",
     "palette": ["black", "white", "grey"],
@@ -101,10 +105,15 @@ REVIEW_OBJ = {
     "findings": [],
     "correction_findings": [],
     "verification_sources": [
-        {"title": "Guide A", "url": "https://allaboutbirds.org/guide/test-bird/adult/"},
-        {"title": "Guide B", "url": "https://audubon.org/birds/identify/test-bird"},
+        {"title": "Guide A", "url": PROFILE_OBJ["sources"][0]["url"]},
+        {"title": "Guide B", "url": PROFILE_OBJ["sources"][1]["url"]},
     ],
 }
+
+
+def _form_parts(body: bytes, headers: dict[str, str]) -> list[Message]:
+    head = f"Content-Type: {headers['Content-Type']}\r\n\r\n".encode()
+    return message_from_bytes(head + body).get_payload()
 
 
 class FakeTransport:
@@ -117,7 +126,8 @@ class FakeTransport:
             {
                 "method": method,
                 "url": url,
-                "body": json.loads(body) if body else None,
+                "body": json.loads(body) if body.startswith(b"{") else None,
+                "form": _form_parts(body, headers) if not body.startswith(b"{") else None,
                 "headers": headers,
                 "timeout": timeout_seconds,
             }
@@ -144,6 +154,14 @@ class FakeTransport:
         )
 
 
+CHECKS = {"checks": [{"number": n, "quote": "Length 10 cm", "supported": True}
+                     for n in range(1, 7)]}
+PAGES = [
+    SourcePage("Guide A", PROFILE_OBJ["sources"][0]["url"], "Length 10 cm, wingspan 20 cm, 20 g"),
+    SourcePage("Guide B", PROFILE_OBJ["sources"][1]["url"], "Length 11 cm, wingspan 25 cm, 30 g"),
+]
+
+
 def _local_backend(transport: FakeTransport) -> LocalStackBackend:
     return LocalStackBackend(
         "http://monster.test:8080",
@@ -151,6 +169,7 @@ def _local_backend(transport: FakeTransport) -> LocalStackBackend:
         "Qwen3.8",
         "sensenova-u1",
         transport=transport,
+        fetch_pages=lambda species, domains: PAGES,
     )
 
 
@@ -178,6 +197,7 @@ class LocalStackBackendTests(unittest.TestCase):
 
     def test_create_profile_returns_upstream_validated_profile(self) -> None:
         self.transport.responses.append(FakeTransport.chat(json.dumps(PROFILE_OBJ)))
+        self.transport.responses.append(FakeTransport.chat(json.dumps(CHECKS)))
         profile = self.backend.create_profile(
             _species(), _context(), [], [], self.output, self.log,
             allowed_domains=DOMAINS,
@@ -195,9 +215,70 @@ class LocalStackBackendTests(unittest.TestCase):
         self.assertIn(
             "Bearer sk-test", self.transport.calls[0]["headers"]["Authorization"])
 
+    def _create_profile(self):
+        return self.backend.create_profile(
+            _species(), _context(), [], [], self.output, self.log, allowed_domains=DOMAINS)
+
+    def _reply(self, **changes) -> None:
+        self.transport.responses.append(
+            FakeTransport.chat(json.dumps(dict(PROFILE_OBJ, **changes))))
+
+    def _reply_checks(self, *unsupported: int, quote: str = "Length 10 cm") -> None:
+        self.transport.responses.append(FakeTransport.chat(json.dumps({"checks": [
+            {"number": n, "quote": quote, "supported": n not in unsupported}
+            for n in range(1, 8)]})))
+
+    def test_create_profile_hands_the_model_the_page_text(self) -> None:
+        self._reply()
+        self._reply_checks()
+        self._create_profile()
+        sent = json.dumps(self.transport.calls[0]["body"])
+        for page in PAGES:
+            self.assertIn(page.text, sent)
+
+    def test_create_profile_needs_two_pages(self) -> None:
+        self.backend.fetch_pages = lambda species, domains: PAGES[:1]
+        with self.assertRaisesRegex(GenerationError, "at least two"):
+            self._create_profile()
+        self.assertEqual(self.transport.calls, [])
+
+    def test_create_profile_retries_then_rejects_made_up_measurements(self) -> None:
+        # 10 cm is on page A and 11 cm on page B: a merged range is on neither.
+        merged = dict(PROFILE_OBJ["measurements"], length="10-11 cm")
+        self._reply(measurements=merged)
+        self._reply()
+        self._reply_checks()
+        self.assertEqual(self._create_profile()["measurements"]["length"], "10 cm")
+        self.assertIn("10\\u201311 cm", json.dumps(self.transport.calls[1]["body"]))
+        for _ in range(3):
+            self._reply(measurements=merged)
+        with self.assertRaisesRegex(GenerationError, "not backed"):
+            self._create_profile()
+
+    def test_create_profile_drops_an_invented_field_mark(self) -> None:
+        marks = [*PROFILE_OBJ["field_marks"], "black wingtips"]
+        self._reply(field_marks=["mark one", *marks[1:]])
+        self._reply_checks(5)
+        self.assertEqual(self._create_profile()["field_marks"], marks[:4])
+        self.assertEqual(json.loads(self.output.read_text())["field_marks"], marks[:4])
+
+    def test_create_profile_rejects_quotes_that_are_not_on_a_page(self) -> None:
+        for _ in range(3):
+            self._reply()
+            self._reply_checks(quote="a sentence nobody wrote")
+        with self.assertRaisesRegex(GenerationError, "woodland edges"):
+            self._create_profile()
+
+    def test_create_profile_rejects_a_source_it_was_not_given(self) -> None:
+        other = [{"title": "X", "url": "https://audubon.org/other"}, PROFILE_OBJ["sources"][0]]
+        for _ in range(3):
+            self._reply(sources=other)
+        with self.assertRaisesRegex(GenerationError, "audubon.org/other"):
+            self._create_profile()
+
     def test_create_profile_enforces_identity_guard(self) -> None:
         wrong = dict(PROFILE_OBJ, scientific_name="Other avis")
-        self.transport.responses.append(FakeTransport.chat(json.dumps(wrong)))
+        self.transport.responses.extend([FakeTransport.chat(json.dumps(wrong))] * 3)
         with self.assertRaises(GenerationError) as ctx:
             self.backend.create_profile(
                 _species(), _context(), [], [], self.output, self.log,
@@ -208,7 +289,7 @@ class LocalStackBackendTests(unittest.TestCase):
     def test_create_profile_enforces_domain_gate_via_upstream_parser(self) -> None:
         bad = json.loads(json.dumps(PROFILE_OBJ))
         bad["sources"][0]["url"] = "https://evil.example/x"
-        self.transport.responses.append(FakeTransport.chat(json.dumps(bad)))
+        self.transport.responses.extend([FakeTransport.chat(json.dumps(bad))] * 3)
         with self.assertRaises(GenerationError):
             self.backend.create_profile(
                 _species(), _context(), [], [], self.output, self.log,
@@ -271,20 +352,80 @@ class LocalStackBackendTests(unittest.TestCase):
         self.assertIn("edit", str(ctx.exception))
         self.assertEqual(self.transport.calls, [])
 
+    def _composite(self) -> LocalStackBackend:
+        return LocalStackBackend(
+            "http://monster.test:8080", "sk-test", "Qwen", "qwen-image", edit_capable=True,
+            composite=True, store=self.root / "store", transport=self.transport,
+            fetch_pages=lambda species, domains: PAGES)
+
+    def test_composite_needs_an_edit_capable_model(self) -> None:
+        with self.assertRaises(GenerationError):
+            LocalStackBackend("http://x.test", "t", "c", "i", composite=True)
+
+    def test_composite_plate_passes_corrections_and_saves_the_image(self) -> None:
+        from PIL import Image
+
+        backend = self._composite()
+        with mock.patch.object(backend, "compose_plate",
+                               return_value=Image.new("RGB", (6, 8))) as compose:
+            out = backend.generate_plate(
+                _species(), self._profile(), [], [], self.root / "p.png", self.log,
+                ("one leg",), correction_source_path=self.root / "old.png",
+                invariant_findings=("bill length", "one leg"))
+        self.assertEqual(compose.call_args.args[-1], ("one leg", "bill length"))
+        self.assertTrue(out.read_bytes().startswith(b"\x89PNG"))
+        self.assertEqual(self.transport.calls, [])
+
+    def test_paint_accepts_both_reply_forms_and_reports_errors(self) -> None:
+        backend = self._composite()
+        backend.transport = lambda *args: (200, PNG)
+        self.assertEqual(backend._paint("p", [PNG], "1200x900", None), PNG)
+        backend.transport = lambda *args: (200, json.dumps(
+            {"data": [{"b64_json": PNG_B64}]}).encode())
+        self.assertEqual(backend._paint("p", [PNG], None, PNG), PNG)
+        for reply in ((500, b"boom"), (200, b"{}"), (200, b"nonsense")):
+            backend.transport = lambda *args, reply=reply: reply
+            with self.assertRaises(GenerationError):
+                backend._paint("p", [PNG], None, None)
+
+    def test_composite_wraps_drawing_errors(self) -> None:
+        from http.client import IncompleteRead
+
+        from inky_bird_frame.plate.text_panels import Overflow
+
+        for error in (ValueError("x"), Overflow("no layout"), IncompleteRead(b"")):
+            with (mock.patch("inky_bird_frame.plate.artwork.make_brief", side_effect=error),
+                  self.assertRaisesRegex(GenerationError, "Could not compose")):
+                self._composite().compose_plate(
+                    _species(), self._profile(), [], self.root / "art", self.log)
+
     def test_correction_uses_edit_route_with_source_first(self) -> None:
         self.backend.edit_capable = True
         source = self._write_file("source.jpg", b"\xff\xd8\xff\xe0reference-bytes")
+        reference = self._write_file("ref.png", PNG)
         self.transport.responses.append((200, {"data": [{"b64_json": PNG_B64}]}))
         self.backend.generate_plate(
-            _species(), self._profile(), [], [], self.root / "p.png", self.log,
+            _species(), self._profile(), [], [reference], self.root / "p.png", self.log,
             correction_findings=("bill too long",),
             correction_source_path=source,
         )
         call = self.transport.calls[0]
         self.assertTrue(call["url"].endswith("/images/edits"))
-        images = call["body"]["images"]
-        self.assertEqual(images[0], base64.b64encode(source.read_bytes()).decode())
-        self.assertIn("Image 1 is the correction edit target", call["body"]["prompt"])
+        form = call["form"]
+        images = [
+            part
+            for part in form
+            if part.get_param("name", header="content-disposition") == "image"
+        ]
+        self.assertEqual(images[0].get_payload(decode=True), source.read_bytes())
+        self.assertEqual(images[0].get_content_type(), "image/jpeg")
+        self.assertEqual(images[1].get_payload(decode=True), reference.read_bytes())
+        fields = {
+            part.get_param("name", header="content-disposition"): part.get_payload(decode=True)
+            for part in form
+        }
+        self.assertEqual(fields["model"], self.backend.image_model.encode())
+        self.assertIn(b"Image 1 is the correction edit target", fields["prompt"])
 
     # -- review_plate -----------------------------------------------------------
 
@@ -316,6 +457,39 @@ class LocalStackBackendTests(unittest.TestCase):
             self.transport.calls[0]["body"]["response_format"]["json_schema"]["name"],
             "quality_review",
         )
+
+    def _review(self):
+        return self.backend.review_plate(
+            _species(), self._profile(), [], self._write_file("p.png", PNG), [],
+            self.output, self.log, allowed_domains=DOMAINS)
+
+    def test_review_needs_source_pages(self) -> None:
+        self.backend.fetch_pages = lambda species, domains: []
+        with self.assertRaisesRegex(GenerationError, "at least two"):
+            self._review()
+        self.assertEqual(self.transport.calls, [])
+
+    def test_review_may_only_cite_downloaded_pages(self) -> None:
+        real = REVIEW_OBJ["verification_sources"]
+        made_up = {"title": "X", "url": "https://allaboutbirds.org/guide/Made_Up"}
+        bad = dict(REVIEW_OBJ, verification_sources=[made_up, real[0]])
+        extra = dict(REVIEW_OBJ, verification_sources=[*real, made_up])
+        self.transport.responses.extend(
+            FakeTransport.chat(json.dumps(reply)) for reply in (bad, extra))
+        self.assertEqual(len(self._review().verification_sources), 2)
+        self.assertEqual(len(self.transport.calls), 2)
+        self.transport.responses.extend([FakeTransport.chat(json.dumps(bad))] * 3)
+        with self.assertRaisesRegex(GenerationError, "did not cite"):
+            self._review()
+
+    def test_reply_cut_off_is_a_generation_error(self) -> None:
+        from http.client import IncompleteRead
+
+        from inky_bird_frame.backends import _default_transport
+
+        with (mock.patch("urllib.request.urlopen", side_effect=IncompleteRead(b"")),
+              self.assertRaises(GenerationError)):
+            _default_transport("POST", "http://x.test", b"", {}, 1)
 
     def test_review_plate_failures_flow_through_upstream_parser(self) -> None:
         bad = dict(REVIEW_OBJ, species_accuracy="five")

@@ -61,3 +61,32 @@ def test_occupy_rect_blocks_band():
     assert r.place(50, 0, W, 100) is not None
     r.occupy_rect((0, 20, 140, 280))
     assert r.avail(50, 0, 140) == 0
+
+
+def test_free_areas_avoid_chrome_and_painting():
+    from PIL import Image, ImageDraw
+
+    from plate import vision_layout as V
+    from plate.constants import H, W
+    canvas = Image.new("RGB", (W, H), (243, 232, 219))
+    ImageDraw.Draw(canvas).ellipse((500, 700, 1400, 1700), fill=(60, 50, 40))
+    areas = V.free_areas(canvas)
+    assert areas
+    for a in areas:
+        px = (a[0] * W, a[1] * H, a[2] * W, a[3] * H)
+        assert V._ink_fraction(canvas, a) < 0.05
+        assert not any(V._inter(px, r) > 1 for r in V.RESERVED.values())
+
+
+def test_tidy_trims_a_small_overlap_but_not_a_large_one():
+    from PIL import Image
+
+    from plate import vision_layout as V
+    from plate.constants import H, W
+    canvas = Image.new("RGB", (W, H), (243, 232, 219))
+    top = V.WING_BOX[1] / H
+    small = [{"bbox": [0.02, 0.3, 0.3, top + 0.01], "segments": V.SEGMENT_ORDER}]
+    boxes, errs = V.validate(V.tidy(small, canvas), V.SEGMENT_ORDER, canvas)
+    assert not errs and boxes[0]["bbox"][3] < top
+    large = [{"bbox": [0.08, top - 0.02, 0.4, top + 0.1], "segments": V.SEGMENT_ORDER}]
+    assert V.validate(V.tidy(large, canvas), V.SEGMENT_ORDER, canvas)[1]

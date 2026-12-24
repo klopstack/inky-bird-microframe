@@ -808,3 +808,19 @@ cathode and sits on BATT. All three need a respin.
   ~500 mA regulator (`power-budget.md`); refresh peaks are unmeasured, but a
   redraw with the setup hotspot running completed normally (2026-12-23). A plain USB
   charger is not detected and counts as battery.
+
+### D-032 · Composited plates and sourced facts in the local backend (2026-12-23)
+- **Decision (owner):** plates are composited: qwen-image paints only the bird, a wing
+  and a head, and code sets all lettering, the ruler and the swatches. Approved from
+  the White-crowned Sparrow, Virginia Rail and Trumpeter Swan plates. Chat model:
+  Qwen3.8-Flash-Next.
+- **The compositor lives in the controller** (`inky_bird_frame/plate`); `eval/plate`
+  and `eval/fonts` are links to it.
+- **Facts are checked, because the local model cannot browse** and cited pages it had
+  not read (sparrow length 13-18 cm; Audubon prints 15-16). The controller downloads the
+  Audubon, Wikipedia and Animal Diversity Web pages. A measurement's numbers must stand
+  together on one page and its US and metric values must agree (Audubon's swan wingspan
+  is a misprint). Every other statement needs a quote that is on a page. This proves the
+  quote exists, not that it was read correctly.
+- **White birds** are cut out by their drawn outline: their plumage has the paper's colour.
+- **The public collection comes first**: birds it already has are copied, not drawn.

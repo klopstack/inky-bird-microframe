@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-FD = Path(__file__).resolve().parents[1] / "fonts"
+FD = Path(__file__).resolve().parent / "fonts"
 CAVEAT = FD / "Caveat-Variable.ttf"
 KALAM_R = FD / "Kalam-Regular.ttf"
 KALAM_B = FD / "Kalam-Bold.ttf"

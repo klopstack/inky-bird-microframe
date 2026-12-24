@@ -11,9 +11,8 @@ from PIL import ImageDraw
 from .constants import (INK, INK_SOFT, H, RULE_X0, SCALE_X_IN, SCALE_X_CM,
                         SCALE_Y_BOT, SCALE_Y_TOP, TITLE_MID, W)
 from .fonts import Pen, wrap
+from .measure import amounts
 
-_IN_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:inches?|in)\b")
-_CM_RE = re.compile(r"(\d+(?:\.\d+)?)\s*cm\b")
 
 
 def scale_bounds(length_text: str) -> tuple[int, int]:
@@ -21,13 +20,23 @@ def scale_bounds(length_text: str) -> tuple[int, int]:
     length string, e.g. '5.5-6 in (approx 14-15 cm)' -> (6, 15). Converts
     when only one unit is present. Raises instead of guessing: the profile
     is validated upstream, so unparseable bounds are a data error (D-024)."""
-    ins = [float(x) for x in _IN_RE.findall(length_text)]
-    cms = [float(x) for x in _CM_RE.findall(length_text)]
+    lengths = [a for a in amounts(length_text) if a.kind == "length"]
+    ins = [a.value / 2.54 for a in lengths if a.system == "us"]
+    cms = [a.value for a in lengths if a.system == "metric"]
     in_max = max(ins) if ins else (max(cms) * 0.3937008 if cms else None)
     cm_max = max(cms) if cms else (max(ins) * 2.54 if ins else None)
     if in_max is None or cm_max is None:
         raise ValueError(f"no parseable length units in {length_text!r}")
-    return max(1, math.ceil(in_max)), max(5, math.ceil(cm_max / 5.0) * 5)
+    # round() first: 1.1 m is 110.00000000000001 cm
+    in_max, cm_max = round(in_max, 6), round(cm_max, 6)
+    step_in, step_cm = major_step(in_max, 1), major_step(cm_max, 5)
+    return (max(1, math.ceil(in_max / step_in) * step_in),
+            max(5, math.ceil(cm_max / step_cm) * step_cm))
+
+
+def major_step(top: float, smallest: int) -> int:
+    """Labelled-tick spacing that keeps a scale to at most 20 labels."""
+    return next(s for s in (1, 5, 10, 20, 50, 100, 200) if s >= smallest and top / s <= 20)
 
 
 def swatch_rgb(name: str,
@@ -71,9 +80,14 @@ def draw_dual_scale(d: ImageDraw.ImageDraw, p: Pen, profile: dict) -> None:
     fui = p.f("bold", "cap")
 
     hx = RULE_X0 + 8
+    scale = 1.0
+    while d.textlength("BODY LENGTH", font=fhead) > W - hx - 30 and scale > 0.5:
+        scale -= 0.02
+        fhead = Pen(p.sc, scale=scale).f("bold", "head")
     d.text((hx, 0.130 * H), "BODY LENGTH", font=fhead, fill=INK)
-    yy = 0.148 * H
-    for line in wrap(d, profile["measurements"]["length"], ftick, W - hx - 10):
+    yy = 0.151 * H
+    parts = re.split(r"\s+(?=\()", profile["measurements"]["length"])
+    for line in [ln for part in parts for ln in wrap(d, part, ftick, W - hx - 30)]:
         d.text((hx, yy), line, font=ftick, fill=INK)
         yy += p.lead * 0.8
     d.text((SCALE_X_IN - d.textlength("in", font=fui) / 2, 0.196 * H),
@@ -88,25 +102,28 @@ def draw_dual_scale(d: ImageDraw.ImageDraw, p: Pen, profile: dict) -> None:
     def pos(v: float, mx: float) -> float:
         return SCALE_Y_BOT - (SCALE_Y_BOT - SCALE_Y_TOP) * (v / mx)
 
-    # inches: integer majors labelled, half-inch minors
-    for i in range(2 * in_hi):
-        if i % 2 == 0:
+    # inches: labelled majors; minors are half inches, or whole ones on a big bird
+    step = major_step(in_hi, 1)
+    minor = 0.5 if step == 1 else step / 5
+    for i in range(round(in_hi / minor)):
+        if (i * minor) % step == 0:
             continue
-        yv = pos(i / 2, in_hi)
+        yv = pos(i * minor, in_hi)
         d.line([(SCALE_X_IN, yv), (SCALE_X_IN - 26, yv)], fill=INK, width=2)
-    for v in range(in_hi + 1):
+    for v in range(0, in_hi + 1, step):
         yv = pos(v, in_hi)
         d.line([(SCALE_X_IN, yv), (SCALE_X_IN - 46, yv)], fill=INK, width=4)
         lab = str(v)
         d.text((SCALE_X_IN - 56 - d.textlength(lab, font=ftick), yv - 22),
                lab, font=ftick, fill=INK)
     # cm: 5-cm majors labelled, 1-cm minors (wave 5.5, owner 2026-10-07)
-    for v in range(1, cm_hi + 1):
-        if v % 5 == 0:
+    step = major_step(cm_hi, 5)
+    for v in range(0, cm_hi + 1, step // 5):
+        if v % step == 0:
             continue
         yv = pos(float(v), cm_hi)
         d.line([(SCALE_X_CM, yv), (SCALE_X_CM - 26, yv)], fill=INK, width=2)
-    for v in range(0, cm_hi + 1, 5):
+    for v in range(0, cm_hi + 1, step):
         yv = pos(v, cm_hi)
         d.line([(SCALE_X_CM, yv), (SCALE_X_CM - 46, yv)], fill=INK, width=4)
         lab = str(v)

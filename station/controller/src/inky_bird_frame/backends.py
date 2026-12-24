@@ -38,14 +38,16 @@ Faithfulness rules for ``LocalStackBackend`` (D-022):
 from __future__ import annotations
 
 import base64
+import http.client
 import json
-import mimetypes
 import re
 import socket
 import urllib.error
 import urllib.request
+import uuid
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Callable, Protocol
+from typing import TYPE_CHECKING, Callable, Protocol, cast
 
 from .birds import BirdSpecies, TaxonContext
 from .codex_runner import (
@@ -62,7 +64,22 @@ from .models import (
     ReferencePhoto,
     SpeciesProfileData,
 )
+from .plate.chrome import scale_bounds
+from .plate.measure import tidy_range
 from .prompts import profile_prompt, plate_prompt, review_prompt
+from .sources import (
+    EVIDENCE_SCHEMA,
+    PageFetcher,
+    evidence_prompt,
+    fetch_species_pages,
+    review_sources_prompt,
+    source_prompt,
+    unsupported_measurements,
+    unsupported_statements,
+)
+
+if TYPE_CHECKING:
+    from PIL import Image
 
 Transport = Callable[[str, str, bytes, dict[str, str], int], tuple[int, bytes]]
 
@@ -80,8 +97,8 @@ def _default_transport(
         raise GenerationError(
             f"Local stack request timed out after {timeout_seconds} seconds"
         ) from exc
-    except (urllib.error.URLError, OSError) as exc:
-        raise GenerationError(f"Local stack request failed: {exc}") from exc
+    except (urllib.error.URLError, OSError, http.client.HTTPException) as exc:
+        raise GenerationError(f"Local stack request failed: {exc!r}") from exc
 
 
 def _extract_json_object(content: str) -> object:
@@ -116,16 +133,38 @@ def _strip_plate_delivery_procedures(prompt: str) -> str:
     return prompt[:cut].rstrip() + "\n"
 
 
-def _image_data_url(path: Path) -> str:
-    data = path.read_bytes()
+def _image_mime(data: bytes) -> str:
     if data.startswith(b"\x89PNG"):
-        mime = "image/png"
-    elif data.startswith(b"\xff\xd8"):
-        mime = "image/jpeg"
-    else:
-        mime = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+        return "image/png"
+    if data.startswith(b"\xff\xd8"):
+        return "image/jpeg"
+    return "application/octet-stream"
+
+
+def _image_data_url(image: Path | bytes) -> str:
+    data = image if isinstance(image, bytes) else image.read_bytes()
     encoded = base64.b64encode(data).decode("ascii")
-    return f"data:{mime};base64,{encoded}"
+    return f"data:{_image_mime(data)};base64,{encoded}"
+
+
+def _multipart(fields: dict[str, object], images: Sequence[Path | bytes]) -> tuple[bytes, str]:
+    boundary = uuid.uuid4().hex
+    parts: list[bytes] = []
+    for name, value in fields.items():
+        parts.append(
+            f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n'
+            f"{value}\r\n".encode()
+        )
+    for index, image in enumerate(images):
+        data = image if isinstance(image, bytes) else image.read_bytes()
+        parts.append(
+            f'--{boundary}\r\nContent-Disposition: form-data; name="image"; '
+            f'filename="image-{index}"\r\nContent-Type: {_image_mime(data)}\r\n\r\n'.encode()
+            + data
+            + b"\r\n"
+        )
+    parts.append(f"--{boundary}--\r\n".encode())
+    return b"".join(parts), f"multipart/form-data; boundary={boundary}"
 
 
 def guard_profile_identity(profile: SpeciesProfileData, species: BirdSpecies) -> None:
@@ -310,6 +349,9 @@ class LocalStackBackend:
         timeout_seconds: int = 1800,
         description: str | None = None,
         transport: Transport | None = None,
+        fetch_pages: PageFetcher | None = None,
+        composite: bool = False,
+        store: Path | None = None,
     ) -> None:
         if effort not in {"off", "low", "medium", "high"}:
             raise GenerationError(f"Unsupported reasoning effort: {effort!r}")
@@ -326,6 +368,12 @@ class LocalStackBackend:
         self.edit_capable = edit_capable
         self.timeout_seconds = timeout_seconds
         self.transport = transport or _default_transport
+        self.fetch_pages = fetch_pages or fetch_species_pages
+        self._pages: dict[int, list[SourcePage]] = {}
+        self.composite = composite
+        self.store = store or Path("plate-store")
+        if composite and not edit_capable:
+            raise GenerationError("Composite plates need an edit-capable image model")
         self.generator_description = (
             description
             or f"local LLM stack: {image_model} (chat: {chat_model}, effort: {effort})"
@@ -341,9 +389,18 @@ class LocalStackBackend:
         }
 
     def _post(self, path: str, payload: dict[str, object]) -> tuple[int, object]:
-        body = json.dumps(payload).encode("utf-8")
+        return self._send(path, json.dumps(payload).encode("utf-8"), self._headers())
+
+    def _post_form(
+        self, path: str, fields: dict[str, object], images: list[Path]
+    ) -> tuple[int, object]:
+        """POST multipart/form-data, the only body the stack's edit route accepts."""
+        body, content_type = _multipart(fields, images)
+        return self._send(path, body, {**self._headers(), "Content-Type": content_type})
+
+    def _send(self, path: str, body: bytes, headers: dict[str, str]) -> tuple[int, object]:
         status, raw = self.transport(
-            "POST", f"{self.base_url}{path}", body, self._headers(), self.timeout_seconds
+            "POST", f"{self.base_url}{path}", body, headers, self.timeout_seconds
         )
         try:
             parsed = json.loads(raw)
@@ -374,7 +431,7 @@ class LocalStackBackend:
         schema_name: str,
         schema: dict[str, object],
         text: str,
-        image_paths: list[Path],
+        image_paths: Sequence[Path | bytes],
         log_path: Path,
         max_tokens: int = 16_000,
     ) -> object:
@@ -408,6 +465,8 @@ class LocalStackBackend:
         self._log_run(log_path, "chat", summary, status, parsed)
         if status != 200:
             raise GenerationError(f"Local stack chat failed (HTTP {status}): {parsed!r:.500}")
+        if not isinstance(parsed, dict):
+            raise GenerationError(f"Local stack chat reply was not JSON: {parsed!r:.300}")
         message = (((parsed.get("choices") or [{}])[0]).get("message") or {})
         body = message.get("content")
         if not isinstance(body, str) or not body.strip():
@@ -432,26 +491,75 @@ class LocalStackBackend:
         prior_profile: SpeciesProfileData | None = None,
         profile_conflicts: tuple[ProfileConflict, ...] = (),
     ) -> SpeciesProfileData:
-        raw = self._chat(
-            "profile",
-            "species_profile",
-            PROFILE_SCHEMA,
-            profile_prompt(
-                species,
-                context,
-                references,
-                allowed_domains,
-                prior_profile=prior_profile,
-                profile_conflicts=profile_conflicts,
-            ),
-            reference_paths,
-            log_path,
-        )
+        pages = self._source_pages(species, allowed_domains)
+        prompt = profile_prompt(
+            species,
+            context,
+            references,
+            allowed_domains,
+            prior_profile=prior_profile,
+            profile_conflicts=profile_conflicts,
+        ) + source_prompt(pages)
+        listed = {page.url for page in pages}
+        problem = ""
+        for _ in range(3):
+            raw = self._chat("profile", "species_profile", PROFILE_SCHEMA, prompt + problem,
+                             reference_paths, log_path)
+            if isinstance(raw.get("measurements"), dict):
+                raw["measurements"] = {name: tidy_range(value) if isinstance(value, str) else value
+                                       for name, value in raw["measurements"].items()}
+            if isinstance(raw.get("field_marks"), list):
+                raw["field_marks"] = [mark[:1].upper() + mark[1:] if isinstance(mark, str) else mark
+                                      for mark in raw["field_marks"]]
+            try:
+                draft = parse_species_profile(raw, allowed_domains)
+                guard_profile_identity(draft, species)
+            except GenerationError as exc:
+                problem = f"\n\nYour previous answer was rejected: {exc}"
+                continue
+            unlisted = [s["url"] for s in draft["sources"] if s["url"] not in listed]
+            bad = unsupported_measurements(dict(draft["measurements"]), pages)
+            if self.composite and not bad:
+                try:
+                    scale_bounds(draft["measurements"]["length"])
+                except ValueError:
+                    bad = [f"length: {draft['measurements']['length']} (no readable length)"]
+            unbacked: list[str] = []
+            if not unlisted and not bad:
+                statements = [*draft["field_marks"], draft["habitat"], draft["behavior"]]
+                checks = self._chat(
+                    "profile-check", "evidence", EVIDENCE_SCHEMA,
+                    evidence_prompt(statements, species.common_name, pages), [], log_path)
+                unbacked = unsupported_statements(statements, checks, pages)
+                kept = [mark for mark in draft["field_marks"] if mark not in unbacked]
+                if len(kept) >= 4 and not set(statements[-2:]) & set(unbacked):
+                    raw["field_marks"] = kept
+                    break
+            problem = (
+                f"\n\nYour previous answer was rejected. Measurements: {bad or 'fine'}. "
+                f"Sources that are not listed pages: {unlisted or 'none'}. Statements the pages "
+                f"do not back up: {unbacked or 'none'}."
+            )
+        else:
+            raise GenerationError(f"Local profile is not backed by its sources.{problem[2:]}")
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(json.dumps(raw, indent=2, sort_keys=True))
         profile = parse_species_profile(raw, allowed_domains)
         guard_profile_identity(profile, species)
         return profile
+
+    def _source_pages(
+        self, species: BirdSpecies, allowed_domains: tuple[str, ...]
+    ) -> list[SourcePage]:
+        """The species' downloaded pages; one download serves the profile and its reviews."""
+        pages = self._pages.get(species.taxon_id) or self.fetch_pages(species, allowed_domains)
+        if len(pages) < 2:
+            raise GenerationError(
+                f"Found {len(pages)} source page(s) for {species.common_name}; "
+                "a profile or review needs at least two"
+            )
+        self._pages[species.taxon_id] = pages
+        return pages
 
     def generate_plate(
         self,
@@ -466,6 +574,13 @@ class LocalStackBackend:
         correction_source_path: Path | None = None,
         invariant_findings: tuple[str, ...] = (),
     ) -> Path:
+        if self.composite:
+            corrections = tuple(dict.fromkeys((*correction_findings, *invariant_findings)))
+            image = self.compose_plate(
+                species, profile, reference_paths, output_path.parent / "art", log_path,
+                corrections)
+            image.save(output_path, format="PNG")
+            return output_path
         prompt = _strip_plate_delivery_procedures(
             plate_prompt(
                 species,
@@ -486,40 +601,26 @@ class LocalStackBackend:
                     "[local_stack].edit_capable only after verifying the stack's "
                     "image-edit route (docs/DECISIONS.md D-023, OF-L1-era probe)."
                 )
-            images = [
-                base64.b64encode(correction_source_path.read_bytes()).decode("ascii"),
-                *[
-                    base64.b64encode(reference.read_bytes()).decode("ascii")
-                    for reference in reference_paths
-                ],
-            ]
-            payload: dict[str, object] = {
-                "model": self.image_model,
-                "images": images,
-                "prompt": prompt,
-                "n": 1,
-                "steps": self.image_steps,
-                "size": self.image_size,
-                "enhance": False,
-            }
-            label = "plate-edit"
-            path = "/images/edits"
-        else:
-            payload = {
-                "model": self.image_model,
-                "prompt": prompt,
-                "size": self.image_size,
-                "steps": self.image_steps,
-                "n": 1,
-                "enhance": False,
-            }
-            label = "plate"
-            path = "/images/generations"
+        payload: dict[str, object] = {
+            "model": self.image_model,
+            "prompt": prompt,
+            "size": self.image_size,
+            "steps": self.image_steps,
+            "n": 1,
+        }
+        label = "plate" if correction_source_path is None else "plate-edit"
         summary = (
             f"model={self.image_model} size={self.image_size} steps={self.image_steps} "
             f"prompt_chars={len(prompt)} correction={'yes' if correction_source_path else 'no'}"
         )
-        status, parsed = self._post(path, payload)
+        if correction_source_path is None:
+            status, parsed = self._post("/images/generations", {**payload, "enhance": False})
+        else:
+            status, parsed = self._post_form(
+                "/images/edits",
+                {**payload, "enhance": "false", "response_format": "b64_json"},
+                [correction_source_path, *reference_paths],
+            )
         self._log_run(log_path, label, summary, status, parsed)
         if status != 200:
             raise GenerationError(
@@ -536,6 +637,71 @@ class LocalStackBackend:
             raise GenerationError(f"Local stack did not create the requested plate: {output_path}")
         return output_path
 
+    def compose_plate(
+        self,
+        species: BirdSpecies,
+        profile: SpeciesProfileData,
+        reference_paths: list[Path],
+        art: Path,
+        log_path: Path,
+        corrections: tuple[str, ...] = (),
+    ) -> Image.Image:
+        """Let the image model paint the bird, wing and head, and set the rest in
+        code. Files already in ``art`` are reused."""
+        from .plate import artwork, reword
+
+        reword.configure(self.base_url, self.chat_model, self.token, self.store)
+
+        def chat(
+            prompt: str, images: list[bytes], name: str, schema: dict[str, object]
+        ) -> object:
+            return self._chat(name, name, schema, prompt, images,
+                              log_path.with_suffix(f".{name}.log"))
+
+        art.mkdir(parents=True, exist_ok=True)
+        facts = cast("dict[str, object]", profile)
+        try:
+            photos = [artwork.photo_bytes(path) for path in reference_paths]
+            brief_path = art / "brief.json"
+            if not brief_path.exists():
+                brief = artwork.make_brief(facts, photos, chat)
+                brief_path.write_text(json.dumps(brief, indent=1))
+            brief = json.loads(brief_path.read_text())
+            artwork.paint_all(facts, brief, photos, self._paint, art, corrections)
+            artwork.find_support(art, chat)
+            report: dict[str, object] = {}
+            image, changes = artwork.assemble(facts, species, brief, art, report=report)
+        except GenerationError:
+            raise
+        except Exception as exc:  # one bad drawing must not end the generation cycle
+            raise GenerationError(
+                f"Could not compose the plate: {type(exc).__name__}: {exc}") from exc
+        (art / "report.json").write_text(
+            json.dumps({"changes": changes, "fit": report}, indent=1, default=str))
+        return image
+
+    def _paint(
+        self, prompt: str, images: list[bytes], size: str | None, mask: bytes | None
+    ) -> bytes:
+        fields: dict[str, object] = {"model": self.image_model, "prompt": prompt, "n": 1}
+        if size:
+            fields["size"] = size
+        if mask:
+            fields["mask_url"] = _image_data_url(mask)
+        body, content_type = _multipart(fields, images)
+        status, raw = self.transport(
+            "POST", f"{self.base_url}/images/edits", body,
+            {**self._headers(), "Content-Type": content_type}, self.timeout_seconds)
+        if status != 200:
+            raise GenerationError(f"Local stack painting failed (HTTP {status}): {raw[:500]!r}")
+        if _image_mime(raw).startswith("image/"):
+            return raw
+        try:
+            item = json.loads(raw)["data"][0]
+            return base64.b64decode(item.get("b64_json") or item["url"].split(",", 1)[1])
+        except (ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
+            raise GenerationError(f"Local stack returned no painting: {raw[:300]!r}") from exc
+
     def review_plate(
         self,
         species: BirdSpecies,
@@ -550,21 +716,32 @@ class LocalStackBackend:
         prior_corrections: tuple[str, ...] = (),
         prior_profile_conflicts: tuple[ProfileConflict, ...] = (),
     ) -> QualityReview:
-        raw = self._chat(
-            "review",
-            "quality_review",
-            REVIEW_SCHEMA,
-            review_prompt(
-                species,
-                profile,
-                references,
-                allowed_domains,
-                prior_corrections=prior_corrections,
-                prior_profile_conflicts=prior_profile_conflicts,
-            ),
-            [plate_path, *reference_paths],
-            log_path,
-        )
+        pages = self._source_pages(species, allowed_domains)
+        prompt = review_prompt(
+            species,
+            profile,
+            references,
+            allowed_domains,
+            prior_corrections=prior_corrections,
+            prior_profile_conflicts=prior_profile_conflicts,
+        ) + review_sources_prompt(pages, self.composite)
+        listed = {page.url.rstrip("/") for page in pages}
+        problem = ""
+        for _ in range(3):
+            raw = self._chat("review", "quality_review", REVIEW_SCHEMA, prompt + problem,
+                             [plate_path, *reference_paths], log_path)
+            cited = raw.get("verification_sources")
+            if not isinstance(cited, list):
+                break  # _parse_review reports it
+            backed = [s for s in cited if isinstance(s, dict)
+                      and str(s.get("url", "")).rstrip("/") in listed]
+            if len({s["url"].rstrip("/") for s in backed}) >= 2:
+                raw["verification_sources"] = backed
+                break
+            problem = ("\n\nYour previous answer was rejected: verification_sources must name "
+                       f"at least two of these pages, by exact URL: {sorted(listed)}")
+        else:
+            raise GenerationError("Local review did not cite two of the downloaded pages")
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(json.dumps(raw, indent=2, sort_keys=True))
         return _parse_review(
@@ -603,5 +780,7 @@ def make_generation_runner(config: object, workspace: Path) -> GenerationRunner:
             image_steps=local_stack.image_steps,
             edit_capable=local_stack.edit_capable,
             timeout_seconds=local_stack.timeout_seconds,
+            composite=local_stack.composite,
+            store=getattr(controller, "state_dir", workspace) / "plate-store",
         )
     raise GenerationError(f"Unknown generation backend: {backend!r}")

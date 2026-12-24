@@ -48,19 +48,22 @@ retry_max_minutes = 1440
 insufficient_references_retry_minutes = 10080
 
 [local_stack]
-# Measured 2026-10-06 (docs/DECISIONS.md D-023): Qwen3.8 carries profile
+# Measured 2026-10-06 (docs/DECISIONS.md D-023) with Qwen3.8; the owner switched to
+# Qwen3.8-Flash-Next on 2026-12-23 (most reliable; reads images). It carries profile
 # (reasoning_effort-limited + response_format json_schema) and vision review;
-# the image model carries plates. PROVISIONAL ENGINE PENDING the plate-matrix
-# adjudication (station/eval/) — flip image_model per the owner's review of
-# t4 (u1) / t6 (infographic) / t5 (flux) candidates.
+# the image model paints. The owner approved this engine on 2026-12-23, from the
+# White-crowned Sparrow, Virginia Rail and Trumpeter Swan plates.
 # 192.168.3.96 = monster (measured reachable from the home LAN, 2026-10-06;
 # the stack's README names the host, the IP is the measured route).
 base_url = "http://192.168.3.96:8080"
 # Not a secret: the stack accepts any non-empty token (D-023). It must be here,
 # not token_env: the generated systemd units pass no environment file.
 token = "sk-noop"
-chat_model = "Qwen3.8"
-image_model = "sensenova-u1"
+chat_model = "Qwen3.8-Flash-Next"
+image_model = "qwen-image"
+# The image model paints only the bird, wing and head; code sets all lettering, the
+# ruler and the swatches (inky_bird_frame.plate). About 15-20 minutes a bird.
+composite = true
 effort = "low"
 image_size = "1200x1600"
 image_steps = 8

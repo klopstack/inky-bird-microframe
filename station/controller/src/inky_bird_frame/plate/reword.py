@@ -41,13 +41,22 @@ import time
 import urllib.request
 from pathlib import Path
 
-ART = Path(__file__).resolve().parents[1] / "artifacts"
-CACHE_DIR = ART / "reword-cache"
-LOG_DIR = ART / "reword-log"
+CACHE_DIR = LOG_DIR = LAYOUT_CACHE_DIR = LAYOUT_LOG_DIR = Path()
+BASE_URL = MODEL = AUTH = ""
 
-BASE_URL = os.environ.get("IBF_EVAL_BASE_URL", "http://192.168.3.96:8080/v1")
-MODEL = os.environ.get("IBF_EVAL_CHAT_MODEL", "Qwen3.8")
-AUTH = "Bearer " + os.environ.get("IBF_EVAL_TOKEN", "sk-noop")
+
+def configure(base_url: str, model: str, token: str, store: Path) -> None:
+    """Set the chat endpoint and where rewrites and layouts are cached and logged."""
+    global BASE_URL, MODEL, AUTH, CACHE_DIR, LOG_DIR, LAYOUT_CACHE_DIR, LAYOUT_LOG_DIR
+    BASE_URL, MODEL, AUTH = base_url, model, f"Bearer {token}"
+    CACHE_DIR, LOG_DIR = store / "reword-cache", store / "reword-log"
+    LAYOUT_CACHE_DIR, LAYOUT_LOG_DIR = store / "layout-cache", store / "layout-log"
+
+
+# The eval scripts run from station/eval; the controller calls configure() itself.
+configure(os.environ.get("IBF_EVAL_BASE_URL", "http://192.168.3.96:8080/v1"),
+          os.environ.get("IBF_EVAL_CHAT_MODEL", "Qwen3.8"),
+          os.environ.get("IBF_EVAL_TOKEN", "sk-noop"), Path("artifacts"))
 TIMEOUT_S = 600
 MAX_ATTEMPTS = 2
 # Completion budget incl. THINKING: Qwen3.8 at reasoning_effort 'low'
@@ -166,7 +175,7 @@ def _extract(candidate: object) -> str:
         obj, _end = json.JSONDecoder().raw_decode(t[start:])
     if not isinstance(obj, dict) or not isinstance(obj.get("text"), str):
         raise ValueError("missing 'text' string in model output")
-    return obj["text"].strip()
+    return " ".join(obj["text"].split())  # one line: the lettering wraps it
 
 
 def _llm(prompt: str) -> str:
