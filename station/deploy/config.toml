@@ -97,6 +97,8 @@ allowed_domains = [
 controller_url = "http://127.0.0.1:8793"
 state_dir = "var/display-node"
 rotation_mode = "shuffle_bag"
+# With shuffle_bag, a bird just heard goes next unless fewer than half of the
+# others were shown since its last turn (micro_node.py).
 prioritize_latest_detection = true
 
 [public_catalog]

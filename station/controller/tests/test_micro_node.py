@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import random
 import threading
 import unittest
 from http.client import HTTPConnection
@@ -13,8 +14,10 @@ from typing import Any
 
 from PIL import Image
 
+from inky_bird_frame.catalog import CatalogEntry
 from inky_bird_frame.config import DisplayNodeConfig, RotationMode
-from inky_bird_frame.micro_node import MicroNode
+from inky_bird_frame.display_node import DisplayState, select_display_entry
+from inky_bird_frame.micro_node import MicroNode, _with_cooldown
 from inky_bird_frame.micro_pack import FRAME_BYTES
 from inky_bird_frame.server import CatalogRequestHandler
 
@@ -26,6 +29,66 @@ def _png(color: tuple[int, int, int]) -> bytes:
 
 
 IMAGES = {1: _png((0, 0, 0)), 2: _png((255, 0, 0)), 3: _png((0, 0, 255))}
+
+
+class CooldownTests(unittest.TestCase):
+    CONFIG = DisplayNodeConfig("http://unused", Path("."), RotationMode.SHUFFLE_BAG)
+
+    @staticmethod
+    def entries(heard: dict[int, str | None]) -> list[CatalogEntry]:
+        return [
+            CatalogEntry(t, f"Bird {t}", f"Avis {t}", f"bird-{t}", "p", "0", "d", "0", "a", 1, at)
+            for t, at in heard.items()
+        ]
+
+    def step(self, state: DisplayState, heard: dict[int, str | None]) -> tuple[int, DisplayState]:
+        state, entries = _with_cooldown(state, self.entries(heard))
+        chosen = select_display_entry(state, entries, self.CONFIG)
+        return chosen.selected.taxon_id, DisplayState(
+            last_taxon_id=chosen.selected.taxon_id,
+            shuffle_bag_remaining=tuple(chosen.shuffle_bag_remaining),
+            shuffle_bag_seen=tuple(chosen.shuffle_bag_seen),
+            last_prioritized_detection_at=chosen.prioritized_at,
+            prioritized_detection_taxa=tuple(chosen.prioritized_taxa),
+        )
+
+    def test_just_heard_goes_first_only_after_its_cooldown(self) -> None:
+        heard: dict[int, str | None] = dict.fromkeys(range(1, 11))
+        shown, state = [], DisplayState()
+        for minute in range(30):                # bird 1 is heard before every poll
+            heard[1] = f"2026-12-25T10:{minute:02}:00+00:00"
+            taxon, state = self.step(state, heard)
+            shown.append(taxon)
+        self.assertEqual([i for i, t in enumerate(shown) if t == 1], [0, 6, 12, 18, 24])
+
+    def test_busy_birds_do_not_crowd_out_the_others(self) -> None:
+        rng = random.Random(4)
+        count, state = 45, DisplayState()
+        heard: dict[int, str | None] = dict.fromkeys(range(1, count + 1))
+        last: dict[int, int] = {}
+        gaps: list[int] = []
+        for i in range(600):
+            minute = 11 * i
+            for _ in range(6):                  # mostly the same few birds
+                taxon = min(count, 1 + int(rng.expovariate(0.2)))
+                heard[taxon] = (
+                    f"2026-12-{1 + minute // 1440:02}T{minute // 60 % 24:02}:{minute % 60:02}:00+00:00"
+                )
+            taxon, state = self.step(state, heard)
+            if taxon in last:
+                gaps.append(i - last[taxon])
+            last[taxon] = i
+        self.assertEqual(set(last), set(heard))
+        self.assertGreater(min(gaps), count // 2)
+        self.assertLess(max(gaps), 4 * count)   # nobody waits for ever
+
+    def test_changing_and_tiny_collections(self) -> None:
+        only, state = self.step(DisplayState(), {1: None})
+        self.assertEqual((only, self.step(state, {1: None})[0]), (1, 1))
+        state = DisplayState(last_taxon_id=2, shuffle_bag_seen=(1, 2))
+        self.assertEqual(self.step(state, {1: None, 2: None})[0], 1)
+        self.assertEqual(self.step(state, {1: None, 2: None, 3: None})[0], 3)   # new bird next
+        self.assertEqual(self.step(state, {2: None})[0], 2)                     # 1 withdrawn
 
 
 class MicroRouteTests(unittest.TestCase):

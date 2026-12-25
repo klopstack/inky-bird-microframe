@@ -12,15 +12,17 @@ from __future__ import annotations
 
 import hashlib
 import json
+import random
 from collections.abc import Callable
 from contextlib import suppress
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from .catalog import CatalogEntry
-from .config import DisplayNodeConfig
+from .config import DisplayNodeConfig, RotationMode
 from .display_node import (
     DisplaySelection,
+    DisplayState,
     _latest_unseen_detection,
     _read_state,
     _write_state,
@@ -57,6 +59,36 @@ class Offer:
                 "taxon": self.taxon_id,
             },
         }
+
+
+def _with_cooldown(
+    state: DisplayState, entries: list[CatalogEntry]
+) -> tuple[DisplayState, list[CatalogEntry]]:
+    """Keep a bird back until half of the others have been shown since its turn.
+
+    The frame polls often enough that common birds, heard every few minutes,
+    would otherwise keep going first. A detection moves a bird up again only after
+    this cooldown, and a finished round restarts with the birds shown longest ago.
+    """
+
+    active = {entry.taxon_id for entry in entries}
+    # In order of the last showing: a bird can be shown twice in one round.
+    seen = [t for t in state.shuffle_bag_seen if t in active and t != state.last_taxon_id]
+    if state.last_taxon_id in active:
+        seen.append(state.last_taxon_id)
+    cooldown = len(active) // 2
+    waiting = [t for t in state.shuffle_bag_remaining if t in active and t not in seen]
+    if cooldown and len(seen) == len(active):
+        waiting = seen[:-cooldown]
+        random.SystemRandom().shuffle(waiting)
+        seen = seen[-cooldown:]
+    resting = set(seen[-cooldown:]) if cooldown else set()
+    return replace(
+        state, shuffle_bag_remaining=tuple(waiting), shuffle_bag_seen=tuple(seen)
+    ), [
+        replace(entry, latest_detection_at=None) if entry.taxon_id in resting else entry
+        for entry in entries
+    ]
 
 
 class MicroNode:
@@ -146,6 +178,8 @@ class MicroNode:
                 state = _read_state(self.state_path)
                 offer = None
 
+            if self.config.rotation_mode is RotationMode.SHUFFLE_BAG:
+                state, entries = _with_cooldown(state, entries)
             priority = (
                 _latest_unseen_detection(
                     entries, state.last_prioritized_detection_at, state.prioritized_detection_taxa
