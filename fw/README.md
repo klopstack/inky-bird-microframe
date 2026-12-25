@@ -60,6 +60,9 @@ commands against inky and the base; re-run after any init-sequence edit).
 ## Install
 
 1. In Home Assistant create a toggle helper, `input_boolean.bird_frame_stay_awake`.
+   For adjustable quiet hours also create a toggle
+   `input_boolean.bird_frame_quiet_hours` (switched on) and two time-only date/time
+   helpers, `input_datetime.bird_frame_quiet_start` and `input_datetime.bird_frame_quiet_end`.
 2. Create a device in ESPHome from `microframe.yaml`. It fetches the component
    from this repository. For a local checkout, use `source: {type: local, path: <checkout>/components}`.
 3. In `secrets.yaml` set `wifi_ssid`, `wifi_password`, `microframe_api_key`
@@ -107,7 +110,14 @@ second time for a normal start.
 **Poll interval** can be changed in Home Assistant while the frame is awake. It
 must match `rotation_minutes` in `station/deploy/config.toml`.
 
-Not built: on-panel menu, quiet hours, battery level (no spare ADC pad).
+**Quiet hours** (22:00 to 06:00 by default): a check that would fall between these
+times waits for their end. The buttons still work. The frame reads the helpers at
+every check, so a change made during quiet hours takes effect after they end, or
+after a press of B. The same start and end means no quiet hours. The time of day
+comes from Home Assistant; after a RESET the frame keeps no quiet hours until it
+has been in contact.
+
+Not built: on-panel menu, battery level (no spare ADC pad).
 
 ## Pin map (corrected 2026-12-23, D-029)
 

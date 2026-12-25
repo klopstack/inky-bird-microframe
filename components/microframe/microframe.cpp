@@ -53,12 +53,24 @@ static const uint64_t CYCLE_LIMIT_US = 6 * 60000000ULL;
 RTC_DATA_ATTR static int64_t s_next_poll_s;
 RTC_DATA_ATTR static uint32_t s_failures;
 RTC_DATA_ATTR static bool s_draw_failed;     /* not reported yet: the radio was off */
+/* Last quiet hours heard from Home Assistant, stored + 1; 0 means the default. */
+RTC_DATA_ATTR static uint16_t s_quiet_start, s_quiet_end;
+RTC_DATA_ATTR static bool s_quiet_off;
+static const uint32_t QUIET_START_MIN = 22 * 60, QUIET_END_MIN = 6 * 60;
 
 static int64_t now_s()
 {
     struct timeval tv;
     gettimeofday(&tv, nullptr);
     return tv.tv_sec;
+}
+
+/* System clock minus uptime: changes only when the clock is set. */
+static int64_t clock_base_ms()
+{
+    struct timeval tv;
+    gettimeofday(&tv, nullptr);
+    return (int64_t) tv.tv_sec * 1000 + tv.tv_usec / 1000 - esp_timer_get_time() / 1000;
 }
 
 /* A full supply collapse resets the chip exactly like a normal power-on, so a
@@ -100,6 +112,7 @@ void Microframe::setup()
 {
     const esp_sleep_wakeup_cause_t cause = deep_sleep::primary_wakeup_cause();
     const esp_reset_reason_t reason = esp_reset_reason();
+    clock_base_ms_ = clock_base_ms();
     power_begin();
     if (!ring_begin()) this->status_set_error();
 
@@ -325,10 +338,50 @@ void Microframe::radio_on_()
     wifi::global_wifi_component->enable();
 }
 
+/* Home Assistant set the clock: keep the planned poll the same time away. */
+void Microframe::follow_clock_()
+{
+    const int64_t base = clock_base_ms();
+    const int64_t jump_s = (base - clock_base_ms_) / 1000;
+    if (jump_s == 0) return;
+    s_next_poll_s += jump_s;
+    clock_base_ms_ = base;
+}
+
+/* Seconds from `at` to the end of the quiet hours, 0 outside them or while the
+ * time of day is unknown (no contact with Home Assistant since a reset). */
+uint32_t Microframe::quiet_left_(int64_t at) const
+{
+#ifdef USE_MICROFRAME_QUIET_HOURS
+    if (clock_ == nullptr || s_quiet_off || !clock_->now().is_valid()) return 0;
+    const ESPTime t = ESPTime::from_epoch_local((time_t) at);
+    return quiet_left_s(t.hour * 3600u + t.minute * 60u + t.second,
+                        s_quiet_start ? s_quiet_start - 1u : QUIET_START_MIN,
+                        s_quiet_end ? s_quiet_end - 1u : QUIET_END_MIN);
+#else
+    return 0;
+#endif
+}
+
+/* Plan the next poll; one that would fall in the quiet hours waits for their end. */
+void Microframe::schedule_(uint32_t minutes)
+{
+#ifdef USE_MICROFRAME_QUIET_HOURS
+    if (quiet_on_ != nullptr && quiet_on_->has_state()) s_quiet_off = !quiet_on_->state;
+    int minute;
+    if (quiet_start_ != nullptr && (minute = parse_day_minute(quiet_start_->state.c_str())) >= 0) s_quiet_start = minute + 1;
+    if (quiet_end_ != nullptr && (minute = parse_day_minute(quiet_end_->state.c_str())) >= 0) s_quiet_end = minute + 1;
+#endif
+    s_next_poll_s = now_s() + (int64_t) minutes * 60;
+    const uint32_t quiet = this->quiet_left_(s_next_poll_s);
+    if (quiet) ESP_LOGI(TAG, "Quiet hours: next check in %u min", (unsigned) (minutes + quiet / 60));
+    s_next_poll_s += quiet;
+}
+
 void Microframe::end_poll_(bool ok, const char *status)
 {
     s_failures = ok ? 0 : s_failures + 1;
-    s_next_poll_s = now_s() + (int64_t) poll_delay_min(this->interval_min_(), s_failures) * 60;
+    this->schedule_(poll_delay_min(this->interval_min_(), s_failures));
     this->end_cycle_(status);
 }
 
@@ -336,6 +389,7 @@ void Microframe::loop()
 {
     const uint32_t now = millis();
     const uint32_t elapsed = now - phase_at_;
+    this->follow_clock_();
     if (api::global_api_server->is_connected()) api_seen_at_ = now;
     if (usb_serial_jtag_is_connected()) {
         usb_seen_ = true;
@@ -439,7 +493,7 @@ void Microframe::idle_()
     }
     if (crashed_) {                     /* here because setup() runs before the interval is restored */
         crashed_ = false;
-        s_next_poll_s = now_s() + (int64_t) this->interval_min_() * 60;
+        this->schedule_(this->interval_min_());
     }
     if (ota::UpdateLock::any_held()) return;    /* upload through the setup hotspot */
     this->scan_buttons_();
@@ -475,7 +529,7 @@ void Microframe::sleep_()
         }
         if (millis() - release_wait_at_ < RELEASE_TIMEOUT_MS) return;
     }
-    const int64_t limit = (int64_t) poll_delay_min(this->interval_min_(), UINT32_MAX) * 60;
+    const int64_t limit = (int64_t) poll_delay_min(this->interval_min_(), UINT32_MAX) * 60 + 86400;   /* + quiet hours */
     const int64_t wait = clamp<int64_t>(s_next_poll_s - now_s(), 10, limit);
     ESP_LOGI(TAG, "Sleeping %d s", (int) wait);
     sleeping_ = true;

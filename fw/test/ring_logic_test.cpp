@@ -52,5 +52,19 @@ int main()
     assert(poll_delay_min(60, 3) == 120 && poll_delay_min(60, 4) == 240);
     assert(poll_delay_min(60, 4000000000u) == 240);
     assert(poll_delay_min(1440, 9) == 1440);
+    assert(poll_delay_min(10, 0) == 10 && poll_delay_min(10, 9) == 240);
+
+    assert(parse_day_minute("22:00:00") == 1320 && parse_day_minute("06:05") == 365);
+    assert(parse_day_minute("unavailable") == -1 && parse_day_minute("24:00") == -1 && parse_day_minute("") == -1);
+    const uint32_t H = 3600;
+    assert(quiet_left_s(22 * H, 1320, 360) == 8 * H);          /* starts */
+    assert(quiet_left_s(22 * H - 1, 1320, 360) == 0);
+    assert(quiet_left_s(0, 1320, 360) == 6 * H);
+    assert(quiet_left_s(6 * H - 1, 1320, 360) == 1);
+    assert(quiet_left_s(6 * H, 1320, 360) == 0);               /* ends */
+    assert(quiet_left_s(12 * H, 1320, 360) == 0);
+    assert(quiet_left_s(14 * H, 780, 900) == H);               /* same day */
+    assert(quiet_left_s(12 * H, 780, 900) == 0);
+    assert(quiet_left_s(5 * H, 300, 300) == 0);                /* none */
     puts("ring_logic: all passed");
 }

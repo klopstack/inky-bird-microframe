@@ -9,6 +9,10 @@
 #include "esphome/components/number/number.h"
 #include "esphome/components/text_sensor/text_sensor.h"
 #include "esphome/core/component.h"
+#include "esphome/core/defines.h"
+#ifdef USE_MICROFRAME_QUIET_HOURS
+#include "esphome/components/time/real_time_clock.h"
+#endif
 
 #include "net.h"
 
@@ -33,6 +37,16 @@ class Microframe : public Component {
     void set_poll_interval(uint32_t minutes) { default_interval_min_ = minutes; }
     void set_interval_number(number::Number *n) { interval_ = n; }
     void set_stay_awake(binary_sensor::BinarySensor *s) { stay_awake_ = s; }
+#ifdef USE_MICROFRAME_QUIET_HOURS
+    void set_quiet_hours(time::RealTimeClock *clock, binary_sensor::BinarySensor *on,
+                         text_sensor::TextSensor *start, text_sensor::TextSensor *end)
+    {
+        clock_ = clock;
+        quiet_on_ = on;
+        quiet_start_ = start;
+        quiet_end_ = end;
+    }
+#endif
     void set_deep_sleep(deep_sleep::DeepSleepComponent *d) { deep_sleep_ = d; }
     void set_plate_sensor(text_sensor::TextSensor *s) { plate_ = s; }
     void set_status_sensor(text_sensor::TextSensor *s) { status_ = s; }
@@ -68,6 +82,9 @@ class Microframe : public Component {
     void drop_radio_off_usb_();
     bool wants_awake_();
     uint32_t interval_min_() const;
+    void follow_clock_();
+    uint32_t quiet_left_(int64_t at) const;
+    void schedule_(uint32_t minutes);
     void publish_plate_();
     bool run_worker_(void (*job)(Microframe *));
     static void fetch_job_(Microframe *self);
@@ -78,6 +95,13 @@ class Microframe : public Component {
     number::Number *interval_{nullptr};
     binary_sensor::BinarySensor *stay_awake_{nullptr};
     deep_sleep::DeepSleepComponent *deep_sleep_{nullptr};
+#ifdef USE_MICROFRAME_QUIET_HOURS
+    time::RealTimeClock *clock_{nullptr};
+    binary_sensor::BinarySensor *quiet_on_{nullptr};
+    text_sensor::TextSensor *quiet_start_{nullptr};
+    text_sensor::TextSensor *quiet_end_{nullptr};
+#endif
+    int64_t clock_base_ms_{0};
     text_sensor::TextSensor *plate_{nullptr};
     text_sensor::TextSensor *status_{nullptr};
 

@@ -53,6 +53,11 @@ microframe:
   host: ${controller_host}
   interval_number: poll_interval
   stay_awake: stay_awake
+  quiet_hours:
+    time_id: ha_time
+    enabled: quiet_hours
+    start: quiet_start
+    end: quiet_end
   plate:
     name: Plate
   status:
@@ -80,6 +85,23 @@ binary_sensor:
   - platform: homeassistant
     id: stay_awake
     entity_id: input_boolean.bird_frame_stay_awake
+  # No new plates between these times. Also Home Assistant helpers, read at every
+  # poll; without them the frame is quiet from 22:00 to 06:00.
+  - platform: homeassistant
+    id: quiet_hours
+    entity_id: input_boolean.bird_frame_quiet_hours
+
+text_sensor:
+  - platform: homeassistant
+    id: quiet_start
+    entity_id: input_datetime.bird_frame_quiet_start
+  - platform: homeassistant
+    id: quiet_end
+    entity_id: input_datetime.bird_frame_quiet_end
+
+time:
+  - platform: homeassistant
+    id: ha_time
 
 sensor:
   - platform: wifi_signal

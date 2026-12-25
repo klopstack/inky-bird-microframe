@@ -3,7 +3,7 @@
 > **As built (D-030 and D-031, 2026-12-23)** where this differs from the text below: there
 > is no `/v1/micro/event`; the manifest's `last` and `drawn` parameters acknowledge the
 > plate. The ring is four raw flash slots, not LittleFS. Buttons are
-> newer/older/newest/poll now; there is no on-panel menu, quiet hours or NTP. The
+> newer/older/newest/poll now; there is no on-panel menu or NTP. The
 > firmware is an ESPHome component; settings and updates come from ESPHome, and the
 > flash holds two app slots.
 
@@ -85,7 +85,7 @@ plus the microframe's local ring, not on the controller.
 
 The controller runs a display cycle **when the microframe polls**
 (`/v1/micro/manifest`). The frame's menu is therefore the sole cadence
-authority (interval 15–240 min, quiet hours, refresh-now), and a dead/offline
+authority (interval 10–1440 min, quiet hours, refresh-now), and a dead/offline
 frame simply stops requesting cycles. The controller's own schedulers
 (observation refresh, generation) run independently, exactly as upstream.
 
@@ -181,6 +181,6 @@ variant or SPI SD — deferred, not assumed.
 
 ## Settings (NVS, microframe)
 
-`node_id`, `interval_min` (default 60; menu range 15–240), quiet hours,
+`node_id`, `interval_min` (default 10; range 10–1440), quiet hours,
 `last_rendered_sha`, ring index (seq, sha, len, acquired_ts, kind/title/taxon
 per slot), NTP anchor, debug flags.

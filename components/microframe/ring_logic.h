@@ -4,6 +4,7 @@
  */
 #pragma once
 
+#include <cstdio>
 #include <stdint.h>
 #include <string.h>
 
@@ -102,4 +103,22 @@ static inline uint32_t poll_delay_min(uint32_t interval_min, uint32_t failures)
     uint32_t delay = interval_min;
     for (uint32_t i = 3; i <= failures && delay < cap; i++) delay *= 2;
     return delay < cap ? delay : cap;
+}
+
+/* Minute of the day in "22:00" or "22:00:00", or -1. */
+static inline int parse_day_minute(const char *text)
+{
+    int h, m;
+    if (sscanf(text, "%2d:%2d", &h, &m) != 2 || h < 0 || h > 23 || m < 0 || m > 59) return -1;
+    return h * 60 + m;
+}
+
+/* Seconds from `second_of_day` to the end of the quiet hours it falls in, or 0.
+ * They may span midnight; equal start and end means none. */
+static inline uint32_t quiet_left_s(uint32_t second_of_day, uint32_t start_min, uint32_t end_min)
+{
+    const uint32_t day = 86400, start = start_min * 60, end = end_min * 60;
+    const uint32_t length = (end + day - start) % day;
+    const uint32_t into = (second_of_day + day - start) % day;
+    return into < length ? length - into : 0;
 }
