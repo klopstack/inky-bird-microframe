@@ -114,8 +114,8 @@ refresh_minutes = 15
 # backend (D-023) proves the generation cycle end-to-end.
 generation_minutes = 360
 # Only feeds the staleness alert here (alert after 3x this): keep it equal to
-# the frame's "Poll interval" in Home Assistant (default 60).
-rotation_minutes = 60
+# the frame's "Poll interval" in Home Assistant (default 10).
+rotation_minutes = 10
 rotation_jitter_seconds = 0
 display_startup_delay_seconds = 120
 catalog_publish_minutes = 5

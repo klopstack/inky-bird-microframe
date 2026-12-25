@@ -156,7 +156,7 @@ void Microframe::dump_config()
 
 uint32_t Microframe::interval_min_() const
 {
-    if (interval_ == nullptr || !(interval_->state >= 15 && interval_->state <= 1440)) return default_interval_min_;
+    if (interval_ == nullptr || !(interval_->state >= 10 && interval_->state <= 1440)) return default_interval_min_;
     return (uint32_t) interval_->state;
 }
 

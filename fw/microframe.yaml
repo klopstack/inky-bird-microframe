@@ -66,10 +66,10 @@ number:
     icon: mdi:timer-outline
     unit_of_measurement: min
     entity_category: config
-    min_value: 15
+    min_value: 10
     max_value: 1440
     step: 5
-    initial_value: 60
+    initial_value: 10
     restore_value: true
     optimistic: true
     mode: box
